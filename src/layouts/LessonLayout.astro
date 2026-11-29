@@ -12,10 +12,12 @@ import LangText from '../components/ui/LangText.astro';
 import LessonSidebar from '../components/islands/LessonSidebar.tsx';
 import ShareLesson from '../components/islands/share/ShareLesson.tsx';
 import LessonAudioPlayer from '../components/islands/audio/LessonAudioPlayer.tsx';
+import VisualDeck from '../components/islands/deck/VisualDeck.tsx';
 import { extractLessonSummary } from '../lib/lessonSummary';
 import { getStation, curriculum } from '../data/curriculum';
 import { getCourse } from '../data/courses';
 import { getLessonAudioUrl } from '../data/audioManifest';
+import { getVisualDeck } from '../data/visualDeckManifest';
 
 interface Props {
   lesson: CollectionEntry<'lessons'>;
@@ -79,6 +81,7 @@ if (currentLessonIndex >= 0 && currentLessonIndex < stationLessons.length - 1) {
 const audioBaseUrl = import.meta.env.PUBLIC_AUDIO_BASE_URL;
 const audioResult = getLessonAudioUrl(data.id, 'ar', audioBaseUrl);
 const audioUrl = audioResult.url;
+const visualDeck = getVisualDeck(data.id);
 
 const { arPoints, enPoints } = extractLessonSummary(
   lesson.body,
@@ -248,6 +251,8 @@ const { arPoints, enPoints } = extractLessonSummary(
           objectives={data.objectives}
           objectivesEn={data.objectivesEn}
         />
+
+        {visualDeck && <VisualDeck client:load deck={visualDeck} />}
 
         {audioUrl ? (
           <LessonAudioPlayer
