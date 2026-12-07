@@ -3,6 +3,7 @@ import { Composition, Still } from 'remotion';
 import { Cmrp11Showcase } from './compositions/Cmrp11Showcase';
 import { GridFixBrandDemo } from './compositions/GridFixBrandDemo';
 import { Cmrp11Masterclass } from './lessons/cmrp-1-1/Cmrp11Masterclass';
+import { ShortCmrp11 } from './lessons/cmrp-1-1/ShortCmrp11';
 import { ThumbnailCmrp11 } from './lessons/cmrp-1-1/ThumbnailCmrp11';
 import { Cmrp12Masterclass } from './lessons/cmrp-1-2/Cmrp12Masterclass';
 import { ThumbnailCmrp12 } from './lessons/cmrp-1-2/ThumbnailCmrp12';
@@ -40,6 +41,14 @@ export const RemotionRoot: React.FC = () => {
         component={ThumbnailCmrp11}
         width={1280}
         height={720}
+      />
+      <Composition
+        id="ShortCmrp11"
+        component={ShortCmrp11}
+        durationInFrames={1303}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="GridFixBrandDemo"
