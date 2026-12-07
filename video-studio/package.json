@@ -1,0 +1,28 @@
+{
+  "name": "gridfix-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GridFix Academy programmatic motion graphics engine powered by Remotion",
+  "author": "GridFix Academy Engineering Team",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:sample": "remotion render src/index.ts Cmrp11Showcase out/cmrp-1-1-motion-sample.mp4 --codec=h264 --crf=18",
+    "render:cmrp11": "remotion render src/index.ts Cmrp11Masterclass out/cmrp-1-1-masterclass-1080p.mp4 --codec=h264 --crf=18",
+    "generate:audio": "node scripts/generate-sample-audio.mjs",
+    "generate:cmrp11": "node scripts/generate-cmrp11-batch-audio.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "@remotion/google-fonts": "4.0.286",
+    "@remotion/install-whisper-cpp": "^4.0.548",
+    "@remotion/media-utils": "4.0.286",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "typescript": "5.8.2"
+  }
+}

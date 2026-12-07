@@ -1,0 +1,53 @@
+{
+  "lessonId": "lesson-cmrp-1-1",
+  "fps": 30,
+  "totalFrames": 2222,
+  "totalDurationSec": 74.07,
+  "scenes": [
+    {
+      "id": "01_hook",
+      "title": "الافتتاحية والفرضية",
+      "audioSrc": "audio/cmrp-1-1/01_hook.wav",
+      "audioDurationSec": 13.331,
+      "durationSec": 13.581,
+      "startFrame": 0,
+      "durationFrames": 408
+    },
+    {
+      "id": "02_split_data",
+      "title": "نولان وهيب: 11% مقابل 89%",
+      "audioSrc": "audio/cmrp-1-1/02_split_data.wav",
+      "audioDurationSec": 14.811,
+      "durationSec": 15.061,
+      "startFrame": 408,
+      "durationFrames": 452
+    },
+    {
+      "id": "03_six_curves",
+      "title": "منحنيات الأعطال: A مقابل F",
+      "audioSrc": "audio/cmrp-1-1/03_six_curves.wav",
+      "audioDurationSec": 19.451,
+      "durationSec": 19.701,
+      "startFrame": 860,
+      "durationFrames": 592
+    },
+    {
+      "id": "04_strategy_pivot",
+      "title": "التحول إلى الصيانة التنبؤية",
+      "audioSrc": "audio/cmrp-1-1/04_strategy_pivot.wav",
+      "audioDurationSec": 15.971,
+      "durationSec": 16.221,
+      "startFrame": 1452,
+      "durationFrames": 487
+    },
+    {
+      "id": "05_outro",
+      "title": "الخاتمة ومنصة GridFix",
+      "audioSrc": "audio/cmrp-1-1/05_outro.wav",
+      "audioDurationSec": 9.171,
+      "durationSec": 9.421,
+      "startFrame": 1939,
+      "durationFrames": 283
+    }
+  ]
+}

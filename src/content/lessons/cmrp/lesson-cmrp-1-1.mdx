@@ -30,6 +30,9 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import SixCurvesExplorer from '../../../components/islands/tools/cmrp/SixCurvesExplorer.tsx';
+import FailureMatrixVisual from '../../../components/islands/visuals/cmrp/FailureMatrixVisual.tsx';
+import PumpCaseStudyVisual from '../../../components/islands/visuals/cmrp/PumpCaseStudyVisual.tsx';
+import CriticalMotorVisual from '../../../components/islands/visuals/cmrp/CriticalMotorVisual.tsx';
 import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import CurveShapes from '../../../components/ui/figures/CurveShapes.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
@@ -56,6 +59,8 @@ import { quizCmrp11 } from '../../../data/quiz/cmrp/quiz-cmrp-1-1';
 **أسطورة:** "كل المعدات تتبع منحنى حوض الاستحمام، فتبلى بالتقادم في نهاية عمرها."
 **الحقيقة:** منحنى حوض الاستحمام (النمط A) لا يمثل سوى 4% من المعدات. الغالبية الساحقة (89%) أعطالها عشوائية لا يصلح معها الاستبدال الدوري بالزمن.
 </Callout>
+
+<FailureMatrixVisual client:visible lang="ar" />
 
 ## 3. المنحنيات الستة بالتفصيل
 
@@ -108,6 +113,21 @@ import { quizCmrp11 } from '../../../data/quiz/cmrp/quiz-cmrp-1-1';
 
 المعيار الفاصل بين الصيانتين معيار فيزيائي واحد: وجود عمر تقادم محدد ومؤكد إحصائيا. لكي تنجح الصيانة الوقائية بالزمن يجب أن يكون للمعدة نقطة اهتراء متوقعة يرتفع عندها معدل الفشل بوضوح، وهذا متوفر فقط في الأنماط A و C و B. بدون هذه النقطة يصبح الاستبدال الدوري تخمينا عشوائيا غير مجد. أما السعر والحجم وسرعة الدوران وتوصيات كتالوج الصانع فلا تحدد نوع الصيانة، بل تحددها فيزياء الفشل فقط. وهذا المعيار هو حجر الزاوية الذي بنيت عليه صيانة الاعتمادية (Reliability-Centered Maintenance).
 
+## 6. دراسة حالة ميدانية بالأرقام: طلمبة التغذية الرئيسية (P-104)
+
+لتوضيح الأثر المالي والهندسي للتحول من التقويم الزمني إلى المراقبة بالحالة، قارن بين سيناريوهين فعليين لطلمبة تغذية غلاية تعمل بكفاءة منذ 5 سنوات:
+
+- **السيناريو الأول — العمرة السنوية بالتقويم الزمني (Time-Based Overhaul):** تم تفكيك الطلمبة السليمة في موعد الجدول بتكلفة إجمالية **185,000 جنيه** (قطع غيار + عمالة + توقف مخطط 36 ساعة). بعد 11 يوما فقط من إعادة التشغيل، ارتفعت سرعة الاهتزاز إلى **6.4 mm/s** ووصلت حرارة المحمل إلى **94.2°C** نتيجة خطأ محاذاة بالليزر قدره **0.35 mm**، ما تسبب في انهيار المحمل وتوقف اضطراري مكلف (نموذج عملي لنمط وفيات الرضع F).
+- **السيناريو الثاني — المراقبة المشروطة بالحالة (Condition-Based Monitoring):** تم تثبيت حساس اهتزاز وقياس حراري دوري أثناء التشغيل دون تفكيك. أظهرت القراءات استقرار سرعة الاهتزاز عند **2.2 mm/s RMS** داخل المنطقة الآمنة لمعيار **ISO 10816 (Zone A)** وحرارة محمل **60.8°C**. كان القرار الهندسي: **لا تفك المعدة**. انخفضت التكلفة السنوية إلى **14,000 جنيه** فقط (**توفير 92%**) وارتفعت الموثوقية التشغيلية إلى **96%**.
+
+<PumpCaseStudyVisual client:visible lang="ar" />
+
+<Callout type="tip">
+**فخ شائع في امتحان CMRP:** عند سؤالك عن محرك كهربائي حرج وباهظ الثمن **لا تظهر سجلاته نقطة تقادم محددة**، يتسرع كثير من الممتحنين في اختيار "عمرة وقائية سنوية" بسبب ارتفاع سعره وحرجيته. الإجابة الهندسية الصحيحة هي **المراقبة المشروطة بالحالة (CBM)** بتحليل الاهتزازات والحرارة والتيار؛ لأن غياب نقطة التقادم يعني أن التفكيك الدوري يرفع خطر وفيات الرضع بدلا من حماية المحرك.
+</Callout>
+
+<CriticalMotorVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -131,6 +151,8 @@ The study divided equipment into two groups:
 **Myth:** "All equipment follows the bathtub curve, wearing out toward the end of its life."
 **Fact:** The bathtub curve (pattern A) represents only 4% of equipment. The vast majority (89%) fail randomly, for which periodic time-based replacement is unsuitable.
 </Callout>
+
+<FailureMatrixVisual client:visible lang="en" />
 
 ## 3. The six curves in detail
 
@@ -182,6 +204,21 @@ Why does pattern F alone represent 68% of failures? The reason is that human int
 ## 5. The engineering criterion for choosing time-based preventive maintenance
 
 The dividing criterion between the two maintenance strategies is one physical criterion: the existence of a defined, statistically confirmed wear-out age. For time-based preventive maintenance to succeed, the equipment must have an expected wear-out point at which the failure rate clearly rises, which is available only in patterns A, C, and B. Without this point, periodic replacement becomes a useless random guess. Price, size, rotating speed, and OEM catalog recommendations do not determine the maintenance strategy — failure physics alone does. This criterion is the cornerstone on which Reliability-Centered Maintenance (RCM) is built.
+
+## 6. Field case study with numbers: Boiler Feed Pump (P-104)
+
+To see the real financial and reliability impact of shifting from calendar overhauls to condition monitoring, compare two real operating scenarios for a healthy feed pump running steadily for 5 years:
+
+- **Scenario 1 — Time-Based Annual Overhaul:** The healthy pump was dismantled on schedule at a total cost of **185,000 EGP** (parts, labor, and 36 hours of planned downtime). Only 11 days after restart, vibration spiked to **6.4 mm/s** and bearing temperature reached **94.2°C** due to a **0.35 mm** shaft misalignment introduced during reassembly, causing premature bearing failure (a textbook Pattern F infant-mortality event).
+- **Scenario 2 — Condition-Based Monitoring (CBM):** Vibration and thermal sensors monitored the running pump without disassembly. Readings stayed steady at **2.2 mm/s RMS** inside **ISO 10816 Zone A** with bearing temperature at **60.8°C**. The engineering decision was clear: **do not open a healthy asset**. Annual monitoring cost dropped to **14,000 EGP** (**92% savings**) while operational reliability climbed to **96%**.
+
+<PumpCaseStudyVisual client:visible lang="en" />
+
+<Callout type="tip">
+**Classic CMRP Exam Trap:** When asked how to maintain a critical, expensive electric motor **with no identifiable wear-out point**, many candidates fall for "annual preventive overhaul" because the asset is costly and critical. The correct engineering answer is **Condition-Based Monitoring (CBM)** using vibration, thermography, and motor current analysis — without a proven wear-out point, calendar overhauls increase infant-mortality risk rather than protecting the motor.
+</Callout>
+
+<CriticalMotorVisual client:visible lang="en" />
 
 </LangSection>
 

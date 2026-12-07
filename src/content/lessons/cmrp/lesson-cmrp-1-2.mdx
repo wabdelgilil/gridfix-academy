@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import PFCurveSimulator from '../../../components/islands/tools/cmrp/PFCurveSimulator.tsx';
+import GearboxDiagnosticVisual from '../../../components/islands/visuals/cmrp/GearboxDiagnosticVisual.tsx';
 import Hierarchy from '../../../components/ui/figures/Hierarchy.astro';
 import PFCurve from '../../../components/ui/figures/PFCurve.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
@@ -106,6 +107,8 @@ import { quizCmrp12 } from '../../../data/quiz/cmrp/quiz-cmrp-1-2';
 
 الفاصل الصافي هو المدة المتبقية من لحظة اكتشاف العطل فعليا حتى الانهيار، وهي المهلة العملية المتاحة للمخطط والمجدول. كلما كان الكشف أبكر كان الفاصل الصافي أطول والتكلفة أدنى والخطر أصغر. ولهذا يتصرف مهندس الموثوقية مع تقرير تحليل الزيت الذي يظهر برادة حديد بينما الاهتزازات ما تزال طبيعية بوصفه إنذارا مبكرا عند النقطة P لا عطلا في جهاز الاهتزاز، فيطلب القطع ويجهز التوقف المخطط بدل تجاهل التقرير. تحليل الزيوت في صناديق التروس الكبيرة يسبق الاهتزاز، لأن البرادة المجهرية تنفصل قبل أن يتشوه سطح السن بما يكفي لإثارة الطيف الاهتزازي.
 
+<GearboxDiagnosticVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -178,6 +181,8 @@ Monitoring techniques progress along the curve from cheap early warning to expen
 ## 4. Buying time: the net interval and planning
 
 The net interval is the time remaining from the moment the fault is actually detected until collapse — the practical window available to the planner and scheduler. The earlier the detection, the longer the net interval, the lower the cost, and the smaller the risk. That is why the reliability engineer treats an oil analysis report showing iron debris while vibration readings are still normal as an early warning at Point P, not a fault in the vibration instrument — ordering the parts and preparing the planned shutdown instead of ignoring the report. Oil analysis in large gearboxes precedes vibration, because microscopic debris separates before the tooth surface deforms enough to excite the vibration spectrum.
+
+<GearboxDiagnosticVisual client:visible lang="en" />
 
 </LangSection>
 

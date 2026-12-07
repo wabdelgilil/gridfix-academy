@@ -1,0 +1,127 @@
+{
+  "lessonId": "lesson-cmrp-1-1",
+  "fps": 30,
+  "totalFrames": 12679,
+  "totalDurationSec": 422.63,
+  "batches": [
+    {
+      "batch": 1,
+      "audioSrc": "audio/cmrp-1-1-master/batch_01.wav",
+      "startFrame": 0,
+      "durationFrames": 5401,
+      "durationSec": 180.011
+    },
+    {
+      "batch": 2,
+      "audioSrc": "audio/cmrp-1-1-master/batch_02.wav",
+      "startFrame": 5401,
+      "durationFrames": 3246,
+      "durationSec": 108.171
+    },
+    {
+      "batch": 3,
+      "audioSrc": "audio/cmrp-1-1-master/batch_03.wav",
+      "startFrame": 8647,
+      "durationFrames": 4032,
+      "durationSec": 134.371
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "title": "المعضلة الهندسية: هل العمرة تطيل العمر؟",
+      "batch": 1,
+      "startSec": 0,
+      "durationSec": 43.433,
+      "startFrame": 0,
+      "durationFrames": 1303,
+      "subBeats": {
+        "start": 0,
+        "verdict": 488
+      }
+    },
+    {
+      "id": "ch02_nowlan_lambda",
+      "title": "دراسة نولان وهيب والاحتمالية الشرطية λ(t)",
+      "batch": 1,
+      "startSec": 43.433,
+      "durationSec": 86.933,
+      "startFrame": 1303,
+      "durationFrames": 2608,
+      "subBeats": {
+        "act1": 0,
+        "act2": 868,
+        "act3": 1456
+      }
+    },
+    {
+      "id": "ch03_two_groups",
+      "title": "الانقسام الكبير: 11% مرتبط بالعمر مقابل 89% عشوائي",
+      "batch": 1,
+      "startSec": 130.367,
+      "durationSec": 49.667,
+      "startFrame": 3911,
+      "durationFrames": 1490,
+      "subBeats": {
+        "group1": 0,
+        "group2": 690
+      }
+    },
+    {
+      "id": "ch04_six_curves",
+      "title": "التشريح الكامل للمنحنيات الستة (F, E, D, C, A, B)",
+      "batch": 2,
+      "startSec": 180.033,
+      "durationSec": 108.2,
+      "startFrame": 5401,
+      "durationFrames": 3246,
+      "subBeats": {
+        "F": 0,
+        "E": 927,
+        "D": 1567,
+        "C": 1980,
+        "A": 2334,
+        "B": 2785
+      }
+    },
+    {
+      "id": "ch05_scada_case",
+      "title": "غرفة التحكم: لغز وفيات الرضع ودراسة حالة الطلمبة P-104",
+      "batch": 3,
+      "startSec": 288.233,
+      "durationSec": 64.9,
+      "startFrame": 8647,
+      "durationFrames": 1947,
+      "subBeats": {
+        "fault": 0,
+        "cbm": 1332
+      }
+    },
+    {
+      "id": "ch06_exam_trap",
+      "title": "المعيار الهندسي الفاصل وفخ امتحان CMRP",
+      "batch": 3,
+      "startSec": 353.133,
+      "durationSec": 46.933,
+      "startFrame": 10594,
+      "durationFrames": 1408,
+      "subBeats": {
+        "act1": 0,
+        "act2": 638,
+        "reveal": 1059
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "title": "الملخص التنفيذي ومنصة GridFix Academy",
+      "batch": 3,
+      "startSec": 400.067,
+      "durationSec": 22.567,
+      "startFrame": 12002,
+      "durationFrames": 677,
+      "subBeats": {
+        "start": 0
+      }
+    }
+  ]
+}

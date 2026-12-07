@@ -1,0 +1,65 @@
+import React from 'react';
+import { Composition, Still } from 'remotion';
+import { Cmrp11Showcase } from './compositions/Cmrp11Showcase';
+import { GridFixBrandDemo } from './compositions/GridFixBrandDemo';
+import { Cmrp11Masterclass } from './lessons/cmrp-1-1/Cmrp11Masterclass';
+import { ThumbnailCmrp11 } from './lessons/cmrp-1-1/ThumbnailCmrp11';
+import { Cmrp12Masterclass } from './lessons/cmrp-1-2/Cmrp12Masterclass';
+import { ThumbnailCmrp12 } from './lessons/cmrp-1-2/ThumbnailCmrp12';
+import { CMRP_1_2_FPS, CMRP_1_2_TOTAL_DRAFT_SEC } from './lessons/cmrp-1-2/lessonSpec';
+import masterTimings from './data/cmrp11MasterTimings.json';
+import manifest from './data/cmrp11Timings.json';
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="Cmrp12Masterclass"
+        component={Cmrp12Masterclass}
+        durationInFrames={CMRP_1_2_TOTAL_DRAFT_SEC * CMRP_1_2_FPS}
+        fps={CMRP_1_2_FPS}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp12"
+        component={ThumbnailCmrp12}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="Cmrp11Masterclass"
+        component={Cmrp11Masterclass}
+        durationInFrames={masterTimings.totalFrames}
+        fps={masterTimings.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp11"
+        component={ThumbnailCmrp11}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="GridFixBrandDemo"
+        component={GridFixBrandDemo}
+        durationInFrames={450}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="Cmrp11Showcase"
+        component={Cmrp11Showcase}
+        durationInFrames={manifest.totalFrames}
+        fps={manifest.fps}
+        width={1920}
+        height={1080}
+        defaultProps={{
+          scenes: manifest.scenes,
+        }}
+      />
+    </>
+  );
+};

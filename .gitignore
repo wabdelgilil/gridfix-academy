@@ -10,3 +10,7 @@ npm-debug.log*
 !.vscode/extensions.json
 .vercel
 public/audio/
+video-studio/out/
+video-studio/public/audio/
+video-studio/whisper.cpp/
+deliverables/
