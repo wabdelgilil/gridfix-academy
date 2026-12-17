@@ -1,0 +1,13 @@
+[
+  { "startFrame": 0, "endFrame": 72, "text": "خليني أسألك سؤال مهم يا باشمهندس..." },
+  { "startFrame": 72, "endFrame": 180, "text": "لو عندك مضخة مصممة تضخ 100 m³/h" },
+  { "startFrame": 180, "endFrame": 255, "text": "ولسه شغالة وبتدور..." },
+  { "startFrame": 255, "endFrame": 345, "text": "لكن أقصى تصرف بتطلعه 60 m³/h بس" },
+  { "startFrame": 345, "endFrame": 403, "text": "هل المضخة دي سليمة ولا منهارة؟" },
+  { "startFrame": 403, "endFrame": 495, "text": "الإجابة القاطعة: وصلت للنقطة F!" },
+  { "startFrame": 495, "endFrame": 605, "text": "انهيار وظيفي كامل حتى لو لسه بتلف!" },
+  { "startFrame": 605, "endFrame": 740, "text": "في الدرس الثاني من كورس CMRP" },
+  { "startFrame": 740, "endFrame": 875, "text": "هنفهم منحنى P-F وإزاي كل عطل بيعلن عن نفسه" },
+  { "startFrame": 875, "endFrame": 1000, "text": "وإزاي تشتري الوقت وتوفر 40 ضعف التكلفة" },
+  { "startFrame": 1000, "endFrame": 1126, "text": "بقاعدة نصف الفاصل (P-F / 2)!" }
+]

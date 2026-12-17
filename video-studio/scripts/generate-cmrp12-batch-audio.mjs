@@ -190,7 +190,7 @@ function mergeTokensToWords(rawTranscription) {
   return words;
 }
 
-function findAnchorSec(whisperWords, keywords, minSec, maxSec, fallbackSec) {
+function findAnchorSec(whisperWords, keywords, minSec, maxSec, fallbackSec, label = '') {
   const normKeywords = keywords.map(normalizeArabic);
   for (let i = 0; i < whisperWords.length; i++) {
     const item = whisperWords[i];
@@ -213,6 +213,7 @@ function findAnchorSec(whisperWords, keywords, minSec, maxSec, fallbackSec) {
       return Number(item.startSec.toFixed(3));
     }
   }
+  console.warn(`  [WARN-FALLBACK] Anchor "${label}" (${keywords.join('/')}) fell back to ${fallbackSec.toFixed(2)}s`);
   return Number(fallbackSec.toFixed(3));
 }
 

@@ -1,0 +1,125 @@
+{
+  "lessonId": "lesson-cmrp-1-2",
+  "fps": 30,
+  "totalFrames": 9693,
+  "totalDurationSec": 323.1,
+  "batches": [
+    {
+      "batch": 1,
+      "audioSrc": "audio/cmrp-1-2-master/batch_01.wav",
+      "startFrame": 0,
+      "durationFrames": 4227,
+      "durationSec": 140.891
+    },
+    {
+      "batch": 2,
+      "audioSrc": "audio/cmrp-1-2-master/batch_02.wav",
+      "startFrame": 4227,
+      "durationFrames": 1893,
+      "durationSec": 63.091
+    },
+    {
+      "batch": 3,
+      "audioSrc": "audio/cmrp-1-2-master/batch_03.wav",
+      "startFrame": 6120,
+      "durationFrames": 3573,
+      "durationSec": 119.091
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "title": "المعضلة: هل العطل يعني توقف المعدة تماماً؟",
+      "batch": 1,
+      "startSec": 0,
+      "durationSec": 37.533,
+      "startFrame": 0,
+      "durationFrames": 1126,
+      "subBeats": {
+        "start": 0,
+        "verdict": 403
+      }
+    },
+    {
+      "id": "ch02_pf_anatomy",
+      "title": "تشريح منحنى P-F: من الإنذار المبكر إلى الانهيار",
+      "batch": 1,
+      "startSec": 37.533,
+      "durationSec": 54.467,
+      "startFrame": 1126,
+      "durationFrames": 1634,
+      "subBeats": {
+        "act1": 0,
+        "act2": 1333
+      }
+    },
+    {
+      "id": "ch03_half_rule",
+      "title": "قاعدة نصف الفاصل (P-F / 2): لماذا نقسم على 2؟",
+      "batch": 1,
+      "startSec": 92,
+      "durationSec": 48.9,
+      "startFrame": 2760,
+      "durationFrames": 1467,
+      "subBeats": {
+        "bad": 0,
+        "good": 853
+      }
+    },
+    {
+      "id": "ch04_hierarchy",
+      "title": "التسلسل الهرمي لتقنيات الكشف ومضاعف التكلفة (1x إلى 100x)",
+      "batch": 2,
+      "startSec": 140.9,
+      "durationSec": 63.1,
+      "startFrame": 4227,
+      "durationFrames": 1893,
+      "subBeats": {
+        "ultrasound": 0,
+        "vibration": 559,
+        "oil": 927,
+        "thermography": 1093,
+        "senses": 1355,
+        "pointF": 1647
+      }
+    },
+    {
+      "id": "ch05_scada_case",
+      "title": "معمل التشخيص: الكاميرا الحرارية FLIR مقابل مجهر تحليل الزيوت",
+      "batch": 3,
+      "startSec": 204,
+      "durationSec": 54.233,
+      "startFrame": 6120,
+      "durationFrames": 1627,
+      "subBeats": {
+        "flir": 0,
+        "early": 909
+      }
+    },
+    {
+      "id": "ch06_exam_trap",
+      "title": "الفاصل الصافي وفخ امتحان CMRP: تحليل الزيت مقابل الاهتزاز",
+      "batch": 3,
+      "startSec": 258.233,
+      "durationSec": 41.933,
+      "startFrame": 7747,
+      "durationFrames": 1258,
+      "subBeats": {
+        "question": 0,
+        "reveal": 655
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "title": "الخلاصة الذهبية ومحاكي منحنى P-F على منصة GridFix",
+      "batch": 3,
+      "startSec": 300.167,
+      "durationSec": 22.933,
+      "startFrame": 9005,
+      "durationFrames": 688,
+      "subBeats": {
+        "start": 0
+      }
+    }
+  ]
+}

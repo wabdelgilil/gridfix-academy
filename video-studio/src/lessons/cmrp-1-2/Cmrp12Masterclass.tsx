@@ -1,13 +1,17 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Audio,
   Easing,
   interpolate,
+  Sequence,
   Series,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import { EDITORIAL, SCADA } from '../../design/tokens';
+import masterTimings from '../../data/cmrp12MasterTimings.json';
 import { Ch01HookAndPF } from './Ch01HookAndPF';
 import { Ch02PFCurveAnatomy } from './Ch02PFCurveAnatomy';
 import { Ch03HalfIntervalRule } from './Ch03HalfIntervalRule';
@@ -15,7 +19,6 @@ import { Ch04TechHierarchy } from './Ch04TechHierarchy';
 import { Ch05ScadaGearbox } from './Ch05ScadaGearbox';
 import { Ch06ExamTrapOilVsVib } from './Ch06ExamTrapOilVsVib';
 import { Ch07SummaryOutro } from './Ch07SummaryOutro';
-import { CMRP_1_2_CHAPTERS, CMRP_1_2_FPS } from './lessonSpec';
 
 const WIPE_FRAMES = 24;
 
@@ -28,8 +31,8 @@ const ShutterReveal: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   });
   return (
     <AbsoluteFill style={{ clipPath: `inset(0 ${100 - wipe}% 0 0)` }}>
+      <Audio src={staticFile('sfx/shutter.wav')} volume={0.18} />
       {children}
-      {/* Crisp leading architectural shutter edge during transition */}
       {wipe > 0 && wipe < 100 && (
         <div
           style={{
@@ -47,26 +50,26 @@ const ShutterReveal: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   );
 };
 
-function renderChapter(id: string): React.ReactNode {
+function renderChapter(id: string, subBeats?: Record<string, number>): React.ReactNode {
   switch (id) {
     case 'ch01_hook':
-      return <Ch01HookAndPF />;
+      return <Ch01HookAndPF subBeats={subBeats} />;
     case 'ch02_pf_anatomy':
-      return <Ch02PFCurveAnatomy />;
+      return <Ch02PFCurveAnatomy subBeats={subBeats} />;
     case 'ch03_half_rule':
-      return <Ch03HalfIntervalRule />;
+      return <Ch03HalfIntervalRule subBeats={subBeats} />;
     case 'ch04_hierarchy':
-      return <Ch04TechHierarchy />;
+      return <Ch04TechHierarchy subBeats={subBeats} />;
     case 'ch05_scada_case':
       return (
         <ShutterReveal>
-          <Ch05ScadaGearbox />
+          <Ch05ScadaGearbox subBeats={subBeats} />
         </ShutterReveal>
       );
     case 'ch06_exam_trap':
       return (
         <ShutterReveal>
-          <Ch06ExamTrapOilVsVib />
+          <Ch06ExamTrapOilVsVib subBeats={subBeats} />
         </ShutterReveal>
       );
     case 'ch07_outro':
@@ -85,29 +88,46 @@ export const Cmrp12Masterclass: React.FC = () => {
     extrapolateRight: 'clamp',
   });
 
-  let cursor = 0;
-  let isScadaNow = false;
-  for (const ch of CMRP_1_2_CHAPTERS) {
-    const durFrames = ch.draftDurationSec * CMRP_1_2_FPS;
-    if (frame >= cursor && frame < cursor + durFrames) {
-      isScadaNow = ch.mode === 'scada';
-      break;
-    }
-    cursor += durFrames;
-  }
+  const activeChapter = masterTimings.chapters.find(
+    (ch) => frame >= ch.startFrame && frame < ch.startFrame + ch.durationFrames,
+  );
+  const isLabNow = activeChapter?.id === 'ch05_scada_case';
+
+  const ch06 = masterTimings.chapters.find((c) => c.id === 'ch06_exam_trap');
+  const chimeStartFrame = ch06 ? ch06.startFrame + (ch06.subBeats?.reveal ?? 655) : -1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.paper }}>
+      {/* 3 Synchronized Master Batch Audio Tracks (-14 LUFS) */}
+      {masterTimings.batches.map((b) => (
+        <Sequence key={b.batch} from={b.startFrame} durationInFrames={b.durationFrames}>
+          <Audio src={staticFile(b.audioSrc)} />
+        </Sequence>
+      ))}
+
+      {/* Subtle Studio Micro SFX: Warm Confirmation Chime on Exam Answer Reveal */}
+      {chimeStartFrame > 0 && (
+        <Sequence from={chimeStartFrame} durationInFrames={20}>
+          <Audio src={staticFile('sfx/chime.wav')} volume={0.16} />
+        </Sequence>
+      )}
+
+      {/* 7 Visually Continuous Chapters Aligned to Exact Whisper Word Timestamps */}
       <Series>
-        {CMRP_1_2_CHAPTERS.map((ch) => {
+        {masterTimings.chapters.map((ch) => {
           const usesWipe = ch.id === 'ch05_scada_case' || ch.id === 'ch06_exam_trap';
           return (
             <Series.Sequence
               key={ch.id}
               offset={usesWipe ? -WIPE_FRAMES : 0}
-              durationInFrames={ch.draftDurationSec * CMRP_1_2_FPS + (usesWipe ? WIPE_FRAMES : 0)}
+              durationInFrames={ch.durationFrames + (usesWipe ? WIPE_FRAMES : 0)}
             >
-              {renderChapter(ch.id)}
+              {renderChapter(
+                ch.id,
+                Object.fromEntries(
+                  Object.entries(ch.subBeats ?? {}).filter(([, v]) => typeof v === 'number'),
+                ) as Record<string, number>,
+              )}
             </Series.Sequence>
           );
         })}
@@ -120,7 +140,7 @@ export const Cmrp12Masterclass: React.FC = () => {
           left: 0,
           right: 0,
           height: 6,
-          backgroundColor: isScadaNow ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)',
+          backgroundColor: isLabNow ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.12)',
           zIndex: 50,
         }}
       >
@@ -128,7 +148,7 @@ export const Cmrp12Masterclass: React.FC = () => {
           style={{
             height: '100%',
             width: `${progressPct}%`,
-            backgroundColor: isScadaNow ? SCADA.amber : EDITORIAL.brandBlue,
+            backgroundColor: isLabNow ? SCADA.amber : EDITORIAL.brandBlue,
           }}
         />
       </div>

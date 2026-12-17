@@ -6,8 +6,9 @@ import { Cmrp11Masterclass } from './lessons/cmrp-1-1/Cmrp11Masterclass';
 import { ShortCmrp11 } from './lessons/cmrp-1-1/ShortCmrp11';
 import { ThumbnailCmrp11 } from './lessons/cmrp-1-1/ThumbnailCmrp11';
 import { Cmrp12Masterclass } from './lessons/cmrp-1-2/Cmrp12Masterclass';
+import { ShortCmrp12 } from './lessons/cmrp-1-2/ShortCmrp12';
 import { ThumbnailCmrp12 } from './lessons/cmrp-1-2/ThumbnailCmrp12';
-import { CMRP_1_2_FPS, CMRP_1_2_TOTAL_DRAFT_SEC } from './lessons/cmrp-1-2/lessonSpec';
+import masterTimings12 from './data/cmrp12MasterTimings.json';
 import masterTimings from './data/cmrp11MasterTimings.json';
 import manifest from './data/cmrp11Timings.json';
 
@@ -17,8 +18,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp12Masterclass"
         component={Cmrp12Masterclass}
-        durationInFrames={CMRP_1_2_TOTAL_DRAFT_SEC * CMRP_1_2_FPS}
-        fps={CMRP_1_2_FPS}
+        durationInFrames={masterTimings12.totalFrames}
+        fps={masterTimings12.fps}
         width={1920}
         height={1080}
       />
@@ -27,6 +28,14 @@ export const RemotionRoot: React.FC = () => {
         component={ThumbnailCmrp12}
         width={1280}
         height={720}
+      />
+      <Composition
+        id="ShortCmrp12"
+        component={ShortCmrp12}
+        durationInFrames={1126}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Composition
         id="Cmrp11Masterclass"
