@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "totalSec": 124.05,
+  "totalFrames": 3722,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-3-2-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 3722,
+      "durationSec": 124.05
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: إتاحة 95% وجودة 98%... فلماذا OEE = 58% فقط؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 912,
+      "durationSec": 30.4,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_calc",
+      "number": "02",
+      "title": "مثال الوردية المحسوب: 480 دقيقة ← 63.3% OEE",
+      "mode": "editorial",
+      "startFrame": 912,
+      "durationFrames": 1106,
+      "durationSec": 36.87,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_six_losses",
+      "number": "03",
+      "title": "الخسائر الست الكبرى في TPM والعدو الخفي (التوقفات الدقيقة)",
+      "mode": "scada",
+      "startFrame": 2018,
+      "durationFrames": 756,
+      "durationSec": 25.2,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_benchmark",
+      "number": "04",
+      "title": "المعيار العالمي للنخبة الصناعية (World-Class OEE ≥ 85%)",
+      "mode": "scada",
+      "startFrame": 2774,
+      "durationFrames": 517,
+      "durationSec": 17.23,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_outro",
+      "number": "05",
+      "title": "الخلاصة الذهبية وحاسبة OEE على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 3291,
+      "durationFrames": 431,
+      "durationSec": 14.37,
+      "subBeats": {}
+    }
+  ]
+}

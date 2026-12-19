@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import OEECalculator from '../../../components/islands/tools/cmrp/OEECalculator.tsx';
+import OeePackagingVisual from '../../../components/islands/visuals/cmrp/OeePackagingVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp32 } from '../../../data/quiz/cmrp/quiz-cmrp-3-2';
@@ -84,6 +85,8 @@ import { quizCmrp32 } from '../../../data/quiz/cmrp/quiz-cmrp-3-2';
 
 المعيار المعترف به دولياً لمنشآت النخبة، والمعتمد في اختبارات الكفاءة: إتاحة لا تقل عن 90%، وأداء لا يقل عن 95%، وجودة لا تقل عن 99.9% — وحاصل ضربها يعطي كفاءة إجمالية (OEE) لا تقل عن 85%. أي مصنع يحقق 85% فأكثر يدخل فئة **التصنيع العالمي المستوى (World-Class Manufacturing)**، وتحقيق 100% في العوامل الثلاثة مستحيل فيزيائياً على أرض الواقع.
 
+<OeePackagingVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -135,6 +138,8 @@ TPM standards divide equipment energy waste into six categories directly aligned
 ## 3. The world-class benchmark
 
 The internationally recognized benchmark for elite facilities, also adopted in competence exams: availability of at least 90%, performance of at least 95%, and quality of at least 99.9% — their product yields an overall OEE (Overall Equipment Effectiveness) of at least 85%. Any plant achieving 85% or more enters the **World-Class Manufacturing** category, and achieving 100% in all three factors is physically impossible on the shop floor.
+
+<OeePackagingVisual client:visible lang="en" />
 
 </LangSection>
 
