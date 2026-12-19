@@ -1,8 +1,8 @@
 # Active Operational Context & Radar
 
-> **Current Sprint / Focus:** GridFix Motion Graphics Engine (Remotion v2) & CMRP 1.1 Full Masterclass + Website Co-Evolution  
-> **Last Reconciled:** 2026-12-07 (Remotion PoC & Editorial-SCADA-3D Brand Demo verified at 1080p)  
-> **Status:** Brand identity & architecture locked; building CMRP 1.1 full 10–12 min masterclass (zero audio quota until user approval)
+> **Current Sprint / Focus:** Production Loop Pipeline — Website Co-Evolution + Remotion Video Studio (CMRP 21/21 Complete, CFM Started)  
+> **Last Reconciled:** 2026-12-20 (`30a1e53`)  
+> **Status:** All 21 CMRP lessons prepared (`1.1–4.3` published on YouTube; `4.4–7.1` silent-ready); CFM `0.1–0.3` silent-ready. Awaiting Gemini TTS daily quota renewal for audio/render pass.
 
 ---
 
@@ -14,16 +14,25 @@
    - 55 درساً بمتوسط ~1,200 كلمة، ولكل درس مفهوم وسيناريو بأرقام محسوبة وأداة تعليمية وكويز 4 أسئلة (220 سؤالاً).
    - 880 شرحاً للإجابات بلا تكرار وبحد أدنى 20 حرفاً؛ إظهار شرح الإجابة الصحيحة بعد الخطأ، محاولة مدعومة بالتلميح، ومجموعتا حالة مشتركتان.
    - الذكاء الاصطناعي التوليدي والاستدامة/ESG وتحقيق الفوائد تُدرَّس كأدوات قرار لا ككلمات مفتاحية؛ القيود المتبقية موثّقة في `EXAM_COVERAGE_PMP.md` (لا صوت PMP، تغطية محدودة للحالات، بلا تحقق سيكومتري مستقل).
-2. **Next Initiative:** خط إنتاج وتسييل فيديوهات YouTube لأكاديمية GridFix ومحرك العرض المتدرج التفاعلي (76 درساً).
-   - تم تثبيت واعتماد دستور إنتاج الفيديوهات الشامل (`docs/VIDEO_PRODUCTION_CONSTITUTION.md`).
-   - تم تثبيت المبدأ الحاكم الأسمى: حظر البخل أو الاختصار في الشرح والتأنيس الكامل (Deep Mastery & Full Humanization).
-   - الخطوة التالية: إنتاج الماستر كلاس المتكامل للدرس الأول CMRP 1.1 بجودة 1080p وكافة المنحنيات تفصيلياً.
+2. **Active Initiative — Production Loop Plan (خطة اللوب الإنتاجي للفيديوهات والصوت):**
+   - **المرحلة الأولى (التجهيز الصامت المتوالي — Zero Quota):**
+     1. إنشاء مكون تفاعلي للموقع (`src/components/islands/visuals/<course>/`) وتضمينه في ملف الدرس `.mdx` (النسختين العربية والإنجليزية).
+     2. بناء مشاهد Remotion (`Ch01–Ch05` بالتناوب بين `EditorialSheet` و`ScadaFrame`، بالإضافة إلى `Masterclass` 16:9 و`Short` 9:16 و`Thumbnail` الأفقي والرأسي) وملف `DraftTimings.json`.
+     3. تجهيز سكربت الصوت الموحد (`video-studio/scripts/generate-*-single-audio.mjs`) بدمج فوري مع `whisper.cpp` لتوليد التوقيتات وملف `.srt` ودليل نشر اليوتيوب (خالي من أقواس `<` و`>`).
+     4. تسجيل التكوينات الأربعة في `video-studio/src/Root.tsx` واجتياز `npm run typecheck` و`npm run verify` والرفع على `master`.
+   - **المرحلة الثانية (توليد الصوت والرندر بالتوازي — عند تجدد الكوتة):**
+     - استغلال وقت الرندر في تشغيل سكربت توليد الصوت للحلقة التالية (`gemini-2.5-flash-preview-tts` بحد أقصى 10 طلبات يومياً للطبقة المجانية)، ثم تصدير حزمة اليوتيوب الكاملة في `deliverables/youtube/`.
+   - **المرحلة الثالثة (الربط بالموقع بعد الرفع):**
+     - فور نشر الحلقة على اليوتيوب، يُستبدل العرض التقديمي القديم وصوت القيادة في صفحة الدرس بمشغّل اليوتيوب المدمج مباشرة.
+   - **الموقف الحالي للحلقات:**
+     - **CMRP (21 / 21 درساً):** `1.1–4.3` منشورة ومربوطة على اليوتيوب؛ `4.4–7.1` (9 حلقات) جاهزة بالكامل للصوت والرندر.
+     - **CFM (3 / 38 درساً):** `0.1–0.3` جاهزة بالكامل للصوت والرندر؛ والبقية (`1.1–12.1`) مجدولة في اللوب الصامت.
 3. **Deterministic Gate Status:**
-   - `astro check`: PASS (319 files, 0 errors, 0 warnings, 0 hints)
+   - `video-studio typecheck`: PASS (`tsc --noEmit`, 0 errors)
+   - `astro check`: PASS (606 files, 0 errors, 0 warnings, 0 hints)
    - `npm run qa:ar`: PASS (Zero machine-translated non-words)
-   - `npm run test`: PASS (37 tests pass, 0 fail — including 13 PMP coverage assertions)
+   - `npm run test`: PASS (37/37 tests pass across 14 suites)
    - `npm run format:check`: PASS (All files formatted cleanly)
-   - `npm run build`: PASS (192 static pages generated)
 
 ---
 
