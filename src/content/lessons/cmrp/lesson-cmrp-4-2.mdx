@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import RIMECalculator from '../../../components/islands/tools/cmrp/RIMECalculator.tsx';
+import RimeLoudestVoiceVisual from '../../../components/islands/visuals/cmrp/RimeLoudestVoiceVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
@@ -48,6 +49,8 @@ import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
 - **فئة العمل (WCR):** طبيعة المهمة الهندسية. خطر السلامة والبيئة الداهم 10، والصيانة الوقائية والتنبؤية 8 أو 9، والتصحيحية المخططة 6، والدهان والتجميل 1 أو 2.
 
 مثال يكشف قوة الأداة: طلمبة الغلاية الرئيسية (حرجية 9) مع صيانة وقائية (فئة 8) تحقق 72، بينما مكيف مكتب المدير (حرجية 2) مع إصلاح تجميلي (فئة 3) يحقق 6. لا مجال للجدل بعد الأرقام.
+
+<RimeLoudestVoiceVisual client:visible lang="ar" />
 
 ## 2. فئات الأولوية الأربع وحوكمة كسر الجدول
 
@@ -97,6 +100,8 @@ The Repair Importance Number (RIME) equals equipment criticality (ECR) multiplie
 - **Work class rating (WCR):** the nature of the engineering task. An imminent safety and environmental hazard is 10, preventive and predictive maintenance 8 or 9, planned corrective 6, painting and cosmetics 1 or 2.
 
 An example reveals the tool's power: the main boiler pump (criticality 9) with preventive maintenance (class 8) scores 72, while the manager's office AC unit (criticality 2) with cosmetic repair (class 3) scores 6. There is no room for argument after the numbers.
+
+<RimeLoudestVoiceVisual client:visible lang="en" />
 
 ## 2. The four priority tiers and the governance of breaking the schedule
 

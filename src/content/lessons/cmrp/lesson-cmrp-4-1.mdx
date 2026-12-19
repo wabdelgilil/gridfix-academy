@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import WorkOrderFlow from '../../../components/islands/tools/cmrp/WorkOrderFlow.tsx';
+import WorkOrderLifecycleVisual from '../../../components/islands/visuals/cmrp/WorkOrderLifecycleVisual.tsx';
 import FlowChart from '../../../components/ui/figures/FlowChart.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
@@ -60,6 +61,8 @@ import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
 6. **الإغلاق الفني والمالي (Closure):** ترحيل التكاليف إلى مركز تكلفة الأصل وتحليل الانحراف عن المخطط وتحديث سجل التاريخ.
 
 طلب العمل (Work Request) إشعار مبدئي غير معتمد، بينما أمر الشغل (Work Order) وثيقة رسمية معتمدة وممولة تخضع للجدولة والتنفيذ.
+
+<WorkOrderLifecycleVisual client:visible lang="ar" />
 
 <FlowChart
   title="المراحل الست لدورة حياة أمر الشغل"
@@ -119,6 +122,8 @@ Every maintenance task in professional facilities travels through six sequential
 6. **Closure:** posting costs to the asset's cost center, analyzing the variance from plan, and updating the history record.
 
 A Work Request is a preliminary, unapproved notice, while a Work Order is a formal, approved, funded document subject to scheduling and execution.
+
+<WorkOrderLifecycleVisual client:visible lang="en" />
 
 <FlowChart
   title="The six stages of the work order lifecycle"
