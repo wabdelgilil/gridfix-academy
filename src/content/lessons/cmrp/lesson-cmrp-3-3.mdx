@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import FishboneExplorer from '../../../components/islands/tools/cmrp/FishboneExplorer.tsx';
+import RcaPumpFailureVisual from '../../../components/islands/visuals/cmrp/RcaPumpFailureVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
@@ -45,6 +46,8 @@ import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
 - **السبب المادي (Physical Cause):** ماذا حدث فيزيائياً للمعدن؟ مثال: انكسر عمود مضخة بالتواء عنيف، أو قفل محمل من الاحتكاك وجفاف الشحم. معرفته وحدها وعلاجه باستبدال القطعة يضمن تكرار العطل خلال أسابيع.
 - **السبب البشري (Human Cause):** ما التصرف الخاطئ الذي وقع؟ مثال: الفني لم يضبط المحاذاة بالليزر، أو وضع شحماً غير مطابق للمواصفات. تنبيه مهني: لوم الأفراد وتوبيخهم ممارسة مرفوضة تخفي الأسباب النظامية الحقيقية.
 - **السبب الكامن المؤسسي (Latent Cause):** لماذا وقع الخطأ البشري؟ مثال: جهاز المحاذاة بالليزر غير متوفر، ولا توجد **إجراءات عمل قياسية (Standard Operating Procedures)** مكتوبة، ولا تدريب للكادر. هذا هو الهدف الحقيقي للتحقيق، ومعالجته تمنع العطل في المنشأة بأكملها لا في الماكينة وحدها.
+
+<RcaPumpFailureVisual client:visible lang="ar" />
 
 ## 2. أدوات التحقيق: عظمة السمكة والأسئلة الخمسة
 
@@ -98,6 +101,8 @@ Maintenance's biggest trap is stopping at symptom treatment. Any industrial fail
 - **Physical Cause:** what happened physically to the metal? Example: a pump shaft broke under violent torsion, or a bearing seized from friction and dried grease. Knowing it alone and treating it by replacing the part guarantees failure recurrence within weeks.
 - **Human Cause:** what wrong action occurred? Example: the technician did not perform laser alignment, or applied grease that does not meet specifications. Professional note: blaming and reprimanding individuals is a rejected practice that hides the real systemic causes.
 - **Latent Cause:** why did the human error happen? Example: the laser alignment device is unavailable, there are no written **Standard Operating Procedures (SOPs)**, and no crew training. This is the true target of the investigation; treating it prevents the failure across the entire facility, not just on one machine.
+
+<RcaPumpFailureVisual client:visible lang="en" />
 
 ## 2. Investigation tools: the fishbone and the five whys
 

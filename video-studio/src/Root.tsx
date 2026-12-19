@@ -30,7 +30,7 @@ import masterTimings32 from './data/cmrp32MasterTimings.json';
 import { Cmrp33Masterclass } from './lessons/cmrp-3-3/Cmrp33Masterclass';
 import { ShortCmrp33 } from './lessons/cmrp-3-3/ShortCmrp33';
 import { ThumbnailCmrp33 } from './lessons/cmrp-3-3/ThumbnailCmrp33';
-import draftTimings33 from './data/cmrp33DraftTimings.json';
+import masterTimings33 from './data/cmrp33MasterTimings.json';
 import masterTimings31 from './data/cmrp31MasterTimings.json';
 import masterTimings24 from './data/cmrp24MasterTimings.json';
 import masterTimings23 from './data/cmrp23MasterTimings.json';
@@ -46,8 +46,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp33Masterclass"
         component={Cmrp33Masterclass}
-        durationInFrames={draftTimings33.totalFrames}
-        fps={draftTimings33.fps}
+        durationInFrames={masterTimings33.totalFrames}
+        fps={masterTimings33.fps}
         width={1920}
         height={1080}
       />
@@ -60,7 +60,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ShortCmrp33"
         component={ShortCmrp33}
-        durationInFrames={900}
+        durationInFrames={802}
         fps={30}
         width={1080}
         height={1920}
