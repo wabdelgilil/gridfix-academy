@@ -154,9 +154,9 @@ describe('PMP exam-readiness contract', () => {
     );
   });
 
-  test('all 880 quiz explanations are substantial and not duplicated', () => {
+  test('all 928 quiz explanations are substantial and not duplicated', () => {
     const all = explanationStrings();
-    assert.equal(all.length, 880);
+    assert.equal(all.length, 928);
     const short = all.filter((x) => x.value.trim().length < 20);
     assert.deepEqual(
       short.slice(0, 5).map((x) => `${x.file}: ${x.value}`),
