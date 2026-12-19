@@ -1,0 +1,111 @@
+{
+  "fps": 30,
+  "totalSec": 216.45,
+  "totalFrames": 6494,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-2-1-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 6494,
+      "durationSec": 216.45
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا تُدمر المساواة في الصيانة ميزانية المصنع؟",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 0,
+      "durationFrames": 981,
+      "durationSec": 32.7,
+      "subBeats": {
+        "drain": 136,
+        "contrast": 361
+      }
+    },
+    {
+      "id": "ch02_risk_matrix",
+      "number": "02",
+      "title": "معادلة الخطر ومصفوفة الـ 25 خلية (P × C)",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 981,
+      "durationFrames": 1240,
+      "durationSec": 41.33,
+      "subBeats": {
+        "prob": 395,
+        "cons": 677,
+        "heatmap": 567
+      }
+    },
+    {
+      "id": "ch03_consequences_ehs",
+      "number": "03",
+      "title": "الأبعاد الأربعة لعواقب الفشل والقاعدة الذهبية للسلامة",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 2221,
+      "durationFrames": 978,
+      "durationSec": 32.6,
+      "subBeats": {
+        "ehsOverride": 622
+      }
+    },
+    {
+      "id": "ch04_pareto_abc",
+      "number": "04",
+      "title": "التصنيف الثلاثي (A / B / C) وقاعدة باريتو في المستودع",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 3199,
+      "durationFrames": 1069,
+      "durationSec": 35.63,
+      "subBeats": {
+        "tierA": 304,
+        "tierB": 578,
+        "tierC": 827
+      }
+    },
+    {
+      "id": "ch05_pid_redundancy",
+      "number": "05",
+      "title": "مخطط P&ID الحي: كيف تغيّر الازدواجية حرجية نفس المضخة؟",
+      "mode": "plant",
+      "audioBatch": 1,
+      "startFrame": 4268,
+      "durationFrames": 714,
+      "durationSec": 23.8,
+      "subBeats": {
+        "standby": 322
+      }
+    },
+    {
+      "id": "ch06_cmms_priority",
+      "number": "06",
+      "title": "لوحة CMMS: الحرجية الثابتة مقابل أولوية أمر الشغل + فخ CMRP",
+      "mode": "plant",
+      "audioBatch": 1,
+      "startFrame": 4982,
+      "durationFrames": 832,
+      "durationSec": 27.73,
+      "subBeats": {
+        "leak": 585,
+        "reveal": 730
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية وأداة مصفوفة الحرجية على منصة GridFix",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 5814,
+      "durationFrames": 680,
+      "durationSec": 22.67,
+      "subBeats": {}
+    }
+  ]
+}

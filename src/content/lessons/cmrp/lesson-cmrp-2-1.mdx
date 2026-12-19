@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import CriticalityMatrix from '../../../components/islands/tools/cmrp/CriticalityMatrix.tsx';
+import CriticalityPlantVisual from '../../../components/islands/visuals/cmrp/CriticalityPlantVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp21 } from '../../../data/quiz/cmrp/quiz-cmrp-2-1';
@@ -91,6 +92,8 @@ import { quizCmrp21 } from '../../../data/quiz/cmrp/quiz-cmrp-2-1';
 **الحقيقة:** العدل الهندسي يعني التركيز على الأعلى أثراً: صيانة متساوية للجميع تُهدر الميزانية على الفئة C وتترك الفئة A مكشوفة للكارثة.
 </Callout>
 
+<CriticalityPlantVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -149,6 +152,8 @@ A common confusion that must be settled for the CMRP exam:
 **Myth:** "All equipment deserves the same preventive attention — fairness means equal maintenance."
 **Fact:** engineering fairness means focusing on the highest impact: equal maintenance for everyone wastes the budget on tier C and leaves tier A exposed to catastrophe.
 </Callout>
+
+<CriticalityPlantVisual client:visible lang="en" />
 
 </LangSection>
 

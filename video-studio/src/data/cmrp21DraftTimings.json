@@ -1,0 +1,85 @@
+{
+  "fps": 30,
+  "totalSec": 413,
+  "totalFrames": 12390,
+  "batches": [],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا تُدمر المساواة في الصيانة ميزانية المصنع؟",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 0,
+      "durationFrames": 1260,
+      "durationSec": 42,
+      "subBeats": { "drain": 210, "contrast": 630 }
+    },
+    {
+      "id": "ch02_risk_matrix",
+      "number": "02",
+      "title": "معادلة الخطر ومصفوفة الـ 25 خلية (P × C)",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 1260,
+      "durationFrames": 1800,
+      "durationSec": 60,
+      "subBeats": { "prob": 360, "cons": 780, "heatmap": 1200 }
+    },
+    {
+      "id": "ch03_consequences_ehs",
+      "number": "03",
+      "title": "الأبعاد الأربعة لعواقب الفشل والقاعدة الذهبية للسلامة",
+      "mode": "editorial",
+      "audioBatch": 1,
+      "startFrame": 3060,
+      "durationFrames": 1950,
+      "durationSec": 65,
+      "subBeats": { "axes": 300, "ehsOverride": 1140 }
+    },
+    {
+      "id": "ch04_pareto_abc",
+      "number": "04",
+      "title": "التصنيف الثلاثي (A / B / C) وقاعدة باريتو في المستودع",
+      "mode": "editorial",
+      "audioBatch": 2,
+      "startFrame": 5010,
+      "durationFrames": 2250,
+      "durationSec": 75,
+      "subBeats": { "tierA": 300, "tierB": 960, "tierC": 1560 }
+    },
+    {
+      "id": "ch05_pid_redundancy",
+      "number": "05",
+      "title": "مخطط P&ID الحي: كيف تغيّر الازدواجية حرجية نفس المضخة؟",
+      "mode": "plant",
+      "audioBatch": 2,
+      "startFrame": 7260,
+      "durationFrames": 1950,
+      "durationSec": 65,
+      "subBeats": { "spof": 210, "standby": 960 }
+    },
+    {
+      "id": "ch06_cmms_priority",
+      "number": "06",
+      "title": "لوحة CMMS: الحرجية الثابتة مقابل أولوية أمر الشغل + فخ CMRP",
+      "mode": "plant",
+      "audioBatch": 3,
+      "startFrame": 9210,
+      "durationFrames": 2100,
+      "durationSec": 70,
+      "subBeats": { "leak": 750, "reveal": 1350 }
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية وأداة مصفوفة الحرجية على منصة GridFix",
+      "mode": "editorial",
+      "audioBatch": 3,
+      "startFrame": 11310,
+      "durationFrames": 1080,
+      "durationSec": 36,
+      "subBeats": {}
+    }
+  ]
+}
