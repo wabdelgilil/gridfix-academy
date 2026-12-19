@@ -37,6 +37,7 @@ const lessons = defineCollection({
     toolName: z.string().optional(),
     toolNameEn: z.string().optional(),
     quizId: z.string().optional(),
+    youtubeId: z.string().optional(),
     sources: z.array(z.string()).optional(),
   }),
 });
