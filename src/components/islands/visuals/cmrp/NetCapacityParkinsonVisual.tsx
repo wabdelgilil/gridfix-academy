@@ -4,7 +4,9 @@ interface NetCapacityParkinsonVisualProps {
   lang?: 'ar' | 'en';
 }
 
-export default function NetCapacityParkinsonVisual({ lang = 'ar' }: NetCapacityParkinsonVisualProps) {
+export default function NetCapacityParkinsonVisual({
+  lang = 'ar',
+}: NetCapacityParkinsonVisualProps) {
   const [rule, setRule] = useState<'70' | '100'>('100');
   const isAr = lang === 'ar';
   const isFull = rule === '100';
@@ -16,9 +18,13 @@ export default function NetCapacityParkinsonVisual({ lang = 'ar' }: NetCapacityP
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#131a22] px-5 py-3.5">
         <div className="flex items-center gap-2.5">
-          <span className={`inline-block h-2.5 w-2.5 rounded-full ${isFull ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+          <span
+            className={`inline-block h-2.5 w-2.5 rounded-full ${isFull ? 'bg-emerald-400' : 'bg-amber-400'}`}
+          />
           <span className="font-mono text-xs tracking-wider text-slate-400">
-            {isAr ? 'SCHEDULING LAB // صافي الطاقة وقانون باركنسون' : 'SCHEDULING LAB // NET CAPACITY & PARKINSON LAW'}
+            {isAr
+              ? 'SCHEDULING LAB // صافي الطاقة وقانون باركنسون'
+              : 'SCHEDULING LAB // NET CAPACITY & PARKINSON LAW'}
           </span>
         </div>
 
@@ -27,19 +33,27 @@ export default function NetCapacityParkinsonVisual({ lang = 'ar' }: NetCapacityP
             type="button"
             onClick={() => setRule('70')}
             className={`rounded-md px-3 py-1.5 transition-colors ${
-              !isFull ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              !isFull
+                ? 'bg-amber-600 text-white'
+                : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            {isAr ? 'جدولة 70% (ترك فراغ للطوارئ)' : '70% Scheduled (Leave Buffer)'}
+            {isAr
+              ? 'جدولة 70% (ترك فراغ للطوارئ)'
+              : '70% Scheduled (Leave Buffer)'}
           </button>
           <button
             type="button"
             onClick={() => setRule('100')}
             className={`rounded-md px-3 py-1.5 transition-colors ${
-              isFull ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'
+              isFull
+                ? 'bg-emerald-600 text-white'
+                : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            {isAr ? 'جدولة 100% من صافي الطاقة (330 س)' : '100% Net Capacity (330 hrs)'}
+            {isAr
+              ? 'جدولة 100% من صافي الطاقة (330 س)'
+              : '100% Net Capacity (330 hrs)'}
           </button>
         </div>
       </div>
@@ -47,20 +61,36 @@ export default function NetCapacityParkinsonVisual({ lang = 'ar' }: NetCapacityP
       <div className="p-5 sm:p-6 space-y-4">
         <div className="grid gap-3 sm:grid-cols-4 text-xs">
           <div className="rounded-lg border border-slate-800 bg-[#121922] p-3">
-            <div className="text-slate-400">{isAr ? 'إجمالي 10 فنيين × 40 س' : 'Gross (10 × 40 hrs)'}</div>
-            <div className="mt-1 font-mono text-lg font-bold text-slate-200">400 hrs</div>
+            <div className="text-slate-400">
+              {isAr ? 'إجمالي 10 فنيين × 40 س' : 'Gross (10 × 40 hrs)'}
+            </div>
+            <div className="mt-1 font-mono text-lg font-bold text-slate-200">
+              400 hrs
+            </div>
           </div>
           <div className="rounded-lg border border-slate-800 bg-[#121922] p-3">
-            <div className="text-slate-400">{isAr ? 'خصم إجازة/تدريب/اجتماعات' : 'Leave + Train + Meet'}</div>
-            <div className="mt-1 font-mono text-lg font-bold text-rose-400">-70 hrs</div>
+            <div className="text-slate-400">
+              {isAr ? 'خصم إجازة/تدريب/اجتماعات' : 'Leave + Train + Meet'}
+            </div>
+            <div className="mt-1 font-mono text-lg font-bold text-rose-400">
+              -70 hrs
+            </div>
           </div>
           <div className="rounded-lg border border-slate-800 bg-[#121922] p-3">
-            <div className="text-slate-400">{isAr ? 'صافي الطاقة المتاحة' : 'Net Available Capacity'}</div>
-            <div className="mt-1 font-mono text-lg font-bold text-sky-400">330 hrs</div>
+            <div className="text-slate-400">
+              {isAr ? 'صافي الطاقة المتاحة' : 'Net Available Capacity'}
+            </div>
+            <div className="mt-1 font-mono text-lg font-bold text-sky-400">
+              330 hrs
+            </div>
           </div>
           <div className="rounded-lg border border-slate-800 bg-[#121922] p-3">
-            <div className="text-slate-400">{isAr ? 'الساعات المجدولة فعلياً' : 'Scheduled Hours'}</div>
-            <div className={`mt-1 font-mono text-lg font-bold ${isFull ? 'text-emerald-400' : 'text-amber-400'}`}>
+            <div className="text-slate-400">
+              {isAr ? 'الساعات المجدولة فعلياً' : 'Scheduled Hours'}
+            </div>
+            <div
+              className={`mt-1 font-mono text-lg font-bold ${isFull ? 'text-emerald-400' : 'text-amber-400'}`}
+            >
               {isFull ? '330 hrs (100%)' : '231 hrs (70%)'}
             </div>
           </div>
@@ -68,10 +98,14 @@ export default function NetCapacityParkinsonVisual({ lang = 'ar' }: NetCapacityP
 
         <div
           className={`rounded-lg border p-4 text-sm ${
-            isFull ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'
+            isFull
+              ? 'border-emerald-500/40 bg-emerald-500/10'
+              : 'border-amber-500/40 bg-amber-500/10'
           }`}
         >
-          <div className={`font-bold ${isFull ? 'text-emerald-400' : 'text-amber-400'}`}>
+          <div
+            className={`font-bold ${isFull ? 'text-emerald-400' : 'text-amber-400'}`}
+          >
             {isFull
               ? isAr
                 ? 'معيار SMRP الصحيح: جدولة 100% من صافي الطاقة (330 ساعة)'

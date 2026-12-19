@@ -31,6 +31,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import BalancedScorecard from '../../../components/islands/tools/cmrp/BalancedScorecard.tsx';
+import BscMtbfVisual from '../../../components/islands/visuals/cmrp/BscMtbfVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import Comparison from '../../../components/ui/figures/Comparison.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
@@ -99,6 +100,8 @@ import { quizCmrp62 } from '../../../data/quiz/cmrp/quiz-cmrp-6-2';
 الإتاحة التشغيلية (Operational Availability) هي نسبة الجاهزية للإنتاج: ‏الإتاحة = MTBF ÷ (MTBF + MTTR). وتتحسن إما برفع MTBF (منع الأعطال) أو بخفض MTTR (تسريع الإصلاح).
 
 المثال القياسي: وحدة مجدولة 1000 ساعة، توقفت 4 مرات بإجمالي 20 ساعة. ساعات التشغيل الصافية = 1000 − 20 = 980 ساعة. ‏MTBF = 980 ÷ 4 = 245 ساعة. ‏MTTR = 20 ÷ 4 = 5 ساعات. الإتاحة = 245 ÷ (245 + 5) = 245 ÷ 250 = 98.0%.
+
+<BscMtbfVisual client:visible lang="ar" />
 
 <Callout type="warn">
 **فخ الامتحان الأشهر:** التزام وقائي 98% (قيادي ممتاز) مع انفجار الأعطال (تأخيري سيئ) تشخيصه ظاهرة التأشير الشكلي (Pencil Whipping) — إغلاق ورقي دون فحص حقيقي — أو مهام وقائية غير مبنية على RCM تعالج أنماط فشل خاطئة وتسبب أعطالاً مبكرة. ومضاعفة مهام خاطئة تزيد التدخل البشري وتضاعف الأعطال.
@@ -173,6 +176,8 @@ Mean Time to Repair (MTTR) measures maintainability and response speed: MTTR = t
 Operational availability is the readiness ratio for production: Availability = MTBF ÷ (MTBF + MTTR). It improves either by raising MTBF (preventing failures) or by lowering MTTR (speeding up repair).
 
 The standard example: a unit scheduled for 1000 hours stopped 4 times for a total of 20 hours. Net operating hours = 1000 − 20 = 980 hours. MTBF = 980 ÷ 4 = 245 hours. MTTR = 20 ÷ 4 = 5 hours. Availability = 245 ÷ (245 + 5) = 245 ÷ 250 = 98.0%.
+
+<BscMtbfVisual client:visible lang="en" />
 
 <Callout type="warn">
 **The most famous exam trap:** 98% preventive compliance (excellent leading) with exploding failures (bad lagging) is diagnosed as pencil whipping — paper sign-off without a real inspection — or preventive tasks not built on RCM that address the wrong failure modes and cause early failures. Multiplying wrong tasks increases human intervention and multiplies the failures.

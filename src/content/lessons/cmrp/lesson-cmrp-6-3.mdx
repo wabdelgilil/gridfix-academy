@@ -31,6 +31,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import MocRiskTool from '../../../components/islands/tools/cmrp/MocRiskTool.tsx';
+import HierarchyControlsMocVisual from '../../../components/islands/visuals/cmrp/HierarchyControlsMocVisual.tsx';
 import FlowChart from '../../../components/ui/figures/FlowChart.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp63 } from '../../../data/quiz/cmrp/quiz-cmrp-6-3';
@@ -81,6 +82,8 @@ import { quizCmrp63 } from '../../../data/quiz/cmrp/quiz-cmrp-6-3';
 
 إدارة سلامة العمليات (Process Safety Management) هي الإطار الأشمل لمنع الانبعاثات الكارثية للمواد السامة وسريعة الاشتعال، ومهندس الموثوقية ركيزة فيه عبر سلامة الأوعية والمواسير وصمامات الأمان.
 
+<HierarchyControlsMocVisual client:visible lang="ar" />
+
 <Callout type="tip">
 **قاعدة الصمام:** استبدال صمام كروي تالف بصمام فراشة متاح «بنفس القطر» ليس استبدالاً مطابقاً — النوع والتدفق ومقاومة الضغط والتسريب مختلفة، وأي تركيب تجريبي على خط أمونيا مخاطرة مميتة. افتح طلب MOC أولاً.
 </Callout>
@@ -128,6 +131,8 @@ Management of Change (MOC) is a mandatory procedure under OSHA 1910.119 to preve
 
 - **Replacement in Kind**: a part that matches the original design 100% in material, dimensions, pressure, and capacity — it needs no MOC cycle and is closed with a normal work order.
 - **An engineering or operational modification**: any difference in valve type, material, motor capacity, piping route, or control logic — prohibited without a full MOC cycle: engineering review and materials compatibility, safety risk assessment, departmental approval, updating P&ID drawings, and staff training.
+
+<HierarchyControlsMocVisual client:visible lang="en" />
 
 <FlowChart
   title="The Management of Change (MOC) decision tree"
