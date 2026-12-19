@@ -1,0 +1,78 @@
+{
+  "fps": 30,
+  "totalSec": 279,
+  "totalFrames": 8370,
+  "batches": [],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا تفشل 70% من تطبيقات FMEA؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 1020,
+      "durationSec": 34,
+      "subBeats": { "trap": 420 }
+    },
+    {
+      "id": "ch02_mode_cause_effect",
+      "number": "02",
+      "title": "تشريح العطل: النمط والسبب والأثر (محلي / نظامي / نهائي)",
+      "mode": "editorial",
+      "startFrame": 1020,
+      "durationFrames": 1380,
+      "durationSec": 46,
+      "subBeats": { "cause": 420, "effect": 840 }
+    },
+    {
+      "id": "ch03_rpn_formula",
+      "number": "03",
+      "title": "حساب رقم أولوية المخاطر (RPN = S × O × D)",
+      "mode": "editorial",
+      "startFrame": 2400,
+      "durationFrames": 1350,
+      "durationSec": 45,
+      "subBeats": { "examples": 750 }
+    },
+    {
+      "id": "ch04_rpn_fallacy",
+      "number": "04",
+      "title": "فخ RPN القاتل: ورشة الغلاية — تسريب 180 مقابل صمام 60!",
+      "mode": "workshop",
+      "startFrame": 3750,
+      "durationFrames": 1560,
+      "durationSec": 52,
+      "subBeats": { "valve": 570, "verdict": 1080 }
+    },
+    {
+      "id": "ch05_reduction_order",
+      "number": "05",
+      "title": "الترتيب الهندسي الصحيح لخفض الخطر (S → O → D)",
+      "mode": "workshop",
+      "startFrame": 5310,
+      "durationFrames": 1080,
+      "durationSec": 36,
+      "subBeats": { "occ": 360, "det": 720 }
+    },
+    {
+      "id": "ch06_team_fmeca",
+      "number": "06",
+      "title": "الفريق متعدد التخصصات وFMECA الكمي (λ)",
+      "mode": "editorial",
+      "startFrame": 6390,
+      "durationFrames": 1200,
+      "durationSec": 40,
+      "subBeats": { "fmeca": 660 }
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية وأداة جدول FMEA التفاعلي على GridFix",
+      "mode": "editorial",
+      "startFrame": 7590,
+      "durationFrames": 780,
+      "durationSec": 26,
+      "subBeats": {}
+    }
+  ]
+}

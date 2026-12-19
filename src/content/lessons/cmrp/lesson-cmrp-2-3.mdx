@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import RCMDecisionTree from '../../../components/islands/tools/cmrp/RCMDecisionTree.tsx';
+import RcmContextAndHiddenVisual from '../../../components/islands/visuals/cmrp/RcmContextAndHiddenVisual.tsx';
 import FlowChart from '../../../components/ui/figures/FlowChart.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp23 } from '../../../data/quiz/cmrp/quiz-cmrp-2-3';
@@ -95,6 +96,8 @@ import { quizCmrp23 } from '../../../data/quiz/cmrp/quiz-cmrp-2-3';
 **للاختبار:** عطل يمس السلامة بلا مهمة مجدية = إعادة تصميم إلزامية. مولد احتياطي ساكن 99% من وقته = وظيفة مخفية = مهمة اكتشاف دورية. مضختان متطابقتان بخطتين مختلفتين = اختلاف سياق التشغيل.
 </Callout>
 
+<RcmContextAndHiddenVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -157,6 +160,8 @@ The ultimate goal is not more maintenance but **the right maintenance only**: te
 <Callout type="tip">
 **For the exam:** a safety-relevant failure with no worthwhile task = mandatory redesign. A standby generator idle 99% of its time = hidden function = periodic failure-finding task. Two identical pumps with two different plans = different operating contexts.
 </Callout>
+
+<RcmContextAndHiddenVisual client:visible lang="en" />
 
 </LangSection>
 

@@ -1,0 +1,78 @@
+{
+  "fps": 30,
+  "totalSec": 210,
+  "totalFrames": 6300,
+  "batches": [],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: كيف يحدد رقم واحد (β) التكتيك الذي ينجح والذي يهدر المال؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 810,
+      "durationSec": 27,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_beta_zones",
+      "number": "02",
+      "title": "معامل الشكل بيتا (β < 1, β = 1, β > 1) ومنحنيات ويبول",
+      "mode": "editorial",
+      "startFrame": 810,
+      "durationFrames": 1200,
+      "durationSec": 40,
+      "subBeats": { "random": 400, "wearout": 800 }
+    },
+    {
+      "id": "ch03_eta_life",
+      "number": "03",
+      "title": "معامل المقياس إيتا (η) والعمر المميز عند 63.2%",
+      "mode": "editorial",
+      "startFrame": 2010,
+      "durationFrames": 750,
+      "durationSec": 25,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_turbine_lab",
+      "number": "04",
+      "title": "معمل التوربينة الغازية: حساب MTBF وMTTR والإتاحة الذاتية (Ai)",
+      "mode": "turbine",
+      "startFrame": 2760,
+      "durationFrames": 1140,
+      "durationSec": 38,
+      "subBeats": { "calc": 480 }
+    },
+    {
+      "id": "ch05_dual_lever",
+      "number": "05",
+      "title": "المزيج المثالي ورفع الإتاحة من الجهتين (MTBF ↑ + MTTR ↓)",
+      "mode": "turbine",
+      "startFrame": 3900,
+      "durationFrames": 840,
+      "durationSec": 28,
+      "subBeats": {}
+    },
+    {
+      "id": "ch06_exam_traps",
+      "number": "06",
+      "title": "فخاخ امتحان CMRP: بيتا 0.65 و3.8 والإتاحة",
+      "mode": "editorial",
+      "startFrame": 4740,
+      "durationFrames": 900,
+      "durationSec": 30,
+      "subBeats": {}
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية ومستكشف ويبول على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 5640,
+      "durationFrames": 660,
+      "durationSec": 22,
+      "subBeats": {}
+    }
+  ]
+}

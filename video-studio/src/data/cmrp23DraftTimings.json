@@ -1,0 +1,78 @@
+{
+  "fps": 30,
+  "totalSec": 267,
+  "totalFrames": 8010,
+  "batches": [],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا تُرفض 90% من دراسات RCM المزيفة؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 1020,
+      "durationSec": 34,
+      "subBeats": { "standard": 390 }
+    },
+    {
+      "id": "ch02_seven_questions",
+      "number": "02",
+      "title": "الأسئلة السبعة الإلزامية لمعيار SAE JA1011 بالترتيب",
+      "mode": "editorial",
+      "startFrame": 1020,
+      "durationFrames": 1380,
+      "durationSec": 46,
+      "subBeats": { "q4": 600 }
+    },
+    {
+      "id": "ch03_operating_context",
+      "number": "03",
+      "title": "سياق التشغيل: مضخة تبريد مفاعل مقابل مضخة ري حديقة!",
+      "mode": "editorial",
+      "startFrame": 2400,
+      "durationFrames": 1140,
+      "durationSec": 38,
+      "subBeats": { "garden": 570 }
+    },
+    {
+      "id": "ch04_hidden_failures",
+      "number": "04",
+      "title": "غرفة مولد الطوارئ: الأعطال المخفية ومهمة اكتشاف العطل (FFT)",
+      "mode": "powerroom",
+      "startFrame": 3540,
+      "durationFrames": 1440,
+      "durationSec": 48,
+      "subBeats": { "fft": 900 }
+    },
+    {
+      "id": "ch05_decision_tree",
+      "number": "05",
+      "title": "منطق شجرة قرار RCM المتدرج وإعادة التصميم الإلزامية",
+      "mode": "powerroom",
+      "startFrame": 4980,
+      "durationFrames": 1320,
+      "durationSec": 44,
+      "subBeats": { "redesign": 540, "rtf": 960 }
+    },
+    {
+      "id": "ch06_goal_traps",
+      "number": "06",
+      "title": "الهدف الأسمى لـ RCM: الصيانة الصحيحة فقط (وليس 0% أعطال)",
+      "mode": "editorial",
+      "startFrame": 6300,
+      "durationFrames": 960,
+      "durationSec": 32,
+      "subBeats": {}
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية وأداة شجرة قرار RCM على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 7260,
+      "durationFrames": 750,
+      "durationSec": 25,
+      "subBeats": {}
+    }
+  ]
+}

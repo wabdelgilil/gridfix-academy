@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import WeibullExplorer from '../../../components/islands/tools/cmrp/WeibullExplorer.tsx';
+import TurbineAvailabilityVisual from '../../../components/islands/visuals/cmrp/TurbineAvailabilityVisual.tsx';
 import WeibullCurves from '../../../components/ui/figures/WeibullCurves.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp24 } from '../../../data/quiz/cmrp/quiz-cmrp-2-4';
@@ -81,6 +82,8 @@ import { quizCmrp24 } from '../../../data/quiz/cmrp/quiz-cmrp-2-4';
 **لرفع الإتاحة اعمل على الشقين معاً:** زيادة MTBF بالموثوقية والصيانة الاستباقية التي تمنع تكرار العطل، وتقليل MTTR بقابلية الصيانة — التخطيط المسبق وحزم العمل المجهزة (Kitting) وتوفر قطع الغيار وتدريب الفنيين. إهمال أي شق ينهار بالإتاحة مهما تفوق الآخر.
 </Callout>
 
+<TurbineAvailabilityVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -129,6 +132,8 @@ No single tactic fits everything — the optimal mix distributes by beta and cri
 <Callout type="tip">
 **To raise availability, work on both sides together:** increase MTBF through reliability and proactive maintenance that prevents failure recurrence, and reduce MTTR through maintainability — advance planning, pre-kitted work packages (Kitting), spare parts availability, and technician training. Neglecting either side collapses availability no matter how strong the other is.
 </Callout>
+
+<TurbineAvailabilityVisual client:visible lang="en" />
 
 </LangSection>
 

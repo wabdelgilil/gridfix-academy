@@ -1,0 +1,76 @@
+{
+  "fps": 30,
+  "totalSec": 121.45,
+  "totalFrames": 3644,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-3-1-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 3644,
+      "durationSec": 121.45
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا لا يزيد رفع سرعة الغسيل مبيعات المصنع زجاجة واحدة؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 823,
+      "durationSec": 27.43,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_five_steps",
+      "number": "02",
+      "title": "خطوات التركيز الخمس (Five Focusing Steps)",
+      "mode": "editorial",
+      "startFrame": 823,
+      "durationFrames": 850,
+      "durationSec": 28.33,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_bottling_conveyor",
+      "number": "03",
+      "title": "خط التعبئة الحي: الخطر المالي لنقطة الاختناق ($24,000 / ساعة)",
+      "mode": "bottling",
+      "startFrame": 1673,
+      "durationFrames": 506,
+      "durationSec": 16.87,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_dbr",
+      "number": "04",
+      "title": "آلية الطبلة والمخزن المؤقت والحبل (Drum-Buffer-Rope)",
+      "mode": "bottling",
+      "startFrame": 2179,
+      "durationFrames": 683,
+      "durationSec": 22.77,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_non_bottleneck",
+      "number": "05",
+      "title": "فخ الكفاءة 100% للمحطات غير الخانقة",
+      "mode": "editorial",
+      "startFrame": 2862,
+      "durationFrames": 449,
+      "durationSec": 14.97,
+      "subBeats": {}
+    },
+    {
+      "id": "ch06_outro",
+      "number": "06",
+      "title": "الخلاصة الذهبية ومحاكي الاختناق على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 3311,
+      "durationFrames": 333,
+      "durationSec": 11.1,
+      "subBeats": {}
+    }
+  ]
+}

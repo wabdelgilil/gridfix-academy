@@ -1,0 +1,101 @@
+{
+  "fps": 30,
+  "totalSec": 160.45,
+  "totalFrames": 4814,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-2-2-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 4814,
+      "durationSec": 160.45
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا تفشل 70% من تطبيقات FMEA؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 830,
+      "durationSec": 27.67,
+      "subBeats": {
+        "trap": 248
+      }
+    },
+    {
+      "id": "ch02_mode_cause_effect",
+      "number": "02",
+      "title": "تشريح العطل: النمط والسبب والأثر (محلي / نظامي / نهائي)",
+      "mode": "editorial",
+      "startFrame": 830,
+      "durationFrames": 741,
+      "durationSec": 24.7,
+      "subBeats": {
+        "cause": 207,
+        "effect": 359
+      }
+    },
+    {
+      "id": "ch03_rpn_formula",
+      "number": "03",
+      "title": "حساب رقم أولوية المخاطر (RPN = S × O × D)",
+      "mode": "editorial",
+      "startFrame": 1571,
+      "durationFrames": 701,
+      "durationSec": 23.37,
+      "subBeats": {
+        "examples": 564
+      }
+    },
+    {
+      "id": "ch04_rpn_fallacy",
+      "number": "04",
+      "title": "فخ RPN القاتل: ورشة الغلاية — تسريب 180 مقابل صمام 60!",
+      "mode": "workshop",
+      "startFrame": 2272,
+      "durationFrames": 951,
+      "durationSec": 31.7,
+      "subBeats": {
+        "valve": 425,
+        "verdict": 743
+      }
+    },
+    {
+      "id": "ch05_reduction_order",
+      "number": "05",
+      "title": "الترتيب الهندسي الصحيح لخفض الخطر (S → O → D)",
+      "mode": "workshop",
+      "startFrame": 3223,
+      "durationFrames": 553,
+      "durationSec": 18.43,
+      "subBeats": {
+        "occ": 260,
+        "det": 338
+      }
+    },
+    {
+      "id": "ch06_team_fmeca",
+      "number": "06",
+      "title": "الفريق متعدد التخصصات وFMECA الكمي (λ)",
+      "mode": "editorial",
+      "startFrame": 3776,
+      "durationFrames": 547,
+      "durationSec": 18.23,
+      "subBeats": {
+        "fmeca": 380
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية وأداة جدول FMEA التفاعلي على GridFix",
+      "mode": "editorial",
+      "startFrame": 4323,
+      "durationFrames": 491,
+      "durationSec": 16.37,
+      "subBeats": {}
+    }
+  ]
+}

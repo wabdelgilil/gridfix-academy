@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import FMEATable from '../../../components/islands/tools/cmrp/FMEATable.tsx';
+import BoilerFmeaVisual from '../../../components/islands/visuals/cmrp/BoilerFmeaVisual.tsx';
 import Comparison from '../../../components/ui/figures/Comparison.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp22 } from '../../../data/quiz/cmrp/quiz-cmrp-2-2';
@@ -92,6 +93,8 @@ import { quizCmrp22 } from '../../../data/quiz/cmrp/quiz-cmrp-2-2';
 **للاختبار:** إذا رأيت شدة 9 أو 10 في أي خيار فهو الإجابة الأولى قبل أي حساب. وإذا رأيت مهندساً يكتب FMEA بمفرده في مكتبه فالحكم المهني: إجراء مرفوض ينتج تحليلاً نظرياً ناقصاً.
 </Callout>
 
+<BoilerFmeaVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -151,6 +154,8 @@ FMECA, where the letter C stands for criticality analysis, is the quantitative d
 <Callout type="tip">
 **For the exam:** if you see a severity of 9 or 10 in any option, it is the first answer before any calculation. And if you see an engineer writing an FMEA alone in their office, the professional judgment is: a rejected practice producing an incomplete theoretical analysis.
 </Callout>
+
+<BoilerFmeaVisual client:visible lang="en" />
 
 </LangSection>
 

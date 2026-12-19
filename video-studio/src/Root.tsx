@@ -11,6 +11,22 @@ import { ThumbnailCmrp12 } from './lessons/cmrp-1-2/ThumbnailCmrp12';
 import { Cmrp21Masterclass } from './lessons/cmrp-2-1/Cmrp21Masterclass';
 import { ShortCmrp21 } from './lessons/cmrp-2-1/ShortCmrp21';
 import { ThumbnailCmrp21 } from './lessons/cmrp-2-1/ThumbnailCmrp21';
+import { Cmrp22Masterclass } from './lessons/cmrp-2-2/Cmrp22Masterclass';
+import { ShortCmrp22 } from './lessons/cmrp-2-2/ShortCmrp22';
+import { ThumbnailCmrp22 } from './lessons/cmrp-2-2/ThumbnailCmrp22';
+import { Cmrp23Masterclass } from './lessons/cmrp-2-3/Cmrp23Masterclass';
+import { ShortCmrp23 } from './lessons/cmrp-2-3/ShortCmrp23';
+import { ThumbnailCmrp23 } from './lessons/cmrp-2-3/ThumbnailCmrp23';
+import { Cmrp24Masterclass } from './lessons/cmrp-2-4/Cmrp24Masterclass';
+import { ShortCmrp24 } from './lessons/cmrp-2-4/ShortCmrp24';
+import { ThumbnailCmrp24 } from './lessons/cmrp-2-4/ThumbnailCmrp24';
+import { Cmrp31Masterclass } from './lessons/cmrp-3-1/Cmrp31Masterclass';
+import { ShortCmrp31 } from './lessons/cmrp-3-1/ShortCmrp31';
+import { ThumbnailCmrp31 } from './lessons/cmrp-3-1/ThumbnailCmrp31';
+import masterTimings31 from './data/cmrp31MasterTimings.json';
+import masterTimings24 from './data/cmrp24MasterTimings.json';
+import masterTimings23 from './data/cmrp23MasterTimings.json';
+import masterTimings22 from './data/cmrp22MasterTimings.json';
 import masterTimings21 from './data/cmrp21MasterTimings.json';
 import masterTimings12 from './data/cmrp12MasterTimings.json';
 import masterTimings from './data/cmrp11MasterTimings.json';
@@ -19,6 +35,94 @@ import manifest from './data/cmrp11Timings.json';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Cmrp31Masterclass"
+        component={Cmrp31Masterclass}
+        durationInFrames={masterTimings31.totalFrames}
+        fps={masterTimings31.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp31"
+        component={ThumbnailCmrp31}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp31"
+        component={ShortCmrp31}
+        durationInFrames={823}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Cmrp24Masterclass"
+        component={Cmrp24Masterclass}
+        durationInFrames={masterTimings24.totalFrames}
+        fps={masterTimings24.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp24"
+        component={ThumbnailCmrp24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp24"
+        component={ShortCmrp24}
+        durationInFrames={761}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Cmrp23Masterclass"
+        component={Cmrp23Masterclass}
+        durationInFrames={masterTimings23.totalFrames}
+        fps={masterTimings23.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp23"
+        component={ThumbnailCmrp23}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp23"
+        component={ShortCmrp23}
+        durationInFrames={869}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Cmrp22Masterclass"
+        component={Cmrp22Masterclass}
+        durationInFrames={masterTimings22.totalFrames}
+        fps={masterTimings22.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp22"
+        component={ThumbnailCmrp22}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp22"
+        component={ShortCmrp22}
+        durationInFrames={951}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Cmrp21Masterclass"
         component={Cmrp21Masterclass}

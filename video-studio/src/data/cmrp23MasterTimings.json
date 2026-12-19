@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "totalSec": 170.09,
+  "totalFrames": 5103,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-2-3-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 5103,
+      "durationSec": 170.09
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "المعضلة: لماذا تُرفض 90% من دراسات RCM المزيفة؟",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 876,
+      "durationSec": 29.2,
+      "subBeats": {
+        "standard": 252
+      }
+    },
+    {
+      "id": "ch02_seven_questions",
+      "number": "02",
+      "title": "الأسئلة السبعة الإلزامية لمعيار SAE JA1011 بالترتيب",
+      "mode": "editorial",
+      "startFrame": 876,
+      "durationFrames": 1134,
+      "durationSec": 37.8,
+      "subBeats": {
+        "q4": 401
+      }
+    },
+    {
+      "id": "ch03_operating_context",
+      "number": "03",
+      "title": "سياق التشغيل: مضخة تبريد مفاعل مقابل مضخة ري حديقة!",
+      "mode": "editorial",
+      "startFrame": 2010,
+      "durationFrames": 721,
+      "durationSec": 24.03,
+      "subBeats": {
+        "garden": 608
+      }
+    },
+    {
+      "id": "ch04_hidden_failures",
+      "number": "04",
+      "title": "غرفة مولد الطوارئ: الأعطال المخفية ومهمة اكتشاف العطل (FFT)",
+      "mode": "powerroom",
+      "startFrame": 2731,
+      "durationFrames": 869,
+      "durationSec": 28.97,
+      "subBeats": {
+        "fft": 599
+      }
+    },
+    {
+      "id": "ch05_decision_tree",
+      "number": "05",
+      "title": "منطق شجرة قرار RCM المتدرج وإعادة التصميم الإلزامية",
+      "mode": "powerroom",
+      "startFrame": 3600,
+      "durationFrames": 660,
+      "durationSec": 22,
+      "subBeats": {
+        "redesign": 343,
+        "rtf": 600
+      }
+    },
+    {
+      "id": "ch06_goal_traps",
+      "number": "06",
+      "title": "الهدف الأسمى لـ RCM: الصيانة الصحيحة فقط (وليس 0% أعطال)",
+      "mode": "editorial",
+      "startFrame": 4260,
+      "durationFrames": 420,
+      "durationSec": 14,
+      "subBeats": {}
+    },
+    {
+      "id": "ch07_outro",
+      "number": "07",
+      "title": "الخلاصة الذهبية وأداة شجرة قرار RCM على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 4680,
+      "durationFrames": 423,
+      "durationSec": 14.1,
+      "subBeats": {}
+    }
+  ]
+}

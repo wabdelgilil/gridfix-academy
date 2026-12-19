@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import BottleneckSimulator from '../../../components/islands/tools/cmrp/BottleneckSimulator.tsx';
+import BottlingConveyorVisual from '../../../components/islands/visuals/cmrp/BottlingConveyorVisual.tsx';
 import FlowChart from '../../../components/ui/figures/FlowChart.astro';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
@@ -93,6 +94,8 @@ import { quizCmrp31 } from '../../../data/quiz/cmrp/quiz-cmrp-3-1';
 **أسطورة:** "تشغيل كل محطة بأقصى سرعة وكفاءة فردية 100% يرفع أرباح المصنع."
 **الحقيقة:** تشغيل المحطات السابقة للاختناق بأسرع من طاقته خطأ كارثي: يكدس مخزون تحت التشغيل (WIP)، ويرفع تكاليف التخزين والتلف، ويجمد السيولة — دون زيادة المبيعات النهائية بريال واحد.
 </Callout>
+
+<BottlingConveyorVisual client:visible lang="ar" />
 
 ## 4. الأثر المالي: الصيانة تتوجه إلى الاختناق أولاً
 
@@ -160,6 +163,8 @@ The reliability engineer coordinates the maintenance schedule with production fl
 **Myth:** "Running every station at maximum speed and 100% individual efficiency raises plant profits."
 **Fact:** running the stations upstream of the bottleneck faster than its capacity is a catastrophic mistake: it piles up work-in-process (WIP), raises storage and damage costs, and freezes liquidity — without increasing final sales by a single riyal.
 </Callout>
+
+<BottlingConveyorVisual client:visible lang="en" />
 
 ## 4. The financial impact: maintenance targets the bottleneck first
 
