@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "totalSec": 94.81,
+  "totalFrames": 2845,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-4-3-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 2845,
+      "durationSec": 94.81
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "إنتاجية الفني (Wrench Time): من 30% إلى فوق 55%",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 542,
+      "durationSec": 18.07,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_planner",
+      "number": "02",
+      "title": "فلسفة التخطيط: المخطط مهندس المستقبل (80–90%)",
+      "mode": "scada",
+      "startFrame": 542,
+      "durationFrames": 702,
+      "durationSec": 23.4,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_six_items",
+      "number": "03",
+      "title": "المكونات الستة الإلزامية لحزمة العمل الجاهزة (RTS)",
+      "mode": "editorial",
+      "startFrame": 1244,
+      "durationFrames": 646,
+      "durationSec": 21.53,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_gate",
+      "number": "04",
+      "title": "قاعدة الجاهزية قبل الجدولة ودقة تقدير الساعات",
+      "mode": "scada",
+      "startFrame": 1890,
+      "durationFrames": 538,
+      "durationSec": 17.93,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_outro",
+      "number": "05",
+      "title": "الخلاصة الذهبية وباني حزمة العمل على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 2428,
+      "durationFrames": 417,
+      "durationSec": 13.9,
+      "subBeats": {}
+    }
+  ]
+}

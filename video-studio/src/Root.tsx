@@ -27,6 +27,14 @@ import { Cmrp32Masterclass } from './lessons/cmrp-3-2/Cmrp32Masterclass';
 import { ShortCmrp32 } from './lessons/cmrp-3-2/ShortCmrp32';
 import { ThumbnailCmrp32 } from './lessons/cmrp-3-2/ThumbnailCmrp32';
 import masterTimings32 from './data/cmrp32MasterTimings.json';
+import { Cmrp44Masterclass } from './lessons/cmrp-4-4/Cmrp44Masterclass';
+import { ShortCmrp44 } from './lessons/cmrp-4-4/ShortCmrp44';
+import { ThumbnailCmrp44 } from './lessons/cmrp-4-4/ThumbnailCmrp44';
+import draftTimings44 from './data/cmrp44DraftTimings.json';
+import { Cmrp43Masterclass } from './lessons/cmrp-4-3/Cmrp43Masterclass';
+import { ShortCmrp43 } from './lessons/cmrp-4-3/ShortCmrp43';
+import { ThumbnailCmrp43 } from './lessons/cmrp-4-3/ThumbnailCmrp43';
+import masterTimings43 from './data/cmrp43MasterTimings.json';
 import { Cmrp42Masterclass } from './lessons/cmrp-4-2/Cmrp42Masterclass';
 import { ShortCmrp42 } from './lessons/cmrp-4-2/ShortCmrp42';
 import { ThumbnailCmrp42 } from './lessons/cmrp-4-2/ThumbnailCmrp42';
@@ -51,6 +59,50 @@ import manifest from './data/cmrp11Timings.json';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Cmrp44Masterclass"
+        component={Cmrp44Masterclass}
+        durationInFrames={draftTimings44.totalFrames}
+        fps={draftTimings44.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp44"
+        component={ThumbnailCmrp44}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp44"
+        component={ShortCmrp44}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Cmrp43Masterclass"
+        component={Cmrp43Masterclass}
+        durationInFrames={masterTimings43.totalFrames}
+        fps={masterTimings43.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp43"
+        component={ThumbnailCmrp43}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp43"
+        component={ShortCmrp43}
+        durationInFrames={542}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Cmrp42Masterclass"
         component={Cmrp42Masterclass}

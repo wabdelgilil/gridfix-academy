@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import JobPackageBuilder from '../../../components/islands/tools/cmrp/JobPackageBuilder.tsx';
+import WrenchTimeJobPackageVisual from '../../../components/islands/visuals/cmrp/WrenchTimeJobPackageVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
@@ -37,6 +38,8 @@ import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
 <LangSection lang="ar">
 
 تثبت دراسات SMRP أن الفني في بيئة غير مخططة يقضي 25% إلى 35% فقط من يومه في عمل مباشر على المعدة، والباقي يضيع في البحث عن الأدوات وانتظار القطع والتصاريح. التخطيط الاحترافي هو الرافعة التي ترفع هذه النسبة فوق 55% بإزالة كل عائق قبل نزول الفريق إلى الموقع.
+
+<WrenchTimeJobPackageVisual client:visible lang="ar" />
 
 ## 1. فلسفة التخطيط: المخطط مهندس المستقبل
 
@@ -86,6 +89,8 @@ import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
 <LangSection lang="en">
 
 SMRP studies prove that a technician in an unplanned environment spends only 25% to 35% of his day in direct work on the asset; the rest is lost searching for tools and waiting for parts and permits. Professional planning is the lever that raises this ratio above 55% by removing every obstacle before the team goes down to the site.
+
+<WrenchTimeJobPackageVisual client:visible lang="en" />
 
 ## 1. The philosophy of planning: the planner as engineer of the future
 

@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "totalFrames": 3600,
+  "chapters": [
+    { "id": "ch01_hook", "durationFrames": 660 },
+    { "id": "ch02_planner", "durationFrames": 660 },
+    { "id": "ch03_six_items", "durationFrames": 960 },
+    { "id": "ch04_gate", "durationFrames": 660 },
+    { "id": "ch05_outro", "durationFrames": 660 }
+  ]
+}

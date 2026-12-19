@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import WeeklyScheduler from '../../../components/islands/tools/cmrp/WeeklyScheduler.tsx';
+import NetCapacityParkinsonVisual from '../../../components/islands/visuals/cmrp/NetCapacityParkinsonVisual.tsx';
 import Timeline from '../../../components/ui/figures/Timeline.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp44 } from '../../../data/quiz/cmrp/quiz-cmrp-4-4';
@@ -63,6 +64,8 @@ import { quizCmrp44 } from '../../../data/quiz/cmrp/quiz-cmrp-4-4';
 **صافي الطاقة = إجمالي الساعات − (الإجازات + التدريب + الاجتماعات)**
 
 ففريق من 10 فنيين بعمل 40 ساعة (الإجمالي 400) مع إجازة 40 ساعة وتدريب 20 واجتماعات 10 يملك صافيا من 330 ساعة تجدول كلها. والسبب قانون باركنسون: العمل يتمدد تلقائيا ليملأ الوقت المتاح، فجدولة 70% فقط تعني تباطؤ الوتيرة لا شعوريا وضياع الساعات. وعند وقوع طارئ حقيقي نزيح عملا مجدولا منخفض الأولوية بدلا من التخطيط للفراغ مقدما.
+
+<NetCapacityParkinsonVisual client:visible lang="ar" />
 
 <Callout type="warn">
 **قانون باركنسون في الجدولة:** الفراغ المجدول عمدا لا يبقى احتياطا بل يتحول إلى تباطؤ. املأ الجدول كاملا بالأعمال الجاهزة، وأزح عند الطوارئ الحقيقية فقط.
@@ -113,6 +116,8 @@ One of the most famous exam questions: do we schedule full capacity or leave a v
 **Net capacity = total hours − (leave + training + meetings)**
 
 A team of 10 technicians working 40 hours (total 400) with 40 hours of leave, 20 of training, and 10 of meetings owns a net 330 hours that are all scheduled. The reason is Parkinson's Law: work automatically expands to fill the available time, so scheduling only 70% means an unconscious slowdown and lost hours. When a true emergency occurs, we displace a scheduled low-priority job instead of planning the void in advance.
+
+<NetCapacityParkinsonVisual client:visible lang="en" />
 
 <Callout type="warn">
 **Parkinson's Law in scheduling:** a deliberately scheduled void does not remain a reserve but turns into a slowdown. Fill the schedule completely with ready work, and displace only upon true emergencies.
