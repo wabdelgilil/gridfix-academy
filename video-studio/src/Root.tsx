@@ -27,6 +27,10 @@ import { Cmrp32Masterclass } from './lessons/cmrp-3-2/Cmrp32Masterclass';
 import { ShortCmrp32 } from './lessons/cmrp-3-2/ShortCmrp32';
 import { ThumbnailCmrp32 } from './lessons/cmrp-3-2/ThumbnailCmrp32';
 import masterTimings32 from './data/cmrp32MasterTimings.json';
+import { Cmrp45Masterclass } from './lessons/cmrp-4-5/Cmrp45Masterclass';
+import { ShortCmrp45 } from './lessons/cmrp-4-5/ShortCmrp45';
+import { ThumbnailCmrp45 } from './lessons/cmrp-4-5/ThumbnailCmrp45';
+import draftTimings45 from './data/cmrp45DraftTimings.json';
 import { Cmrp44Masterclass } from './lessons/cmrp-4-4/Cmrp44Masterclass';
 import { ShortCmrp44 } from './lessons/cmrp-4-4/ShortCmrp44';
 import { ThumbnailCmrp44 } from './lessons/cmrp-4-4/ThumbnailCmrp44';
@@ -59,6 +63,28 @@ import manifest from './data/cmrp11Timings.json';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Cmrp45Masterclass"
+        component={Cmrp45Masterclass}
+        durationInFrames={draftTimings45.totalFrames}
+        fps={draftTimings45.fps}
+        width={1920}
+        height={1080}
+      />
+      <Still
+        id="ThumbnailCmrp45"
+        component={ThumbnailCmrp45}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ShortCmrp45"
+        component={ShortCmrp45}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="Cmrp44Masterclass"
         component={Cmrp44Masterclass}

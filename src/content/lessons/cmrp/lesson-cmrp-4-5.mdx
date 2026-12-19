@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import WrenchTimeCalculator from '../../../components/islands/tools/cmrp/WrenchTimeCalculator.tsx';
+import Pillar5KpiDashboardVisual from '../../../components/islands/visuals/cmrp/Pillar5KpiDashboardVisual.tsx';
 import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
@@ -37,6 +38,8 @@ import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
 <LangSection lang="ar">
 
 تقاس جودة إدارة الأعمال بالأرقام لا بالانطباعات. أربعة مؤشرات تحسم هل المنشأة مخططة أم تفاعلية: زمن المفتاح، والالتزام بالصيانة الوقائية، والالتزام بالجدول، والعمل الإضافي — ويحرسها مؤشرا انحراف التخطيط وتقادم الأوامر.
+
+<Pillar5KpiDashboardVisual client:visible lang="ar" />
 
 ## 1. زمن المفتاح: لغز الإنتاجية الأكبر
 
@@ -81,6 +84,8 @@ import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
 <LangSection lang="en">
 
 The quality of work management is measured in numbers, not impressions. Four indicators decide whether the facility is planned or reactive: wrench time, preventive maintenance compliance, schedule compliance, and overtime — guarded by the planning-variance and work order aging indicators.
+
+<Pillar5KpiDashboardVisual client:visible lang="en" />
 
 ## 1. Wrench time: the greatest productivity puzzle
 
