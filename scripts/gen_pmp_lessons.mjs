@@ -2605,25 +2605,65 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
   const objectivesEnList = (meta.objectivesEn ?? [])
     .map((o) => `- ${o}`)
     .join('\n');
+  const visualMap = {
+    '0-2': {
+      name: 'PmpEco2026Visual',
+      file: 'PmpEco2026Visual.tsx',
+    },
+    '0-3': {
+      name: 'PmpEco2026Visual',
+      file: 'PmpEco2026Visual.tsx',
+    },
+    '1-3': {
+      name: 'PmpDeliveryApproachVisual',
+      file: 'PmpDeliveryApproachVisual.tsx',
+    },
+    '1-4': {
+      name: 'PmpDeliveryApproachVisual',
+      file: 'PmpDeliveryApproachVisual.tsx',
+    },
+    '4-2': {
+      name: 'PmpEvmCpmVisual',
+      file: 'PmpEvmCpmVisual.tsx',
+    },
+    '4-3': {
+      name: 'PmpEvmCpmVisual',
+      file: 'PmpEvmCpmVisual.tsx',
+    },
+    '7-5': {
+      name: 'PmpEvmCpmVisual',
+      file: 'PmpEvmCpmVisual.tsx',
+    },
+    '9-5': {
+      name: 'PmpGenAiEsgVisual',
+      file: 'PmpGenAiEsgVisual.tsx',
+    },
+    '9-6': {
+      name: 'PmpGenAiEsgVisual',
+      file: 'PmpGenAiEsgVisual.tsx',
+    },
+    '10-1': {
+      name: 'PmpDeliveryApproachVisual',
+      file: 'PmpDeliveryApproachVisual.tsx',
+    },
+    '10-4': {
+      name: 'PmpDeliveryApproachVisual',
+      file: 'PmpDeliveryApproachVisual.tsx',
+    },
+  };
+  const visual = visualMap[key];
+  const visualImport = visual
+    ? `\nimport ${visual.name} from '../../../components/islands/visuals/pmp/${visual.file}';`
+    : '';
+  const visualAr = visual ? `\n<${visual.name} client:load lang="ar" />\n` : '';
+  const visualEn = visual ? `\n<${visual.name} client:load lang="en" />\n` : '';
+
   const d = depth[key];
   if (!d) throw new Error(`missing teaching data for ${key}`);
-  const goalsAr = (meta.objectives ?? []).join('؛ ');
-  const goalsEn = (meta.objectivesEn ?? []).join('; ');
-  const chainAr = `سلسلة الفهم في هذا الدرس تبدأ من "${c.concept[0]}"
 
-ثم تنتقل إلى "${c.concept[1]}"
-
-وتتحقق عملياً عبر "${c.concept[2]}". هذا هو الترتيب الذي يفترضه الكويز: لا يكفي حفظ المصطلح، بل يجب معرفة أي خطوة تسبق الأخرى عند قراءة سيناريو. الأهداف المعلنة مرتبطة بهذه السلسلة: ${goalsAr}.`;
-  const chainEn = `The reasoning chain in this lesson starts with ${c.concept[0]}
-
-moves to ${c.concept[1]}
-
-and is verified through ${c.concept[2]}. The quiz assumes that order: memorizing a term is not enough when a scenario asks which step comes first. The stated objectives are tied to this chain: ${goalsEn}.`;
-  const extraAr = d.extraAr
-    ? `\n\n### توسيعة خاصة بهذا الموضوع\n\n${d.extraAr}\n`
-    : '';
+  const extraAr = d.extraAr ? `\n\n### توسيعة تطبيقية\n\n${d.extraAr}\n` : '';
   const extraEn = d.extraEn
-    ? `\n\n### Topic-specific extension\n\n${d.extraEn}\n`
+    ? `\n\n### Applied Context (2026 ECO)\n\n${d.extraEn}\n`
     : '';
 
   const mdx = `${frontmatter(meta)}
@@ -2633,7 +2673,7 @@ import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import { ${quizVar} } from '../../../data/quiz/pmp/quiz-pmp-${key}';
-import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
+import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';${visualImport}
 
 ## 🎯 أهداف التعلم
 
@@ -2641,7 +2681,7 @@ ${objectives}
 
 ---
 
-## 1. المفهوم — ترتيب الفهم
+## 1. المفهوم — البناء الهندسي والمنهجي
 
 ${c.intro}
 
@@ -2657,38 +2697,38 @@ ${d.defAr}
 
 ${d.ruleAr}
 
-${chainAr}
+### منهجية التعامل مع أسئلة هذا الموضوع في امتحان 2026
 
-### أسئلة التحقق السريع
+عند مواجهة سيناريو امتحاني حول **${meta.title}**، لا تبحث عن تعريف نظري معزول؛ بل حدد أولاً **النقطة الزمنية للمشروع** (هل نحن في التأسيس أم التنفيذ أم المراقبة؟)، ثم تحقق من **صاحب الصلاحية** (مدير المشروع، الراعي، أم لجنة التحكم بالتغيير). الخيار الصحيح في مخطط يوليو 2026 هو دائماً الخيار الذي يحمي القيمة (Value)، يلتزم بالحوكمة، ويبني القرار على دليل موثق لا على افتراض أو تجاوز للإجراءات.
 
-- هل تستطيع أن تشرح: ${(meta.objectives ?? []).join('؟\n- هل تستطيع أن تشرح: ')}؟
-- أي خيار في السؤال يقيس نتيجة قابلة للتحقق بدلاً من نشاط فقط؟
-- ما الذي يحدث لو طبّقنا قاعدة هذا الدرس في سيناريو مختلف؟
-${extraAr}
+### مواءمة النُهج (التنبؤي مقابل الرشيق والهجين)
+
+في البيئة التنبؤية (Predictive) تُثبَّت خطوات **${meta.title}** عبر خط أساس معتمد وبوابات مراجعة رسمية قبل الانتقال للمرحلة التالية؛ أما في البيئة الرشيقة والهجينة (Agile & Hybrid) فتُدار نفس المسؤولية عبر شفافية مستمرة في لوحة العمل ومراجعات دورية قصيرة مع العميل وصاحب المنتج لضمان سرعة التصحيح وحماية القيمة المستهدفة.
+${visualAr}${extraAr}
 </LangSection>
 
 <LangSection lang="en">
 
-### Core definition
+### Core Definition
 
 ${d.defEn}
 
-### Decision rule
+### Decision Rule & Priority
 
 ${d.ruleEn}
 
-${chainEn}
-
-### Learning objectives in English
+### Learning Objectives
 
 ${objectivesEnList}
 
-### Quick transfer questions
+### 2026 Exam Decision Protocol
 
-- Which option in a scenario measures a verifiable result instead of an activity?
-- What changes if the rule above is applied to a different project context?
-- Which of the stated objectives is not yet supported by evidence in the scenario?
-${extraEn}
+When answering a scenario item on **${meta.titleEn}**, identify three anchors before selecting an option: the **project phase or cadence** (initiating, executing, or monitoring), the **decision authority** (project manager, sponsor, product owner, or CCB), and the **measurable business impact**. Under the July 2026 ECO and PMBOK 8th Edition, eliminate answers that jump straight to escalation or bypass governance without first analyzing root cause, data, or stakeholder alignment.
+
+### Cross-Approach Alignment (Predictive vs. Agile & Hybrid)
+
+In predictive delivery, **${meta.titleEn}** relies on approved baselines, formal change requests, and phase-gate sign-offs. In agile and hybrid environments, the same accountability is fulfilled through transparent backlog prioritization, short feedback loops, and continuous stakeholder validation so value delivery stays protected even when requirements evolve.
+${visualEn}${extraEn}
 </LangSection>
 
 ---
@@ -2705,20 +2745,22 @@ ${c.scenario}
 
 ${d.calcAr}
 
-### كيف تقرأ الأرقام؟
+### كيف تحوّل الأرقام إلى قرار إداري؟
 
-طبّق القاعدة: ${d.ruleAr} ابدأ بالقيمة المكتوبة في المثال، ثم قارنها بالهدف أو بالخط الأساس، ثم حدد الإجراء. إن أظهر المثال نتيجة سالبة فلا تكتفِ بوصفها؛ اذكر ماذا ستفعل في الاجتماع القادم ومن سيعتمد القرار. هذا التحليل هو الفرق بين إجابة تصف الموقف وإجابة تتخذ قراراً.
+قراءة الرقم وحدها لا تكفي في أسئلة PMP؛ ابدأ بمقارنة المؤشر الفعلي بالخط الأساس أو العتبة المعتمدة، ثم حدد الانحراف الجذري وسمِّ الإجراء التصحيحي مع مالك واضح وتاريخ مراجعة في الاجتماع القادم للراعي أو الفريق.
+
 </LangSection>
 
 <LangSection lang="en">
 
-### Worked example with numbers
+### Worked Example with Numbers
 
 ${d.calcEn}
 
-### Reading the numbers
+### Translating Numbers into Action
 
-Apply the rule: ${d.ruleEn} Start from the value written in the example, compare it with the target or baseline, then name the action. A negative result is not a description; it demands a decision, an owner and a date. This is the difference between an answer that retells the scenario and an answer that resolves it.
+Reporting a variance without an action owner fails the PMP mindset. Compare each figure against its baseline or threshold, isolate the root driver, and assign a corrective or preventive step with a clear owner and review date.
+
 </LangSection>
 
 <Callout type="warn" title="فخ الامتحان / Exam trap">

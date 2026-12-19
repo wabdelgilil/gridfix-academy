@@ -32,6 +32,7 @@ import LangSection from '../../../components/ui/LangSection.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import { quizPmp96 } from '../../../data/quiz/pmp/quiz-pmp-9-6';
 import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
+import PmpGenAiEsgVisual from '../../../components/islands/visuals/pmp/PmpGenAiEsgVisual.tsx';
 
 ## 🎯 أهداف التعلم
 
@@ -42,7 +43,7 @@ import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
 
 ---
 
-## 1. المفهوم — ترتيب الفهم
+## 1. المفهوم — البناء الهندسي والمنهجي
 
 الذكاء الاصطناعي والاستدامة لم يعودا كماليات؛ أصبحا جزءاً من قرار المشروع ومساءلته.
 
@@ -61,23 +62,18 @@ import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
 
 طبّق قاعدة الثلاث عتبات: نتائج منخفضة الأثر تُستخدم بعد مراجعة عينة، ونتائج متوسطة الأثر تحتاج توقيع مالك، وقرارات عالية الأثر مثل اختيار المورد أو السلامة تحتاج موافقة بشرية قبل التنفيذ. لا تُدخل بيانات عملاء في أداة توليديّة قبل التحقق من الخصوصية والسماح التعاقدي، وأعد تدقيق التحيز عند كل تغيير في مصدر البيانات.
 
-سلسلة الفهم في هذا الدرس تبدأ من "الذكاء الاصطناعي (AI) يساعد في التنبؤ بالتأخير وأتمتة التقارير وكشف الأنماط، لكنه لا يحل محل حكم الإنسان."
+### منهجية التعامل مع أسئلة هذا الموضوع في امتحان 2026
 
-ثم تنتقل إلى "الاستخدام المسؤول يتطلب جودة البيانات واختبار التحيز والشفافية وخصوصية البيانات والإشراف البشري."
+عند مواجهة سيناريو امتحاني حول **الذكاء الاصطناعي (AI) والاستدامة في المشاريع**، لا تبحث عن تعريف نظري معزول؛ بل حدد أولاً **النقطة الزمنية للمشروع** (هل نحن في التأسيس أم التنفيذ أم المراقبة؟)، ثم تحقق من **صاحب الصلاحية** (مدير المشروع، الراعي، أم لجنة التحكم بالتغيير). الخيار الصحيح في مخطط يوليو 2026 هو دائماً الخيار الذي يحمي القيمة (Value)، يلتزم بالحوكمة، ويبني القرار على دليل موثق لا على افتراض أو تجاوز للإجراءات.
 
-وتتحقق عملياً عبر "الاستدامة (Sustainability) تُترجم إلى معايير بيئية واجتماعية وحوكمية (ESG) تُدمج في أهداف المشروع ومقاييسه.". هذا هو الترتيب الذي يفترضه الكويز: لا يكفي حفظ المصطلح، بل يجب معرفة أي خطوة تسبق الأخرى عند قراءة سيناريو. الأهداف المعلنة مرتبطة بهذه السلسلة: دور الذكاء الاصطناعي (Artificial Intelligence - AI) في إدارة المشاريع؛ الاستدامة (Sustainability) والمعايير البيئية والاجتماعية والحوكمية (ESG)؛ الأخلاقيات (Ethics) والتحيز (Bias)؛ القيمة (Value) والأثر (Impact).
+### مواءمة النُهج (التنبؤي مقابل الرشيق والهجين)
 
-### أسئلة التحقق السريع
+في البيئة التنبؤية (Predictive) تُثبَّت خطوات **الذكاء الاصطناعي (AI) والاستدامة في المشاريع** عبر خط أساس معتمد وبوابات مراجعة رسمية قبل الانتقال للمرحلة التالية؛ أما في البيئة الرشيقة والهجينة (Agile & Hybrid) فتُدار نفس المسؤولية عبر شفافية مستمرة في لوحة العمل ومراجعات دورية قصيرة مع العميل وصاحب المنتج لضمان سرعة التصحيح وحماية القيمة المستهدفة.
 
-- هل تستطيع أن تشرح: دور الذكاء الاصطناعي (Artificial Intelligence - AI) في إدارة المشاريع؟
-- هل تستطيع أن تشرح: الاستدامة (Sustainability) والمعايير البيئية والاجتماعية والحوكمية (ESG)؟
-- هل تستطيع أن تشرح: الأخلاقيات (Ethics) والتحيز (Bias)؟
-- هل تستطيع أن تشرح: القيمة (Value) والأثر (Impact)؟
-- أي خيار في السؤال يقيس نتيجة قابلة للتحقق بدلاً من نشاط فقط؟
-- ما الذي يحدث لو طبّقنا قاعدة هذا الدرس في سيناريو مختلف؟
+<PmpGenAiEsgVisual client:load lang="ar" />
 
 
-### توسيعة خاصة بهذا الموضوع
+### توسيعة تطبيقية
 
 مقاييس الاستدامة (ESG) تُدمج في قرار الشراء ودورة الحياة: انبعاثات الكربون لكل وحدة، نسبة المواد المعاد تدويرها، ساعات التدريب المحلية، وعدد الإصابات المهنية. تُقارن هذه الأرقام قبل الترسية وبعد التشغيل، ويُسجَّل أي تدهور كخطر بمالك واستجابة في سجل المخاطر.
 
@@ -85,35 +81,33 @@ import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
 
 <LangSection lang="en">
 
-### Core definition
+### Core Definition
 
 Generative AI (GenAI) produces drafts, models and forecasts from data but holds no decision authority. Responsible governance needs four elements: data provenance recording where data came from and how it was collected, human-in-the-loop thresholds defining when a person must approve before use, a bias audit measuring fairness of results, and an explicit decision recorded in the risk and governance logs.
 
-### Decision rule
+### Decision Rule & Priority
 
 Apply three thresholds: low-impact output is used after sampling, medium-impact output needs an owner sign-off, and high-impact decisions such as supplier selection or safety need human approval before execution. Never upload customer data to a generative tool before checking privacy and contractual permission, and repeat the bias audit whenever the data source changes.
 
-The reasoning chain in this lesson starts with الذكاء الاصطناعي (AI) يساعد في التنبؤ بالتأخير وأتمتة التقارير وكشف الأنماط، لكنه لا يحل محل حكم الإنسان.
-
-moves to الاستخدام المسؤول يتطلب جودة البيانات واختبار التحيز والشفافية وخصوصية البيانات والإشراف البشري.
-
-and is verified through الاستدامة (Sustainability) تُترجم إلى معايير بيئية واجتماعية وحوكمية (ESG) تُدمج في أهداف المشروع ومقاييسه.. The quiz assumes that order: memorizing a term is not enough when a scenario asks which step comes first. The stated objectives are tied to this chain: Role of AI in project management; Sustainability and ESG; Ethics and bias; Value and impact.
-
-### Learning objectives in English
+### Learning Objectives
 
 - Role of AI in project management
 - Sustainability and ESG
 - Ethics and bias
 - Value and impact
 
-### Quick transfer questions
+### 2026 Exam Decision Protocol
 
-- Which option in a scenario measures a verifiable result instead of an activity?
-- What changes if the rule above is applied to a different project context?
-- Which of the stated objectives is not yet supported by evidence in the scenario?
+When answering a scenario item on **AI & Sustainability in Projects**, identify three anchors before selecting an option: the **project phase or cadence** (initiating, executing, or monitoring), the **decision authority** (project manager, sponsor, product owner, or CCB), and the **measurable business impact**. Under the July 2026 ECO and PMBOK 8th Edition, eliminate answers that jump straight to escalation or bypass governance without first analyzing root cause, data, or stakeholder alignment.
+
+### Cross-Approach Alignment (Predictive vs. Agile & Hybrid)
+
+In predictive delivery, **AI & Sustainability in Projects** relies on approved baselines, formal change requests, and phase-gate sign-offs. In agile and hybrid environments, the same accountability is fulfilled through transparent backlog prioritization, short feedback loops, and continuous stakeholder validation so value delivery stays protected even when requirements evolve.
+
+<PmpGenAiEsgVisual client:load lang="en" />
 
 
-### Topic-specific extension
+### Applied Context (2026 ECO)
 
 ESG metrics are embedded in sourcing and lifecycle decisions: carbon emissions per unit, recycled material share, local training hours and recordable injuries. These are compared before award and after operation, and any deterioration is logged as a risk with an owner and response.
 
@@ -133,20 +127,22 @@ ESG metrics are embedded in sourcing and lifecycle decisions: carbon emissions p
 
 أداة GenAI رتّبت 30 عرضاً فاستبعدت 12 مورداً صغيراً (40%). تدقيق التحيز أظهر أن 9 من الـ 12 استُبعدوا بسبب متغير تاريخي غير مسموح، أي 75% من الاستبعاد غير مبرر. بعد إزالة المتغير وإعادة التدقيق ارتفع قبول الموردين الصغار إلى 21 من 30 (70%). العتبة المتوسطة تطلب توقيع مالك المشروع على 6 قرارات، واستُكملت خلال يومين.
 
-### كيف تقرأ الأرقام؟
+### كيف تحوّل الأرقام إلى قرار إداري؟
 
-طبّق القاعدة: طبّق قاعدة الثلاث عتبات: نتائج منخفضة الأثر تُستخدم بعد مراجعة عينة، ونتائج متوسطة الأثر تحتاج توقيع مالك، وقرارات عالية الأثر مثل اختيار المورد أو السلامة تحتاج موافقة بشرية قبل التنفيذ. لا تُدخل بيانات عملاء في أداة توليديّة قبل التحقق من الخصوصية والسماح التعاقدي، وأعد تدقيق التحيز عند كل تغيير في مصدر البيانات. ابدأ بالقيمة المكتوبة في المثال، ثم قارنها بالهدف أو بالخط الأساس، ثم حدد الإجراء. إن أظهر المثال نتيجة سالبة فلا تكتفِ بوصفها؛ اذكر ماذا ستفعل في الاجتماع القادم ومن سيعتمد القرار. هذا التحليل هو الفرق بين إجابة تصف الموقف وإجابة تتخذ قراراً.
+قراءة الرقم وحدها لا تكفي في أسئلة PMP؛ ابدأ بمقارنة المؤشر الفعلي بالخط الأساس أو العتبة المعتمدة، ثم حدد الانحراف الجذري وسمِّ الإجراء التصحيحي مع مالك واضح وتاريخ مراجعة في الاجتماع القادم للراعي أو الفريق.
+
 </LangSection>
 
 <LangSection lang="en">
 
-### Worked example with numbers
+### Worked Example with Numbers
 
 A GenAI tool ranked 30 bids and excluded 12 small suppliers, or 40 percent. A bias audit found that 9 of those 12 exclusions relied on a disallowed historical variable, meaning 75 percent of exclusions were unjustified. Removing the variable raised small-supplier acceptance to 21 of 30, or 70 percent. The medium threshold required the project manager to sign six decisions, completed in two days.
 
-### Reading the numbers
+### Translating Numbers into Action
 
-Apply the rule: Apply three thresholds: low-impact output is used after sampling, medium-impact output needs an owner sign-off, and high-impact decisions such as supplier selection or safety need human approval before execution. Never upload customer data to a generative tool before checking privacy and contractual permission, and repeat the bias audit whenever the data source changes. Start from the value written in the example, compare it with the target or baseline, then name the action. A negative result is not a description; it demands a decision, an owner and a date. This is the difference between an answer that retells the scenario and an answer that resolves it.
+Reporting a variance without an action owner fails the PMP mindset. Compare each figure against its baseline or threshold, isolate the root driver, and assign a corrective or preventive step with a clear owner and review date.
+
 </LangSection>
 
 <Callout type="warn" title="فخ الامتحان / Exam trap">
