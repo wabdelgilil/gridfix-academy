@@ -31,6 +31,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import ChangeManagementFlow from '../../../components/islands/tools/cmrp/ChangeManagementFlow.tsx';
+import ChangeCultureJCurveVisual from '../../../components/islands/visuals/cmrp/ChangeCultureJCurveVisual.tsx';
 import Timeline from '../../../components/ui/figures/Timeline.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp53 } from '../../../data/quiz/cmrp/quiz-cmrp-5-3';
@@ -87,6 +88,8 @@ import { quizCmrp53 } from '../../../data/quiz/cmrp/quiz-cmrp-5-3';
 
 الجذر الهيكلي لحرب التشغيل والصيانة غالباً ليس شخصياً بل في **تضارب المؤشرات والحوافز** : مكافأة الإنتاج على الأطنان الفورية فقط تدفع مدير الإنتاج لإلغاء نوافذ الصيانة واستهلاك الماكينة حتى الانهيار. الحل توحيد المؤشرات الاستراتيجية مثل الفاعلية الشاملة (OEE) والتكلفة لكل طن سليم ومؤشر صحة الأصل، لتتحول الاعتمادية إلى مسؤولية مشتركة.
 
+<ChangeCultureJCurveVisual client:visible lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -140,6 +143,8 @@ The philosophy of **Operator Driven Reliability (ODR)** makes the operator the f
 ## 4. Conflicting indicators and the root of conflict
 
 The structural root of the operations-and-maintenance war is often not personal but lies in **conflicting KPIs and incentives**: rewarding production only on instantaneous tonnage pushes the production manager to cancel maintenance windows and run the machine until collapse. The solution is to unify strategic indicators such as Overall Equipment Effectiveness (OEE), cost per good shipped ton, and an asset health index, so that reliability becomes a shared responsibility.
+
+<ChangeCultureJCurveVisual client:visible lang="en" />
 
 </LangSection>
 

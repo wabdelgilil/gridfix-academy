@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "totalFrames": 3600,
+  "chapters": [
+    { "id": "ch01_hook", "durationFrames": 690 },
+    { "id": "ch02_kotter", "durationFrames": 780 },
+    { "id": "ch03_adkar", "durationFrames": 750 },
+    { "id": "ch04_odr", "durationFrames": 720 },
+    { "id": "ch05_outro", "durationFrames": 660 }
+  ]
+}

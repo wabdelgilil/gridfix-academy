@@ -31,6 +31,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import LifeCycleCostCalculator from '../../../components/islands/tools/cmrp/LifeCycleCostCalculator.tsx';
+import LccErvIcebergVisual from '../../../components/islands/visuals/cmrp/LccErvIcebergVisual.tsx';
 import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp61 } from '../../../data/quiz/cmrp/quiz-cmrp-6-1';
@@ -59,6 +60,8 @@ import { quizCmrp61 } from '../../../data/quiz/cmrp/quiz-cmrp-6-1';
 - **القاعدة الذهبية:** سعر الشراء الأولي لا يمثل عادة سوى 10% إلى 20% فقط من إجمالي LCC، فاختيار العرض الأرخص شراءً هو الفخ الأشهر في المشتريات.
 
 المثال القياسي: خط تعبئة بعمر 10 سنوات. المورد (أ): شراء 500,000 دولار وصيانة سنوية 120,000 دولار، فالإجمالي 500,000 + (10 × 120,000) = 1,700,000 دولار. المورد (ب): شراء 800,000 دولار وصيانة سنوية 30,000 دولار، فالإجمالي 800,000 + (10 × 30,000) = 1,100,000 دولار. الخيار (ب) الأغلى شراءً يوفر صافي 600,000 دولار.
+
+<LccErvIcebergVisual client:visible lang="ar" />
 
 ## 3. مؤشر تكلفة الصيانة إلى القيمة الاستبدالية (ERV)
 
@@ -118,6 +121,8 @@ Life Cycle Cost (LCC) is the total cost of an asset from concept, design, purcha
 - **The golden rule**: the initial purchase price typically represents only 10% to 20% of the total LCC, so picking the cheapest purchase offer is the best-known procurement trap.
 
 The standard example: a packaging line with a 10-year life. Supplier (A): $500,000 purchase and $120,000 annual maintenance, so the total is 500,000 + (10 × 120,000) = $1,700,000. Supplier (B): $800,000 purchase and $30,000 annual maintenance, so the total is 800,000 + (10 × 30,000) = $1,100,000. Choice (B), the more expensive to buy, saves a net $600,000.
+
+<LccErvIcebergVisual client:visible lang="en" />
 
 ## 3. Maintenance cost as a percentage of ERV
 

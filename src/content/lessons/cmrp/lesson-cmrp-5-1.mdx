@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import RACIMatrix from '../../../components/islands/tools/cmrp/RACIMatrix.tsx';
+import RaciGovernanceVisual from '../../../components/islands/visuals/cmrp/RaciGovernanceVisual.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
@@ -70,6 +71,8 @@ import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
 - **الصيانة المركزية (Centralized Maintenance)** : كل الفنيين والورش تحت سلطة واحدة. الميزة توحيد المهارات والاستخدام الأمثل للعدد والأدوات، والعيب بطء الاستجابة للمواقع البعيدة.
 - **الصيانة اللامركزية (Decentralized Maintenance)** : فرق مناطق (Area Teams) متمركزة قرب خطوط الإنتاج. الميزة سرعة الاستجابة ومعرفة المعدة عن قرب، والعيب تكرار الأدوات وصعوبة توحيد المعايير.
 - **النموذج الهجين (Hybrid Structure)** : أفضل الممارسات؛ فرق مناطق سريعة للاستجابة اليومية مع تخطيط مركزي وهندسة موثوقية وورش تخصصية للعمرات الكبرى.
+
+<RaciGovernanceVisual client:visible lang="ar" />
 
 ## 3. شراكة الصيانة والتشغيل وملكية الأصل
 
@@ -121,6 +124,8 @@ Worked examples from the maintenance system: the sole Accountable for approving 
 - **Centralized maintenance**: all technicians and workshops under a single authority. Advantage: unified skills and optimal use of headcount and tools; disadvantage: slow response to remote sites.
 - **Decentralized maintenance**: area teams stationed close to the production lines. Advantage: fast response and close familiarity with the equipment; disadvantage: duplicated tools and difficulty standardizing practices.
 - **Hybrid structure**: best practice; fast area teams for daily response combined with centralized planning, reliability engineering, and specialized workshops for major overhauls.
+
+<RaciGovernanceVisual client:visible lang="en" />
 
 ## 3. The maintenance-operations partnership and asset ownership
 

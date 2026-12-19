@@ -30,6 +30,7 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import SkillsGapAnalyzer from '../../../components/islands/tools/cmrp/SkillsGapAnalyzer.tsx';
+import CompetencyKirkpatrickVisual from '../../../components/islands/visuals/cmrp/CompetencyKirkpatrickVisual.tsx';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp52 } from '../../../data/quiz/cmrp/quiz-cmrp-5-2';
 
@@ -55,6 +56,8 @@ import { quizCmrp52 } from '../../../data/quiz/cmrp/quiz-cmrp-5-2';
 - **المستوى 4: خبير ومدرب (Coach)** : مرجع استشاري يحل المشكلات المعقدة ويدرب الأجيال الجديدة على رأس العمل (OJT).
 
 تكليف فني دون المستوى الثالث بعمل حرج — كتركيب المحامل بجهاز التسخين الحثي — سبب مباشر لظاهرة **وفيات الرضع (Infant Mortality)** حيث تفشل المعدة في أسبوعها الأول. المصفوفة تمنع التكليف العشوائي وتوجه التدريب على رأس العمل (On-the-Job Training) بدقة.
+
+<CompetencyKirkpatrickVisual client:visible lang="ar" />
 
 ## 3. نموذج كيركباتريك (Kirkpatrick Model)
 
@@ -97,6 +100,8 @@ A visual table showing technicians against the required skills on a four-level l
 - **Level 4: Coach**: a consulting reference who solves complex problems and trains new generations on the job (OJT).
 
 Assigning a technician below level 3 to a critical task — such as installing bearings with an induction heater — is a direct cause of **infant mortality**, where the asset fails within its first week. The matrix prevents random assignment and targets On-the-Job Training precisely.
+
+<CompetencyKirkpatrickVisual client:visible lang="en" />
 
 ## 3. The Kirkpatrick model
 
