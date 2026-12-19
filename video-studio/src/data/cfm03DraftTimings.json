@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "totalFrames": 3600,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "durationFrames": 690,
+      "title": "تحديث مواصفة CFM 2026: 10 مجالات متساوية الوزن"
+    },
+    {
+      "id": "ch02_domains",
+      "durationFrames": 750,
+      "title": "خريطة المجالات العشرة (A إلى J)"
+    },
+    {
+      "id": "ch03_stations",
+      "durationFrames": 750,
+      "title": "كيف يغطي منهج GridFix كل مجال عبر المحطات الـ 12؟"
+    },
+    {
+      "id": "ch04_priority",
+      "durationFrames": 750,
+      "title": "قاعدة ترتيب المذاكرة الذكي مع تساوي الأوزان"
+    },
+    {
+      "id": "ch05_outro",
+      "durationFrames": 660,
+      "title": "خلاصة الخريطة والاستعداد للانطلاق"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "totalFrames": 3600,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "durationFrames": 690,
+      "title": "ما هي شهادة CFM ولماذا لا تُشترط لها دورات؟"
+    },
+    {
+      "id": "ch02_eligibility",
+      "durationFrames": 750,
+      "title": "طريقا الأهلية الرسميان (3 سنوات vs 5 سنوات)"
+    },
+    {
+      "id": "ch03_exam",
+      "durationFrames": 750,
+      "title": "هيكل الامتحان: 120 سؤالاً و10 مجالات متساوية"
+    },
+    {
+      "id": "ch04_ethics",
+      "durationFrames": 750,
+      "title": "التقديم عبر CAMP وشرط الـ 30 يوماً للأخلاقيات"
+    },
+    {
+      "id": "ch05_outro",
+      "durationFrames": 660,
+      "title": "شهادات FMP وSFP وخلاصة المسار"
+    }
+  ]
+}

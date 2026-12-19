@@ -30,6 +30,7 @@ import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import PillarsExplorer from '../../../components/islands/tools/cfm/PillarsExplorer.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
+import CfmTenDomainsVisual from '../../../components/islands/visuals/cfm/CfmTenDomainsVisual.tsx';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quiz03 } from '../../../data/quiz/cfm/quiz-0-3';
 
@@ -87,6 +88,8 @@ import { quiz03 } from '../../../data/quiz/cfm/quiz-0-3';
   ]}
   caption="كل محطة تقابل مجالاً واحداً أو أكثر — المنهج كله مبنى على خريطة IFMA العشرة."
 />
+
+<CfmTenDomainsVisual client:load lang="ar" />
 
 ## 4. استخدام الخريطة كدليل دائم
 
@@ -148,6 +151,8 @@ This path is built directly on the ten domains:
   ]}
   caption="Each station corresponds to one or more domains — the entire curriculum is built on IFMA's ten-domain map."
 />
+
+<CfmTenDomainsVisual client:load lang="en" />
 
 ## 4. Using the map as a permanent guide
 

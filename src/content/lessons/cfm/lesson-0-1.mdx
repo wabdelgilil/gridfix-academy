@@ -30,6 +30,7 @@ import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import FMScenarioGame from '../../../components/islands/tools/cfm/FMScenarioGame.tsx';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
+import FmFourPillarsVisual from '../../../components/islands/visuals/cfm/FmFourPillarsVisual.tsx';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quiz01 } from '../../../data/quiz/cfm/quiz-0-1';
 
@@ -61,6 +62,8 @@ import { quiz01 } from '../../../data/quiz/cfm/quiz-0-1';
     { title: 'التقنية (Technology)', detail: 'الأنظمة الذكية وأنظمة الصيانة والبيانات التي تجعل الثلاثة تعمل بشكل أفضل', color: 'teal' },
   ]}
 />
+
+<FmFourPillarsVisual client:load lang="ar" />
 
 ## 2. نطاق عمل مدير المنشأة
 
@@ -145,6 +148,8 @@ In one concise sense: FM is the management of everything related to the place wh
     { title: 'Technology', detail: 'Smart systems, maintenance systems, and data that make the other three perform better', color: 'teal' },
   ]}
 />
+
+<FmFourPillarsVisual client:load lang="en" />
 
 ## 2. The facility manager's scope of work
 

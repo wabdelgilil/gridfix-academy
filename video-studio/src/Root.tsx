@@ -27,6 +27,18 @@ import { Cmrp32Masterclass } from './lessons/cmrp-3-2/Cmrp32Masterclass';
 import { ShortCmrp32 } from './lessons/cmrp-3-2/ShortCmrp32';
 import { ThumbnailCmrp32 } from './lessons/cmrp-3-2/ThumbnailCmrp32';
 import masterTimings32 from './data/cmrp32MasterTimings.json';
+import { Cfm03Masterclass } from './lessons/cfm-0-3/Cfm03Masterclass';
+import { ShortCfm03 } from './lessons/cfm-0-3/ShortCfm03';
+import { ThumbnailCfm03 } from './lessons/cfm-0-3/ThumbnailCfm03';
+import draftTimingsCfm03 from './data/cfm03DraftTimings.json';
+import { Cfm02Masterclass } from './lessons/cfm-0-2/Cfm02Masterclass';
+import { ShortCfm02 } from './lessons/cfm-0-2/ShortCfm02';
+import { ThumbnailCfm02 } from './lessons/cfm-0-2/ThumbnailCfm02';
+import draftTimingsCfm02 from './data/cfm02DraftTimings.json';
+import { Cfm01Masterclass } from './lessons/cfm-0-1/Cfm01Masterclass';
+import { ShortCfm01 } from './lessons/cfm-0-1/ShortCfm01';
+import { ThumbnailCfm01 } from './lessons/cfm-0-1/ThumbnailCfm01';
+import draftTimingsCfm01 from './data/cfm01DraftTimings.json';
 import { Cmrp71Masterclass } from './lessons/cmrp-7-1/Cmrp71Masterclass';
 import { ShortCmrp71 } from './lessons/cmrp-7-1/ShortCmrp71';
 import { ThumbnailCmrp71 } from './lessons/cmrp-7-1/ThumbnailCmrp71';
@@ -91,6 +103,96 @@ import manifest from './data/cmrp11Timings.json';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="Cfm03Masterclass"
+        component={Cfm03Masterclass}
+        durationInFrames={draftTimingsCfm03.totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ShortCfm03"
+        component={ShortCfm03}
+        durationInFrames={1500}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ThumbnailCfm03"
+        component={ThumbnailCfm03}
+        width={1280}
+        height={720}
+        defaultProps={{ variant: 'landscape' as const }}
+      />
+      <Still
+        id="ThumbnailShortCfm03"
+        component={ThumbnailCfm03}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'vertical' as const }}
+      />
+      <Composition
+        id="Cfm02Masterclass"
+        component={Cfm02Masterclass}
+        durationInFrames={draftTimingsCfm02.totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ShortCfm02"
+        component={ShortCfm02}
+        durationInFrames={1500}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ThumbnailCfm02"
+        component={ThumbnailCfm02}
+        width={1280}
+        height={720}
+        defaultProps={{ variant: 'landscape' as const }}
+      />
+      <Still
+        id="ThumbnailShortCfm02"
+        component={ThumbnailCfm02}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'vertical' as const }}
+      />
+      <Composition
+        id="Cfm01Masterclass"
+        component={Cfm01Masterclass}
+        durationInFrames={draftTimingsCfm01.totalFrames}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ShortCfm01"
+        component={ShortCfm01}
+        durationInFrames={1500}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="ThumbnailCfm01"
+        component={ThumbnailCfm01}
+        width={1280}
+        height={720}
+        defaultProps={{ variant: 'landscape' as const }}
+      />
+      <Still
+        id="ThumbnailShortCfm01"
+        component={ThumbnailCfm01}
+        width={1080}
+        height={1920}
+        defaultProps={{ variant: 'vertical' as const }}
+      />
       <Composition
         id="Cmrp71Masterclass"
         component={Cmrp71Masterclass}

@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "totalFrames": 3600,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "durationFrames": 750,
+      "title": "ما هي إدارة المنشآت؟ (ركائز ISO 41001 & IFMA)"
+    },
+    {
+      "id": "ch02_scope",
+      "durationFrames": 750,
+      "title": "نطاق عمل مدير المنشأة: أبعد من الصيانة"
+    },
+    {
+      "id": "ch03_facilities",
+      "durationFrames": 690,
+      "title": "أنواع المنشآت وأولويات التشغيل"
+    },
+    {
+      "id": "ch04_value",
+      "durationFrames": 750,
+      "title": "لغة الإدارة العليا: كيف تثبت قيمة الـ FM؟"
+    },
+    {
+      "id": "ch05_outro",
+      "durationFrames": 660,
+      "title": "من مدير ممتلكات إلى مدير أداء"
+    }
+  ]
+}

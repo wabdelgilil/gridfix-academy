@@ -31,6 +31,7 @@ import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import EligibilityCalculator from '../../../components/islands/tools/cfm/EligibilityCalculator.tsx';
 import FlowChart from '../../../components/ui/figures/FlowChart.astro';
+import CfmEligibilityExamVisual from '../../../components/islands/visuals/cfm/CfmEligibilityExamVisual.tsx';
 import LangSection from '../../../components/ui/LangSection.astro';
 import { quiz02 } from '../../../data/quiz/cfm/quiz-0-2';
 
@@ -93,6 +94,8 @@ import { quiz02 } from '../../../data/quiz/cfm/quiz-0-2';
   ]}
   caption="بعد النجاح يتحرك عدّاد الالتزامات الأخلاقية؛ فقد الموافقة مهلة محددة لحجز الجلسة"
 />
+
+<CfmEligibilityExamVisual client:load lang="ar" />
 
 بعد الموافقة هناك مهلة محددة لحجز الجلسة، وبعد النجاح يتحرك عدّاد الالتزامات الأخلاقية — لا تصحي عن أي خطوة.
 
@@ -176,6 +179,8 @@ In the current IFMA specification (Rev 01-2026) the ten domains are **equally we
   ]}
   caption="After passing, the ethics obligations counter starts; approval carries a limited window for booking the session"
 />
+
+<CfmEligibilityExamVisual client:load lang="en" />
 
 After approval there is a limited window to book the session, and after passing the ethics obligations counter starts — do not underestimate any step.
 
