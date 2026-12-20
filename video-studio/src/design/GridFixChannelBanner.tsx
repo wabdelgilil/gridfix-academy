@@ -6,7 +6,7 @@ export const GridFixChannelBanner: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#0A0E14',
+        background: 'linear-gradient(135deg, #F7F6F2 0%, #E9EEF5 100%)',
         fontFamily: IBM_ARABIC,
         display: 'flex',
         alignItems: 'center',
@@ -14,53 +14,89 @@ export const GridFixChannelBanner: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* Subtle 2560x1440 Full TV Background Grid & Ambient Glow */}
+      {/* Full-bleed 2560x1440 Engineering Blueprint Grid (no black sidebars on desktop!) */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           backgroundImage:
-            'linear-gradient(to right, rgba(56,189,248,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.06) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(14,165,233,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,165,233,0.08) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
+        }}
+      />
+
+      {/* Subtle architectural corner accents on outer desktop wings */}
+      <div
+        style={{
+          position: 'absolute',
+          left: -180,
+          top: '50%',
+          transform: 'translateY(-50%)',
+          width: 620,
+          height: 620,
+          borderRadius: '50%',
+          border: '2px dashed rgba(14, 165, 233, 0.22)',
         }}
       />
       <div
         style={{
           position: 'absolute',
-          inset: 0,
-          background:
-            'radial-gradient(circle at 50% 50%, rgba(14,165,233,0.18) 0%, rgba(10,14,20,0.92) 72%)',
+          right: -180,
+          top: '50%',
+          transform: 'translateY(-50%)',
+          width: 620,
+          height: 620,
+          borderRadius: '50%',
+          border: '2px dashed rgba(14, 165, 233, 0.22)',
         }}
       />
 
-      {/* YouTube Safe Center Band (1546 x 423 — Always visible on Mobile, Desktop & TV) */}
+      {/* Top & Bottom subtle blue accent rules framing the 423px desktop strip */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 508,
+          left: 0,
+          right: 0,
+          height: 4,
+          background: 'linear-gradient(90deg, transparent 0%, #0EA5E9 20%, #0EA5E9 80%, transparent 100%)',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 508,
+          left: 0,
+          right: 0,
+          height: 4,
+          background: 'linear-gradient(90deg, transparent 0%, #0EA5E9 20%, #0EA5E9 80%, transparent 100%)',
+        }}
+      />
+
+      {/* YouTube Safe Center Band (1500 x 390 — Always visible on Mobile, Desktop & TV) */}
       <div
         dir="rtl"
         style={{
           position: 'relative',
           width: 1500,
           height: 390,
-          borderRadius: 24,
-          background: 'linear-gradient(135deg, #F7F6F2 0%, #E9EEF5 100%)',
-          border: `3px solid ${EDITORIAL.brandBlue}`,
-          boxShadow: '0 24px 80px rgba(0, 0, 0, 0.55)',
-          padding: '28px 48px',
+          padding: '24px 36px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: 40,
+          gap: 44,
           boxSizing: 'border-box',
         }}
       >
         {/* Right: New GF Channel Logo inside Circular Precision Frame */}
         <div
           style={{
-            width: 310,
-            height: 310,
+            width: 320,
+            height: 320,
             borderRadius: '50%',
             overflow: 'hidden',
             border: `4px solid ${EDITORIAL.brandBlue}`,
-            boxShadow: '0 12px 32px rgba(14, 165, 233, 0.25)',
+            boxShadow: '0 14px 36px rgba(14, 165, 233, 0.22)',
             flexShrink: 0,
             backgroundColor: '#F7F6F2',
           }}
@@ -79,7 +115,7 @@ export const GridFixChannelBanner: React.FC = () => {
             flexDirection: 'column',
             justifyContent: 'space-between',
             height: '100%',
-            padding: '6px 0',
+            padding: '8px 0',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -112,7 +148,7 @@ export const GridFixChannelBanner: React.FC = () => {
           <div>
             <h1
               style={{
-                fontSize: 64,
+                fontSize: 66,
                 fontWeight: 900,
                 color: EDITORIAL.ink,
                 margin: 0,
