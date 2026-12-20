@@ -27,6 +27,7 @@ import { Cmrp32Masterclass } from './lessons/cmrp-3-2/Cmrp32Masterclass';
 import { ShortCmrp32 } from './lessons/cmrp-3-2/ShortCmrp32';
 import { ThumbnailCmrp32 } from './lessons/cmrp-3-2/ThumbnailCmrp32';
 import masterTimings32 from './data/cmrp32MasterTimings.json';
+import { CmrpCoursePromoBanner } from './design/CmrpCoursePromoBanner';
 import { Cfm03Masterclass } from './lessons/cfm-0-3/Cfm03Masterclass';
 import { ShortCfm03 } from './lessons/cfm-0-3/ShortCfm03';
 import { ThumbnailCfm03 } from './lessons/cfm-0-3/ThumbnailCfm03';
@@ -103,6 +104,12 @@ import manifest from './data/cmrp11Timings.json';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Still
+        id="CmrpCoursePromoBanner"
+        component={CmrpCoursePromoBanner}
+        width={1200}
+        height={628}
+      />
       <Composition
         id="Cfm03Masterclass"
         component={Cfm03Masterclass}
