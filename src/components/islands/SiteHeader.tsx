@@ -36,11 +36,11 @@ export default function SiteHeader() {
         {/* Platform Brand Logo & Name */}
         <a href="/" className="group flex items-center gap-2.5">
           <img
-            src="/favicon.svg"
+            src="/gridfix-gf-logo.png"
             alt="GridFix Academy"
-            width="34"
-            height="34"
-            className="transition-transform duration-200 group-hover:scale-105"
+            width="36"
+            height="36"
+            className="rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-105"
           />
           <span className="text-lg font-bold tracking-tight text-ink-900 dark:text-white">
             <span className="text-[#1482db]">GridFix</span> Academy

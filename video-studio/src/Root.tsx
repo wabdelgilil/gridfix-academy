@@ -28,6 +28,7 @@ import { ShortCmrp32 } from './lessons/cmrp-3-2/ShortCmrp32';
 import { ThumbnailCmrp32 } from './lessons/cmrp-3-2/ThumbnailCmrp32';
 import masterTimings32 from './data/cmrp32MasterTimings.json';
 import { CmrpCoursePromoBanner } from './design/CmrpCoursePromoBanner';
+import { GridFixChannelBanner } from './design/GridFixChannelBanner';
 import { Cfm03Masterclass } from './lessons/cfm-0-3/Cfm03Masterclass';
 import { ShortCfm03 } from './lessons/cfm-0-3/ShortCfm03';
 import { ThumbnailCfm03 } from './lessons/cfm-0-3/ThumbnailCfm03';
@@ -109,6 +110,12 @@ export const RemotionRoot: React.FC = () => {
         component={CmrpCoursePromoBanner}
         width={1200}
         height={628}
+      />
+      <Still
+        id="GridFixChannelBanner"
+        component={GridFixChannelBanner}
+        width={2560}
+        height={1440}
       />
       <Composition
         id="Cfm03Masterclass"
