@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "totalSec": 96.29,
+  "totalFrames": 2889,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-5-1-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 2889,
+      "durationSec": 96.29
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "مصفوفة المسؤوليات RACI وقاعدة المساءل الواحد",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 765,
+      "durationSec": 25.5,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_structures",
+      "number": "02",
+      "title": "الهياكل التنظيمية: المركزي واللامركزي والهجين",
+      "mode": "scada",
+      "startFrame": 765,
+      "durationFrames": 669,
+      "durationSec": 22.3,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_ownership",
+      "number": "03",
+      "title": "شراكة الصيانة والتشغيل وملكية الأصل المشتركة",
+      "mode": "editorial",
+      "startFrame": 1434,
+      "durationFrames": 480,
+      "durationSec": 16,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_span",
+      "number": "04",
+      "title": "معدل الإشراف الميداني الصحي (6 إلى 8 فنيين)",
+      "mode": "scada",
+      "startFrame": 1914,
+      "durationFrames": 551,
+      "durationSec": 18.37,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_outro",
+      "number": "05",
+      "title": "الخلاصة الذهبية وأداة مصفوفة RACI على منصة GridFix",
+      "mode": "editorial",
+      "startFrame": 2465,
+      "durationFrames": 424,
+      "durationSec": 14.13,
+      "subBeats": {}
+    }
+  ]
+}

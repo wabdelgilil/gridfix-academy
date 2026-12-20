@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Series, staticFile } from 'remotion';
 import { EDITORIAL } from '../../design/tokens';
-import draftTimings from '../../data/cmrp51DraftTimings.json';
+import masterTimings from '../../data/cmrp51MasterTimings.json';
 import { Ch01HookRaci } from './Ch01HookRaci';
 import { Ch02Structures } from './Ch02Structures';
 import { Ch03SharedOwnership } from './Ch03SharedOwnership';
@@ -19,8 +19,9 @@ const CHAPTER_COMPONENTS: Record<string, React.FC> = {
 export const Cmrp51Masterclass: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: EDITORIAL.paper }}>
+      <Audio src={staticFile('audio/cmrp-5-1-master/master_01.wav')} />
       <Series>
-        {draftTimings.chapters.map((ch, idx) => {
+        {masterTimings.chapters.map((ch, idx) => {
           const Comp = CHAPTER_COMPONENTS[ch.id] ?? Ch01HookRaci;
           return (
             <Series.Sequence key={ch.id} durationInFrames={ch.durationFrames}>

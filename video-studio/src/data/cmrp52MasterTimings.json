@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "totalSec": 82.97,
+  "totalFrames": 2490,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-5-2-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 2490,
+      "durationSec": 82.97
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "تحليل الفجوة المهارية وسد الاحتياج التدريبي بدقة",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 601,
+      "durationSec": 20.03,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_matrix",
+      "number": "02",
+      "title": "مصفوفة الجدارات (L1 إلى L4) ومنع وفيات الرضع",
+      "mode": "scada",
+      "startFrame": 601,
+      "durationFrames": 679,
+      "durationSec": 22.63,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_kirkpatrick",
+      "number": "03",
+      "title": "نموذج كيركباتريك لتقييم أثر التدريب (4 مستويات)",
+      "mode": "editorial",
+      "startFrame": 1280,
+      "durationFrames": 383,
+      "durationSec": 12.77,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_multiskill",
+      "number": "04",
+      "title": "برنامج تعدد المهارات (Multi-Skilling) ورفع Wrench Time",
+      "mode": "scada",
+      "startFrame": 1663,
+      "durationFrames": 402,
+      "durationSec": 13.4,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_outro",
+      "number": "05",
+      "title": "الخلاصة الذهبية ومحلل الفجوة المهارية على GridFix",
+      "mode": "editorial",
+      "startFrame": 2065,
+      "durationFrames": 425,
+      "durationSec": 14.17,
+      "subBeats": {}
+    }
+  ]
+}

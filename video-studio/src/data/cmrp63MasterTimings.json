@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "totalSec": 86.21,
+  "totalFrames": 2587,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-6-3-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 2587,
+      "durationSec": 86.21
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "سلامة الأصول والأرواح: السيطرة من القمة لا من القاع",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 519,
+      "durationSec": 17.3,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_hierarchy",
+      "number": "02",
+      "title": "تسلسل السيطرة على المخاطر (5 مستويات في ISO 45001)",
+      "mode": "scada",
+      "startFrame": 519,
+      "durationFrames": 548,
+      "durationSec": 18.27,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_alarp",
+      "number": "03",
+      "title": "مصفوفة تقييم المخاطر ومبدأ ALARP",
+      "mode": "editorial",
+      "startFrame": 1067,
+      "durationFrames": 494,
+      "durationSec": 16.47,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_moc",
+      "number": "04",
+      "title": "نظام إدارة التغيير (MOC) وقواعد عزل الطاقة (LOTO)",
+      "mode": "scada",
+      "startFrame": 1561,
+      "durationFrames": 659,
+      "durationSec": 21.97,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_outro",
+      "number": "05",
+      "title": "الخلاصة الذهبية وأداة تقييم مخاطر MOC على GridFix",
+      "mode": "editorial",
+      "startFrame": 2220,
+      "durationFrames": 367,
+      "durationSec": 12.23,
+      "subBeats": {}
+    }
+  ]
+}

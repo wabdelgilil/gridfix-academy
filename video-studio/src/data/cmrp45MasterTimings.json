@@ -1,0 +1,66 @@
+{
+  "fps": 30,
+  "totalSec": 82.89,
+  "totalFrames": 2487,
+  "batches": [
+    {
+      "batch": 1,
+      "file": "audio/cmrp-4-5-master/master_01.wav",
+      "startFrame": 0,
+      "durationFrames": 2487,
+      "durationSec": 82.89
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "number": "01",
+      "title": "أربعة مؤشرات تحسم هل المصنع مخطط أم تفاعلي",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 405,
+      "durationSec": 13.5,
+      "subBeats": {}
+    },
+    {
+      "id": "ch02_wrench",
+      "number": "02",
+      "title": "زمن المفتاح (Wrench Time): 55–65% مقابل 25–35%",
+      "mode": "scada",
+      "startFrame": 405,
+      "durationFrames": 647,
+      "durationSec": 21.57,
+      "subBeats": {}
+    },
+    {
+      "id": "ch03_pm10",
+      "number": "03",
+      "title": "قاعدة 10% للالتزام بالصيانة الوقائية (95–99%)",
+      "mode": "editorial",
+      "startFrame": 1052,
+      "durationFrames": 427,
+      "durationSec": 14.23,
+      "subBeats": {}
+    },
+    {
+      "id": "ch04_guards",
+      "number": "04",
+      "title": "العمل الإضافي وانحراف التخطيط وتقادم الأوامر (>90 يوماً)",
+      "mode": "scada",
+      "startFrame": 1479,
+      "durationFrames": 476,
+      "durationSec": 15.87,
+      "subBeats": {}
+    },
+    {
+      "id": "ch05_outro",
+      "number": "05",
+      "title": "حدود النخبة الأربعة وحاسبة زمن المفتاح على GridFix",
+      "mode": "editorial",
+      "startFrame": 1955,
+      "durationFrames": 532,
+      "durationSec": 17.73,
+      "subBeats": {}
+    }
+  ]
+}

@@ -42,39 +42,39 @@ import draftTimingsCfm01 from './data/cfm01DraftTimings.json';
 import { Cmrp71Masterclass } from './lessons/cmrp-7-1/Cmrp71Masterclass';
 import { ShortCmrp71 } from './lessons/cmrp-7-1/ShortCmrp71';
 import { ThumbnailCmrp71 } from './lessons/cmrp-7-1/ThumbnailCmrp71';
-import draftTimings71 from './data/cmrp71DraftTimings.json';
+import masterTimings71 from './data/cmrp71MasterTimings.json';
 import { Cmrp63Masterclass } from './lessons/cmrp-6-3/Cmrp63Masterclass';
 import { ShortCmrp63 } from './lessons/cmrp-6-3/ShortCmrp63';
 import { ThumbnailCmrp63 } from './lessons/cmrp-6-3/ThumbnailCmrp63';
-import draftTimings63 from './data/cmrp63DraftTimings.json';
+import masterTimings63 from './data/cmrp63MasterTimings.json';
 import { Cmrp62Masterclass } from './lessons/cmrp-6-2/Cmrp62Masterclass';
 import { ShortCmrp62 } from './lessons/cmrp-6-2/ShortCmrp62';
 import { ThumbnailCmrp62 } from './lessons/cmrp-6-2/ThumbnailCmrp62';
-import draftTimings62 from './data/cmrp62DraftTimings.json';
+import masterTimings62 from './data/cmrp62MasterTimings.json';
 import { Cmrp61Masterclass } from './lessons/cmrp-6-1/Cmrp61Masterclass';
 import { ShortCmrp61 } from './lessons/cmrp-6-1/ShortCmrp61';
 import { ThumbnailCmrp61 } from './lessons/cmrp-6-1/ThumbnailCmrp61';
-import draftTimings61 from './data/cmrp61DraftTimings.json';
+import masterTimings61 from './data/cmrp61MasterTimings.json';
 import { Cmrp53Masterclass } from './lessons/cmrp-5-3/Cmrp53Masterclass';
 import { ShortCmrp53 } from './lessons/cmrp-5-3/ShortCmrp53';
 import { ThumbnailCmrp53 } from './lessons/cmrp-5-3/ThumbnailCmrp53';
-import draftTimings53 from './data/cmrp53DraftTimings.json';
+import masterTimings53 from './data/cmrp53MasterTimings.json';
 import { Cmrp52Masterclass } from './lessons/cmrp-5-2/Cmrp52Masterclass';
 import { ShortCmrp52 } from './lessons/cmrp-5-2/ShortCmrp52';
 import { ThumbnailCmrp52 } from './lessons/cmrp-5-2/ThumbnailCmrp52';
-import draftTimings52 from './data/cmrp52DraftTimings.json';
+import masterTimings52 from './data/cmrp52MasterTimings.json';
 import { Cmrp51Masterclass } from './lessons/cmrp-5-1/Cmrp51Masterclass';
 import { ShortCmrp51 } from './lessons/cmrp-5-1/ShortCmrp51';
 import { ThumbnailCmrp51 } from './lessons/cmrp-5-1/ThumbnailCmrp51';
-import draftTimings51 from './data/cmrp51DraftTimings.json';
+import masterTimings51 from './data/cmrp51MasterTimings.json';
 import { Cmrp45Masterclass } from './lessons/cmrp-4-5/Cmrp45Masterclass';
 import { ShortCmrp45 } from './lessons/cmrp-4-5/ShortCmrp45';
 import { ThumbnailCmrp45 } from './lessons/cmrp-4-5/ThumbnailCmrp45';
-import draftTimings45 from './data/cmrp45DraftTimings.json';
+import masterTimings45 from './data/cmrp45MasterTimings.json';
 import { Cmrp44Masterclass } from './lessons/cmrp-4-4/Cmrp44Masterclass';
 import { ShortCmrp44 } from './lessons/cmrp-4-4/ShortCmrp44';
 import { ThumbnailCmrp44 } from './lessons/cmrp-4-4/ThumbnailCmrp44';
-import draftTimings44 from './data/cmrp44DraftTimings.json';
+import masterTimings44 from './data/cmrp44MasterTimings.json';
 import { Cmrp43Masterclass } from './lessons/cmrp-4-3/Cmrp43Masterclass';
 import { ShortCmrp43 } from './lessons/cmrp-4-3/ShortCmrp43';
 import { ThumbnailCmrp43 } from './lessons/cmrp-4-3/ThumbnailCmrp43';
@@ -196,8 +196,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp71Masterclass"
         component={Cmrp71Masterclass}
-        durationInFrames={draftTimings71.totalFrames}
-        fps={draftTimings71.fps}
+        durationInFrames={masterTimings71.totalFrames}
+        fps={masterTimings71.fps}
         width={1920}
         height={1080}
       />
@@ -218,8 +218,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp63Masterclass"
         component={Cmrp63Masterclass}
-        durationInFrames={draftTimings63.totalFrames}
-        fps={draftTimings63.fps}
+        durationInFrames={masterTimings63.totalFrames}
+        fps={masterTimings63.fps}
         width={1920}
         height={1080}
       />
@@ -240,8 +240,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp62Masterclass"
         component={Cmrp62Masterclass}
-        durationInFrames={draftTimings62.totalFrames}
-        fps={draftTimings62.fps}
+        durationInFrames={masterTimings62.totalFrames}
+        fps={masterTimings62.fps}
         width={1920}
         height={1080}
       />
@@ -262,8 +262,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp61Masterclass"
         component={Cmrp61Masterclass}
-        durationInFrames={draftTimings61.totalFrames}
-        fps={draftTimings61.fps}
+        durationInFrames={masterTimings61.totalFrames}
+        fps={masterTimings61.fps}
         width={1920}
         height={1080}
       />
@@ -284,8 +284,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp53Masterclass"
         component={Cmrp53Masterclass}
-        durationInFrames={draftTimings53.totalFrames}
-        fps={draftTimings53.fps}
+        durationInFrames={masterTimings53.totalFrames}
+        fps={masterTimings53.fps}
         width={1920}
         height={1080}
       />
@@ -306,8 +306,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp52Masterclass"
         component={Cmrp52Masterclass}
-        durationInFrames={draftTimings52.totalFrames}
-        fps={draftTimings52.fps}
+        durationInFrames={masterTimings52.totalFrames}
+        fps={masterTimings52.fps}
         width={1920}
         height={1080}
       />
@@ -328,8 +328,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp51Masterclass"
         component={Cmrp51Masterclass}
-        durationInFrames={draftTimings51.totalFrames}
-        fps={draftTimings51.fps}
+        durationInFrames={masterTimings51.totalFrames}
+        fps={masterTimings51.fps}
         width={1920}
         height={1080}
       />
@@ -350,8 +350,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp45Masterclass"
         component={Cmrp45Masterclass}
-        durationInFrames={draftTimings45.totalFrames}
-        fps={draftTimings45.fps}
+        durationInFrames={masterTimings45.totalFrames}
+        fps={masterTimings45.fps}
         width={1920}
         height={1080}
       />
@@ -372,8 +372,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Cmrp44Masterclass"
         component={Cmrp44Masterclass}
-        durationInFrames={draftTimings44.totalFrames}
-        fps={draftTimings44.fps}
+        durationInFrames={masterTimings44.totalFrames}
+        fps={masterTimings44.fps}
         width={1920}
         height={1080}
       />

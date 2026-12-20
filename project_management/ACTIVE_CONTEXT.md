@@ -1,8 +1,8 @@
 # Active Operational Context & Radar
 
-> **Current Sprint / Focus:** Production Loop Pipeline — Website Co-Evolution + Remotion Video Studio (CMRP 21/21 Complete, CFM Started)  
-> **Last Reconciled:** 2026-12-20 (`30a1e53`)  
-> **Status:** All 21 CMRP lessons prepared (`1.1–4.3` published on YouTube; `4.4–7.1` silent-ready); CFM `0.1–0.3` silent-ready. Awaiting Gemini TTS daily quota renewal for audio/render pass.
+> **Current Sprint / Focus:** CMRP Course 100% Rendered (21/21 Complete YouTube Packages) & PMP 2026 Upgrade Live  
+> **Last Reconciled:** 2026-12-20 (`a7c0aab` + CMRP 4.4–7.1 audio/render)  
+> **Status:** All 21 CMRP episodes (`1.1–7.1`) have complete audio, 1080p Masterclass MP4, Short 9:16 MP4, Thumbnail, `.srt`, and upload guides in `deliverables/youtube/`. CFM `0.1–0.3` silent-ready.
 
 ---
 
@@ -25,8 +25,8 @@
    - **المرحلة الثالثة (الربط بالموقع بعد الرفع):**
      - فور نشر الحلقة على اليوتيوب، يُستبدل العرض التقديمي القديم وصوت القيادة في صفحة الدرس بمشغّل اليوتيوب المدمج مباشرة.
    - **الموقف الحالي للحلقات:**
-     - **CMRP (21 / 21 درساً):** `1.1–4.3` منشورة ومربوطة على اليوتيوب؛ `4.4–7.1` (9 حلقات) جاهزة بالكامل للصوت والرندر.
-     - **CFM (3 / 38 درساً):** `0.1–0.3` جاهزة بالكامل للصوت والرندر؛ والبقية (`1.1–12.1`) مجدولة في اللوب الصامت.
+     - **CMRP (21 / 21 درساً):** `1.1–4.3` منشورة ومربوطة على اليوتيوب؛ `4.4–7.1` (9 حلقات) اكتمل توليد الصوت ورندر حزم اليوتيوب بالكامل في `deliverables/youtube/cmrp-4-4` حتى `cmrp-7-1` وجاهزة للرفع.
+     - **CFM (3 / 38 درساً):** `0.1–0.3` جاهزة بالكامل للصوت والرندر؛ والبقية (`1.1–12.1`) مجدولة عند الانتقال لكورس CFM.
 3. **Deterministic Gate Status:**
    - `video-studio typecheck`: PASS (`tsc --noEmit`, 0 errors)
    - `astro check`: PASS (606 files, 0 errors, 0 warnings, 0 hints)
