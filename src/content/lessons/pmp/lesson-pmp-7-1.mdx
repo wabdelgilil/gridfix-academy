@@ -32,6 +32,7 @@ import LangSection from '../../../components/ui/LangSection.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import { quizPmp71 } from '../../../data/quiz/pmp/quiz-pmp-7-1';
 import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
+import PmpChangeControlVisual from '../../../components/islands/visuals/pmp/PmpChangeControlVisual.tsx';
 
 ## 🎯 أهداف التعلم
 
@@ -69,6 +70,8 @@ import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
 
 في البيئة التنبؤية (Predictive) تُثبَّت خطوات **تنفيذ العمل (Direct & manage)** عبر خط أساس معتمد وبوابات مراجعة رسمية قبل الانتقال للمرحلة التالية؛ أما في البيئة الرشيقة والهجينة (Agile & Hybrid) فتُدار نفس المسؤولية عبر شفافية مستمرة في لوحة العمل ومراجعات دورية قصيرة مع العميل وصاحب المنتج لضمان سرعة التصحيح وحماية القيمة المستهدفة.
 
+<PmpChangeControlVisual client:load lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -95,6 +98,8 @@ When answering a scenario item on **Directing & Managing Project Work**, identif
 ### Cross-Approach Alignment (Predictive vs. Agile & Hybrid)
 
 In predictive delivery, **Directing & Managing Project Work** relies on approved baselines, formal change requests, and phase-gate sign-offs. In agile and hybrid environments, the same accountability is fulfilled through transparent backlog prioritization, short feedback loops, and continuous stakeholder validation so value delivery stays protected even when requirements evolve.
+
+<PmpChangeControlVisual client:load lang="en" />
 
 </LangSection>
 

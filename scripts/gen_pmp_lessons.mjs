@@ -2606,6 +2606,10 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
     .map((o) => `- ${o}`)
     .join('\n');
   const visualMap = {
+    '0-1': {
+      name: 'PmpExamPacingVisual',
+      file: 'PmpExamPacingVisual.tsx',
+    },
     '0-2': {
       name: 'PmpEco2026Visual',
       file: 'PmpEco2026Visual.tsx',
@@ -2614,6 +2618,22 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
       name: 'PmpEco2026Visual',
       file: 'PmpEco2026Visual.tsx',
     },
+    '0-4': {
+      name: 'PmpExamPacingVisual',
+      file: 'PmpExamPacingVisual.tsx',
+    },
+    '0-5': {
+      name: 'PmpExamPacingVisual',
+      file: 'PmpExamPacingVisual.tsx',
+    },
+    '1-1': {
+      name: 'PmpCharterGovernanceVisual',
+      file: 'PmpCharterGovernanceVisual.tsx',
+    },
+    '1-2': {
+      name: 'PmpCharterGovernanceVisual',
+      file: 'PmpCharterGovernanceVisual.tsx',
+    },
     '1-3': {
       name: 'PmpDeliveryApproachVisual',
       file: 'PmpDeliveryApproachVisual.tsx',
@@ -2621,6 +2641,10 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
     '1-4': {
       name: 'PmpDeliveryApproachVisual',
       file: 'PmpDeliveryApproachVisual.tsx',
+    },
+    '1-5': {
+      name: 'PmpCharterGovernanceVisual',
+      file: 'PmpCharterGovernanceVisual.tsx',
     },
     '2-1': {
       name: 'PmpConflictStakeholderVisual',
@@ -2646,6 +2670,26 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
       name: 'PmpConflictStakeholderVisual',
       file: 'PmpConflictStakeholderVisual.tsx',
     },
+    '3-1': {
+      name: 'PmpScopeWbsVisual',
+      file: 'PmpScopeWbsVisual.tsx',
+    },
+    '3-2': {
+      name: 'PmpScopeWbsVisual',
+      file: 'PmpScopeWbsVisual.tsx',
+    },
+    '3-3': {
+      name: 'PmpScopeWbsVisual',
+      file: 'PmpScopeWbsVisual.tsx',
+    },
+    '3-4': {
+      name: 'PmpScopeWbsVisual',
+      file: 'PmpScopeWbsVisual.tsx',
+    },
+    '4-1': {
+      name: 'PmpScheduleReserveVisual',
+      file: 'PmpScheduleReserveVisual.tsx',
+    },
     '4-2': {
       name: 'PmpEvmCpmVisual',
       file: 'PmpEvmCpmVisual.tsx',
@@ -2653,6 +2697,30 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
     '4-3': {
       name: 'PmpEvmCpmVisual',
       file: 'PmpEvmCpmVisual.tsx',
+    },
+    '4-4': {
+      name: 'PmpScheduleReserveVisual',
+      file: 'PmpScheduleReserveVisual.tsx',
+    },
+    '5-1': {
+      name: 'PmpQualityProcurementVisual',
+      file: 'PmpQualityProcurementVisual.tsx',
+    },
+    '5-2': {
+      name: 'PmpQualityProcurementVisual',
+      file: 'PmpQualityProcurementVisual.tsx',
+    },
+    '5-3': {
+      name: 'PmpQualityProcurementVisual',
+      file: 'PmpQualityProcurementVisual.tsx',
+    },
+    '5-4': {
+      name: 'PmpQualityProcurementVisual',
+      file: 'PmpQualityProcurementVisual.tsx',
+    },
+    '5-5': {
+      name: 'PmpQualityProcurementVisual',
+      file: 'PmpQualityProcurementVisual.tsx',
     },
     '6-1': {
       name: 'PmpRiskMatrixEmvVisual',
@@ -2669,6 +2737,22 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
     '6-4': {
       name: 'PmpRiskMatrixEmvVisual',
       file: 'PmpRiskMatrixEmvVisual.tsx',
+    },
+    '7-1': {
+      name: 'PmpChangeControlVisual',
+      file: 'PmpChangeControlVisual.tsx',
+    },
+    '7-2': {
+      name: 'PmpChangeControlVisual',
+      file: 'PmpChangeControlVisual.tsx',
+    },
+    '7-3': {
+      name: 'PmpChangeControlVisual',
+      file: 'PmpChangeControlVisual.tsx',
+    },
+    '7-4': {
+      name: 'PmpChangeControlVisual',
+      file: 'PmpChangeControlVisual.tsx',
     },
     '7-5': {
       name: 'PmpEvmCpmVisual',
@@ -2734,9 +2818,13 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
       name: 'PmpScrumKanbanFlowVisual',
       file: 'PmpScrumKanbanFlowVisual.tsx',
     },
-    '10-6': {
-      name: 'PmpScrumKanbanFlowVisual',
-      file: 'PmpScrumKanbanFlowVisual.tsx',
+    '11-1': {
+      name: 'PmpExamPacingVisual',
+      file: 'PmpExamPacingVisual.tsx',
+    },
+    '11-2': {
+      name: 'PmpExamPacingVisual',
+      file: 'PmpExamPacingVisual.tsx',
     },
   };
   const visual = visualMap[key];
