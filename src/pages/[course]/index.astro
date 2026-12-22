@@ -212,6 +212,16 @@ const courseJsonLd =
               <LangText lang="ar">ادرس أثناء القيادة 🚗</LangText>
               <LangText lang="en">Drive & Learn 🚗</LangText>
             </a>
+            {course === 'pmp' && (
+              <a
+                href="/pmp/templates/"
+                class="btn-outline border-white/30 text-white hover:bg-white/10 flex items-center gap-1.5"
+              >
+                <span>📋</span>
+                <LangText lang="ar">استوديو نماذج وقوالب PMP</LangText>
+                <LangText lang="en">PMP Templates Studio</LangText>
+              </a>
+            )}
           </div>
           <div class="mt-8 flex flex-wrap gap-6 text-sm text-teal-50">
             <span class="flex items-center gap-2">

@@ -1,19 +1,33 @@
 # Active Operational Context & Radar
 
-> **Current Sprint / Focus:** CMRP Course 100% Rendered (21/21 Complete YouTube Packages) & PMP 2026 Upgrade Live  
-> **Last Reconciled:** 2026-12-20 (`a7c0aab` + CMRP 4.4–7.1 audio/render)  
-> **Status:** All 21 CMRP episodes (`1.1–7.1`) have complete audio, 1080p Masterclass MP4, Short 9:16 MP4, Thumbnail, `.srt`, and upload guides in `deliverables/youtube/`. CFM `0.1–0.3` silent-ready.
+> **Current Sprint / Focus:** PMP Templates Studio (8 Core Fillable Forms) Live on `/pmp/templates/`  
+> **Last Reconciled:** 2026-12-22 (`90817af` + PMP Templates Studio)  
+> **Status:** PMP 55/55 interactive visual boards, 2026 exam formats, and the 8-template PMP Templates Studio (`/pmp/templates/`) are complete and verified (`193` pages built). CMRP 21/21 YouTube episodes synced.
 
 ---
 
 ## 1. Active Radar & Next Priorities
 
-1. **Completed Initiative:** كورس محترف إدارة المشاريع (PMP) — 12 محطة و55 درساً وفق مخطط يوليو 2026 ودليل PMBOK الإصدار 8، بعد إعادة بناء عالجت ثغرات التدقيق المستقل.
-   - الأوزان المعتمدة: الأفراد 33%، العمليات 41%، بيئة الأعمال 26% في `curriculum.ts` **و** ملفات المحطات؛ 26 مهمة موثّقة في `src/data/pmpEcoTasks.ts` وخريطة `project_management/EXAM_COVERAGE_PMP.md`.
-   - 180 سؤالاً في 240 دقيقة (80 ثانية/سؤال)، بنمط محاكي واحد كامل وتوزيع 59/74/47 حسب المجال.
-   - 55 درساً بمتوسط ~1,200 كلمة، ولكل درس مفهوم وسيناريو بأرقام محسوبة وأداة تعليمية وكويز 4 أسئلة (220 سؤالاً).
-   - 880 شرحاً للإجابات بلا تكرار وبحد أدنى 20 حرفاً؛ إظهار شرح الإجابة الصحيحة بعد الخطأ، محاولة مدعومة بالتلميح، ومجموعتا حالة مشتركتان.
-   - الذكاء الاصطناعي التوليدي والاستدامة/ESG وتحقيق الفوائد تُدرَّس كأدوات قرار لا ككلمات مفتاحية؛ القيود المتبقية موثّقة في `EXAM_COVERAGE_PMP.md` (لا صوت PMP، تغطية محدودة للحالات، بلا تحقق سيكومتري مستقل).
+1. **Completed Initiative (`PMP Templates Studio`):**
+   - **Route & Entry:** `/pmp/templates/` (`src/pages/pmp/templates.astro`) linked directly from `/pmp/` (`src/pages/[course]/index.astro`).
+   - **8 Core Fillable Templates (`src/components/islands/tools/pmp/templates/`):**
+     1. Project Charter
+     2. Stakeholder Register & Engagement Matrix
+     3. WBS & RACI Matrix (with single-Accountable `A` highlight)
+     4. Interactive Gantt Chart (with live timeline bars)
+     5. Project Management Plan
+     6. Risk & EMV Register (auto-calculates EMV & net exposure)
+     7. Change Request / CCB Log
+     8. Project Closure & Lessons Learned
+   - **Features:** Shared `ProjectMeta` synced in `localStorage`, Sample Project preset loader, UTF-8 BOM CSV Excel export, and Print/PDF layout.
+   - **Next Optional Expansion:** Add 4–6 specialized 2026/Agile templates (Team Charter, Agile Backlog & Sprint Plan, ESG Vendor Matrix, Benefits Realization Plan) and begin Phase 2 (PMP YouTube videos).
+
+2. **Completed Initiative (`master 90817af`):** كورس محترف إدارة المشاريع (PMP) — 12 محطة و55 درساً وفق مخطط يوليو 2026 ودليل PMBOK الإصدار 8.
+   - الأوزان المعتمدة: الأفراد 33%، العمليات 41%، بيئة الأعمال 26% في `curriculum.ts` وملفات المحطات؛ 26 مهمة موثّقة في `src/data/pmpEcoTasks.ts` وخريطة `project_management/EXAM_COVERAGE_PMP.md`.
+   - 180 سؤالاً في 240 دقيقة (80 ثانية/سؤال)، بنمط محاكي واحد كامل وتوزيع 59/74/47 حسب المجال، مع **30 سؤالاً مستقلاً** في `mock-pmp-standalone.ts` ودعم أنماط **2026 (`Multi-Select` + `Matching`)** في `GenericExamRunner.tsx`، و**976 شرحاً** موثقاً.
+   - **55/55 درساً** مغطاة بلوحات بصرية تفاعلية مخصصة (`src/components/islands/visuals/pmp/` — 10 لوحات تفاعلية) بالإضافة إلى الأداة التطبيقية وكويز السيناريوهات.
+
+3. **Completed Initiative (`master 5c6e7a7`):** CMRP 21/21 YouTube episodes rendered, published, and linked on the website (`lesson-cmrp-*.mdx`). CFM `0.1–0.3` silent-ready.
 2. **Active Initiative — Production Loop Plan (خطة اللوب الإنتاجي للفيديوهات والصوت):**
    - **المرحلة الأولى (التجهيز الصامت المتوالي — Zero Quota):**
      1. إنشاء مكون تفاعلي للموقع (`src/components/islands/visuals/<course>/`) وتضمينه في ملف الدرس `.mdx` (النسختين العربية والإنجليزية).

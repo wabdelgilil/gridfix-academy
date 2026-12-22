@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import LangText from '../../components/ui/LangText.astro';
+import PmpTemplatesStudio from '../../components/islands/tools/pmp/templates/PmpTemplatesStudio';
+---
+
+<BaseLayout
+  title="استوديو نماذج وقوالب PMP التفاعلية | أكاديمية GridFix"
+  titleEn="PMP Interactive Templates Studio | GridFix Academy"
+  description="8 نماذج وقوالب PMP تفاعلية قابلة للتعبئة والحفظ والتصدير (CSV وPDF): ميثاق المشروع، سجل أصحاب المصلحة، WBS وRACI، مخطط جانت، خطة المشروع، سجل المخاطر وEMV، سجل التغييرات CCB، وتقرير الإغلاق."
+  descriptionEn="8 fillable, exportable PMP templates (CSV & PDF): Project Charter, Stakeholder Register, WBS & RACI, Interactive Gantt Chart, Project Management Plan, Risk & EMV Register, Change Log (CCB), and Project Closure."
+>
+  <div class="mx-auto max-w-5xl">
+    <div class="print:hidden">
+      <Breadcrumb
+        items={[
+          { label: 'PMP', href: '/pmp/' },
+          { label: 'نماذج وقوالب PMP', labelEn: 'PMP Templates Studio' },
+        ]}
+      />
+      <header class="mb-6">
+        <span class="chip bg-brand-100 text-brand-700">
+          <LangText lang="ar">📋 تطبيق عملي مباشر</LangText>
+          <LangText lang="en">📋 Hands-on Templates</LangText>
+        </span>
+        <h1 class="mt-3 text-2xl font-bold text-ink-900 dark:text-white">
+          <LangText lang="ar">استوديو نماذج وقوالب PMP التفاعلية</LangText>
+          <LangText lang="en">
+            PMP Interactive Templates &amp; Forms Studio
+          </LangText>
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 dark:text-slate-400">
+          <LangText lang="ar">
+            املأ القوالب الثمانية الأساسية لإدارة المشاريع مباشرة من متصفحك، أو
+            حمّل المثال العملي الجاهز للتجربة، ثم صدّر الجداول إلى Excel (CSV) أو
+            اطبعها كملف PDF منسّق.
+          </LangText>
+          <LangText lang="en">
+            Fill all 8 core project management templates directly in your
+            browser, load the ready-to-inspect sample project, and export tables
+            to Excel (CSV) or print clean PDFs.
+          </LangText>
+        </p>
+      </header>
+    </div>
+
+    <PmpTemplatesStudio client:load />
+  </div>
+</BaseLayout>
