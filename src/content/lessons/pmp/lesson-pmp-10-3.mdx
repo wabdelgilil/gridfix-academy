@@ -33,6 +33,7 @@ import LangSection from '../../../components/ui/LangSection.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import { quizPmp103 } from '../../../data/quiz/pmp/quiz-pmp-10-3';
 import PmpTool from '../../../components/islands/tools/pmp/PmpTool.tsx';
+import PmpScrumKanbanFlowVisual from '../../../components/islands/visuals/pmp/PmpScrumKanbanFlowVisual.tsx';
 
 ## 🎯 أهداف التعلم
 
@@ -70,6 +71,8 @@ Kanban يدير التدفق المرئي: قلّل ما بدأته قبل أن 
 
 في البيئة التنبؤية (Predictive) تُثبَّت خطوات **Kanban والتدفق (Flow)** عبر خط أساس معتمد وبوابات مراجعة رسمية قبل الانتقال للمرحلة التالية؛ أما في البيئة الرشيقة والهجينة (Agile & Hybrid) فتُدار نفس المسؤولية عبر شفافية مستمرة في لوحة العمل ومراجعات دورية قصيرة مع العميل وصاحب المنتج لضمان سرعة التصحيح وحماية القيمة المستهدفة.
 
+<PmpScrumKanbanFlowVisual client:load lang="ar" />
+
 </LangSection>
 
 <LangSection lang="en">
@@ -96,6 +99,8 @@ When answering a scenario item on **Kanban & Flow**, identify three anchors befo
 ### Cross-Approach Alignment (Predictive vs. Agile & Hybrid)
 
 In predictive delivery, **Kanban & Flow** relies on approved baselines, formal change requests, and phase-gate sign-offs. In agile and hybrid environments, the same accountability is fulfilled through transparent backlog prioritization, short feedback loops, and continuous stakeholder validation so value delivery stays protected even when requirements evolve.
+
+<PmpScrumKanbanFlowVisual client:load lang="en" />
 
 </LangSection>
 

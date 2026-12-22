@@ -1,7 +1,6 @@
 import type { QuizBank } from '../types';
 import { mockPmpStandaloneQuestions } from './mock-pmp-standalone';
 import { quizPmp02 } from './quiz-pmp-0-2';
-import { quizPmp03 } from './quiz-pmp-0-3';
 import { quizPmp04 } from './quiz-pmp-0-4';
 import { quizPmp05 } from './quiz-pmp-0-5';
 import { quizPmp11 } from './quiz-pmp-1-1';
@@ -29,9 +28,6 @@ import { quizPmp62 } from './quiz-pmp-6-2';
 import { quizPmp63 } from './quiz-pmp-6-3';
 import { quizPmp64 } from './quiz-pmp-6-4';
 import { quizPmp71 } from './quiz-pmp-7-1';
-import { quizPmp72 } from './quiz-pmp-7-2';
-import { quizPmp73 } from './quiz-pmp-7-3';
-import { quizPmp75 } from './quiz-pmp-7-5';
 import { quizPmp81 } from './quiz-pmp-8-1';
 import { quizPmp84 } from './quiz-pmp-8-4';
 import { quizPmp91 } from './quiz-pmp-9-1';
@@ -45,6 +41,16 @@ import { quizPmp102 } from './quiz-pmp-10-2';
 import { quizPmp105 } from './quiz-pmp-10-5';
 
 export interface MockPmpQuestion {
+  questionType?: 'single' | 'multi' | 'matching';
+  selectCount?: number;
+  matchingPairs?: {
+    left: string;
+    leftEn?: string;
+    right: string;
+    rightEn?: string;
+  }[];
+  matchingExplanation?: string;
+  matchingExplanationEn?: string;
   scenario: string;
   scenarioEn?: string;
   question: string;
@@ -79,7 +85,7 @@ interface Source {
 }
 
 const sources: Source[] = [
-  // People — 4 standalone + 55 from lesson banks = 59 questions.
+  // People — 10 standalone + 49 from lesson banks = 59 questions.
   { bank: quizPmp11, domain: 1 },
   { bank: quizPmp12, domain: 1 },
   { bank: quizPmp15, domain: 1 },
@@ -92,10 +98,9 @@ const sources: Source[] = [
   { bank: quizPmp93, domain: 1 },
   { bank: quizPmp101, domain: 1 },
   { bank: quizPmp102, domain: 1 },
-  { bank: quizPmp105, domain: 1 },
-  { bank: quizPmp03, domain: 1, take: 3 },
+  { bank: quizPmp105, domain: 1, take: 1 },
 
-  // Process — 5 standalone + 69 from lesson banks = 74 questions.
+  // Process — 11 standalone + 63 from lesson banks = 74 questions.
   { bank: quizPmp31, domain: 2 },
   { bank: quizPmp32, domain: 2 },
   { bank: quizPmp33, domain: 2 },
@@ -111,11 +116,9 @@ const sources: Source[] = [
   { bank: quizPmp62, domain: 2 },
   { bank: quizPmp63, domain: 2 },
   { bank: quizPmp64, domain: 2 },
-  { bank: quizPmp71, domain: 2 },
-  { bank: quizPmp72, domain: 2 },
-  { bank: quizPmp73, domain: 2, take: 1 },
+  { bank: quizPmp71, domain: 2, take: 3 },
 
-  // Business Environment — 3 standalone + 44 from lesson banks = 47 questions.
+  // Business Environment — 9 standalone + 38 from lesson banks = 47 questions.
   { bank: quizPmp91, domain: 3 },
   { bank: quizPmp92, domain: 3 },
   { bank: quizPmp81, domain: 3 },
@@ -125,8 +128,7 @@ const sources: Source[] = [
   { bank: quizPmp02, domain: 3 },
   { bank: quizPmp04, domain: 3 },
   { bank: quizPmp05, domain: 3 },
-  { bank: quizPmp84, domain: 3 },
-  { bank: quizPmp75, domain: 3 },
+  { bank: quizPmp84, domain: 3, take: 2 },
 ];
 
 function buildQuestions(): MockPmpQuestion[] {

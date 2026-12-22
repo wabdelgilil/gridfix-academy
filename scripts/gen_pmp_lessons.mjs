@@ -2622,6 +2622,30 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
       name: 'PmpDeliveryApproachVisual',
       file: 'PmpDeliveryApproachVisual.tsx',
     },
+    '2-1': {
+      name: 'PmpConflictStakeholderVisual',
+      file: 'PmpConflictStakeholderVisual.tsx',
+    },
+    '2-2': {
+      name: 'PmpConflictStakeholderVisual',
+      file: 'PmpConflictStakeholderVisual.tsx',
+    },
+    '2-3': {
+      name: 'PmpConflictStakeholderVisual',
+      file: 'PmpConflictStakeholderVisual.tsx',
+    },
+    '2-4': {
+      name: 'PmpConflictStakeholderVisual',
+      file: 'PmpConflictStakeholderVisual.tsx',
+    },
+    '2-5': {
+      name: 'PmpConflictStakeholderVisual',
+      file: 'PmpConflictStakeholderVisual.tsx',
+    },
+    '2-6': {
+      name: 'PmpConflictStakeholderVisual',
+      file: 'PmpConflictStakeholderVisual.tsx',
+    },
     '4-2': {
       name: 'PmpEvmCpmVisual',
       file: 'PmpEvmCpmVisual.tsx',
@@ -2630,9 +2654,57 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
       name: 'PmpEvmCpmVisual',
       file: 'PmpEvmCpmVisual.tsx',
     },
+    '6-1': {
+      name: 'PmpRiskMatrixEmvVisual',
+      file: 'PmpRiskMatrixEmvVisual.tsx',
+    },
+    '6-2': {
+      name: 'PmpRiskMatrixEmvVisual',
+      file: 'PmpRiskMatrixEmvVisual.tsx',
+    },
+    '6-3': {
+      name: 'PmpRiskMatrixEmvVisual',
+      file: 'PmpRiskMatrixEmvVisual.tsx',
+    },
+    '6-4': {
+      name: 'PmpRiskMatrixEmvVisual',
+      file: 'PmpRiskMatrixEmvVisual.tsx',
+    },
     '7-5': {
       name: 'PmpEvmCpmVisual',
       file: 'PmpEvmCpmVisual.tsx',
+    },
+    '8-1': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '8-2': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '8-3': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '8-4': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '9-1': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '9-2': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '9-3': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
+    },
+    '9-4': {
+      name: 'PmpBenefitsComplianceVisual',
+      file: 'PmpBenefitsComplianceVisual.tsx',
     },
     '9-5': {
       name: 'PmpGenAiEsgVisual',
@@ -2646,9 +2718,25 @@ for (const [key, meta] of Object.entries(metaByLesson)) {
       name: 'PmpDeliveryApproachVisual',
       file: 'PmpDeliveryApproachVisual.tsx',
     },
+    '10-2': {
+      name: 'PmpScrumKanbanFlowVisual',
+      file: 'PmpScrumKanbanFlowVisual.tsx',
+    },
+    '10-3': {
+      name: 'PmpScrumKanbanFlowVisual',
+      file: 'PmpScrumKanbanFlowVisual.tsx',
+    },
     '10-4': {
       name: 'PmpDeliveryApproachVisual',
       file: 'PmpDeliveryApproachVisual.tsx',
+    },
+    '10-5': {
+      name: 'PmpScrumKanbanFlowVisual',
+      file: 'PmpScrumKanbanFlowVisual.tsx',
+    },
+    '10-6': {
+      name: 'PmpScrumKanbanFlowVisual',
+      file: 'PmpScrumKanbanFlowVisual.tsx',
     },
   };
   const visual = visualMap[key];

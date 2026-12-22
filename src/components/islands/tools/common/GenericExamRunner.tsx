@@ -15,8 +15,20 @@ export interface ExamOption {
   explanationEn?: string;
 }
 
+export interface MatchingPair {
+  left: string;
+  leftEn?: string;
+  right: string;
+  rightEn?: string;
+}
+
 export interface ExamQuestion {
   id?: string;
+  questionType?: 'single' | 'multi' | 'matching';
+  selectCount?: number;
+  matchingPairs?: MatchingPair[];
+  matchingExplanation?: string;
+  matchingExplanationEn?: string;
   scenario: string;
   scenarioEn?: string;
   question: string;
@@ -24,6 +36,78 @@ export interface ExamQuestion {
   difficulty: 'سهل' | 'متوسط' | 'صعب';
   options: ExamOption[];
   sectionId: number;
+}
+
+type ExamAnswer = number | number[] | Record<number, number>;
+
+function isQuestionAnswered(
+  q: ExamQuestion,
+  ans: ExamAnswer | undefined
+): boolean {
+  if (ans === undefined) return false;
+  if (q.questionType === 'multi') {
+    const target = q.selectCount ?? q.options.filter((o) => o.isCorrect).length;
+    return Array.isArray(ans) && ans.length === target;
+  }
+  if (q.questionType === 'matching') {
+    const pairCount = q.matchingPairs?.length ?? 0;
+    return (
+      typeof ans === 'object' &&
+      !Array.isArray(ans) &&
+      pairCount > 0 &&
+      Object.keys(ans).length === pairCount
+    );
+  }
+  return typeof ans === 'number' && ans >= 0;
+}
+
+function isQuestionCorrect(
+  q: ExamQuestion,
+  ans: ExamAnswer | undefined
+): boolean {
+  if (ans === undefined) return false;
+  if (q.questionType === 'multi') {
+    if (!Array.isArray(ans)) return false;
+    const correctIdxs = q.options
+      .map((o, i) => (o.isCorrect ? i : -1))
+      .filter((i) => i >= 0);
+    return (
+      ans.length === correctIdxs.length &&
+      correctIdxs.every((ci) => ans.includes(ci))
+    );
+  }
+  if (q.questionType === 'matching') {
+    if (
+      typeof ans !== 'object' ||
+      Array.isArray(ans) ||
+      !q.matchingPairs?.length
+    ) {
+      return false;
+    }
+    return q.matchingPairs.every((_, i) => ans[i] === i);
+  }
+  return (
+    typeof ans === 'number' && ans >= 0 && Boolean(q.options[ans]?.isCorrect)
+  );
+}
+
+function getShuffledRightIndices(q: ExamQuestion): number[] {
+  const len = q.matchingPairs?.length ?? 0;
+  const indices = Array.from({ length: len }, (_, i) => i);
+  // Deterministic permutation derived from question text so pairs are never aligned 1:1
+  let seed = 0;
+  for (let i = 0; i < q.question.length; i++) {
+    seed = (seed * 31 + q.question.charCodeAt(i)) >>> 0;
+  }
+  for (let i = len - 1; i > 0; i--) {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  if (len > 1 && indices.every((v, i) => v === i)) {
+    [indices[0], indices[1]] = [indices[1], indices[0]];
+  }
+  return indices;
 }
 
 export interface SectionMeta {
@@ -71,7 +155,7 @@ export default function GenericExamRunner({
   const [count, setCount] = useState(defaultCount ?? countOptions[0]);
   const [stage, setStage] = useState<'setup' | 'running' | 'done'>('setup');
   const [items, setItems] = useState<ExamQuestion[]>([]);
-  const [answers, setAnswers] = useState<number[]>([]);
+  const [answers, setAnswers] = useState<ExamAnswer[]>([]);
   const [idx, setIdx] = useState(0);
   const [seconds, setSeconds] = useState(0);
 
@@ -85,7 +169,15 @@ export default function GenericExamRunner({
   const start = (n: number) => {
     const picked = [...questions].sort(() => 0.5 - Math.random()).slice(0, n);
     setItems(picked);
-    setAnswers(Array(n).fill(-1));
+    setAnswers(
+      picked.map((q) =>
+        q.questionType === 'multi'
+          ? []
+          : q.questionType === 'matching'
+            ? {}
+            : -1
+      )
+    );
     setIdx(0);
     setSeconds(0);
     setCount(n);
@@ -101,11 +193,47 @@ export default function GenericExamRunner({
   }, [timedOut]);
 
   const pick = (opt: number) =>
-    setAnswers((a) => a.map((v, i) => (i === idx ? opt : v)));
-  const answered = answers.filter((a) => a >= 0).length;
+    setAnswers((a) =>
+      a.map((v, i) => {
+        if (i !== idx) return v;
+        const currentQ = items[idx];
+        if (currentQ?.questionType === 'multi') {
+          const prev = Array.isArray(v) ? v : [];
+          if (prev.includes(opt)) {
+            return prev.filter((x) => x !== opt);
+          }
+          const maxSelect =
+            currentQ.selectCount ??
+            currentQ.options.filter((o) => o.isCorrect).length;
+          if (prev.length >= maxSelect) {
+            return [...prev.slice(1), opt];
+          }
+          return [...prev, opt];
+        }
+        return opt;
+      })
+    );
 
-  const score = answers.reduce(
-    (acc, a, i) => acc + (a >= 0 && items[i]?.options[a]?.isCorrect ? 1 : 0),
+  const pickMatch = (leftIdx: number, rightIdx: number) =>
+    setAnswers((a) =>
+      a.map((v, i) => {
+        if (i !== idx) return v;
+        const prev = typeof v === 'object' && !Array.isArray(v) ? v : {};
+        if (rightIdx < 0) {
+          const next = { ...prev };
+          delete next[leftIdx];
+          return next;
+        }
+        return { ...prev, [leftIdx]: rightIdx };
+      })
+    );
+
+  const answered = items.filter((q, i) =>
+    isQuestionAnswered(q, answers[i])
+  ).length;
+
+  const score = items.reduce(
+    (acc, q, i) => acc + (isQuestionCorrect(q, answers[i]) ? 1 : 0),
     0
   );
   const pct = count ? Math.round((score / count) * 100) : 0;
@@ -117,8 +245,8 @@ export default function GenericExamRunner({
       const qs = items
         .map((q, i) => ({ q, i }))
         .filter(({ q }) => q.sectionId === sec.id);
-      const ok = qs.filter(
-        ({ q, i }) => answers[i] >= 0 && q.options[answers[i]]?.isCorrect
+      const ok = qs.filter(({ q, i }) =>
+        isQuestionCorrect(q, answers[i])
       ).length;
       return {
         id: sec.id,
@@ -165,7 +293,12 @@ export default function GenericExamRunner({
       else if (key === '3' || key === 'C') optIdx = 2;
       else if (key === '4' || key === 'D') optIdx = 3;
 
-      if (optIdx >= 0 && items[idx] && optIdx < items[idx].options.length) {
+      if (
+        optIdx >= 0 &&
+        items[idx] &&
+        items[idx].questionType !== 'matching' &&
+        optIdx < items[idx].options.length
+      ) {
         e.preventDefault();
         pick(optIdx);
       } else if (e.key === 'ArrowLeft' || e.key === 'Enter') {
@@ -320,35 +453,88 @@ export default function GenericExamRunner({
                 : 'مراجعة الأسئلة غير الموفقة والمتخطاة:'}
             </p>
             {items.map((q, i) =>
-              !(answers[i] >= 0 && q.options[answers[i]]?.isCorrect) ? (
+              !isQuestionCorrect(q, answers[i]) ? (
                 <details
                   key={i}
                   className="mb-2 rounded-lg border border-rose-200 bg-rose-50/70 p-3 text-sm dark:border-rose-900/40 dark:bg-rose-950/20"
                 >
                   <summary className="cursor-pointer font-semibold text-rose-800 dark:text-rose-300">
-                    {answers[i] < 0
+                    {!isQuestionAnswered(q, answers[i])
                       ? isEn
                         ? 'Skipped — '
                         : 'لم تُجب — '
                       : null}
                     {isEn ? (q.questionEn ?? q.question) : q.question}
                   </summary>
-                  <p className="mt-1.5 text-xs text-ink-600 dark:text-slate-400">
+                  <p className="mt-1.5 whitespace-pre-line text-xs text-ink-600 dark:text-slate-400">
                     {isEn ? (q.scenarioEn ?? q.scenario) : q.scenario}
                   </p>
-                  <p className="mt-1.5 text-xs font-bold text-teal-700 dark:text-teal-400">
-                    {isEn ? 'Correct Answer: ' : 'الإجابة الصحيحة: '}
-                    {isEn
-                      ? (q.options.find((o) => o.isCorrect)?.textEn ??
-                        q.options.find((o) => o.isCorrect)?.text)
-                      : q.options.find((o) => o.isCorrect)?.text}
-                  </p>
-                  <p className="mt-1 text-xs text-ink-500 dark:text-slate-400">
-                    {isEn
-                      ? (q.options.find((o) => o.isCorrect)?.explanationEn ??
-                        q.options.find((o) => o.isCorrect)?.explanation)
-                      : q.options.find((o) => o.isCorrect)?.explanation}
-                  </p>
+                  {q.questionType === 'matching' && q.matchingPairs ? (
+                    <div className="mt-2 space-y-1">
+                      <p className="text-xs font-bold text-teal-700 dark:text-teal-400">
+                        {isEn ? 'Correct Matches:' : 'المطابقة الصحيحة:'}
+                      </p>
+                      <ul className="list-disc space-y-0.5 ps-5 text-xs text-ink-700 dark:text-slate-300">
+                        {q.matchingPairs.map((pair, pi) => (
+                          <li key={pi}>
+                            <span className="font-semibold">
+                              {isEn ? (pair.leftEn ?? pair.left) : pair.left}
+                            </span>{' '}
+                            →{' '}
+                            <span>
+                              {isEn ? (pair.rightEn ?? pair.right) : pair.right}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      {(q.matchingExplanation || q.matchingExplanationEn) && (
+                        <p className="mt-1 text-xs text-ink-500 dark:text-slate-400">
+                          {isEn
+                            ? (q.matchingExplanationEn ?? q.matchingExplanation)
+                            : q.matchingExplanation}
+                        </p>
+                      )}
+                    </div>
+                  ) : q.questionType === 'multi' ? (
+                    <div className="mt-2 space-y-1">
+                      <p className="text-xs font-bold text-teal-700 dark:text-teal-400">
+                        {isEn ? 'Correct Answers:' : 'الإجابات الصحيحة:'}
+                      </p>
+                      <ul className="list-disc space-y-1 ps-5 text-xs">
+                        {q.options
+                          .filter((o) => o.isCorrect)
+                          .map((o, oi) => (
+                            <li key={oi}>
+                              <span className="font-semibold text-teal-700 dark:text-teal-400">
+                                {isEn ? (o.textEn ?? o.text) : o.text}
+                              </span>
+                              <span className="block text-ink-500 dark:text-slate-400">
+                                {isEn
+                                  ? (o.explanationEn ?? o.explanation)
+                                  : o.explanation}
+                              </span>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="mt-1.5 text-xs font-bold text-teal-700 dark:text-teal-400">
+                        {isEn ? 'Correct Answer: ' : 'الإجابة الصحيحة: '}
+                        {isEn
+                          ? (q.options.find((o) => o.isCorrect)?.textEn ??
+                            q.options.find((o) => o.isCorrect)?.text)
+                          : q.options.find((o) => o.isCorrect)?.text}
+                      </p>
+                      <p className="mt-1 text-xs text-ink-500 dark:text-slate-400">
+                        {isEn
+                          ? (q.options.find((o) => o.isCorrect)
+                              ?.explanationEn ??
+                            q.options.find((o) => o.isCorrect)?.explanation)
+                          : q.options.find((o) => o.isCorrect)?.explanation}
+                      </p>
+                    </>
+                  )}
                 </details>
               ) : null
             )}
@@ -413,46 +599,115 @@ export default function GenericExamRunner({
               : ''}{' '}
             • {isEn ? DIFFICULTY_EN[q.difficulty] : q.difficulty}
           </p>
-          <p className="mt-1 text-sm italic text-ink-500 dark:text-slate-400">
+          <p className="mt-1 whitespace-pre-line text-sm italic text-ink-500 dark:text-slate-400">
             {isEn ? (q.scenarioEn ?? q.scenario) : q.scenario}
           </p>
           <p className="mt-1 text-base font-bold text-ink-900 dark:text-white">
             {isEn ? (q.questionEn ?? q.question) : q.question}
           </p>
+          {q.questionType === 'multi' && (
+            <p className="mt-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
+              {isEn
+                ? `Select ${q.selectCount ?? q.options.filter((o) => o.isCorrect).length} options (${Array.isArray(answers[idx]) ? answers[idx].length : 0}/${q.selectCount ?? q.options.filter((o) => o.isCorrect).length} selected)`
+                : `اختر ${q.selectCount ?? q.options.filter((o) => o.isCorrect).length} إجابات (${Array.isArray(answers[idx]) ? answers[idx].length : 0}/${q.selectCount ?? q.options.filter((o) => o.isCorrect).length} محدد)`}
+            </p>
+          )}
+          {q.questionType === 'matching' && (
+            <p className="mt-1 text-xs font-semibold text-teal-700 dark:text-teal-400">
+              {isEn
+                ? 'Match each item on the left with its corresponding option:'
+                : 'طابق كل عنصر بالوصف أو الإجراء المقابل له:'}
+            </p>
+          )}
         </div>
 
-        <div className="space-y-2">
-          {q.options.map((o, oi) => {
-            const isSelected = answers[idx] === oi;
-            return (
-              <button
-                key={oi}
-                type="button"
-                onClick={() => pick(oi)}
-                className={`w-full cursor-pointer rounded-xl border px-4 py-2.5 text-right text-sm transition ${
-                  isSelected
-                    ? 'border-brand-500 bg-brand-50 font-semibold text-brand-900 dark:border-brand-500 dark:bg-brand-950/40 dark:text-brand-200'
-                    : 'border-slate-200 bg-white text-ink-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-750'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
-                      isSelected
-                        ? 'bg-brand-600 text-white'
-                        : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
-                    }`}
+        {q.questionType === 'matching' && q.matchingPairs ? (
+          <div className="space-y-2.5">
+            {q.matchingPairs.map((pair, li) => {
+              const currentMap =
+                typeof answers[idx] === 'object' && !Array.isArray(answers[idx])
+                  ? (answers[idx] as Record<number, number>)
+                  : {};
+              const selectedRight = currentMap[li];
+              const rightOrder = getShuffledRightIndices(q);
+              return (
+                <div
+                  key={li}
+                  className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800"
+                >
+                  <span className="text-sm font-semibold text-ink-800 dark:text-slate-100">
+                    {isEn ? (pair.leftEn ?? pair.left) : pair.left}
+                  </span>
+                  <select
+                    value={
+                      selectedRight !== undefined ? String(selectedRight) : ''
+                    }
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      pickMatch(li, val === '' ? -1 : Number(val));
+                    }}
+                    className="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-ink-800 focus:border-brand-500 focus:outline-none sm:max-w-[55%] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    {String.fromCharCode(65 + oi)}
-                  </span>
-                  <span className="flex-1 text-right">
-                    {isEn ? (o.textEn ?? o.text) : o.text}
-                  </span>
+                    <option value="">
+                      {isEn ? '— Select match —' : '— اختر المطابق —'}
+                    </option>
+                    {rightOrder.map((ri) => {
+                      const targetPair = q.matchingPairs![ri];
+                      return (
+                        <option key={ri} value={ri}>
+                          {isEn
+                            ? (targetPair.rightEn ?? targetPair.right)
+                            : targetPair.right}
+                        </option>
+                      );
+                    })}
+                  </select>
                 </div>
-              </button>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="space-y-2">
+            {q.options.map((o, oi) => {
+              const isSelected =
+                q.questionType === 'multi'
+                  ? Array.isArray(answers[idx]) &&
+                    (answers[idx] as number[]).includes(oi)
+                  : answers[idx] === oi;
+              return (
+                <button
+                  key={oi}
+                  type="button"
+                  onClick={() => pick(oi)}
+                  className={`w-full cursor-pointer rounded-xl border px-4 py-2.5 text-right text-sm transition ${
+                    isSelected
+                      ? 'border-brand-500 bg-brand-50 font-semibold text-brand-900 dark:border-brand-500 dark:bg-brand-950/40 dark:text-brand-200'
+                      : 'border-slate-200 bg-white text-ink-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-750'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                        isSelected
+                          ? 'bg-brand-600 text-white'
+                          : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      {q.questionType === 'multi'
+                        ? isSelected
+                          ? '✓'
+                          : String.fromCharCode(65 + oi)
+                        : String.fromCharCode(65 + oi)}
+                    </span>
+                    <span className="flex-1 text-right">
+                      {isEn ? (o.textEn ?? o.text) : o.text}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="flex items-center justify-between pt-2">
           <button
