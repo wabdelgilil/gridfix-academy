@@ -1,5 +1,5 @@
 import React from 'react';
-import { Composition, Still } from 'remotion';
+import { Composition, Folder, Still } from 'remotion';
 import { Cmrp11Showcase } from './compositions/Cmrp11Showcase';
 import { GridFixBrandDemo } from './compositions/GridFixBrandDemo';
 import { Cmrp11Masterclass } from './lessons/cmrp-1-1/Cmrp11Masterclass';
@@ -30,6 +30,104 @@ import masterTimings32 from './data/cmrp32MasterTimings.json';
 import { CmrpCoursePromoBanner } from './design/CmrpCoursePromoBanner';
 import { GridFixChannelBanner } from './design/GridFixChannelBanner';
 import { Cfm03Masterclass } from './lessons/cfm-0-3/Cfm03Masterclass';
+import { Pmp43Masterclass } from './lessons/pmp-4-3/Pmp43Masterclass';
+import { ShortPmp43 } from './lessons/pmp-4-3/ShortPmp43';
+import { ThumbnailPmp43 } from './lessons/pmp-4-3/ThumbnailPmp43';
+import draftTimingsPmp43 from './data/pmp43DraftTimings.json';
+import { Pmp01Masterclass } from './lessons/pmp-0-1/Pmp01Masterclass';
+import { ShortPmp01 } from './lessons/pmp-0-1/ShortPmp01';
+import { ThumbnailPmp01 } from './lessons/pmp-0-1/ThumbnailPmp01';
+import draftTimingsPmp01 from './data/pmp01DraftTimings.json';
+import { Pmp02Masterclass } from './lessons/pmp-0-2/Pmp02Masterclass';
+import { ShortPmp02 } from './lessons/pmp-0-2/ShortPmp02';
+import { ThumbnailPmp02 } from './lessons/pmp-0-2/ThumbnailPmp02';
+import draftTimingsPmp02 from './data/pmp02DraftTimings.json';
+import { Pmp03Masterclass } from './lessons/pmp-0-3/Pmp03Masterclass';
+import { ShortPmp03 } from './lessons/pmp-0-3/ShortPmp03';
+import { ThumbnailPmp03 } from './lessons/pmp-0-3/ThumbnailPmp03';
+import draftTimingsPmp03 from './data/pmp03DraftTimings.json';
+import { Pmp04Masterclass } from './lessons/pmp-0-4/Pmp04Masterclass';
+import { ShortPmp04 } from './lessons/pmp-0-4/ShortPmp04';
+import { ThumbnailPmp04 } from './lessons/pmp-0-4/ThumbnailPmp04';
+import draftTimingsPmp04 from './data/pmp04DraftTimings.json';
+import { Pmp05Masterclass } from './lessons/pmp-0-5/Pmp05Masterclass';
+import { ShortPmp05 } from './lessons/pmp-0-5/ShortPmp05';
+import { ThumbnailPmp05 } from './lessons/pmp-0-5/ThumbnailPmp05';
+import draftTimingsPmp05 from './data/pmp05DraftTimings.json';
+import { Pmp11Masterclass } from './lessons/pmp-1-1/Pmp11Masterclass';
+import { ShortPmp11 } from './lessons/pmp-1-1/ShortPmp11';
+import { ThumbnailPmp11 } from './lessons/pmp-1-1/ThumbnailPmp11';
+import draftTimingsPmp11 from './data/pmp11DraftTimings.json';
+import { Pmp12Masterclass } from './lessons/pmp-1-2/Pmp12Masterclass';
+import { ShortPmp12 } from './lessons/pmp-1-2/ShortPmp12';
+import { ThumbnailPmp12 } from './lessons/pmp-1-2/ThumbnailPmp12';
+import draftTimingsPmp12 from './data/pmp12DraftTimings.json';
+import { Pmp13Masterclass } from './lessons/pmp-1-3/Pmp13Masterclass';
+import { ShortPmp13 } from './lessons/pmp-1-3/ShortPmp13';
+import { ThumbnailPmp13 } from './lessons/pmp-1-3/ThumbnailPmp13';
+import draftTimingsPmp13 from './data/pmp13DraftTimings.json';
+import { Pmp14Masterclass } from './lessons/pmp-1-4/Pmp14Masterclass';
+import { ShortPmp14 } from './lessons/pmp-1-4/ShortPmp14';
+import { ThumbnailPmp14 } from './lessons/pmp-1-4/ThumbnailPmp14';
+import draftTimingsPmp14 from './data/pmp14DraftTimings.json';
+import { Pmp15Masterclass } from './lessons/pmp-1-5/Pmp15Masterclass';
+import { ShortPmp15 } from './lessons/pmp-1-5/ShortPmp15';
+import { ThumbnailPmp15 } from './lessons/pmp-1-5/ThumbnailPmp15';
+import draftTimingsPmp15 from './data/pmp15DraftTimings.json';
+import { Pmp21Masterclass } from './lessons/pmp-2-1/Pmp21Masterclass';
+import { ShortPmp21 } from './lessons/pmp-2-1/ShortPmp21';
+import { ThumbnailPmp21 } from './lessons/pmp-2-1/ThumbnailPmp21';
+import draftTimingsPmp21 from './data/pmp21DraftTimings.json';
+import { Pmp22Masterclass } from './lessons/pmp-2-2/Pmp22Masterclass';
+import { ShortPmp22 } from './lessons/pmp-2-2/ShortPmp22';
+import { ThumbnailPmp22 } from './lessons/pmp-2-2/ThumbnailPmp22';
+import draftTimingsPmp22 from './data/pmp22DraftTimings.json';
+import { Pmp23Masterclass } from './lessons/pmp-2-3/Pmp23Masterclass';
+import { ShortPmp23 } from './lessons/pmp-2-3/ShortPmp23';
+import { ThumbnailPmp23 } from './lessons/pmp-2-3/ThumbnailPmp23';
+import draftTimingsPmp23 from './data/pmp23DraftTimings.json';
+import { Pmp24Masterclass } from './lessons/pmp-2-4/Pmp24Masterclass';
+import { ShortPmp24 } from './lessons/pmp-2-4/ShortPmp24';
+import { ThumbnailPmp24 } from './lessons/pmp-2-4/ThumbnailPmp24';
+import draftTimingsPmp24 from './data/pmp24DraftTimings.json';
+import { Pmp25Masterclass } from './lessons/pmp-2-5/Pmp25Masterclass';
+import { ShortPmp25 } from './lessons/pmp-2-5/ShortPmp25';
+import { ThumbnailPmp25 } from './lessons/pmp-2-5/ThumbnailPmp25';
+import draftTimingsPmp25 from './data/pmp25DraftTimings.json';
+import { Pmp26Masterclass } from './lessons/pmp-2-6/Pmp26Masterclass';
+import { ShortPmp26 } from './lessons/pmp-2-6/ShortPmp26';
+import { ThumbnailPmp26 } from './lessons/pmp-2-6/ThumbnailPmp26';
+import draftTimingsPmp26 from './data/pmp26DraftTimings.json';
+import { Pmp31Masterclass } from './lessons/pmp-3-1/Pmp31Masterclass';
+import { ShortPmp31 } from './lessons/pmp-3-1/ShortPmp31';
+import { ThumbnailPmp31 } from './lessons/pmp-3-1/ThumbnailPmp31';
+import draftTimingsPmp31 from './data/pmp31DraftTimings.json';
+import { Pmp32Masterclass } from './lessons/pmp-3-2/Pmp32Masterclass';
+import { ShortPmp32 } from './lessons/pmp-3-2/ShortPmp32';
+import { ThumbnailPmp32 } from './lessons/pmp-3-2/ThumbnailPmp32';
+import draftTimingsPmp32 from './data/pmp32DraftTimings.json';
+import { Pmp33Masterclass } from './lessons/pmp-3-3/Pmp33Masterclass';
+import { ShortPmp33 } from './lessons/pmp-3-3/ShortPmp33';
+import { ThumbnailPmp33 } from './lessons/pmp-3-3/ThumbnailPmp33';
+import draftTimingsPmp33 from './data/pmp33DraftTimings.json';
+import { Pmp34Masterclass } from './lessons/pmp-3-4/Pmp34Masterclass';
+import { ShortPmp34 } from './lessons/pmp-3-4/ShortPmp34';
+import { ThumbnailPmp34 } from './lessons/pmp-3-4/ThumbnailPmp34';
+import draftTimingsPmp34 from './data/pmp34DraftTimings.json';
+import { Pmp41Masterclass } from './lessons/pmp-4-1/Pmp41Masterclass';
+import draftTimingsPmp41 from './data/pmp41DraftTimings.json';
+import { Pmp42Masterclass } from './lessons/pmp-4-2/Pmp42Masterclass';
+import draftTimingsPmp42 from './data/pmp42DraftTimings.json';
+import { Pmp44Masterclass } from './lessons/pmp-4-4/Pmp44Masterclass';
+import draftTimingsPmp44 from './data/pmp44DraftTimings.json';
+import { Pmp51Masterclass } from './lessons/pmp-5-1/Pmp51Masterclass';
+import draftTimingsPmp51 from './data/pmp51DraftTimings.json';
+import { Pmp52Masterclass } from './lessons/pmp-5-2/Pmp52Masterclass';
+import draftTimingsPmp52 from './data/pmp52DraftTimings.json';
+import { Pmp53Masterclass } from './lessons/pmp-5-3/Pmp53Masterclass';
+import draftTimingsPmp53 from './data/pmp53DraftTimings.json';
+import { Pmp54Masterclass } from './lessons/pmp-5-4/Pmp54Masterclass';
+import draftTimingsPmp54 from './data/pmp54DraftTimings.json';
 import { ShortCfm03 } from './lessons/cfm-0-3/ShortCfm03';
 import { ThumbnailCfm03 } from './lessons/cfm-0-3/ThumbnailCfm03';
 import draftTimingsCfm03 from './data/cfm03DraftTimings.json';
@@ -105,20 +203,327 @@ import manifest from './data/cmrp11Timings.json';
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Still
-        id="CmrpCoursePromoBanner"
-        component={CmrpCoursePromoBanner}
-        width={1200}
-        height={628}
-      />
-      <Still
-        id="GridFixChannelBanner"
-        component={GridFixChannelBanner}
-        width={2560}
-        height={1440}
-      />
-      <Composition
-        id="Cfm03Masterclass"
+      <Folder name="Brand-And-Banners">
+        <Still
+          id="CmrpCoursePromoBanner"
+          component={CmrpCoursePromoBanner}
+          width={1200}
+          height={628}
+        />
+        <Still
+          id="GridFixChannelBanner"
+          component={GridFixChannelBanner}
+          width={2560}
+          height={1440}
+        />
+      </Folder>
+      <Folder name="PMP-Course">
+        <Folder name="Station-0-Foundations">
+        <Folder name="PMP-0-1">
+          <Composition
+            id="Pmp01Masterclass"
+            component={Pmp01Masterclass}
+            durationInFrames={draftTimingsPmp01.totalFrames}
+            fps={draftTimingsPmp01.fps}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="ShortPmp01"
+            component={ShortPmp01}
+            durationInFrames={900}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Still
+            id="ThumbnailPmp01"
+            component={ThumbnailPmp01}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+        <Folder name="PMP-0-2">
+          <Composition
+            id="Pmp02Masterclass"
+            component={Pmp02Masterclass}
+            durationInFrames={draftTimingsPmp02.totalFrames}
+            fps={draftTimingsPmp02.fps}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="ShortPmp02"
+            component={ShortPmp02}
+            durationInFrames={900}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Still
+            id="ThumbnailPmp02"
+            component={ThumbnailPmp02}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+        <Folder name="PMP-0-3">
+          <Composition
+            id="Pmp03Masterclass"
+            component={Pmp03Masterclass}
+            durationInFrames={draftTimingsPmp03.totalFrames}
+            fps={draftTimingsPmp03.fps}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="ShortPmp03"
+            component={ShortPmp03}
+            durationInFrames={900}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Still
+            id="ThumbnailPmp03"
+            component={ThumbnailPmp03}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+        <Folder name="PMP-0-4">
+          <Composition
+            id="Pmp04Masterclass"
+            component={Pmp04Masterclass}
+            durationInFrames={draftTimingsPmp04.totalFrames}
+            fps={draftTimingsPmp04.fps}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="ShortPmp04"
+            component={ShortPmp04}
+            durationInFrames={900}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Still
+            id="ThumbnailPmp04"
+            component={ThumbnailPmp04}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+        <Folder name="PMP-0-5">
+          <Composition
+            id="Pmp05Masterclass"
+            component={Pmp05Masterclass}
+            durationInFrames={draftTimingsPmp05.totalFrames}
+            fps={draftTimingsPmp05.fps}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="ShortPmp05"
+            component={ShortPmp05}
+            durationInFrames={900}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Still
+            id="ThumbnailPmp05"
+            component={ThumbnailPmp05}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+        </Folder>
+        <Folder name="Station-1-Fundamentals">
+        <Folder name="PMP-1-1">
+          <Composition id="Pmp11Masterclass" component={Pmp11Masterclass} durationInFrames={draftTimingsPmp11.totalFrames} fps={draftTimingsPmp11.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp11" component={ShortPmp11} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp11" component={ThumbnailPmp11} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-1-2">
+          <Composition id="Pmp12Masterclass" component={Pmp12Masterclass} durationInFrames={draftTimingsPmp12.totalFrames} fps={draftTimingsPmp12.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp12" component={ShortPmp12} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp12" component={ThumbnailPmp12} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-1-3">
+          <Composition id="Pmp13Masterclass" component={Pmp13Masterclass} durationInFrames={draftTimingsPmp13.totalFrames} fps={draftTimingsPmp13.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp13" component={ShortPmp13} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp13" component={ThumbnailPmp13} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-1-4">
+          <Composition id="Pmp14Masterclass" component={Pmp14Masterclass} durationInFrames={draftTimingsPmp14.totalFrames} fps={draftTimingsPmp14.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp14" component={ShortPmp14} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp14" component={ThumbnailPmp14} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-1-5">
+          <Composition id="Pmp15Masterclass" component={Pmp15Masterclass} durationInFrames={draftTimingsPmp15.totalFrames} fps={draftTimingsPmp15.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp15" component={ShortPmp15} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp15" component={ThumbnailPmp15} width={1280} height={720} />
+        </Folder>
+        </Folder>
+        <Folder name="Station-2-People-Team">
+        <Folder name="PMP-2-1">
+          <Composition id="Pmp21Masterclass" component={Pmp21Masterclass} durationInFrames={draftTimingsPmp21.totalFrames} fps={draftTimingsPmp21.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp21" component={ShortPmp21} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp21" component={ThumbnailPmp21} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-2-2">
+          <Composition id="Pmp22Masterclass" component={Pmp22Masterclass} durationInFrames={draftTimingsPmp22.totalFrames} fps={draftTimingsPmp22.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp22" component={ShortPmp22} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp22" component={ThumbnailPmp22} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-2-3">
+          <Composition id="Pmp23Masterclass" component={Pmp23Masterclass} durationInFrames={draftTimingsPmp23.totalFrames} fps={draftTimingsPmp23.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp23" component={ShortPmp23} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp23" component={ThumbnailPmp23} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-2-4">
+          <Composition id="Pmp24Masterclass" component={Pmp24Masterclass} durationInFrames={draftTimingsPmp24.totalFrames} fps={draftTimingsPmp24.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp24" component={ShortPmp24} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp24" component={ThumbnailPmp24} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-2-5">
+          <Composition id="Pmp25Masterclass" component={Pmp25Masterclass} durationInFrames={draftTimingsPmp25.totalFrames} fps={draftTimingsPmp25.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp25" component={ShortPmp25} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp25" component={ThumbnailPmp25} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-2-6">
+          <Composition id="Pmp26Masterclass" component={Pmp26Masterclass} durationInFrames={draftTimingsPmp26.totalFrames} fps={draftTimingsPmp26.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp26" component={ShortPmp26} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp26" component={ThumbnailPmp26} width={1280} height={720} />
+        </Folder>
+        </Folder>
+        <Folder name="Station-3-Scope-Value">
+        <Folder name="PMP-3-1">
+          <Composition id="Pmp31Masterclass" component={Pmp31Masterclass} durationInFrames={draftTimingsPmp31.totalFrames} fps={draftTimingsPmp31.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp31" component={ShortPmp31} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp31" component={ThumbnailPmp31} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-3-2">
+          <Composition id="Pmp32Masterclass" component={Pmp32Masterclass} durationInFrames={draftTimingsPmp32.totalFrames} fps={draftTimingsPmp32.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp32" component={ShortPmp32} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp32" component={ThumbnailPmp32} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-3-3">
+          <Composition id="Pmp33Masterclass" component={Pmp33Masterclass} durationInFrames={draftTimingsPmp33.totalFrames} fps={draftTimingsPmp33.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp33" component={ShortPmp33} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp33" component={ThumbnailPmp33} width={1280} height={720} />
+        </Folder>
+        <Folder name="PMP-3-4">
+          <Composition id="Pmp34Masterclass" component={Pmp34Masterclass} durationInFrames={draftTimingsPmp34.totalFrames} fps={draftTimingsPmp34.fps} width={1920} height={1080} />
+          <Composition id="ShortPmp34" component={ShortPmp34} durationInFrames={900} fps={30} width={1080} height={1920} />
+          <Still id="ThumbnailPmp34" component={ThumbnailPmp34} width={1280} height={720} />
+        </Folder>
+        </Folder>
+        <Folder name="Station-4-Schedule-EVM">
+          <Folder name="PMP-4-1">
+            <Composition
+              id="Pmp41Masterclass"
+              component={Pmp41Masterclass}
+              durationInFrames={draftTimingsPmp41.totalFrames}
+              fps={draftTimingsPmp41.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-4-2">
+            <Composition
+              id="Pmp42Masterclass"
+              component={Pmp42Masterclass}
+              durationInFrames={draftTimingsPmp42.totalFrames}
+              fps={draftTimingsPmp42.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        <Folder name="PMP-4-3">
+          <Composition
+            id="Pmp43Masterclass"
+            component={Pmp43Masterclass}
+            durationInFrames={draftTimingsPmp43.totalFrames}
+            fps={draftTimingsPmp43.fps}
+            width={1920}
+            height={1080}
+          />
+          <Composition
+            id="ShortPmp43"
+            component={ShortPmp43}
+            durationInFrames={900}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Still
+            id="ThumbnailPmp43"
+            component={ThumbnailPmp43}
+            width={1280}
+            height={720}
+          />
+        </Folder>
+          <Folder name="PMP-4-4">
+            <Composition
+              id="Pmp44Masterclass"
+              component={Pmp44Masterclass}
+              durationInFrames={draftTimingsPmp44.totalFrames}
+              fps={draftTimingsPmp44.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        </Folder>
+        <Folder name="Station-5-Resources-Quality-Procurement">
+          <Folder name="PMP-5-1">
+            <Composition
+              id="Pmp51Masterclass"
+              component={Pmp51Masterclass}
+              durationInFrames={draftTimingsPmp51.totalFrames}
+              fps={draftTimingsPmp51.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-5-2">
+            <Composition
+              id="Pmp52Masterclass"
+              component={Pmp52Masterclass}
+              durationInFrames={draftTimingsPmp52.totalFrames}
+              fps={draftTimingsPmp52.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-5-3">
+            <Composition
+              id="Pmp53Masterclass"
+              component={Pmp53Masterclass}
+              durationInFrames={draftTimingsPmp53.totalFrames}
+              fps={draftTimingsPmp53.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-5-4">
+            <Composition
+              id="Pmp54Masterclass"
+              component={Pmp54Masterclass}
+              durationInFrames={draftTimingsPmp54.totalFrames}
+              fps={draftTimingsPmp54.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        </Folder>
+      </Folder>
+      <Folder name="CFM-Course">
+        <Folder name="CFM-0-3">
+        <Composition
+          id="Cfm03Masterclass"
         component={Cfm03Masterclass}
         durationInFrames={draftTimingsCfm03.totalFrames}
         fps={30}
@@ -147,6 +552,8 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ variant: 'vertical' as const }}
       />
+        </Folder>
+        <Folder name="CFM-0-2">
       <Composition
         id="Cfm02Masterclass"
         component={Cfm02Masterclass}
@@ -177,6 +584,8 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ variant: 'vertical' as const }}
       />
+        </Folder>
+        <Folder name="CFM-0-1">
       <Composition
         id="Cfm01Masterclass"
         component={Cfm01Masterclass}
@@ -207,8 +616,12 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ variant: 'vertical' as const }}
       />
-      <Composition
-        id="Cmrp71Masterclass"
+        </Folder>
+      </Folder>
+      <Folder name="CMRP-Course">
+        <Folder name="CMRP-7-1">
+        <Composition
+          id="Cmrp71Masterclass"
         component={Cmrp71Masterclass}
         durationInFrames={masterTimings71.totalFrames}
         fps={masterTimings71.fps}
@@ -229,6 +642,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-6-3">
       <Composition
         id="Cmrp63Masterclass"
         component={Cmrp63Masterclass}
@@ -251,6 +666,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-6-2">
       <Composition
         id="Cmrp62Masterclass"
         component={Cmrp62Masterclass}
@@ -273,6 +690,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-6-1">
       <Composition
         id="Cmrp61Masterclass"
         component={Cmrp61Masterclass}
@@ -295,6 +714,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-5-3">
       <Composition
         id="Cmrp53Masterclass"
         component={Cmrp53Masterclass}
@@ -317,6 +738,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-5-2">
       <Composition
         id="Cmrp52Masterclass"
         component={Cmrp52Masterclass}
@@ -339,6 +762,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-5-1">
       <Composition
         id="Cmrp51Masterclass"
         component={Cmrp51Masterclass}
@@ -361,6 +786,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-4-5">
       <Composition
         id="Cmrp45Masterclass"
         component={Cmrp45Masterclass}
@@ -383,6 +810,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-4-4">
       <Composition
         id="Cmrp44Masterclass"
         component={Cmrp44Masterclass}
@@ -405,6 +834,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-4-3">
       <Composition
         id="Cmrp43Masterclass"
         component={Cmrp43Masterclass}
@@ -427,6 +858,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-4-2">
       <Composition
         id="Cmrp42Masterclass"
         component={Cmrp42Masterclass}
@@ -449,6 +882,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-4-1">
       <Composition
         id="Cmrp41Masterclass"
         component={Cmrp41Masterclass}
@@ -471,6 +906,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-3-3">
       <Composition
         id="Cmrp33Masterclass"
         component={Cmrp33Masterclass}
@@ -493,6 +930,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-3-2">
       <Composition
         id="Cmrp32Masterclass"
         component={Cmrp32Masterclass}
@@ -515,6 +954,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-3-1">
       <Composition
         id="Cmrp31Masterclass"
         component={Cmrp31Masterclass}
@@ -537,6 +978,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-2-4">
       <Composition
         id="Cmrp24Masterclass"
         component={Cmrp24Masterclass}
@@ -559,6 +1002,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-2-3">
       <Composition
         id="Cmrp23Masterclass"
         component={Cmrp23Masterclass}
@@ -581,6 +1026,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-2-2">
       <Composition
         id="Cmrp22Masterclass"
         component={Cmrp22Masterclass}
@@ -603,6 +1050,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-2-1">
       <Composition
         id="Cmrp21Masterclass"
         component={Cmrp21Masterclass}
@@ -625,6 +1074,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-1-2">
       <Composition
         id="Cmrp12Masterclass"
         component={Cmrp12Masterclass}
@@ -647,6 +1098,8 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
+        <Folder name="CMRP-1-1">
       <Composition
         id="Cmrp11Masterclass"
         component={Cmrp11Masterclass}
@@ -669,6 +1122,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+        </Folder>
       <Composition
         id="GridFixBrandDemo"
         component={GridFixBrandDemo}
@@ -688,6 +1142,7 @@ export const RemotionRoot: React.FC = () => {
           scenes: manifest.scenes,
         }}
       />
+      </Folder>
     </>
   );
 };

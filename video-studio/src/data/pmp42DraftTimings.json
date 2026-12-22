@@ -1,0 +1,10 @@
+{
+  "fps": 30,
+  "totalFrames": 2310,
+  "chapters": [
+    { "id": "ch01_estimate", "title": "دقة تقدير التكلفة (ROM → Definitive)", "durationFrames": 720 },
+    { "id": "ch02_reserves", "title": "احتياطي الطوارئ مقابل احتياطي الإدارة", "durationFrames": 690 },
+    { "id": "ch03_baseline", "title": "خط أساس التكلفة (Cost Baseline) والتمويل", "durationFrames": 690 },
+    { "id": "ch04_outro", "title": "محاكي الميزانية على المنصة", "durationFrames": 210 }
+  ]
+}

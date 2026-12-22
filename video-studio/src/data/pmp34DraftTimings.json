@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "totalFrames": 818,
+  "chapters": [
+    { "id": "ch01_validate", "title": "فحص الجودة أولاً ثم اعتماد العميل (Validate Scope)", "durationFrames": 683 },
+    { "id": "ch02_outro", "title": "قائمة تحقق النطاق على المنصة", "durationFrames": 135 }
+  ]
+}

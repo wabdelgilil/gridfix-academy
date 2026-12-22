@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "totalFrames": 765,
+  "chapters": [
+    { "id": "ch01_early", "title": "تسليم القيمة المبكر (Early Value Releases)", "durationFrames": 630 },
+    { "id": "ch02_outro", "title": "باني خريطة القيمة على المنصة", "durationFrames": 135 }
+  ]
+}

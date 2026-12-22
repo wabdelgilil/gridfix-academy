@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "totalFrames": 4050,
+  "chapters": [
+    { "id": "ch01_paradox", "title": "المشروع الرخيص مقابل المشروع ذو القيمة", "durationFrames": 600 },
+    { "id": "ch02_pentagon", "title": "أبعاد القيمة الخمسة في PMBOK 8", "durationFrames": 900 },
+    { "id": "ch03_formula", "title": "معادلة صافي القيمة (فوائد - تكلفة - مخاطر)", "durationFrames": 750 },
+    { "id": "ch04_owner", "title": "تسليم الشعلة لمالك الفائدة (Benefits Owner)", "durationFrames": 750 },
+    { "id": "ch05_curve", "title": "نمو المنافع بعد إغلاق المشروع", "durationFrames": 600 },
+    { "id": "ch06_outro", "title": "باني القيمة على المنصة", "durationFrames": 450 }
+  ]
+}

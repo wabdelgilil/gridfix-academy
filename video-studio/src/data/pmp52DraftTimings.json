@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "totalFrames": 1620,
+  "chapters": [
+    { "id": "ch01_make_buy", "title": "قرار اصنع أم اشترِ (Make or Buy)", "durationFrames": 720 },
+    { "id": "ch02_contracts", "title": "طيف مخاطر العقود (FFP • T&M • Cost+)", "durationFrames": 690 },
+    { "id": "ch03_outro", "title": "مصفوفة العقود على المنصة", "durationFrames": 210 }
+  ]
+}

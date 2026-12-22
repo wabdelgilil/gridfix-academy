@@ -46,3 +46,24 @@ export const SPRING_CRISP = {
   stiffness: 130,
   mass: 0.9,
 } as const;
+
+export const PMP_THEME = {
+  ivory: '#F7F5EF',
+  ivoryPanel: '#EDE9DF',
+  ivoryGrid: 'rgba(6, 78, 59, 0.05)',
+  ink: '#0F172A',
+  inkMuted: '#475569',
+  emeraldDeep: '#064E3B',
+  emerald: '#10B981',
+  emeraldSoft: 'rgba(16, 185, 129, 0.14)',
+  gold: '#D97706',
+  goldBright: '#F59E0B',
+  goldSoft: 'rgba(245, 158, 11, 0.14)',
+  warRoomBg: '#0B1320',
+  warRoomPanel: '#111C2E',
+  warRoomBorder: '#233554',
+  warRoomText: '#F8FAFC',
+  warRoomMuted: '#94A3B8',
+  crimson: '#EF4444',
+  crimsonSoft: 'rgba(239, 68, 68, 0.14)',
+} as const;

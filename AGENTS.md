@@ -48,3 +48,7 @@
 - Pedagogy: Subject matter first (CFM exam scope), concise real-world examples, verified bilingual terms `(Term)`.
 - UI figures: Use `src/components/ui/figures/` only (FlowChart, Timeline, Infographic, Hierarchy, Comparison, StatGrid).
 - Deterministic gates: All changes must pass `npm run verify` (`check` + `qa:ar` + `test` + `format:check`).
+- Video quality over quota: Explain every lesson deeply with Egyptian-engineer examples and real numbers; never compress into rushed theory.
+- Video visuals: Full-canvas `CartoonStudio` action stories + real data charts (no PowerPoint boxes, no emojis, `direction:'ltr'` on `<svg>`, `rtl` bidi on Arabic `<text>`).
+- Video sync & CTA: Always sync chapter transitions AND internal animations to local Whisper timestamps; outro link is strictly `academy.gridfix.net`.
+- Remotion review: Preview directly in Remotion Studio (no full MP4 renders unless asked).

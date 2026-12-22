@@ -44,6 +44,7 @@
    - **الموقف الحالي للحلقات:**
      - **CMRP (21 / 21 درساً):** `1.1–4.3` منشورة ومربوطة على اليوتيوب؛ `4.4–7.1` (9 حلقات) اكتمل توليد الصوت ورندر حزم اليوتيوب بالكامل في `deliverables/youtube/cmrp-4-4` حتى `cmrp-7-1` وجاهزة للرفع.
      - **CFM (3 / 38 درساً):** `0.1–0.3` جاهزة بالكامل للصوت والرندر؛ والبقية (`1.1–12.1`) مجدولة عند الانتقال لكورس CFM.
+     - **PMP (المحطات 0–5 في Remotion Studio):** تم بناء كل دروس المحطات `0` إلى `5` بأسلوب القصص الكرتونية (`CartoonStudio`) والرسوم البيانية الحية، واعتماد **`PMP 1.1` (`Pmp11Masterclass`)** كمرجع قياسي مكتمل بالسكريبت العملي والصوت والمزامنة الدقيقة عبر Whisper (`docs/memory/video_constitution.md`).
 3. **Deterministic Gate Status:**
    - `video-studio typecheck`: PASS (`tsc --noEmit`, 0 errors)
    - `astro check`: PASS (606 files, 0 errors, 0 warnings, 0 hints)

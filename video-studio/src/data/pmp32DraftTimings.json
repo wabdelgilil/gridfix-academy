@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "totalFrames": 815,
+  "chapters": [
+    { "id": "ch01_fence", "title": "سياج النطاق ومنع زحف النطاق (Scope Creep)", "durationFrames": 680 },
+    { "id": "ch02_outro", "title": "مصفوفة النطاق على المنصة", "durationFrames": 135 }
+  ]
+}

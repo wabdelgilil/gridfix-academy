@@ -1,0 +1,31 @@
+{
+  "fps": 30,
+  "totalFrames": 1800,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "title": "خدعة نسبة الإنجاز 60%",
+      "durationFrames": 330
+    },
+    {
+      "id": "ch02_scurve",
+      "title": "أعمدة EVM ومنحنى S-Curve",
+      "durationFrames": 420
+    },
+    {
+      "id": "ch03_matrix",
+      "title": "مؤشرات SPI وCPI ومصفوفة القرار",
+      "durationFrames": 390
+    },
+    {
+      "id": "ch04_warroom",
+      "title": "غرفة عمليات PMO: إنقاذ مشروع حقيقي",
+      "durationFrames": 420
+    },
+    {
+      "id": "ch05_outro",
+      "title": "قواعد امتحان PMP والخاتمة",
+      "durationFrames": 240
+    }
+  ]
+}

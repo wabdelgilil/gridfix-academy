@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "totalFrames": 3750,
+  "chapters": [
+    { "id": "ch01_clock", "title": "سباق الـ 180 سؤالاً والاستراحتان", "durationFrames": 900 },
+    { "id": "ch02_flag", "title": "استراتيجية التخطي بالراية (Flag & Move On)", "durationFrames": 900 },
+    { "id": "ch03_breaks", "title": "شحن التركيز في الاستراحتين", "durationFrames": 600 },
+    { "id": "ch03_climb", "title": "خطة الصعود في 12 أسبوعاً", "durationFrames": 900 },
+    { "id": "ch04_outro", "title": "حاسبة وقت الامتحان على المنصة", "durationFrames": 450 }
+  ]
+}

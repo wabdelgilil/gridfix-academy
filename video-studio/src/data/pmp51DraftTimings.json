@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "totalFrames": 1620,
+  "chapters": [
+    { "id": "ch01_level_smooth", "title": "تسوية الموارد (Leveling) مقابل تنعيم الموارد (Smoothing)", "durationFrames": 720 },
+    { "id": "ch02_calendar", "title": "تقويم الموارد (Resource Calendar) وتوافر الفريق", "durationFrames": 690 },
+    { "id": "ch03_outro", "title": "مصفوفة الموارد على المنصة", "durationFrames": 210 }
+  ]
+}

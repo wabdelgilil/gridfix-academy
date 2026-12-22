@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "totalFrames": 3750,
+  "chapters": [
+    { "id": "ch01_gears", "title": "المراجع الثلاثة: PMBOK 8 وAgile وECO", "durationFrames": 900 },
+    { "id": "ch02_kanban", "title": "تدفق Kanban مقابل دورات Scrum", "durationFrames": 900 },
+    { "id": "ch03_scrum", "title": "حلقة Scrum التفاعلية", "durationFrames": 900 },
+    { "id": "ch04_compare", "title": "متى نختار Scrum ومتى Kanban؟", "durationFrames": 600 },
+    { "id": "ch04_outro", "title": "خطة الـ 12 أسبوعاً على المنصة", "durationFrames": 450 }
+  ]
+}

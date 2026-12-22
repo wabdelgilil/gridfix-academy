@@ -1,0 +1,11 @@
+{
+  "fps": 30,
+  "totalFrames": 3300,
+  "chapters": [
+    { "id": "ch01_who", "title": "من هم أصحاب المصلحة (Stakeholders)؟", "durationFrames": 600 },
+    { "id": "ch01_grid", "title": "مصفوفة السلطة والاهتمام (Power/Interest)", "durationFrames": 900 },
+    { "id": "ch03_manage", "title": "تطبيق فعلي: إدارة عن كثب مقابل إبقاء راضياً", "durationFrames": 750 },
+    { "id": "ch04_early", "title": "لماذا نشركهم مبكراً قبل التنفيذ؟", "durationFrames": 600 },
+    { "id": "ch02_outro", "title": "مصفوفة أصحاب المصلحة على المنصة", "durationFrames": 450 }
+  ]
+}

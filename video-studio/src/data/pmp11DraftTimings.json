@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "totalFrames": 3690,
+  "chapters": [
+    { "id": "ch01_hook", "title": "لغز المشروع المسلّم في الموعد", "durationFrames": 842 },
+    { "id": "ch02_elab", "title": "التفصيل التدريجي بالعدسة", "durationFrames": 778 },
+    { "id": "ch03_traps", "title": "أفخاخ الفشل الأربعة", "durationFrames": 746 },
+    { "id": "ch04_outcome", "title": "المخرج مقابل الأثر الفعلي", "durationFrames": 660 },
+    { "id": "ch05_benefit", "title": "الفائدة المستدامة بعد التسليم", "durationFrames": 397 },
+    { "id": "ch06_outro", "title": "قاعدة الامتحان والمنصة", "durationFrames": 267 }
+  ]
+}

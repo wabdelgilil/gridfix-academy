@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "totalFrames": 1620,
+  "chapters": [
+    { "id": "ch01_qa_qc", "title": "ضمان الجودة (QA / Audit) مقابل مراقبة الجودة (QC / Inspect)", "durationFrames": 720 },
+    { "id": "ch02_fishbone", "title": "تحليل السبب الجذري (Ishikawa Fishbone)", "durationFrames": 690 },
+    { "id": "ch03_outro", "title": "قائمة تحقق الجودة على المنصة", "durationFrames": 210 }
+  ]
+}

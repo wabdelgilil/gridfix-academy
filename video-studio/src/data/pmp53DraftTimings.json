@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "totalFrames": 1620,
+  "chapters": [
+    { "id": "ch01_coq_iceberg", "title": "تكلفة المطابقة مقابل تكلفة الفشل (CoQ)", "durationFrames": 720 },
+    { "id": "ch02_coq_curve", "title": "منحنى التوازن الأمثل لتكلفة الجودة", "durationFrames": 690 },
+    { "id": "ch03_outro", "title": "حاسبة تكلفة الجودة على المنصة", "durationFrames": 210 }
+  ]
+}

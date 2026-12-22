@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "totalFrames": 1020,
+  "chapters": [
+    { "id": "ch01_wbs", "title": "هيكل تجزئة العمل وقاعدة 100%", "durationFrames": 882 },
+    { "id": "ch02_outro", "title": "باني WBS على المنصة", "durationFrames": 138 }
+  ]
+}

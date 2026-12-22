@@ -1,0 +1,10 @@
+{
+  "fps": 30,
+  "totalFrames": 2310,
+  "chapters": [
+    { "id": "ch01_forecast", "title": "مسارات التنبؤ (EAC / ETC) الثلاثة", "durationFrames": 720 },
+    { "id": "ch02_actions", "title": "الإجراء التصحيحي والوقائي وإصلاح العيب", "durationFrames": 690 },
+    { "id": "ch03_loop", "title": "حلقة الرقابة والتحكم المغلقة", "durationFrames": 690 },
+    { "id": "ch04_outro", "title": "لوحة حالة المشروع على المنصة", "durationFrames": 210 }
+  ]
+}

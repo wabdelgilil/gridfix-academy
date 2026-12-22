@@ -1,0 +1,10 @@
+{
+  "fps": 30,
+  "totalFrames": 2310,
+  "chapters": [
+    { "id": "ch01_cpm", "title": "المسار الحرج (CPM) وأطول سلسلة أنشطة", "durationFrames": 720 },
+    { "id": "ch02_float", "title": "التعويم (Float) والفرق بين المرن والحرج", "durationFrames": 690 },
+    { "id": "ch03_compress", "title": "ضغط الجدول: Crashing مقابل Fast Tracking", "durationFrames": 690 },
+    { "id": "ch04_outro", "title": "حاسبة CPM على المنصة", "durationFrames": 210 }
+  ]
+}
