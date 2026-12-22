@@ -1,16 +1,16 @@
 # Active Operational Context & Radar
 
-> **Current Sprint / Focus:** PMP Templates Studio (8 Core Fillable Forms) Live on `/pmp/templates/`  
-> **Last Reconciled:** 2026-12-22 (`90817af` + PMP Templates Studio)  
-> **Status:** PMP 55/55 interactive visual boards, 2026 exam formats, and the 8-template PMP Templates Studio (`/pmp/templates/`) are complete and verified (`193` pages built). CMRP 21/21 YouTube episodes synced.
+> **Current Sprint / Focus:** PMP Templates Studio (12 Fillable Forms) Live on `/pmp/templates/`  
+> **Last Reconciled:** 2026-12-22 (`cd6eba4` + 4 specialized 2026/Agile templates)  
+> **Status:** PMP 55/55 interactive visual boards, 2026 exam formats, and all **12** PMP Templates (`/pmp/templates/`) are complete and verified. CMRP 21/21 YouTube episodes synced.
 
 ---
 
 ## 1. Active Radar & Next Priorities
 
-1. **Completed Initiative (`PMP Templates Studio`):**
+1. **Completed Initiative (`PMP Templates Studio — 12 Forms`):**
    - **Route & Entry:** `/pmp/templates/` (`src/pages/pmp/templates.astro`) linked directly from `/pmp/` (`src/pages/[course]/index.astro`).
-   - **8 Core Fillable Templates (`src/components/islands/tools/pmp/templates/`):**
+   - **12 Fillable Templates (`src/components/islands/tools/pmp/templates/`):**
      1. Project Charter
      2. Stakeholder Register & Engagement Matrix
      3. WBS & RACI Matrix (with single-Accountable `A` highlight)
@@ -19,8 +19,11 @@
      6. Risk & EMV Register (auto-calculates EMV & net exposure)
      7. Change Request / CCB Log
      8. Project Closure & Lessons Learned
-   - **Features:** Shared `ProjectMeta` synced in `localStorage`, Sample Project preset loader, UTF-8 BOM CSV Excel export, and Print/PDF layout.
-   - **Next Optional Expansion:** Add 4–6 specialized 2026/Agile templates (Team Charter, Agile Backlog & Sprint Plan, ESG Vendor Matrix, Benefits Realization Plan) and begin Phase 2 (PMP YouTube videos).
+     9. Team Charter & Ground Rules (People)
+     10. Product Backlog & Sprint Plan (Agile/Hybrid + Story Points velocity)
+     11. Business Case & Benefits Realization Plan (Business Env)
+     12. Vendor & ESG Evaluation Matrix (weighted 40/35/25 score)
+   - **Next Phase:** Phase 2 — PMP YouTube video production.
 
 2. **Completed Initiative (`master 90817af`):** كورس محترف إدارة المشاريع (PMP) — 12 محطة و55 درساً وفق مخطط يوليو 2026 ودليل PMBOK الإصدار 8.
    - الأوزان المعتمدة: الأفراد 33%، العمليات 41%، بيئة الأعمال 26% في `curriculum.ts` وملفات المحطات؛ 26 مهمة موثّقة في `src/data/pmpEcoTasks.ts` وخريطة `project_management/EXAM_COVERAGE_PMP.md`.

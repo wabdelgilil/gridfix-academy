@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import useLang from '../../../../../lib/useLang';
 import { downloadCsv } from './exportHelpers';
+import ExtraTemplatesSection from './ExtraTemplatesSection';
 import {
   EMPTY_TEMPLATES_STATE,
   SAMPLE_TEMPLATES_STATE,
@@ -83,6 +84,38 @@ const TEMPLATE_TABS: TemplateTabMeta[] = [
     labelAr: '8. تقرير الإغلاق والدروس',
     labelEn: '8. Closure & Lessons',
     hasCsv: false,
+  },
+  {
+    id: 'teamCharter',
+    phaseAr: 'الأفراد',
+    phaseEn: 'People',
+    labelAr: '9. ميثاق الفريق (Team Charter)',
+    labelEn: '9. Team Charter',
+    hasCsv: false,
+  },
+  {
+    id: 'agileBacklog',
+    phaseAr: 'رشيق/هجين',
+    phaseEn: 'Agile/Hybrid',
+    labelAr: '10. قائمة المنتج والسبرنت',
+    labelEn: '10. Agile Backlog & Sprint',
+    hasCsv: true,
+  },
+  {
+    id: 'benefitsPlan',
+    phaseAr: 'بيئة الأعمال',
+    phaseEn: 'Business Env',
+    labelAr: '11. خطة تحقيق المنافع',
+    labelEn: '11. Benefits Realization',
+    hasCsv: false,
+  },
+  {
+    id: 'esgVendor',
+    phaseAr: 'بيئة الأعمال',
+    phaseEn: 'Business Env',
+    labelAr: '12. تقييم الموردين وESG',
+    labelEn: '12. ESG Vendor Matrix',
+    hasCsv: true,
   },
 ];
 
@@ -196,6 +229,41 @@ export default function PmpTemplatesStudio() {
           r.decisionDate,
         ])
       );
+    } else if (activeTab === 'agileBacklog') {
+      downloadCsv(
+        'pmp-agile-backlog.csv',
+        ['ID', 'User Story', 'Priority', 'Story Points', 'Sprint', 'Status'],
+        state.agileBacklog.map((r) => [
+          r.id,
+          r.story,
+          r.priority,
+          r.points,
+          r.sprint,
+          r.status,
+        ])
+      );
+    } else if (activeTab === 'esgVendor') {
+      downloadCsv(
+        'pmp-esg-vendor-matrix.csv',
+        [
+          'Vendor',
+          'Technical (40%)',
+          'Cost (35%)',
+          'ESG (25%)',
+          'Weighted /100',
+          'Notes',
+        ],
+        state.esgVendors.map((r) => [
+          r.vendor,
+          r.technicalScore,
+          r.costScore,
+          r.esgScore,
+          Math.round(
+            r.technicalScore * 0.4 + r.costScore * 0.35 + r.esgScore * 0.25
+          ),
+          r.notes,
+        ])
+      );
     }
   };
 
@@ -218,8 +286,8 @@ export default function PmpTemplatesStudio() {
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 print:hidden">
           <h2 className="text-sm font-bold text-ink-800 dark:text-slate-100">
             {isEn
-              ? 'Shared Project Header (synced across all 8 templates)'
-              : 'بيانات المشروع الموحدة (تتزامن تلقائياً مع القوالب الثمانية)'}
+              ? 'Shared Project Header (synced across all 12 templates)'
+              : 'بيانات المشروع الموحدة (تتزامن تلقائياً مع القوالب الاثني عشر)'}
           </h2>
           <div className="flex flex-wrap gap-2">
             <button
@@ -1453,6 +1521,13 @@ export default function PmpTemplatesStudio() {
               ))}
             </div>
           )}
+          {/* 9–12. Specialized 2026 & Agile/Hybrid Templates */}
+          <ExtraTemplatesSection
+            activeTab={activeTab}
+            state={state}
+            setState={setState}
+            isEn={isEn}
+          />
         </div>
       </div>
     </div>

@@ -6,7 +6,11 @@ export type TemplateId =
   | 'pmPlan'
   | 'risks'
   | 'changes'
-  | 'closure';
+  | 'closure'
+  | 'teamCharter'
+  | 'agileBacklog'
+  | 'benefitsPlan'
+  | 'esgVendor';
 
 export interface ProjectMeta {
   projectName: string;
@@ -87,6 +91,39 @@ export interface ClosureData {
   signOff: string;
 }
 
+export interface TeamCharterData {
+  sharedValues: string;
+  overlapHours: string;
+  communicationNorms: string;
+  conflictProtocol: string;
+  definitionOfDone: string;
+}
+
+export interface AgileBacklogRow {
+  id: string;
+  story: string;
+  priority: 'Must' | 'Should' | 'Could';
+  points: number;
+  sprint: string;
+  status: 'Backlog' | 'In Progress' | 'Done';
+}
+
+export interface BenefitsPlanData {
+  strategicGoal: string;
+  financialMetrics: string;
+  targetKpis: string;
+  measurementCadence: string;
+  handoffOwner: string;
+}
+
+export interface EsgVendorRow {
+  vendor: string;
+  technicalScore: number;
+  costScore: number;
+  esgScore: number;
+  notes: string;
+}
+
 export interface TemplatesState {
   meta: ProjectMeta;
   charter: CharterData;
@@ -97,6 +134,10 @@ export interface TemplatesState {
   risks: RiskRow[];
   changes: ChangeRow[];
   closure: ClosureData;
+  teamCharter: TeamCharterData;
+  agileBacklog: AgileBacklogRow[];
+  benefitsPlan: BenefitsPlanData;
+  esgVendors: EsgVendorRow[];
 }
 
 export const EMPTY_TEMPLATES_STATE: TemplatesState = {
@@ -180,6 +221,39 @@ export const EMPTY_TEMPLATES_STATE: TemplatesState = {
     lessonsLearned: '',
     signOff: '',
   },
+  teamCharter: {
+    sharedValues: '',
+    overlapHours: '',
+    communicationNorms: '',
+    conflictProtocol: '',
+    definitionOfDone: '',
+  },
+  agileBacklog: [
+    {
+      id: 'US-01',
+      story: '',
+      priority: 'Must',
+      points: 5,
+      sprint: 'Sprint 1',
+      status: 'Backlog',
+    },
+  ],
+  benefitsPlan: {
+    strategicGoal: '',
+    financialMetrics: '',
+    targetKpis: '',
+    measurementCadence: '',
+    handoffOwner: '',
+  },
+  esgVendors: [
+    {
+      vendor: '',
+      technicalScore: 80,
+      costScore: 80,
+      esgScore: 80,
+      notes: '',
+    },
+  ],
 };
 
 export const SAMPLE_TEMPLATES_STATE: TemplatesState = {
@@ -360,4 +434,71 @@ export const SAMPLE_TEMPLATES_STATE: TemplatesState = {
       'الربط المبكر مع الأمن السيبراني وفّر 3 أسابيع عند الاعتماد؛ إشراك الفنيين مبكراً سرّع التبني.',
     signOff: 'معتمد للإغلاق الرسمي — الراعي التنفيذي ومدير المشروع.',
   },
+  teamCharter: {
+    sharedValues:
+      'الشفافية التامة في كشف العوائق مبكراً، التعلّم بلا لوم، والالتزام بجودة التسليم.',
+    overlapHours:
+      'ساعات التداخل الإلزامية للفرق الموزعة: 11:00 ص – 03:00 م بتوقيت الرياض لاجتماع الوقوف والتنسيق.',
+    communicationNorms:
+      'اجتماع وقوف يومي 15 دقيقة؛ القرارات المعمارية تُوثَّق كتابياً خلال 24 ساعة؛ الرد غير المتزامن خلال 4 ساعات عمل.',
+    conflictProtocol:
+      'حل الخلافات التقنية أولاً بالتعاون والحوار المباشر (Collaborate)، والتصعيد لمدير المشروع فقط إذا استمر الجمود 48 ساعة.',
+    definitionOfDone:
+      'مراجعة كود ثنائية + اجتياز اختبارات الأمان والأداء + تحديث دليل التشغيل + قبول مالك المنتج.',
+  },
+  agileBacklog: [
+    {
+      id: 'US-01',
+      story: 'ربط قراءات حساسات الاهتزاز لحظياً بلوحة الإنذار المبكر',
+      priority: 'Must',
+      points: 8,
+      sprint: 'Sprint 1',
+      status: 'Done',
+    },
+    {
+      id: 'US-02',
+      story: 'توليد أمر عمل صيانة تلقائي في CMMS عند تجاوز عتبة الخطر',
+      priority: 'Must',
+      points: 13,
+      sprint: 'Sprint 2',
+      status: 'In Progress',
+    },
+    {
+      id: 'US-03',
+      story: 'تقرير استهلاك الطاقة والانبعاثات الكربونية للضواغط شهرياً',
+      priority: 'Should',
+      points: 5,
+      sprint: 'Sprint 3',
+      status: 'Backlog',
+    },
+  ],
+  benefitsPlan: {
+    strategicGoal:
+      'رفع جاهزية الأصول الحرجة إلى 98.5% وخفض تكلفة الصيانة الطارئة والهدر الطاقي ضمن مستهدفات 2026.',
+    financialMetrics:
+      'NPV = +$890,000 (3 سنوات) | IRR = 34% | فترة الاسترداد (Payback) = 11 شهراً.',
+    targetKpis:
+      '1) خفض الأعطال الطارئة 40%. 2) خفض استهلاك الكهرباء بالضواغط 12%. 3) نسبة تبنّي الفنيين للنظام >= 90%.',
+    measurementCadence:
+      'قياس أولي بعد 30 يوماً من الإطلاق، ثم مراجعة قيمة ربع سنوية لمدة سنتين.',
+    handoffOwner:
+      'م. خالد المنصور (Benefits Owner) بالتنسيق مع مكتب تسليم القيمة (VDO).',
+  },
+  esgVendors: [
+    {
+      vendor: 'شركة النظم الدقيقة (Vendor A)',
+      technicalScore: 90,
+      costScore: 82,
+      esgScore: 92,
+      notes:
+        'حساسات منخفضة استهلاك الطاقة + شهادة ISO 14001 + تدوير 85% من المخلفات',
+    },
+    {
+      vendor: 'المورّد الصناعي السريع (Vendor B)',
+      technicalScore: 84,
+      costScore: 90,
+      esgScore: 55,
+      notes: 'سعر أقل قليلاً لكن دون التزامات خفض كربون أو خطة تدوير موثقة',
+    },
+  ],
 };
