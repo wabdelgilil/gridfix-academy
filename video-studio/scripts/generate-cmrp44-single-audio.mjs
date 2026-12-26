@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 الجدول الأسبوعي ليس قائمة أمنيات للصيانة، بل عقد ملزم ومصافحة رسمية بين الصيانة والإنتاج! في الدرس الثالث عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح دورة الجدولة الأسبوعية من اجتماع الأربعاء/الخميس حتى التسليم، وكيفية حساب صافي طاقة العمالة (400 − 70 = 330 ساعة)، ولماذا نجدول 100% من صافي الطاقة لتجنب قانون باركنسون، ومعيار الالتزام بالجدول (80%–85% فأعلى) والتخصيص بالاسم.
 
 ذاكر الشرح كاملاً وجرّب «محاكي الجدولة الأسبوعية» ومختبر صافي الطاقة وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-4
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-4
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -427,7 +427,7 @@ CMRP, Scheduling, الجدولة الأسبوعية, صافي الطاقة, قا
 معيار SMRP الصحيح: جدول 100% من صافي الطاقة بأعمال جاهزة، وأزح فقط عند وقوع طارئ حقيقي.
 
 شاهد شرح الجدولة والتنسيق الأسبوعي كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-4
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-4
 
 #CMRP #Scheduling #الجدولة #الصيانة #هندسة_الصيانة #GridFix #Shorts
 

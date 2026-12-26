@@ -29,25 +29,31 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Infographic from '../../../components/ui/figures/Infographic.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import RACIMatrix from '../../../components/islands/tools/cmrp/RACIMatrix.tsx';
 import RaciGovernanceVisual from '../../../components/islands/visuals/cmrp/RaciGovernanceVisual.tsx';
-import Infographic from '../../../components/ui/figures/Infographic.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
 
 <LangSection lang="ar">
 
-المنشأة قد تشتري أحدث البرمجيات وأدق المجسات، لكن إذا سادت النزاعات بين الإدارات وغابت وضوح الأدوار وضعفت القيادة فستنهار برامج الموثوقية. هذا الدرس يبني الحوكمة: من يقرر، ومن ينفذ، ومن يُستشار، ومن يُبلَّغ.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 15 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — بداية المحطة الخامسة"
+  headline="حتى أحسن برنامج CMMS في العالم بيفشل لو محدش عارف مين المسؤول عن القرار!"
+  body="بعد ما بنينا الهندسة (1–2)، وخط الإنتاج (3)، ونظام الشغل اليومي (4)، جه دور أهم عنصر: الناس! في درس النهارده هنمنع خناقات «دي مش شغلانتي!» بمصفوفة RACI، وهنشوف إيه أحسن هيكل تنظيمي لمصنعك."
+  question="لو في ماتش كورة فيه 2 حراس مرمى بيأمروا الدفاع في نفس اللحظة، أو 30 لاعب تحت مدرب واحد... إيه النتيجة؟"
+/>
 
-## 1. مصفوفة المسؤوليات (RACI)
+## 1. قبل المصنع: فريق الكورة وصاحب القرار الواحد!
 
-أقوى أداة لحسم تداخل الاختصاصات في المصانع هي مصفوفة المسؤوليات (RACI Matrix)، وتتكون من أربعة أدوار:
-
-- **المنفذ (Responsible)** : من يقوم بالعمل الميداني الفعلي بيده، ويجوز تعدد أصحاب هذا الدور في المهمة الواحدة.
-- **المساءل وصاحب القرار (Accountable)** : شخص واحد فقط يملك سلطة القبول أو الرفض النهائي ويتحمل المساءلة الإدارية.
-- **المستشار (Consulted)** : الخبير الفني الذي يؤخذ رأيه باتجاهين قبل اتخاذ القرار أو التنفيذ.
-- **المبلَّغ (Informed)** : من يُشعَر بالنتيجة باتجاه واحد بعد اكتمال المهمة.
+في أي ماتش كورة، ممكن يكون فيه 10 لعيبة بيجروا وينفذوا — بس **كابتن واحد** بيتحاسب على التوجيه! في المصنع، الأداة اللي بترسم الحدود دي بالمسطرة اسمها <TermDecoder client:load lang="ar" term="RACI" fullName="Responsible, Accountable, Consulted, Informed" plain="جدول بسيط بيوضح في كل مهمة: مين ينفذ (R)، مين صاحب القرار الوحيد (A)، مين ناخد رأيه قبلها (C)، ومين نبلغه بعدها (I)." analogy="زي توزيع أدوار المطبخ: واحد بيطبخ، وواحد بس مسؤول عن الطبق النهائي." />.
 
 <Infographic
   title="أدوار مصفوفة المسؤوليات RACI"
@@ -62,83 +68,128 @@ import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
 />
 
 <Callout type="warn">
-**قاعدة المساءل الواحد (Single Accountable Rule):** لكل مهمة مساءل واحد فقط لا غير. عندما يكون الجميع مسؤولين فلا أحد مسؤول فعلياً. وجود حرفي (A) أو أكثر في سطر واحد خطأ فادح في الحوكمة.
+**قاعدة المساءل الواحد:** لما يكون الجميع مسؤولاً، محدش بيبقى مسؤول فعلياً! حرفين **(A)** في سطر واحد = خطأ فادح في الحوكمة.
 </Callout>
 
-أمثلة تطبيقية من منظومة الصيانة: اعتماد الجدول الأسبوعي مساءلُه الوحيد هو مدير الإنتاج بصفته مالك الأصل؛ وإعداد حزمة العمل (Job Package) منفذُها المخطط بينما مشرف الميدان مستشار (C) لخبرته بطاقات الفنيين وواقع الورشة؛ والتنفيذ الميداني منفذه الفني الحرفي ومساءله مشرف الصيانة.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مصفوفة RACI لمهمة «اعتماد الجدول الأسبوعي»، اتكتب حرف (A) تحت مدير الصيانة وحرف (A) كمان تحت مدير الإنتاج. إيه المشكلة؟"
+  hint="افتكر قاعدة المساءل الواحد (Single Accountable)!"
+  options={[
+    {
+      label: 'ممتاز، ده معناه تعاون مشترك بين الاتنين!',
+      isCorrect: false,
+      feedback: 'لأ! ده معناه لما الجدول يقع، كل واحد هيرمي اللوم على التاني. في كل سطر لازم (A) واحد بس.',
+    },
+    {
+      label: 'خطأ حوكمة فادح — لازم مساءل واحد فقط لكل مهمة.',
+      isCorrect: true,
+      feedback: 'ممتاز! المساءل (A) شخص واحد بس (والطرف التاني يكون C مستشار أو I مبلّغ).',
+    },
+  ]}
+/>
 
-## 2. الهياكل التنظيمية: المركزية واللامركزية والهجينة
+## 2. الهياكل التنظيمية: المركزي vs اللامركزي vs الهجين
 
-- **الصيانة المركزية (Centralized Maintenance)** : كل الفنيين والورش تحت سلطة واحدة. الميزة توحيد المهارات والاستخدام الأمثل للعدد والأدوات، والعيب بطء الاستجابة للمواقع البعيدة.
-- **الصيانة اللامركزية (Decentralized Maintenance)** : فرق مناطق (Area Teams) متمركزة قرب خطوط الإنتاج. الميزة سرعة الاستجابة ومعرفة المعدة عن قرب، والعيب تكرار الأدوات وصعوبة توحيد المعايير.
-- **النموذج الهجين (Hybrid Structure)** : أفضل الممارسات؛ فرق مناطق سريعة للاستجابة اليومية مع تخطيط مركزي وهندسة موثوقية وورش تخصصية للعمرات الكبرى.
+- **المركزي:** كل الفنيين في ورشة واحدة (توحيد المهارات والأدوات، لكن استجابة أبطأ).
+- **اللامركزي:** فرق مناطق جنب خطوط الإنتاج (استجابة سريعة، لكن تكرار أدوات ومعايير مختلفة).
+- **الهجين (أفضل ممارسة!):** فرق مناطق سريعة للطوارئ اليومية + تخطيط وموثوقية وورش تخصصية مركزية!
 
 <RaciGovernanceVisual client:visible lang="ar" />
 
-## 3. شراكة الصيانة والتشغيل وملكية الأصل
+## 3. شراكة التشغيل والصيانة و<TermDecoder client:load lang="ar" term="Span of Control" fullName="Supervisor Span of Control" plain="عدد الفنيين اللي المشرف الميداني الواحد يقدر يشرف عليهم بكفاءة وأمان — الصحي في الصيانة من 6 إلى 8 فنيين (وبحد أقصى 10)." analogy="زي مدرس في فصل: لو معاه 8 طلاب بيتابع الكل، لو معاه 40 بيمضي ورق وبس." />
 
-التحول المطلوب هو الانتقال من ثقافة «أنا أشغّل وأنت تصلح» إلى **ملكية الأصل المشتركة (Shared Asset Ownership)** حيث يتشارك التشغيل والصيانة صحة الأصل والطاقة والسلامة. تدعم ذلك **الفرق متعددة التخصصات (Cross-Functional Teams)** التي تجمع الفنيين والمشغلين ومهندسي الموثوقية ومسؤولي السلامة في دراسات تحليل الأنماط (FMEA) وتحليل الأسباب الجذرية (RCA).
+الانتقال من ثقافة «أنا بشغّل وإنت تصلّح» إلى **ملكية الأصل المشتركة** هو اللي بيحمي المصنع.
 
-## 4. معدل الإشراف الميداني (Span of Control)
-
-المعدل الصحي في الصيانة الصناعية هو من 6 إلى 8 فنيين للمشرف الميداني الواحد، وبحد أقصى 10. تجاوز ذلك — كإشراف شخص واحد على 30 فنياً موزعين — يحول الإشراف إلى توقيع أوراق شكلية ويهبط بمعدل زمن المفتاح (Wrench Time) والسلامة معاً، لأن طبيعة العمل الحرجة تتطلب حضوراً ميدانياً وتحققاً من العزل ومراجعة جودة التركيب.
-
-<Callout type="tip">
-**تطبيق عملي:** قبل أي إعادة هيكلة، ارسم مصفوفة RACI لخمسة قرارات حرجة (اعتماد الجدول، كسر الجدول للطوارئ، إعداد حزمة العمل، التنفيذ الميداني، قيادة تحليل الأسباب الجذرية) وتحقق أن كل سطر يحمل (A) واحدة و(R) واحدة على الأقل.
-</Callout>
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مشرف صيانة واحد ماسك 30 فني موزعين على 3 مباني. إيه الأثر المتوقع؟"
+  hint="المعدل الصحي 6 إلى 8 فنيين لكل مشرف!"
+  options={[
+    {
+      label: 'توفير ممتاز في رواتب المشرفين بدون أي تأثير.',
+      isCorrect: false,
+      feedback: 'غلط! الإشراف بيتحول لتوقيع ورق فقط، فبينهار الأمان وزمن المفتاح وجودة الشغل.',
+    },
+    {
+      label: 'هبوط حاد في السلامة وجودة التركيب وزمن المفتاح.',
+      isCorrect: true,
+      feedback: 'صح! العمل الحرج محتاج مشرف حاضر في الميدان يتحقق من العزل والجودة (6–8 فنيين للمشرف).',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-A facility may buy the most advanced software and the most precise sensors, but if departmental conflicts prevail, roles are unclear, and leadership is weak, reliability programs will collapse. This lesson builds governance: who decides, who executes, who is consulted, and who is informed.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 15 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Start of Station 5"
+  headline="Even the best CMMS collapses when nobody agrees on who owns which decision!"
+  body="Station 5 focuses on people, governance, and ending turf wars between Operations and Maintenance."
+  question="What happens to a team when two people share final accountability — or one coach supervises 30 players?"
+/>
 
-## 1. The RACI matrix
-
-The most powerful tool for settling overlapping authority in plants is the RACI matrix, built on four roles:
-
-- **Responsible**: the person who performs the actual field work with their own hands; several people may hold this role on a single task.
-- **Accountable**: only one person holds final approval or rejection authority and bears the managerial accountability.
-- **Consulted**: the technical expert whose opinion is sought two-way before a decision or execution.
-- **Informed**: the person notified one-way of the outcome after the task is completed.
+## 1. The <TermDecoder client:load lang="en" term="RACI" fullName="Responsible, Accountable, Consulted, Informed" plain="Matrix assigning who executes (R), single final owner (A), two-way advisor (C), and one-way notified (I)." analogy="A kitchen where one chef signs off every plate." /> matrix
 
 <Infographic
   title="The RACI roles"
   cols={4}
   items={[
-    { title: 'R — Responsible', detail: 'Performs the actual field work with their own hands; several may hold this role.', icon: '🛠️', color: 'brand' },
-    { title: 'A — Accountable', detail: 'Only one person holds final authority and bears the management accountability.', icon: '⚖️', color: 'rose' },
-    { title: 'C — Consulted', detail: 'A two-way expert whose opinion is sought before decisions or execution.', icon: '💡', color: 'sky' },
-    { title: 'I — Informed', detail: 'Notified one-way of the outcome after the task is completed.', icon: '📢', color: 'teal' },
+    { title: 'R — Responsible', detail: 'Executes the work; multiple allowed.', icon: '🛠️', color: 'brand' },
+    { title: 'A — Accountable', detail: 'ONE single final decision owner.', icon: '⚖️', color: 'rose' },
+    { title: 'C — Consulted', detail: 'Two-way expert input before action.', icon: '💡', color: 'sky' },
+    { title: 'I — Informed', detail: 'One-way update after action.', icon: '📢', color: 'teal' },
   ]}
-  caption="Each task has exactly one Accountable (the Single Accountable rule); two or more (A)s on one row is a fatal governance error."
+  caption="Single Accountable Rule: never place two As in the same row."
 />
 
-<Callout type="warn">
-**The Single Accountable rule:** each task has exactly one Accountable and only one. When everyone is accountable, no one actually is. Having two (A)s or more on a single row is a fatal governance error.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="Both Maintenance and Production managers hold 'A' on the weekly schedule row. Good teamwork?"
+  hint="Single Accountable rule!"
+  options={[
+    {
+      label: 'Yes, shared power builds teamwork.',
+      isCorrect: false,
+      feedback: 'When everyone is accountable, nobody truly is!',
+    },
+    {
+      label: 'Governance error — strictly one A per task.',
+      isCorrect: true,
+      feedback: 'Correct! Put one A and make the other C or I.',
+    },
+  ]}
+/>
 
-Worked examples from the maintenance system: the sole Accountable for approving the weekly schedule is the production manager as asset owner; preparing the job package is executed by the planner while the field supervisor is Consulted (C) for their knowledge of technician skill cards and workshop reality; field execution is performed by the craft technician with the maintenance supervisor as Accountable.
-
-## 2. Organizational structures: centralized, decentralized, and hybrid
-
-- **Centralized maintenance**: all technicians and workshops under a single authority. Advantage: unified skills and optimal use of headcount and tools; disadvantage: slow response to remote sites.
-- **Decentralized maintenance**: area teams stationed close to the production lines. Advantage: fast response and close familiarity with the equipment; disadvantage: duplicated tools and difficulty standardizing practices.
-- **Hybrid structure**: best practice; fast area teams for daily response combined with centralized planning, reliability engineering, and specialized workshops for major overhauls.
+## 2. Hybrid structure & <TermDecoder client:load lang="en" term="Span of Control" fullName="Supervisor Span of Control" plain="Ideal direct reports per maintenance supervisor: 6 to 8 technicians (max 10)." analogy="A teacher mentoring 8 students vs signing papers for 40." />
 
 <RaciGovernanceVisual client:visible lang="en" />
 
-## 3. The maintenance-operations partnership and asset ownership
-
-The required shift is from an "I operate, you fix" culture to **shared asset ownership**, where operations and maintenance share the asset's health, energy, and safety. This is supported by **cross-functional teams** that bring technicians, operators, reliability engineers, and safety officers together in Failure Mode and Effects Analysis (FMEA) and Root Cause Analysis (RCA) studies.
-
-## 4. Span of control
-
-The healthy ratio in industrial maintenance is 6 to 8 technicians per field supervisor, with an absolute maximum of 10. Exceeding that — such as one person supervising 30 technicians spread across sites — turns supervision into paper-signing and drops both wrench time and safety, because critical work demands field presence, isolation verification, and installation quality review.
-
-<Callout type="tip">
-**Practical application:** before any restructuring, draw an RACI matrix for five critical decisions (schedule approval, schedule break for emergencies, job package preparation, field execution, and leading root cause analysis) and verify that each row carries one (A) and at least one (R).
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="One supervisor oversees 30 technicians across 3 buildings. Expected impact?"
+  hint="Ideal ratio is 6–8 techs per supervisor."
+  options={[
+    {
+      label: 'Great payroll savings with zero downside.',
+      isCorrect: false,
+      feedback: 'Supervision collapses into paperwork — hurting safety and wrench time!',
+    },
+    {
+      label: 'Sharp drop in safety, quality, and wrench time.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -146,7 +197,7 @@ The healthy ratio in industrial maintenance is 6 to 8 technicians per field supe
 
 ## أداة اليوم: أداة مصفوفة RACI
 
-بدّل الأدوار بين المناصب لمهام الصيانة الرئيسية وشاهد فحص الحوكمة التلقائي لقاعدة المساءل الواحد.
+اختبر توزيع الأدوار وتحقق من قاعدة المساءل الواحد في مهام الصيانة الحرجة.
 
 </LangSection>
 
@@ -154,7 +205,7 @@ The healthy ratio in industrial maintenance is 6 to 8 technicians per field supe
 
 ## Today's tool: RACI Matrix Tool
 
-Swap the roles across positions for the main maintenance tasks and watch the automatic governance check of the Single Accountable rule.
+Test role assignments and validate the Single Accountable rule across critical tasks.
 
 </LangSection>
 
@@ -202,16 +253,33 @@ Scenario questions on the Single Accountable rule, the operations-and-maintenanc
 - **ملكية الأصل المشتركة** والفرق متعددة التخصصات أساس شراكة التشغيل والصيانة.
 - **معدل الإشراف الصحي** من 6 إلى 8 فنيين للمشرف الواحد وبحد أقصى 10.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 5.2"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="وزّعنا الأدوار تمام... بس هل الفنيين معاهم المهارة المطلوبة يعملوا الشغل من أول مرة؟"
+  body="أهلاً بك في درس الفجوة المهارية (5.2)! هنتعلم إزاي نوجّه ميزانية التدريب بالملي من غير دورات عشوائية، ونعرف ليه استبيان السعادة في آخر الدورة مش دليل تعلم!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **The RACI matrix** settles the roles: Responsible (R), a single Accountable (A), Consulted (C), and Informed (I).
-- **The Single Accountable rule** is strict: one (A) per task, and more than one is lost accountability.
-- **The hybrid model** combines the speed of area teams with the efficiency of centralized planning and engineering.
-- **Shared asset ownership** and cross-functional teams are the foundation of the operations-and-maintenance partnership.
-- **A healthy span of control** is 6 to 8 technicians per supervisor, up to a maximum of 10.
+- **RACI:** R, ONE A, C, I.
+- **Hybrid structure** blends fast area response with central planning.
+- **Shared asset ownership** unites Ops and Maintenance.
+- **Span of control:** 6–8 techs per supervisor.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 5.2"
+  eyebrow="Next Step in the Story"
+  headline="Roles are clear — now do technicians have the skills to execute right first time?"
+  body="Lesson 5.2 introduces Skills Gap Analysis, the 4-level Competency Matrix, and Kirkpatrick evaluation!"
+/>
 
 </LangSection>

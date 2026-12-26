@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -137,13 +137,13 @@ function writeYoutubeGuide() {
     'إدارة المنشآت (Facility Management) ليست مجرد صيانة ونظافة وحراسة! في الدرس الأول من كورس شهادة مدير المنشأة المعتمد (CFM) على منصة GridFix Academy، نشرح التعريف الرسمي وفق ISO 41001 وIFMA، الركائز الأربع (المكان، الناس، الأعمال، التقنية)، عائلات نطاق عمل مدير المنشأة الست، وكيف تثبت قيمتك للإدارة العليا بلغة النتائج ومؤشرات الأداء (KPIs).',
     '',
     'جرب دليل مهام مدير المنشأة والاختبار التفاعلي مجاناً:',
-    'https://gridfix.net/cfm/lessons/lesson-0-1',
+    'https://academy.gridfix.net/cfm/lessons/lesson-0-1',
     '',
     '## 📱 الفيديو القصير (YouTube Short 9:16)',
     '### عنوان الشورت',
     'إدارة المنشآت مش تنظيف وصيانة وبس! اعرف الركائز الـ 4 #Shorts',
     '### وصف الشورت',
-    'تعرف في أقل من دقيقة على الركائز الأربع لإدارة المنشآت الحديثة وفق ISO 41001 وIFMA. الشرح الكامل على GridFix Academy: https://gridfix.net/cfm/lessons/lesson-0-1',
+    'تعرف في أقل من دقيقة على الركائز الأربع لإدارة المنشآت الحديثة وفق ISO 41001 وIFMA. الشرح الكامل على GridFix Academy: https://academy.gridfix.net/cfm/lessons/lesson-0-1',
     '',
   ].join('\n');
   fs.writeFileSync(META_OUT_FILE, guide, 'utf8');

@@ -29,48 +29,106 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import StatGrid from '../../../components/ui/figures/StatGrid.astro';
+import CurveShapes from '../../../components/ui/figures/CurveShapes.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import SixCurvesExplorer from '../../../components/islands/tools/cmrp/SixCurvesExplorer.tsx';
+import CarVsElectronicsVisual from '../../../components/islands/visuals/cmrp/CarVsElectronicsVisual.tsx';
+import InfantMortalityStoryVisual from '../../../components/islands/visuals/cmrp/InfantMortalityStoryVisual.tsx';
 import FailureMatrixVisual from '../../../components/islands/visuals/cmrp/FailureMatrixVisual.tsx';
 import PumpCaseStudyVisual from '../../../components/islands/visuals/cmrp/PumpCaseStudyVisual.tsx';
 import CriticalMotorVisual from '../../../components/islands/visuals/cmrp/CriticalMotorVisual.tsx';
-import StatGrid from '../../../components/ui/figures/StatGrid.astro';
-import CurveShapes from '../../../components/ui/figures/CurveShapes.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp11 } from '../../../data/quiz/cmrp/quiz-cmrp-1-1';
 
 <LangSection lang="ar">
 
-الفكرة المحورية في هذا الدرس بسيطة وصادمة معا: معظم أعطال المعدات الحديثة لا علاقة لها بعمر المعدة، وأن الاستبدال الوقائي الدوري قد يضر المعدة بدلا من حمايتها. هذه الحقيقة أثبتتها دراسة الطيران المدني الشهيرة، وهي الأساس الذي بنيت عليه صيانة الاعتمادية الحديثة.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 1 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من التمهيد (0.1)"
+  headline="هدف الكورس ببساطة: نحافظ على المعدات شغالة من غير ما نرمي فلوسنا في الأرض"
+  body="من أول درس لحد آخر درس في كورس CMRP، القصة كلها بتدور حول سؤال عملي واحد: إزاي مصنعك أو منشأتك تفضل شغالة بأمان وكفاءة وبأقل تكلفة؟ وقبل ما ندخل في الخطط والأنظمة والمديرين، لازم نبدأ من أول حاجة في المصنع: المعدة نفسها — هي بتتعطل إزاي أصلاً؟"
+  question="لو عندك طلمبة شغالة بقالها 5 سنين زي الفل، هل لو فكيتها وغيّرت قطعها بالتقويم السنوي هتحميها فعلاً... ولا ممكن تبوّظها بإيدك؟"
+/>
 
-## 1. دراسة نولان وهيب: الصدمة التي غيرت الصيانة
+## 1. قبل المصنع والقوانين: هل كل حاجة بتعجز بالسن؟
 
-حتى أواخر سبعينيات القرن الماضي كان الاعتقاد السائد بين المهندسين أن أي معدة كلما زاد عمرها وساعات تشغيلها زادت احتمالية تعطلها حتما. وبناء على هذه الفرضية كانت الشركات تنفق مبالغ ضخمة على تفكيك المعدات واستبدال القطع السليمة في مواعيد زمنية ثابتة.
+تخيل تلات حاجات موجودة في حياة كل واحد فينا: **بطانة فرامل العربية**، و**شاحن الموبايل**، و**تكييف لسه الفني مركّبه النهارده**.
 
-المفاجأة أن زيادة العمرات الوقائية كانت تترافق مع زيادة الأعطال والتوقفات المفاجئة. دفعت هذه المعضلة إدارة الطيران الفيدرالية الأمريكية عام 1978 إلى تكليف العالمين ستانلي نولان وتوماس هيب بدراسة آلاف المكونات في أساطيل الطائرات. النتيجة كانت ثورة في علم الموثوقية: احتمالية الفشل تقاس بالاحتمالية الشرطية للفشل (Conditional Probability of Failure)، أي احتمال أن تتعطل المعدة خلال الفترة القادمة بشرط أنها عملت بنجاح حتى هذه اللحظة، وهذه الاحتمالية لا تتبع نمطا واحدا بل ستة أنماط مختلفة.
+البديهي إننا نظن إن كل حاجة "كل ما تكبر تعجز وتبوظ أكتر". لكن في الحقيقة، التلاتة بيتصرفوا بطرق مختلفة تماماً! جرّب التجربة التفاعلية اللي تحت دي قبل ما تقرأ أي مصطلح هندسي: حرّك شريط الزمن أو اضغط **"شغّل الزمن"** وشوف إيه اللي بيحصل.
 
-## 2. مجموعتا الأعطال: المرتبطة بالعمر والعشوائية
+<CarVsElectronicsVisual client:visible lang="ar" />
 
-قسّمت الدراسة المعدات إلى مجموعتين:
+شفت الفرق بعينك؟ بطانة الفرامل بس هي اللي بتتاكل مع الاستخدام وبتحتاج تتغير بموعد. الشاحن ممكن يضرب في أي يوم بالصدفة، والتكييف أو الطلمبة اللي لسه متركّبة أخطر لحظة عليها هي أول ما تشتغل بعد الفك والتركيب!
 
-- **الأعطال المرتبطة بالعمر الزمني (11%)**: وهي الأنماط A و C و B. تتميز بوجود منطقة تقادم (Wear-Out Zone) واضحة يمكن التنبؤ بها إحصائيا، وتظهر غالبا في الأجزاء الميكانيكية البسيطة المعرضة لاحتكاك مباشر مثل بطانات الفرامل وفلاتر الهواء وإطارات الشاحنات. مع هذه المجموعة تنجح الصيانة الوقائية بالزمن (Time-Based Preventive Maintenance).
-- **الأعطال العشوائية غير المرتبطة بالعمر (89%)**: وهي الأنماط D و E و F. احتمالية العطل فيها ثابتة في أي وقت، أو ترتفع بشدة بعد التركيب مباشرة. تظهر في الإلكترونيات والهيدروليك والتجميعات الدوارة المعقدة. مع هذه المجموعة تفشل الصيانة بالزمن بل تزيد التدهور، والحل هو الصيانة المشروطة بالحالة (Condition-Based Maintenance) أي التدخل فقط عند ظهور علامات تدهور مقاسة.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="موتور عربيتك شغال بقاله 4 سنين بهدوء تام: لا صوت، لا دخان، لا سخونة، ولا أي استهلاك زيت زيادة. هل توافق الميكانيكي لو قالك: «ميعاده في الجدول جه، لازم نفكه كله ونغيّرله طقم بلي وشيمبر احتياطي»؟"
+  hint="فكر: هل فك موتور شغال بسلام وإعادة تجميعه ممكن يضيف أخطاء ما كانتش موجودة؟"
+  options={[
+    {
+      label: 'آه طبعاً، كله عشان نرجعه جديد ونمنع أي عطل مفاجئ.',
+      isCorrect: false,
+      feedback: 'ده بالظبط الفخ اللي وقعت فيه المصانع وشركات الطيران لعقود! الموتور السليم لما يتفك ويتجمع تاني، بتدخل له احتمالات خطأ جديدة زي مسمار مش مربوط بعزم مظبوط أو ذرة تراب أو انحراف بسيط.',
+    },
+    {
+      label: 'لأ، طالما مفيش أي علامة تآكل أو خلل ظاهر، أراقبه بس وما أفكوش.',
+      isCorrect: true,
+      feedback: 'ده تفكير مهندس الموثوقية الصح! الفك غير المبرر لمعدة سليمة يرفع خطر العطل بدل ما يقلله. نفتحها فقط لما قياس حقيقي يقول إن فيها تدهور فعلي.',
+    },
+    {
+      label: 'أفكه كل سنتين بدل 4 سنين عشان الأمان يبقى أعلى.',
+      isCorrect: false,
+      feedback: 'كل ما زوّدت مرات الفك والتركيب العشوائي، كل ما رجّعت المعدة لمنطقة خطر البداية (وفيات الرضع) مرات أكتر!',
+    },
+  ]}
+/>
+
+## 2. القصة الحقيقية: لغز الطائرات ودراسة نولان وهيب (1978)
+
+لحد أواخر السبعينيات، كانت شركات الطيران والمصانع الكبرى مقتنعة بنفس القاعدة القديمة: **"كل ما المعدة زادت ساعات تشغيلها، لازم احتمال عطلها يزيد"**.
+
+فكانت الشركات تصرف ملايين على تفكيك معدات سليمة وتغيير قطعها بالتقويم الزمني. لكن لما راجعوا دفاتر الصيانة — اللي النهارده بنسجلها على نظام <TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="هو برنامج كمبيوتر بيشتغل زي الملف الطبي الإلكتروني لكل معدة في المصنع: بيتسجل فيه كل عطل، وكل كشف، وكل قطعة غيار اتغيرت، وكل جنيه اتصرف." analogy="زي ملف المريض في المستشفى؛ من غيره الدكتور ما يفتكرش المريض أخد إيه ولا تعب كام مرة." /> — لقوا مفاجأة صادمة: **كل ما زودوا العمرات الوقائية، زادت الأعطال المفاجئة!**
+
+سنة 1978 كلفت إدارة الطيران الفيدرالية الأمريكية العالمين **ستانلي نولان** و**توماس هيب** بدراسة آلاف القطع في أساطيل الطائرات. واكتشفوا إن السؤال الصح مش "المعدة بقالها كام سنة؟"، لكن سؤال أدق اسمه <TermDecoder client:load lang="ar" term="الاحتمالية الشرطية للفشل" fullName="Conditional Probability of Failure" plain="ببساطة معناها: لو معدة شغالة بسلام لحد اللحظة دي، إيه احتمال إنها تتعطل في الفترة الجاية؟" analogy="زي سؤال: لو طيارة طارت بسلام 3 سنين، هل احتمال إنها تقع بكرة زاد ولا قلّ عن أول أسبوع بعد العمرة؟" />.
+
+الخلاصة؟ لما قاسوا الاحتمال ده على آلاف المعدات مع مرور الوقت، ما طلعش شكل واحد زي ما الناس كانت فاكرة — طلع **6 أنماط مختلفة تماماً**!
+
+## 3. النتيجة الصادمة: 11% فقط مرتبط بالعمر و89% عشوائي
+
+نولان وهيب جمعوا الأنماط الستة في مجموعتين كبيرتين، والرقمين دول هما أهم رقمين في أول جزء من الكورس:
+
+- **الأعطال المرتبطة بالعمر الزمني (11% فقط):** الأنماط **A** و **C** و **B**. هنا فعلاً كل ما المعدة تعمر أكتر، احتمال العطل بيزيد عند نقطة واضحة — زي بطانات الفرامل والفلاتر والإطارات. مع المجموعة دي، **الصيانة الوقائية بالزمن** بتنجح ممتاز.
+- **الأعطال العشوائية غير المرتبطة بالعمر (89%):** الأنماط **D** و **E** و **F**. احتمال العطل هنا ثابت مع الوقت أو بيكون أعلى ما يمكن بعد التركيب مباشرة! ودي بتظهر في الإلكترونيات والمحركات والمعدات الدوارة المعقدة. مع المجموعة دي، التفكيك بالتقويم بيفشل — والحل الصحيح هو <TermDecoder client:load lang="ar" term="CBM" fullName="Condition-Based Maintenance" plain="الصيانة المشروطة بالحالة: يعني ما نفكش المعدة إلا لما أجهزة القياس (اهتزاز، حرارة، زيت) تقول فعلاً إنها بدأت تتعب." analogy="زي الدكتور اللي بيطلب تحليل دم الأول قبل ما يدخّلك غرفة العمليات — مش بيفتح بطنك كل سنة احتياطي!" />.
 
 <Callout type="myth">
-**أسطورة:** "كل المعدات تتبع منحنى حوض الاستحمام، فتبلى بالتقادم في نهاية عمرها."
-**الحقيقة:** منحنى حوض الاستحمام (النمط A) لا يمثل سوى 4% من المعدات. الغالبية الساحقة (89%) أعطالها عشوائية لا يصلح معها الاستبدال الدوري بالزمن.
+**أسطورة:** "كل المعدات بتتبع منحنى حوض الاستحمام، فتتعب وتبوظ في آخر عمرها."
+**الحقيقة:** منحنى حوض الاستحمام (النمط A) ما بيمثلش غير **4%** بس من المعدات! الأغلبية الساحقة (**89%**) أعطالها عشوائية ما ينفعش معاها الاستبدال الدوري بالزمن.
 </Callout>
 
 <FailureMatrixVisual client:visible lang="ar" />
 
-## 3. المنحنيات الستة بالتفصيل
+## 4. تعرّف على المنحنيات الستة — بالملموس مش بالحفظ
 
-- **النمط F — وفيات الرضع (68%)**: احتمالية فشل مرتفعة جدا بعد التركيب أو العمرة مباشرة، ثم تنخفض وتستقر عند مستوى منخفض. أمثلته المحركات الكهربائية والإلكترونيات والمضخات بعد الاستبدال. الاستبدال الدوري ضار جدا معه، والمراقبة المشروطة ممتازة.
-- **النمط E — العشوائي التام (14%)**: احتمالية ثابتة من أول يوم حتى آخر يوم دون أي تقادم. أمثلته الصمامات الكروية ولوحات الدوائر والسيور عند الصدمات. الصيانة بالزمن عديمة الجدوى، ويصلح معه التشغيل حتى العطل للمعدات غير الحرجة.
-- **النمط D — البداية المنخفضة ثم الاستقرار (7%)**: احتمالية منخفضة جدا والمعدة جديدة، ثم ترتفع قليلا وتستقر. أمثلته الأنابيب المعزولة والهياكل والخراطيم عالية الجودة. يكفي معه الفحص الدوري وضبط ظروف التشغيل.
-- **النمط C — التعب والإجهاد التدريجي (5%)**: الاحتمالية تبدأ منخفضة وتتزايد تدريجيا مع تراكم ساعات التشغيل ودورات الإجهاد. أمثلته التروس ونوابض الصمامات والهياكل المهتزة. الاستبدال الوقائي مجد إذا حسبت دورات الإجهاد بدقة.
-- **النمط A — حوض الاستحمام التقليدي (4%)**: وفيات رضع في البداية، ثم عمر مفيد مستقر، ثم ارتفاع سريع عند نهاية العمر. أمثلته بطانات الأفران والأجزاء القديمة البسيطة. الصيانة بالزمن مناسبة فقط عند عتبة نهاية العمر.
-- **النمط B — التآكل الصريح مع العمر (2%)**: ثبات منخفض ثم زيادة حادة ومفاجئة عند نقطة زمنية واضحة نتيجة استهلاك المادة. أمثلته الإطارات وشفرات التقطيع وبطانات الكسارات والفلاتر. مثالي للاستبدال الوقائي بالزمن أو بقياس السمك.
+بدل ما تحفظ الحروف الـ 6، اربط كل حرف بسؤال واحد: **"المعدة دي شبه إيه في الواقع؟"**
+
+### أولاً: العائلة العشوائية (89% — ممنوع الاستبدال بالتقويم)
+
+- **النمط F — وفيات الرضع (68%):** خطر عالي جداً أول ما المعدة تتركب أو تطلع من عمرة، وبعدين تهدى وتستقر. *أمثلته:* المحركات الكهربائية والطلمبات بعد الفك والإلكترونيات المعقدة.
+- **النمط E — العشوائي التام (14%):** خطر ثابت من أول يوم لآخر يوم. *أمثلته:* الصمامات الكروية ولوحات الدوائر الكهربائية والسيور اللي بتتعرض لصدمات مفاجئة. للمعدات البسيطة غير الحرجة، بنسيبها تشتغل لحد ما تعطل ونغيرها.
+- **النمط D — بداية هادية ثم استقرار (7%):** خطر قليل جداً وهي جديدة، وبعدين يزيد شوية ويثبت. *أمثلته:* الأنابيب المعزولة والهياكل والخراطيم عالية الجودة. يكفي معاها الفحص الدوري وضبط ظروف التشغيل.
+
+### ثانياً: العائلة المرتبطة بالعمر (11% — تنفع معاها الصيانة بالزمن)
+
+- **النمط C — التعب والإجهاد التدريجي (5%):** الخطر يبدأ قليل ويزيد بالتدريج مع تراكم دورات الضغط والاهتزاز. *أمثلته:* التروس ونوابض الصمامات والهياكل المهتزة.
+- **النمط A — حوض الاستحمام الكلاسيكي (4%):** خطر عالي في البداية، ثم استقرار طويل، ثم ارتفاع حاد في آخر العمر. *أمثلته:* بطانات الأفران وبعض الأجزاء الميكانيكية البسيطة القديمة.
+- **النمط B — التآكل الصريح مع العمر (2%):** ثبات منخفض ثم قفزة حادة لما المادة تخلص تقريباً. *أمثلته:* الإطارات وشفرات التقطيع وبطانات الكسارات والفلاتر.
 
 <CurveShapes
   title="أشكال المنحنيات الستة — احتمالية الفشل مقابل العمر الزمني"
@@ -91,7 +149,7 @@ import { quizCmrp11 } from '../../../data/quiz/cmrp/quiz-cmrp-1-1';
 <StatGrid
   title="توزيع أنماط الأعطال الستة (نولان وهيب)"
   stats={[
-    { value: '68%', label: 'وفيات الرضع', note: 'النمط F — دخل بشري بعد التركيب', color: 'rose' },
+    { value: '68%', label: 'وفيات الرضع', note: 'النمط F — تدخل بشري بعد التركيب', color: 'rose' },
     { value: '14%', label: 'عشوائي تام', note: 'النمط E — بلا تقادم', color: 'amber' },
     { value: '7%', label: 'بداية منخفضة ثم استقرار', note: 'النمط D', color: 'teal' },
     { value: '5%', label: 'تعب وإجهاد تدريجي', note: 'النمط C', color: 'brand' },
@@ -101,30 +159,56 @@ import { quizCmrp11 } from '../../../data/quiz/cmrp/quiz-cmrp-1-1';
   caption="الغالبية الساحقة (89%) أعطال عشوائية لا يرتبط بها استبدال زمني مجدٍ — هذا هو جوهر قصة نولان وهيب."
 />
 
-## 4. لغز وفيات الرضع والتدخل البشري
+## 5. لغز الـ 68%: لماذا تفك المعدة السليمة فتتلف بيدك؟
 
-لماذا يمثل النمط F وحده 68% من الأعطال؟ السبب أن التدخل البشري بالفك وإعادة التجميع يدخل عيوبا جديدة في المعدة السليمة، وتسمى الأعطال المستحثة بالصيانة. أشهر أسبابها ثلاثة: أخطاء المحاذاة وعدم اتزان الدوار أثناء التركيب، وأخطاء التزييت مثل زيادة كمية الشحم التي تخنق المحامل وترفع حرارتها، ودخول الأتربة والرطوبة داخل المحامل المفتوحة أثناء العمرة. لذلك كل تفكيك غير ضروري لمعدة سليمة هو مقامرة ترفع احتمالية الفشل بدلا من خفضها.
+السبب الأكبر إن النمط **F** لوحده بيمثل **68%** من الأعطال هو إحنا — **التدخل البشري**! كل ما فني يفك معدة شغالة ويرجع يجمعها، فيه 3 أخطاء صغيرة جداً بتتسرب بسهولة من غير قصد، واسمها العلمي **الأعطال المستحثة بالصيانة (Maintenance-Induced Failures)**.
+
+مشي مع الـ 4 مشاهد في القصة المصورة اللي تحت دي، وشوف إزاي طلمبة سليمة 100% بتنهار بعد 11 يوم بس من عمرة "احتياطية":
+
+<InfantMortalityStoryVisual client:visible lang="ar" />
 
 <Callout type="warn">
-**مفهوم خاطئ:** "العمرة الشاملة الدورية تصفّر احتمالية الأعطال وتعيد المعدة كالجديدة."
-**الحقيقة:** في المحركات الكهربائية والمعدات المعقدة تسبب العمرات غير المبررة تلف العزل وكراسي التحميل، ويرتفع الفشل بعد العمرة مباشرة. راقب الحرارة والاهتزاز والعزل بدلا من التفكيك بالتقويم.
+**مفهوم خاطئ:** "العمرة الشاملة الدورية بتصفّر عمر المعدة وترجعها كأنها جديدة."
+**الحقيقة:** في المحركات الكهربائية والمعدات المعقدة، العمرات غير المبررة بتسبب تلف العزل والمحامل، وبترفع خطر الفشل مباشرة بعد التشغيل. راقب الحرارة والاهتزاز والعزل بدل التفكيك بالتقويم.
 </Callout>
 
-## 5. المعيار الهندسي لاختيار الصيانة الوقائية بالزمن
+## 6. القاعدة الذهبية وقصة الطلمبة P-104 خطوة بخطوة
 
-المعيار الفاصل بين الصيانتين معيار فيزيائي واحد: وجود عمر تقادم محدد ومؤكد إحصائيا. لكي تنجح الصيانة الوقائية بالزمن يجب أن يكون للمعدة نقطة اهتراء متوقعة يرتفع عندها معدل الفشل بوضوح، وهذا متوفر فقط في الأنماط A و C و B. بدون هذه النقطة يصبح الاستبدال الدوري تخمينا عشوائيا غير مجد. أما السعر والحجم وسرعة الدوران وتوصيات كتالوج الصانع فلا تحدد نوع الصيانة، بل تحددها فيزياء الفشل فقط. وهذا المعيار هو حجر الزاوية الذي بنيت عليه صيانة الاعتمادية (Reliability-Centered Maintenance).
+القاعدة الفاصلة كلها في سطر واحد: **المعيار فيزيائي مش مالي**. يعني لا سعر المعدة، ولا حجمها، ولا سرعة دورانها، ولا كلام الكتالوج هو اللي يحدد نعملها استبدال بالزمن ولا لأ — الحاجة الوحيدة اللي تحسم القرار هي: **هل المعدة دي ليها عمر تقادم واضح ومؤكد (A أو C أو B)؟** ودي نفس الفكرة اللي اتبنت عليها منهجية <TermDecoder client:load lang="ar" term="RCM" fullName="Reliability-Centered Maintenance" plain="صيانة الاعتمادية: طريقة تفكير منظمة بتختار لكل معدة أنسب طريقة صيانة بناءً على إزاي بتفشل وخطورتها، بدل ما نمشي كل المصنع بقالب واحد." analogy="زي ما كل مريض ليه روشتة تناسب حالته — مش كل الناس بتاخد نفس الدواء!" /> (اللي هندرسها بالتفصيل في المحطة التانية).
 
-## 6. دراسة حالة ميدانية بالأرقام: طلمبة التغذية الرئيسية (P-104)
+<QuickCheck
+  client:load
+  lang="ar"
+  question="سؤال امتحان CMRP شهير: عندك محرك كهربائي حرج جداً وغالي الثمن (450 كيلووات)، لكن سجلاته بتقول إن مفيش ليه عمر تقادم محدد. تختار إيه؟"
+  hint="افتكر القاعدة الفاصلة: السعر والحرجية ما يبرروش الفك بالتقويم لو مفيش نقطة تقادم!"
+  options={[
+    {
+      label: 'عمرة وقائية شاملة كل سنة لأنه غالي وحرج.',
+      isCorrect: false,
+      feedback: 'ده أشهر فخ في الامتحان! ارتفاع السعر والحرجية يخليك تهتم بيه أكتر في المراقبة، مش تفكه وتعرّضه لوفيات الرضع من غير نقطة تقادم واضحة.',
+    },
+    {
+      label: 'المراقبة المشروطة بالحالة (CBM) بقياس الاهتزاز والحرارة والتيار.',
+      isCorrect: true,
+      feedback: 'ممتاز! بما إنه مفيش عمر تقادم محدد، فأذكى حماية للمحرك الغالي هي إنك تراقبه وهو شغال بأجهزة قياس دقيقة، وتدخل فقط لما تظهر علامة تدهور حقيقية.',
+    },
+    {
+      label: 'تسيبه يشتغل لحد ما يتحرق وبعدين تصلحه.',
+      isCorrect: false,
+      feedback: 'التشغيل حتى العطل ينفع للمعدات الرخيصة غير الحرجة (زي لمبة ممر)، لكن مع محرك حرج وغالي توقفه يكلف خسارة كبيرة.',
+    },
+  ]}
+/>
 
-لتوضيح الأثر المالي والهندسي للتحول من التقويم الزمني إلى المراقبة بالحالة، قارن بين سيناريوهين فعليين لطلمبة تغذية غلاية تعمل بكفاءة منذ 5 سنوات:
+دلوقتي بص على الأرقام الحقيقية لطلمبة تغذية الغلاية **P-104** بعد 5 سنين تشغيل سليم، وقارن بين القرارين — وهتلاقي في الشاشة التفاعلية بالأسفل معيار <TermDecoder client:load lang="ar" term="ISO 10816" fullName="ISO 10816 Vibration Severity Standard" plain="هو مسطرة عالمية متفق عليها بتقسم شدة اهتزاز المكن لمناطق: المنطقة A معناها المعدة سليمة وممتازة، وكل ما الرقم يعلى ندخل في التحذير ثم الخطر." analogy="زي شريط قياس ضغط الدم (طبيعي / مرتفع شوية / خطر) بس بدل الضغط بنقيس هزّة المعدة بالملم/ثانية." />:
 
-- **السيناريو الأول — العمرة السنوية بالتقويم الزمني (Time-Based Overhaul):** تم تفكيك الطلمبة السليمة في موعد الجدول بتكلفة إجمالية **185,000 جنيه** (قطع غيار + عمالة + توقف مخطط 36 ساعة). بعد 11 يوما فقط من إعادة التشغيل، ارتفعت سرعة الاهتزاز إلى **6.4 mm/s** ووصلت حرارة المحمل إلى **94.2°C** نتيجة خطأ محاذاة بالليزر قدره **0.35 mm**، ما تسبب في انهيار المحمل وتوقف اضطراري مكلف (نموذج عملي لنمط وفيات الرضع F).
-- **السيناريو الثاني — المراقبة المشروطة بالحالة (Condition-Based Monitoring):** تم تثبيت حساس اهتزاز وقياس حراري دوري أثناء التشغيل دون تفكيك. أظهرت القراءات استقرار سرعة الاهتزاز عند **2.2 mm/s RMS** داخل المنطقة الآمنة لمعيار **ISO 10816 (Zone A)** وحرارة محمل **60.8°C**. كان القرار الهندسي: **لا تفك المعدة**. انخفضت التكلفة السنوية إلى **14,000 جنيه** فقط (**توفير 92%**) وارتفعت الموثوقية التشغيلية إلى **96%**.
+- **السيناريو الأول — العمرة السنوية بالتقويم:** فكّينا الطلمبة السليمة بتكلفة **185,000 جنيه** وتوقف مخطط 36 ساعة. وبعد **11 يوم فقط** حصل خطأ محاذاة **0.35 mm** رفع الاهتزاز إلى **6.4 mm/s** والحرارة إلى **94.2°C** وانهار المحمل!
+- **السيناريو الثاني — المراقبة بالحالة (CBM):** قسنا الاهتزاز والحرارة من بره وهي شغالة؛ القراءة **2.2 mm/s RMS** جوا المنطقة الآمنة وحرارة المحمل **60.8°C**. القرار: **ما تفكش المعدة**. التكلفة نزلت لـ **14,000 جنيه** بس (**توفير 92%**) والموثوقية وصلت **96%**.
 
 <PumpCaseStudyVisual client:visible lang="ar" />
 
 <Callout type="tip">
-**فخ شائع في امتحان CMRP:** عند سؤالك عن محرك كهربائي حرج وباهظ الثمن **لا تظهر سجلاته نقطة تقادم محددة**، يتسرع كثير من الممتحنين في اختيار "عمرة وقائية سنوية" بسبب ارتفاع سعره وحرجيته. الإجابة الهندسية الصحيحة هي **المراقبة المشروطة بالحالة (CBM)** بتحليل الاهتزازات والحرارة والتيار؛ لأن غياب نقطة التقادم يعني أن التفكيك الدوري يرفع خطر وفيات الرضع بدلا من حماية المحرك.
+**فخ شائع في امتحان CMRP:** لو السؤال قالك «محرك حرج وغالي **لا توجد له نقطة تقادم محددة**»، لا تخدعك كلمة "غالي" أو "حرج" فتختار عمرة سنوية. الإجابة الصحيحة دائماً هي **المراقبة المشروطة بالحالة (CBM)** بتحليل الاهتزازات والحرارة وتيار المحرك.
 </Callout>
 
 <CriticalMotorVisual client:visible lang="ar" />
@@ -133,36 +217,89 @@ import { quizCmrp11 } from '../../../data/quiz/cmrp/quiz-cmrp-1-1';
 
 <LangSection lang="en">
 
-The central idea of this lesson is simple and startling at once: most failures of modern equipment have nothing to do with the age of the asset, and periodic preventive replacement can harm the equipment instead of protecting it. This fact was proven by the famous civil aviation study, and it is the foundation on which modern reliability-centered maintenance is built.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 1 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from Starter 0.1"
+  headline="The course goal in plain words: keep equipment running without wasting money"
+  body="From the first lesson to the last in CMRP, everything revolves around one practical question: how do you keep a plant running safely, reliably, and at the lowest smart cost? Before talking about plans, managers, or software, we start with the asset itself — how does a machine actually fail?"
+  question="If a pump has been running smoothly for 5 straight years, does opening it up on a calendar schedule protect it — or could it actually break it?"
+/>
 
-## 1. The Nowlan & Heap study: the shock that changed maintenance
+## 1. Before factories and formulas: does everything age the same way?
 
-Until the late 1970s, the prevailing belief among engineers was that the older a piece of equipment and the more operating hours it accumulated, the higher its probability of failure would inevitably become. Based on this assumption, companies spent enormous sums dismantling equipment and replacing healthy components on fixed time schedules.
+Picture three everyday things: **a car brake pad**, **a phone charger**, and **a newly installed air conditioner**.
 
-The surprise was that more preventive overhauls went hand in hand with more failures and sudden shutdowns. This dilemma prompted the US Federal Aviation Administration in 1978 to commission scientists Stanley Nowlan and Thomas Heap to study thousands of components across aircraft fleets. The result was a revolution in reliability science: the probability of failure is measured by the conditional probability of failure — the probability that the equipment will fail in the coming period given that it has operated successfully until this moment — and this probability follows not a single pattern but six distinct patterns.
+Intuition tells us that "the older something gets, the more likely it is to fail." Yet in reality, those three behave completely differently! Try the interactive lab below before reading any engineering jargon: drag the time slider or click **Play Time** and watch what happens.
 
-## 2. The two failure groups: age-related and random
+<CarVsElectronicsVisual client:visible lang="en" />
 
-The study divided equipment into two groups:
+You just saw the core idea with your own eyes: only the brake pad wears down steadily with use and rewards scheduled replacement. The charger can fail randomly on any day, and a freshly installed or overhauled unit faces its highest danger right at the start!
 
-- **Age-related failures (11%)**: patterns A, C, and B. They are characterized by a clear, statistically predictable wear-out zone, and appear mostly in simple mechanical parts subject to direct friction, such as brake linings, air filters, and truck tires. Time-based preventive maintenance succeeds with this group.
-- **Random, non-age-related failures (89%)**: patterns D, E, and F. Their failure probability is constant at any moment, or rises sharply immediately after installation. They appear in electronics, hydraulics, and complex rotating assemblies. Time-based maintenance fails with this group and even increases deterioration; the solution is condition-based maintenance (CBM) — intervening only when measured degradation signs appear.
+<QuickCheck
+  client:load
+  lang="en"
+  question="Your car engine has run quietly for 4 years: no noise, no smoke, no overheating, normal oil use. Your mechanic says: 'It hit the calendar mark — let us open the whole engine and swap parts just in case.' What do you do?"
+  hint="Think: can disassembling and reassembling a healthy engine introduce brand-new mistakes?"
+  options={[
+    {
+      label: 'Yes, open it up to make it brand new and prevent surprises.',
+      isCorrect: false,
+      feedback: 'That is the exact trap plants and airlines fell into for decades! Reassembling a healthy engine introduces new risks like an improperly torqued bolt, trapped dust, or slight misalignment.',
+    },
+    {
+      label: 'No — with no signs of wear or fault, monitor it and leave it alone.',
+      isCorrect: true,
+      feedback: 'That is reliability-engineer thinking! Unjustified disassembly raises failure risk instead of lowering it. Open it only when measured data shows actual degradation.',
+    },
+    {
+      label: 'Open it every 2 years instead of 4 to be even safer.',
+      isCorrect: false,
+      feedback: 'The more often you randomly open healthy equipment, the more often you push it back into the infant-mortality danger zone!',
+    },
+  ]}
+/>
+
+## 2. The true story: the aviation puzzle and Nowlan & Heap (1978)
+
+Until the late 1970s, airlines and major plants believed the old rule: **"The more operating hours a machine has, the higher its failure probability must be."**
+
+Companies spent fortunes opening healthy equipment and replacing parts by the calendar. Yet when they examined maintenance records — which modern plants track inside a <TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="Software that acts like an electronic medical record for every machine in a plant: logging every breakdown, inspection, spare part, and dollar spent." analogy="Just like a hospital patient chart — without it, a doctor cannot remember past treatments or recurring symptoms." /> — they got a shock: **more preventive overhauls came with more unexpected breakdowns!**
+
+In 1978, the US Federal Aviation Administration asked **Stanley Nowlan** and **Thomas Heap** to study thousands of aircraft components. They realized the right question is not "How old is the part?", but something sharper called <TermDecoder client:load lang="en" term="Conditional Probability of Failure" fullName="Conditional Probability of Failure" plain="In plain words: given that this machine has worked safely up to today, what is the chance it fails in the next operating period?" analogy="If an aircraft has flown safely for 3 years, is it more likely or less likely to fail tomorrow compared to the week right after an overhaul?" />.
+
+When they plotted that probability against time across thousands of components, it did not follow one single curve — it followed **six completely different patterns**.
+
+## 3. The shocking split: only 11% age-related, 89% random
+
+Nowlan & Heap grouped those six curves into two families — the two most important numbers in this entire unit:
+
+- **Age-related failures (only 11%):** patterns **A**, **C**, and **B**. Here failure probability genuinely climbs past a clear wear-out point — like brake pads, filters, and tires. **Time-based preventive maintenance** works great here.
+- **Random, non-age-related failures (89%):** patterns **D**, **E**, and **F**. Failure risk is either flat over time or highest right after installation! Common in electronics, motors, and complex rotating machines. Calendar overhauls fail here; the right answer is <TermDecoder client:load lang="en" term="CBM" fullName="Condition-Based Maintenance" plain="Intervening only when real measurements (vibration, heat, oil analysis) show the machine is actually degrading — not because the calendar flipped." analogy="Like a doctor ordering a blood test before recommending surgery, rather than opening you up every year just in case." />.
 
 <Callout type="myth">
 **Myth:** "All equipment follows the bathtub curve, wearing out toward the end of its life."
-**Fact:** The bathtub curve (pattern A) represents only 4% of equipment. The vast majority (89%) fail randomly, for which periodic time-based replacement is unsuitable.
+**Fact:** The bathtub curve (pattern A) represents only **4%** of equipment. The vast majority (**89%**) fail randomly, where calendar-based replacement does not work.
 </Callout>
 
 <FailureMatrixVisual client:visible lang="en" />
 
-## 3. The six curves in detail
+## 4. Meet the six curves — by intuition, not memorization
 
-- **Pattern F — Infant mortality (68%)**: a very high failure probability immediately after installation or overhaul, then declining and stabilizing at a low level. Examples: electric motors, electronics, pumps after replacement. Periodic replacement is very harmful here; condition monitoring excels.
-- **Pattern E — Purely random (14%)**: a constant probability from the first day to the last with no wear-out. Examples: ball valves, circuit boards, belts under shock loads. Time-based maintenance is useless here; run-to-failure suits non-critical equipment.
-- **Pattern D — Low start then stabilization (7%)**: a very low probability while the equipment is new, then a slight rise and stabilization. Examples: insulated piping, structures, high-quality hoses. Periodic inspection and controlling operating conditions suffice.
-- **Pattern C — Gradual fatigue and stress (5%)**: probability starts low and rises gradually with accumulated operating hours and stress cycles. Examples: gears, valve springs, vibrating structures. Preventive replacement is worthwhile if stress cycles are calculated accurately.
-- **Pattern A — Classical bathtub (4%)**: infant mortality at the start, then a stable useful life, then a rapid rise at end of life. Examples: furnace linings and old simple parts. Time-based maintenance is appropriate only at the end-of-life threshold.
-- **Pattern B — Explicit wear with age (2%)**: low stability then a sharp, sudden rise at a clear point in time due to material consumption. Examples: tires, shredder blades, crusher linings, and filters. Ideal for time-based or thickness-measured preventive replacement.
+Instead of memorizing letters, link each one to a physical behavior:
+
+### Random family (89% — avoid calendar overhauls)
+
+- **Pattern F — Infant mortality (68%):** very high risk right after installation or overhaul, then declining and stabilizing low. *Examples:* electric motors, pumps after overhaul, complex electronics.
+- **Pattern E — Purely random (14%):** flat probability from day one to the last day. *Examples:* ball valves, circuit boards, belts exposed to shock loads. Run-to-failure fits non-critical items.
+- **Pattern D — Low start then stabilization (7%):** very low risk while new, rising slightly, then leveling off. *Examples:* insulated piping, structures, quality hoses. Periodic inspection suffices.
+
+### Age-related family (11% — time-based PM succeeds)
+
+- **Pattern C — Gradual fatigue and stress (5%):** risk starts low and rises steadily with accumulated stress cycles. *Examples:* gears, valve springs, vibrating structures.
+- **Pattern A — Classical bathtub (4%):** early infant mortality, long stable life, then a rapid rise at end of life. *Examples:* furnace linings and older simple parts.
+- **Pattern B — Explicit wear with age (2%):** steady low risk then a sharp cliff as material wears away. *Examples:* tires, shredder blades, crusher linings, filters.
 
 <CurveShapes
   title="The six curve shapes — failure probability vs. operating age"
@@ -193,30 +330,56 @@ The study divided equipment into two groups:
   caption="The vast majority (89%) are random failures with no worthwhile time-based replacement attached — this is the essence of the Nowlan & Heap story."
 />
 
-## 4. The infant-mortality puzzle and human intervention
+## 5. The 68% mystery: how opening a healthy machine breaks it
 
-Why does pattern F alone represent 68% of failures? The reason is that human intervention — disassembly and reassembly — introduces new defects into healthy equipment, which are called maintenance-induced failures. Its three most famous causes: alignment errors and rotor imbalance during installation; lubrication errors such as over-greasing that chokes the bearings and raises their temperature; and dirt and moisture entering open bearings during overhauls. Every unnecessary disassembly of healthy equipment is therefore a gamble that raises the probability of failure instead of lowering it.
+The main reason pattern **F** alone accounts for **68%** of failures is human intervention. Every time a healthy machine is opened and reassembled, three tiny accidental mistakes can sneak in — collectively called **maintenance-induced failures**.
+
+Step through the 4-scene visual story below to watch how a perfectly healthy pump fails just 11 days after a "precautionary" overhaul:
+
+<InfantMortalityStoryVisual client:visible lang="en" />
 
 <Callout type="warn">
 **Misconception:** "Periodic comprehensive overhauls reset the failure probability and make equipment as good as new."
-**Fact:** In electric motors and complex equipment, unjustified overhauls damage the insulation and bearing housings, and failure rises immediately after the overhaul. Monitor temperature, vibration, and insulation instead of disassembling by the calendar.
+**Fact:** In electric motors and complex equipment, unjustified overhauls damage insulation and bearings, driving failures immediately after restart. Monitor heat, vibration, and insulation instead of opening by the calendar.
 </Callout>
 
-## 5. The engineering criterion for choosing time-based preventive maintenance
+## 6. The golden rule and the Pump P-104 walkthrough
 
-The dividing criterion between the two maintenance strategies is one physical criterion: the existence of a defined, statistically confirmed wear-out age. For time-based preventive maintenance to succeed, the equipment must have an expected wear-out point at which the failure rate clearly rises, which is available only in patterns A, C, and B. Without this point, periodic replacement becomes a useless random guess. Price, size, rotating speed, and OEM catalog recommendations do not determine the maintenance strategy — failure physics alone does. This criterion is the cornerstone on which Reliability-Centered Maintenance (RCM) is built.
+The dividing line fits in one sentence: **the criterion is physical, not financial**. Asset price, size, speed, or OEM catalog schedules do not determine whether time-based replacement works — only **a proven wear-out age (A, C, or B)** does. This exact principle underpins <TermDecoder client:load lang="en" term="RCM" fullName="Reliability-Centered Maintenance" plain="A structured engineering method that picks the right maintenance tactic for each asset based on how it actually fails and its consequences." analogy="Like prescribing medicine based on each patient's actual diagnosis instead of giving everyone the same pill." /> (covered deeply in Station 2).
 
-## 6. Field case study with numbers: Boiler Feed Pump (P-104)
+<QuickCheck
+  client:load
+  lang="en"
+  question="Classic CMRP exam trap: you have a critical, expensive 450 kW electric motor, and its records show NO identifiable wear-out point. What do you choose?"
+  hint="Remember the physical rule: high price and criticality justify closer monitoring, not calendar disassembly without a wear-out age."
+  options={[
+    {
+      label: 'Full annual preventive overhaul because it is expensive and critical.',
+      isCorrect: false,
+      feedback: 'This is the classic exam trap! High cost justifies better monitoring, not tearing down a healthy motor and exposing it to infant mortality.',
+    },
+    {
+      label: 'Condition-Based Monitoring (CBM) using vibration, heat, and current.',
+      isCorrect: true,
+      feedback: 'Spot on! Without a wear-out point, the smartest protection is non-intrusive monitoring while running, intervening only when real degradation appears.',
+    },
+    {
+      label: 'Run it until it burns out, then repair it.',
+      isCorrect: false,
+      feedback: 'Run-to-failure fits cheap non-critical assets (like a hallway bulb), not an expensive critical motor.',
+    },
+  ]}
+/>
 
-To see the real financial and reliability impact of shifting from calendar overhauls to condition monitoring, compare two real operating scenarios for a healthy feed pump running steadily for 5 years:
+Now look at the real numbers for Boiler Feed Pump **P-104** after 5 smooth years, comparing both options — notice <TermDecoder client:load lang="en" term="ISO 10816" fullName="ISO 10816 Vibration Severity Standard" plain="An agreed international scale that splits machine vibration into health zones: Zone A means healthy and smooth, while higher numbers warn of trouble." analogy="Just like a blood-pressure chart (normal / elevated / danger), except measuring machine vibration in mm/s." /> inside the interactive console below:
 
-- **Scenario 1 — Time-Based Annual Overhaul:** The healthy pump was dismantled on schedule at a total cost of **185,000 EGP** (parts, labor, and 36 hours of planned downtime). Only 11 days after restart, vibration spiked to **6.4 mm/s** and bearing temperature reached **94.2°C** due to a **0.35 mm** shaft misalignment introduced during reassembly, causing premature bearing failure (a textbook Pattern F infant-mortality event).
-- **Scenario 2 — Condition-Based Monitoring (CBM):** Vibration and thermal sensors monitored the running pump without disassembly. Readings stayed steady at **2.2 mm/s RMS** inside **ISO 10816 Zone A** with bearing temperature at **60.8°C**. The engineering decision was clear: **do not open a healthy asset**. Annual monitoring cost dropped to **14,000 EGP** (**92% savings**) while operational reliability climbed to **96%**.
+- **Scenario 1 — Calendar Overhaul:** The healthy pump was opened at a cost of **185,000 EGP** and 36 hours of planned downtime. Only **11 days later**, a **0.35 mm** shaft misalignment pushed vibration to **6.4 mm/s** and temperature to **94.2°C**, ruining the bearing.
+- **Scenario 2 — Condition-Based Monitoring (CBM):** External vibration and thermal checks showed **2.2 mm/s RMS** inside the safe zone and **60.8°C**. Decision: **do not open the pump**. Annual cost dropped to **14,000 EGP** (**92% savings**) with **96%** reliability.
 
 <PumpCaseStudyVisual client:visible lang="en" />
 
 <Callout type="tip">
-**Classic CMRP Exam Trap:** When asked how to maintain a critical, expensive electric motor **with no identifiable wear-out point**, many candidates fall for "annual preventive overhaul" because the asset is costly and critical. The correct engineering answer is **Condition-Based Monitoring (CBM)** using vibration, thermography, and motor current analysis — without a proven wear-out point, calendar overhauls increase infant-mortality risk rather than protecting the motor.
+**Classic CMRP Exam Trap:** When asked how to maintain a critical, expensive motor **with no identifiable wear-out point**, do not fall for "annual preventive overhaul." The correct answer is **Condition-Based Monitoring (CBM)** using vibration, thermography, and motor current analysis.
 </Callout>
 
 <CriticalMotorVisual client:visible lang="en" />
@@ -279,8 +442,17 @@ Scenario questions on the Nowlan & Heap study, the shares of the six patterns, a
 
 - **89% من الأعطال عشوائية** غير مرتبطة بالعمر (الأنماط D بنسبة 7% و E بنسبة 14% و F بنسبة 68%)، و11% فقط مرتبطة بالعمر (A بنسبة 4% و C بنسبة 5% و B بنسبة 2%).
 - **النمط F (وفيات الرضع) هو الغالب**، وسببه الأول التدخل البشري بالفك والتركيب وأخطاء المحاذاة والتزييت والتلوث.
-- **الصيانة بالزمن تنجح فقط** مع وجود عمر تقادم مؤكد إحصائيا (الأنماط A و C و B)، وتضر المعدة أو تضيع الجهد مع الأنماط العشوائية.
+- **الصيانة بالزمن تنجح فقط** مع وجود عمر تقادم مؤكد إحصائياً (الأنماط A و C و B)، وتضر المعدة أو تضيع الجهد مع الأنماط العشوائية.
 - **المعيار الفاصل فيزيائي** لا مالي: سلوك الفشل هو الذي يحدد التكتيك، والحل للأنماط العشوائية هو المراقبة المشروطة بالحالة.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 1.2"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="طيب، مش هنفك الـ 89% بالتقويم... إزاي نعرف إنها قربت تبوظ قبل ما تقف فجأة؟"
+  body="دلوقتي اقتنعنا إننا نسيب المعدة السليمة شغالة ونراقب حالتها. لكن هنا يظهر سؤال ذكي جداً: هو العطل بيضرب فجأة في ثانية واحدة، ولا بيبعتلك إنذارات سرية الأول؟ في الدرس الجاي (1.2 — منحنى P-F) هنشوف إزاي تلقط الإنذار الأول وهو رخيص جداً قبل ما توصل للكارثة!"
+/>
 
 </LangSection>
 
@@ -292,5 +464,14 @@ Scenario questions on the Nowlan & Heap study, the shares of the six patterns, a
 - **Pattern F (infant mortality) dominates**, and its first cause is human intervention through disassembly and reassembly, along with alignment, lubrication, and contamination errors.
 - **Time-based maintenance only works** with a statistically confirmed wear-out age (patterns A, C, and B); it harms the equipment or wastes effort with random patterns.
 - **The dividing criterion is physical, not financial**: failure behavior determines the tactic, and the solution for random patterns is condition-based monitoring.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 1.2"
+  eyebrow="Next Step in the Story"
+  headline="Okay, we will not open the 89% by the calendar... so how do we catch a failure before it stops suddenly?"
+  body="We now know to leave healthy assets running and monitor their condition. That raises the next big question: do failures strike in a single second, or do they send quiet early warnings first? In Lesson 1.2 (The P-F Curve), you will see how to catch the cheapest early warning before disaster hits!"
+/>
 
 </LangSection>

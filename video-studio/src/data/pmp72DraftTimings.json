@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-7-2",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_watermelon_report", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_three_questions", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_worked_eac_forecast", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_channel_cadence", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

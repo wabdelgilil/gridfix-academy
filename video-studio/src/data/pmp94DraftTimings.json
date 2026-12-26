@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-9-4",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_pdca_support", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_pdca_wheel", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_four_week_proof", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_kaizen_sop_lock", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

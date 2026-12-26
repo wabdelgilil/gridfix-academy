@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-9-5",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_pestle_tariffs", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_pestle_radar", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_esg_lifecycle_choice", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_gate_reassessment", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

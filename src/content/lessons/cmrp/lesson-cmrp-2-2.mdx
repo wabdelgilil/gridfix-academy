@@ -29,45 +29,78 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
-import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
-import FMEATable from '../../../components/islands/tools/cmrp/FMEATable.tsx';
-import BoilerFmeaVisual from '../../../components/islands/visuals/cmrp/BoilerFmeaVisual.tsx';
-import Comparison from '../../../components/ui/figures/Comparison.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
+import Comparison from '../../../components/ui/figures/Comparison.astro';
+import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
+import FMEATable from '../../../components/islands/tools/cmrp/FMEATable.tsx';
+import FmeaAnatomyVisual from '../../../components/islands/visuals/cmrp/FmeaAnatomyVisual.tsx';
+import BoilerFmeaVisual from '../../../components/islands/visuals/cmrp/BoilerFmeaVisual.tsx';
 import { quizCmrp22 } from '../../../data/quiz/cmrp/quiz-cmrp-2-2';
 
 <LangSection lang="ar">
 
-تحليل أنماط وتأثيرات الأعطال (Failure Mode and Effects Analysis) هو الأداة الأكثر انتشاراً عالمياً لمنع الأعطال قبل وقوعها. لكن أكثر من 70% من التطبيقات الخاطئة تفشل بسبب الخلط بين ثلاثة مفاهيم، أو بسبب الاعتماد الأعمى على رقم واحد. هذا الدرس يبني المنهجية على أصولها.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 4 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من درس 2.1"
+  headline="مسكنا أهم المعدات الحرجة (فئة A)... إزاي نفكك كل عطل محتمل قبل ما يقع؟"
+  body="في درس الحرجية (2.1) عرفنا مين أهم المعدات في المصنع. النهارده هنقعد مع فريقنا حوالين ورقة بيضاء ونستخدم أقوى أداة لتشريح الأعطال اسمها FMEA — بس هنفهم ليه أكتر من 70% من الناس بتستخدمها غلط بسبب الخلط في الترتيب والرقم الخادع!"
+  question="لو قدامك تسريب زيت خفيف بيتكرر كل يوم، وصمام أمان غلاية ممكن يلتصق مرة كل 10 سنين... تصلّح أنهي الأول؟"
+/>
 
-## 1. تشريح العطل: النمط والسبب والأثر
+## 1. قبل المصنع: تسريب غاز vs حنفية بتنقط
 
-كل بند في جدول FMEA يُفكك إلى ثلاثة عناصر متميزة:
+تخيل في شقتك مشكلتين: **حنفية المطبخ بتنقط** كل يوم (مزعجة جداً، بس مش هتموتك)، و**وصلة غاز البوتاجاز** فيها احتمال ضئيل جداً إنها تفوت (ممكن يحصل انفجار لا قدر الله).
 
-- **نمط الفشل (Failure Mode)**: كيف يتعطل المكون فيزيائياً؟ المظهر الخارجي المرصود — كسر في العمود، انسداد في الأنبوب، تسريب في الصمام، قصر في الملف الكهربائي.
-- **سبب الفشل (Failure Cause)**: لماذا حدث العطل؟ الجذر الفيزيائي أو الإنساني — عدم محاذاة العمود، تلوث الزيت بالأتربة، اهتزاز مفرط، استخدام شحم غير مطابق.
-- **أثر الفشل (Failure Effect)**: ماذا ترتب على العطل؟ على ثلاثة مستويات: محلي (سخونة المحمل)، نظامي (توقف المضخة)، نهائي (توقف خط الإنتاج بخسارة 50 ألف دولار في الساعة).
+بالمنطق البسيط، أكيد هتصلح الغاز الأول حتى لو احتماله أقل بكتير من تنقيط الحنفية! ده بالظبط جوهر <TermDecoder client:load lang="ar" term="FMEA" fullName="Failure Mode and Effects Analysis" plain="جدول منظم بنسأل فيه عن كل جزء في المعدة: ممكن يبوظ إزاي؟ وليه؟ وإيه اللي هيحصل لو باظ؟ عشان نمنع الكارثة قبل ما تقع." analogy="زي قائمة فحص الطيار قبل الإقلاع — مش بنستنى المحرك يقف في السما عشان نفكر فيه!" />.
 
-كتابة "المحرك لا يعمل بسبب إهمال المشغل" في خانة النمط خطأ منهجي: "احتراق ملفات العضو الثابت" هو النمط، و"إهمال المشغل" سبب محتمل، و"المحرك لا يعمل" هو الأثر. الدمج العشوائي يمنع توجيه الإجراء التصحيحي نحو الجذر.
+## 2. تشريح العطل: السبب والنمط والأثر (لا تخلطهم أبداً!)
 
-## 2. حساب رقم أولوية المخاطر (RPN)
+كل سطر في جدول **FMEA** لازم يتفكك لتلات خانات واضحة، وممنوع دمجهم في جملة واحدة:
 
-لترتيب أنماط الفشل تُقيَّم ثلاثة متغيرات على مقياس من 1 إلى 10، ثم تُضرب:
+- **نمط الفشل (Failure Mode):** *كيف* تعطلت القطعة فيزيائياً؟ (احتراق ملفات الموتور، كسر العمود، التصاق الصمام).
+- **سبب الفشل (Failure Cause):** *لماذا* حدث ده؟ (عدم محاذاة، تلوث زيت، اهتزاز مفرط، شحم غير مطابق).
+- **أثر الفشل (Failure Effect):** *ماذا ترتب* عليه على 3 مستويات؟ محلي (سخونة المحمل) ← نظامي (توقف الطلمبة) ← نهائي (توقف خط الإنتاج بخسارة 50,000 دولار/ساعة).
 
-**RPN = الشدة (S) × الحدوث (O) × الكشف (D)** — والناتج من 1 (أقل خطر) إلى 1000 (كارثي متكرر مخفي).
+<FmeaAnatomyVisual client:visible lang="ar" />
 
-- **الشدة (Severity)**: خطورة الأثر على السلامة والبيئة والإنتاج — 1 تعني لا أثر، و10 تعني كارثة بشرية دون إنذار.
-- **معدل الحدوث (Occurrence)**: تكرار سبب العطل — 1 نادر للغاية، و10 مستمر وشبه حتمي.
-- **صعوبة الكشف (Detection)**: عجز وسائل الفحص الحالية عن الرصد المبكر — 1 كشف فوري مضمون، و10 عطل مخفي تماماً.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مهندس كتب في خانة «نمط الفشل»: «الموتور لا يعمل بسبب إهمال المشغّل». إيه الغلطة هنا؟"
+  hint="افصل بين: إيه اللي حصل للمكون فيزيائياً؟ وليه؟ وإيه النتيجة؟"
+  options={[
+    {
+      label: 'صياغة صحيحة ومختصرة جداً.',
+      isCorrect: false,
+      feedback: 'لأ! دي خلطت التلات خانات في جملة واحدة، وده بيخليك تعالج الغلط بدل ما تصلّح الجذر.',
+    },
+    {
+      label: 'خلط بين الأثر («لا يعمل») والسبب («إهمال المشغّل») وغاب النمط الفيزيائي («احتراق الملفات»).',
+      isCorrect: true,
+      feedback: 'ممتاز! الصياغة الصح: النمط = احتراق ملفات العضو الثابت، السبب = تحميل زائد أو قلة تبريد، الأثر = توقف الموتور والخط.',
+    },
+  ]}
+/>
 
-أمثلة حقيقية من جدول مضخة ضغط عالٍ: محمل رئيسي (8 × 6 × 3 = 144) مع حساس اهتزاز وفحص برادة الزيت كل 15 يوماً؛ مانع تسرب ميكانيكي (10 × 2 × 4 = 80) يستلزم إعادة تصميم لنظام مزدوج بسائل حاجز؛ صمام أمان ملتصق (10 × 2 × 8 = 160) يستلزم اختبار معايرة كل 6 أشهر؛ فلتر هواء (3 × 7 × 2 = 42) يكفيه تنظيف أسبوعي واستبدال عند فرق ضغط 0.5 بار.
+## 3. حساب رقم أولوية المخاطر (RPN) — ببساطة
 
-## 3. فخ رقم RPN: متى يكون الرقم خادعاً؟
+عشان نقيّم كل عطل، بندّي 3 درجات من **1 إلى 10** ونضربهم في بعض:
 
-قارن حالتين تتكرران في أسئلة الامتحان:
+**<TermDecoder client:load lang="ar" term="RPN" fullName="Risk Priority Number" plain="رقم من 1 إلى 1000 بيساعدك تقارن الأعطال ببعض، ناتج ضرب: الشدة × الحدوث × صعوبة الكشف." analogy="زي تقييم خطر امتحان: المادة الصعبة × اللي بتيجي كتير × اللي مفيش لها مراجعة." /> = الشدة (S) × الحدوث (O) × الكشف (D)**
 
-- **الحالة الأولى: تسريب خفيف لزيت تزييت** — S = 3 وO = 10 وD = 6، أي RPN = 180. رقم مرتفع لكنه لا يهدد الأرواح ولا يوقف المصنع.
-- **الحالة الثانية: انسداد صمام أمان غلاية بخار** — S = 10 وO = 2 وD = 3، أي RPN = 60. رقم صغير لكنه انفجار قاتل يستلزم المعالجة الفورية القصوى!
+- **الشدة (Severity):** قد إيه الأثر خطير على الأرواح والإنتاج؟ (1 = لا أثر، 10 = كارثة بلا إنذار).
+- **الحدوث (Occurrence):** السبب ده بيتكرر قد إيه؟ (1 = نادر جداً، 10 = مستمر تقريباً).
+- **صعوبة الكشف (Detection):** وسائل الفحص الحالية *عاجزة* قد إيه عن رصده بدري؟ (1 = كشف فوري مضمون، 10 = عطل مخفي تماماً).
+
+*خد مثال واحد على مهلك (محمل رئيسي في مضخة ضغط عالٍ):*
+الشدة = **8** (توقف خط كبير)، الحدوث = **6** (يتكرر أحياناً)، الكشف = **3** (عليه حساس اهتزاز) ← إذن **RPN = 8 × 6 × 3 = 144**.
+
+## 4. فخ رقم RPN: متى يكون الرقم كاذباً؟
 
 <Comparison
   title="فخ رقم RPN: الرقم الإجمالي وحده كاذب"
@@ -79,20 +112,35 @@ import { quizCmrp22 } from '../../../data/quiz/cmrp/quiz-cmrp-2-2';
 />
 
 <Callout type="warn">
-**القاعدة الصارمة:** ممنوع وضع حد رقمي اعتباطي (مثل معالجة ما فوق 100 فقط). يُفرز الجدول أولاً حسب أعلى شدة (Severity 9 أو 10) وتُعالج هندسياً مهما بدا الرقم الإجمالي منخفضاً، ثم تُعالج الأنماط عالية التكرار.
+**القاعدة الصارمة:** ممنوع تضع حد رقمي أعمى (زي "نعالج بس اللي فوق 100"). **افرز الجدول أولاً حسب أعلى شدة (9 أو 10)** وعالجها هندسياً فوراً مهما كان RPN صغير!
 </Callout>
 
-ولخفض الخطر بالترتيب الهندسي الصحيح: أولاً خفض الشدة بإعادة التصميم (Redesign) لأنه وحده يغير طبيعة العطل، ثم خفض الحدوث بتحسين التزييت والمواد والدقة الميكانيكية، وأخيراً تحسين الكشف بمجسات تنبؤية (CBM) التي تنذر مبكراً دون أن تمنع العطل بذاتها.
+وترتيب خفض الخطر هندسياً بالترتيب الصح: **أولاً** خفض الشدة بإعادة التصميم (Redesign)، **ثانياً** خفض الحدوث بتحسين التزييت والمواد، **أخيراً** تحسين الكشف بمجسات تنبؤية (CBM).
 
-## 4. الفريق متعدد التخصصات وFMECA الكمي
+## 5. مين بيعمل FMEA؟ وإيه الفرق بينه وبين FMECA؟
 
-تحليل FMEA ليس تمريناً مكتبياً فردياً. تشترط المعايير فريق عمل متعدد التخصصات (Cross-Functional Team): مشغلي المعدات (يعرفون السلوك الحقيقي)، وفنيي الصيانة (يفككون المكونات)، ومهندسي السلامة والعمليات، وخبير موثوقية يدير الجلسة (Facilitator). لا شخص واحد — مهما بلغت خبرته — يحيط بكل الأنماط والأسباب والظروف الميدانية.
+تحليل **FMEA** عمره ما يكون شغل مهندس قاعد لوحده على المكتب! لازم **فريق متعدد التخصصات** (مشغّل المعدة، فني الصيانة، مهندس السلامة، وميسّر موثوقية) عشان كل واحد شايف زاوية تانية في الواقع.
 
-أما تحليل FMECA حيث يشير حرف C إلى تحليل الحرجية (Criticality Analysis) فهو التطور الكمي: يستخدم بيانات معدل الأعطال الفعلي (λ) ونسبة مساهمة كل نمط في توقف المنظومة، لإنتاج مصفوفة حرجية كمية دقيقة تخدم الصناعات الفضائية والنووية والنفطية — بينما يبقى FMEA الأساسي تقييماً نوعياً تقديرياً (Qualitative).
+أما <TermDecoder client:load lang="ar" term="FMECA" fullName="Failure Mode, Effects, and Criticality Analysis" plain="النسخة المطورة والأكتر دقة من FMEA — بتضيف حرف C (الحرجية) وتستخدم أرقام حقيقية لمعدلات الأعطال بدل التقديرات." analogy="زي الفرق بين إنك تقول «ده خطر عالي» وبين إنك تقول «احتماله 0.002 في السنة بالبيانات المسجلة»." /> فبيستخدم في الصناعات النووية والفضائية والنفطية لإن فيه بيانات كمية دقيقة لمعدل الأعطال ($\lambda$).
 
-<Callout type="tip">
-**للاختبار:** إذا رأيت شدة 9 أو 10 في أي خيار فهو الإجابة الأولى قبل أي حساب. وإذا رأيت مهندساً يكتب FMEA بمفرده في مكتبه فالحكم المهني: إجراء مرفوض ينتج تحليلاً نظرياً ناقصاً.
-</Callout>
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مهندس موثوقية شاطر جداً قعد لوحده في مكتبه وكتب جدول FMEA كامل لمصنع جديد. إيه الحكم المهني؟"
+  hint="هل شخص واحد مهما كان خبيراً عارف كل اللي المشغّل والفني بيشوفوه كل يوم؟"
+  options={[
+    {
+      label: 'إجراء ممتاز وموفر لوقت الاجتماعات.',
+      isCorrect: false,
+      feedback: 'لأ! دي غلطة كلاسيكية في امتحان CMRP. التحليل الفردي بيفقد تفاصيل الميدان الحقيقية وبيطلع نظري وناقص.',
+    },
+    {
+      label: 'إجراء مرفوض — لازم فريق متعدد التخصصات.',
+      isCorrect: true,
+      feedback: 'صح! المشغّل والفني ومهندس السلامة والعمل مع ميسّر موثوقية شرط أساسي لنجاح FMEA.',
+    },
+  ]}
+/>
 
 <BoilerFmeaVisual client:visible lang="ar" />
 
@@ -100,36 +148,57 @@ import { quizCmrp22 } from '../../../data/quiz/cmrp/quiz-cmrp-2-2';
 
 <LangSection lang="en">
 
-Failure Mode and Effects Analysis (FMEA) is the most widely used tool worldwide to prevent failures before they occur. Yet more than 70% of incorrect applications fail because of confusing three concepts, or because of blind reliance on a single number. This lesson builds the methodology from its foundations.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 4 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from 2.1"
+  headline="We picked our critical Tier A assets — now let us dissect every failure before it hits!"
+  body="In Asset Criticality (2.1) we ranked which assets matter most. Today we sit around a whiteboard with our team and apply FMEA — and learn why over 70% of real-world attempts fail because of scrambled wording and a deceptive score!"
+  question="You face a tiny oil drip happening daily and a boiler safety valve that might stick once in 10 years. Which do you fix first?"
+/>
 
-## 1. Dissecting the failure: mode, cause, and effect
+## 1. Before the factory: gas leak vs dripping faucet
 
-Every item in an FMEA table is broken down into three distinct elements:
+Picture two problems at home: a **dripping kitchen faucet** (annoying every day, harmless) vs a **tiny chance of a gas leak** (rare, potentially fatal). You obviously fix the gas first! That intuition is the heart of <TermDecoder client:load lang="en" term="FMEA" fullName="Failure Mode and Effects Analysis" plain="A structured table asking for every component: how can it fail, why, and what happens next — so we stop catastrophes early." analogy="Like a pilot's pre-flight checklist before takeoff." />.
 
-- **Failure mode**: how does the component fail physically? The observed external appearance — shaft fracture, pipe blockage, valve leakage, electrical coil short circuit.
-- **Failure cause**: why did the failure happen? The physical or human root — shaft misalignment, oil contamination with dirt, excessive vibration, use of non-conforming grease.
-- **Failure effect**: what resulted from the failure? At three levels: local (bearing overheating), system (pump stoppage), and final (production line shutdown with a loss of $50,000 per hour).
+## 2. Dissecting failure: cause, mode, and effect
 
-Writing "the motor does not work because of operator negligence" in the mode column is a methodological error: "burnout of the stator windings" is the mode, "operator negligence" is a possible cause, and "the motor does not work" is the effect. Randomly mixing them prevents directing the corrective action toward the root cause.
+- **Failure Mode:** *how* the part failed physically (winding burnout, shaft fracture, stuck valve).
+- **Failure Cause:** *why* it happened (misalignment, dirty oil, overload).
+- **Failure Effect:** *what resulted* locally (hot bearing) → system (pump stops) → end (line down at $50k/hr).
 
-## 2. Computing the Risk Priority Number (RPN)
+<FmeaAnatomyVisual client:visible lang="en" />
 
-To rank failure modes, three variables are scored on a 1-to-10 scale and then multiplied:
+<QuickCheck
+  client:load
+  lang="en"
+  question="An engineer writes in the Failure Mode column: 'Motor does not run due to operator negligence.' What went wrong?"
+  hint="Separate physical failure mode from cause and effect!"
+  options={[
+    {
+      label: 'Great, concise phrasing.',
+      isCorrect: false,
+      feedback: 'No — mixing all three prevents targeting the real root cause.',
+    },
+    {
+      label: 'Mixed Effect (does not run) and Cause (negligence) while missing Mode (burnt windings).',
+      isCorrect: true,
+      feedback: 'Spot on! Keep Mode, Cause, and Effect in separate columns.',
+    },
+  ]}
+/>
 
-**RPN = Severity (S) × Occurrence (O) × Detection (D)** — the result ranges from 1 (lowest risk) to 1000 (repeated hidden catastrophe).
+## 3. Calculating the Risk Priority Number (RPN)
 
-- **Severity**: the gravity of the effect on safety, environment, and production — 1 means no effect, and 10 means a human catastrophe without warning.
-- **Occurrence**: how often the failure cause recurs — 1 is extremely rare, and 10 is continuous and almost inevitable.
-- **Detection**: the inability of current inspection means to detect early — 1 is guaranteed immediate detection, and 10 is a completely hidden failure.
+**<TermDecoder client:load lang="en" term="RPN" fullName="Risk Priority Number" plain="A score from 1 to 1,000 multiplying Severity × Occurrence × Detection to compare failure modes." analogy="Like ranking exam topics by impact × frequency × how sneaky they are." /> = S × O × D** (each scored 1 to 10):
+- **Severity (S):** danger to safety and production (10 = catastrophe without warning).
+- **Occurrence (O):** how often the cause happens (10 = near inevitable).
+- **Detection (D):** how blind current checks are (10 = completely hidden).
 
-Real examples from a high-pressure pump table: a main bearing (8 × 6 × 3 = 144) with a vibration sensor and oil debris checks every 15 days; a mechanical seal (10 × 2 × 4 = 80) requiring redesign to a dual system with a barrier fluid; a stuck safety valve (10 × 2 × 8 = 160) requiring calibration testing every 6 months; an air filter (3 × 7 × 2 = 42) for which weekly cleaning and replacement at a 0.5 bar pressure differential suffice.
+*Example:* a high-pressure pump bearing: **S = 8 × O = 6 × D = 3 = 144**.
 
-## 3. The RPN trap: when is the number deceptive?
-
-Compare two cases that recur in exam questions:
-
-- **Case one: a light lubricating oil leak** — S = 3, O = 10, and D = 6, i.e., RPN = 180. A high number, but it threatens no lives and does not stop the plant.
-- **Case two: a blocked steam boiler safety valve** — S = 10, O = 2, and D = 3, i.e., RPN = 60. A small number, but a fatal explosion requiring maximum immediate treatment!
+## 4. The RPN trap
 
 <Comparison
   title="The RPN trap: the total number alone is deceptive"
@@ -137,24 +206,37 @@ Compare two cases that recur in exam questions:
     { label: 'Light lubricating oil leak', items: ['S = 3, O = 10, D = 6', 'RPN = 180, a high number', 'Threatens no lives and does not stop the plant'], color: 'teal' },
     { label: 'Blocked steam boiler safety valve', items: ['S = 10, O = 2, D = 3', 'RPN = 60, a low number', 'A fatal explosion requiring maximum immediate treatment'], color: 'rose' },
   ]}
-  caption="The total number is deceptive — sort the table first by the highest severity (9 or 10) and treat those engineering-wise whatever the number looks like."
+  caption="Sort first by highest Severity (9 or 10) regardless of the total RPN."
 />
 
 <Callout type="warn">
-**The strict rule:** arbitrary numeric thresholds (such as treating only scores above 100) are forbidden. Sort the table first by the highest severity (Severity 9 or 10) and treat those engineering-wise no matter how low the total number looks, then treat the high-occurrence modes.
+**Strict rule:** arbitrary cutoffs like "only fix RPN above 100" are forbidden. Sort **Severity 9–10 first**, always!
 </Callout>
 
-To lower risk in the correct engineering order: first reduce severity through redesign, because it alone changes the nature of the failure; then reduce occurrence by improving lubrication, materials, and mechanical precision; finally improve detection with predictive sensors (CBM), which warn early without preventing the failure by themselves.
+Risk reduction order: **1. Redesign** (cut Severity) → **2. Better materials/lubrication** (cut Occurrence) → **3. CBM sensors** (improve Detection).
 
-## 4. The cross-functional team and quantitative FMECA
+## 5. Cross-functional team & quantitative FMECA
 
-FMEA is not an individual office exercise. Standards require a cross-functional team: equipment operators (who know the real behavior), maintenance technicians (who disassemble the components), safety and operations engineers, and a reliability expert who facilitates the session. No single person — no matter how experienced — covers all modes, causes, and field conditions.
+FMEA requires a cross-functional team (operator, technician, safety, reliability facilitator). <TermDecoder client:load lang="en" term="FMECA" fullName="Failure Mode, Effects, and Criticality Analysis" plain="Quantitative upgrade adding actual failure rate data (λ) for aerospace, nuclear, and oil & gas." analogy="Moving from 'high risk' to exact measured probabilities." /> builds on it quantitatively.
 
-FMECA, where the letter C stands for criticality analysis, is the quantitative development: it uses actual failure rate data (λ) and each mode's share of system downtime contributions to produce a precise quantitative criticality matrix serving the aerospace, nuclear, and oil industries — while basic FMEA remains a qualitative estimating assessment.
-
-<Callout type="tip">
-**For the exam:** if you see a severity of 9 or 10 in any option, it is the first answer before any calculation. And if you see an engineer writing an FMEA alone in their office, the professional judgment is: a rejected practice producing an incomplete theoretical analysis.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="A skilled engineer writes an entire FMEA alone at their desk. Professional verdict?"
+  hint="Can one person know every field quirk operators and technicians see daily?"
+  options={[
+    {
+      label: 'Great time saver.',
+      isCorrect: false,
+      feedback: 'No — solo FMEAs miss field realities and fail CMRP best practices.',
+    },
+    {
+      label: 'Rejected — a cross-functional team is mandatory.',
+      isCorrect: true,
+      feedback: 'Correct! Operators, technicians, safety, and operations must build it together.',
+    },
+  ]}
+/>
 
 <BoilerFmeaVisual client:visible lang="en" />
 
@@ -220,6 +302,15 @@ Scenario questions on high-severity priority, correcting the mode-cause-effect w
 - **ترتيب الخفض**: إعادة تصميم للشدة، ثم تحسين المواد والتزييت للحدوث، ثم مجسات CBM للكشف.
 - **FMECA** يضيف الحرجية الكمية بمعدل الأعطال (λ)، و**الفريق متعدد التخصصات** شرط لصحة التحليل.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 2.3"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="فكّكنا كل الأعطال في جدول FMEA... دلوقتي إزاي نختار التكتيك الرسمي الصح لكل عطل؟"
+  body="خلاص بقى عندنا قائمة بكل أنماط الأعطال وخطورتها. الخطوة الجاية هي المنهجية الأم في هندسة الموثوقية: صيانة الاعتمادية (RCM — الدرس 2.3)، ودي شجرة قرارات منظمة بتقولك إمتى تراقب بالحالة، إمتى تعيد التصميم، وإمتى تختبر أنظمة الأمان المخفية!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
@@ -231,5 +322,14 @@ Scenario questions on high-severity priority, correcting the mode-cause-effect w
 - **Severity 9 or 10 always comes first** regardless of the total number — this is the most famous RPN trap.
 - **The reduction order**: redesign for severity, then improving materials and lubrication for occurrence, then CBM sensors for detection.
 - **FMECA** adds quantitative criticality via the failure rate (λ), and the **cross-functional team** is a condition for a valid analysis.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 2.3"
+  eyebrow="Next Step in the Story"
+  headline="Now that FMEA listed every failure mode — how do we pick the one right tactic for each?"
+  body="Enter Lesson 2.3 (Reliability-Centered Maintenance — RCM): the 7 mandatory questions and decision tree that tell you when to monitor, redesign, test hidden safety gear, or run to failure!"
+/>
 
 </LangSection>

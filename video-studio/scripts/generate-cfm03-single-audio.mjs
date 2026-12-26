@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -137,13 +137,13 @@ function writeYoutubeGuide() {
     'شرح خريطة المجالات المعرفية العشرة (A إلى J) في مواصفة شهادة مدير المنشأة المعتمد (CFM Rev 01-2026) ذات الوزن المتساوي (10 أسئلة لكل مجال)، وكيفية ربطها بمحطات المنهج الـ 12 وترتيب أولويات المذاكرة لتحقيق تغطية شاملة بلا فجوات.',
     '',
     'استكشف المجالات العشرة واختبر نفسك مجاناً:',
-    'https://gridfix.net/cfm/lessons/lesson-0-3',
+    'https://academy.gridfix.net/cfm/lessons/lesson-0-3',
     '',
     '## 📱 الفيديو القصير (YouTube Short 9:16)',
     '### عنوان الشورت',
     'أكبر تغيير في امتحان CFM 2026: 10 مجالات بأوزان متساوية! #Shorts',
     '### وصف الشورت',
-    'كل مجال من المجالات العشرة في امتحان CFM يساوي 10 أسئلة بالضبط. تصفح الخريطة التفاعلية على GridFix Academy: https://gridfix.net/cfm/lessons/lesson-0-3',
+    'كل مجال من المجالات العشرة في امتحان CFM يساوي 10 أسئلة بالضبط. تصفح الخريطة التفاعلية على GridFix Academy: https://academy.gridfix.net/cfm/lessons/lesson-0-3',
     '',
   ].join('\n');
   fs.writeFileSync(META_OUT_FILE, guide, 'utf8');

@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -300,7 +300,7 @@ async function main() {
 وصلت إلى المحطة الأخيرة في كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix! في هذا الدرس نشرح خريطة الامتحان الحقيقي (110 أسئلة سيناريو في 150 دقيقة بتوزيع ركائز SMRP الخمس)، واستراتيجية الإقصاء قبل الاختيار لرفع فرصتك من 25% إلى 50%، وإدارة الوقت على 3 جولات، والعقلية الاستباقية التي يكافئها الامتحان، وقاعدة الـ 70% في التقرير التشخيصي.
 
 ابدأ «محاكي الامتحان النهائي (110 أسئلة)» مجاناً الآن على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-7-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-7-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -320,7 +320,7 @@ CMRP, SMRP, Mock Exam, امتحان CMRP, محاكي CMRP, شهادة CMRP, هن
 استبعد المستحيلتين أولاً، وزّع وقتك على 3 جولات، واختر دائماً الحل الاستباقي لا التفاعلي.
 
 جرب محاكي الـ 110 أسئلة مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-7-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-7-1
 
 #CMRP #SMRP #امتحان_CMRP #هندسة_الصيانة #GridFix #Shorts
 

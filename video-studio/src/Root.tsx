@@ -128,6 +128,60 @@ import { Pmp53Masterclass } from './lessons/pmp-5-3/Pmp53Masterclass';
 import draftTimingsPmp53 from './data/pmp53DraftTimings.json';
 import { Pmp54Masterclass } from './lessons/pmp-5-4/Pmp54Masterclass';
 import draftTimingsPmp54 from './data/pmp54DraftTimings.json';
+import { Pmp55Masterclass } from './lessons/pmp-5-5/Pmp55Masterclass';
+import draftTimingsPmp55 from './data/pmp55DraftTimings.json';
+import { Pmp61Masterclass } from './lessons/pmp-6-1/Pmp61Masterclass';
+import draftTimingsPmp61 from './data/pmp61DraftTimings.json';
+import { Pmp62Masterclass } from './lessons/pmp-6-2/Pmp62Masterclass';
+import draftTimingsPmp62 from './data/pmp62DraftTimings.json';
+import { Pmp63Masterclass } from './lessons/pmp-6-3/Pmp63Masterclass';
+import draftTimingsPmp63 from './data/pmp63DraftTimings.json';
+import { Pmp64Masterclass } from './lessons/pmp-6-4/Pmp64Masterclass';
+import draftTimingsPmp64 from './data/pmp64DraftTimings.json';
+import { Pmp71Masterclass } from './lessons/pmp-7-1/Pmp71Masterclass';
+import draftTimingsPmp71 from './data/pmp71DraftTimings.json';
+import { Pmp72Masterclass } from './lessons/pmp-7-2/Pmp72Masterclass';
+import draftTimingsPmp72 from './data/pmp72DraftTimings.json';
+import { Pmp73Masterclass } from './lessons/pmp-7-3/Pmp73Masterclass';
+import draftTimingsPmp73 from './data/pmp73DraftTimings.json';
+import { Pmp74Masterclass } from './lessons/pmp-7-4/Pmp74Masterclass';
+import draftTimingsPmp74 from './data/pmp74DraftTimings.json';
+import { Pmp75Masterclass } from './lessons/pmp-7-5/Pmp75Masterclass';
+import draftTimingsPmp75 from './data/pmp75DraftTimings.json';
+import { Pmp81Masterclass } from './lessons/pmp-8-1/Pmp81Masterclass';
+import draftTimingsPmp81 from './data/pmp81DraftTimings.json';
+import { Pmp82Masterclass } from './lessons/pmp-8-2/Pmp82Masterclass';
+import draftTimingsPmp82 from './data/pmp82DraftTimings.json';
+import { Pmp83Masterclass } from './lessons/pmp-8-3/Pmp83Masterclass';
+import draftTimingsPmp83 from './data/pmp83DraftTimings.json';
+import { Pmp84Masterclass } from './lessons/pmp-8-4/Pmp84Masterclass';
+import draftTimingsPmp84 from './data/pmp84DraftTimings.json';
+import { Pmp91Masterclass } from './lessons/pmp-9-1/Pmp91Masterclass';
+import draftTimingsPmp91 from './data/pmp91DraftTimings.json';
+import { Pmp92Masterclass } from './lessons/pmp-9-2/Pmp92Masterclass';
+import draftTimingsPmp92 from './data/pmp92DraftTimings.json';
+import { Pmp93Masterclass } from './lessons/pmp-9-3/Pmp93Masterclass';
+import draftTimingsPmp93 from './data/pmp93DraftTimings.json';
+import { Pmp94Masterclass } from './lessons/pmp-9-4/Pmp94Masterclass';
+import draftTimingsPmp94 from './data/pmp94DraftTimings.json';
+import { Pmp95Masterclass } from './lessons/pmp-9-5/Pmp95Masterclass';
+import draftTimingsPmp95 from './data/pmp95DraftTimings.json';
+import { Pmp96Masterclass } from './lessons/pmp-9-6/Pmp96Masterclass';
+import draftTimingsPmp96 from './data/pmp96DraftTimings.json';
+import { Pmp101Masterclass } from './lessons/pmp-10-1/Pmp101Masterclass';
+import draftTimingsPmp101 from './data/pmp101DraftTimings.json';
+import { Pmp102Masterclass } from './lessons/pmp-10-2/Pmp102Masterclass';
+import draftTimingsPmp102 from './data/pmp102DraftTimings.json';
+import { Pmp103Masterclass } from './lessons/pmp-10-3/Pmp103Masterclass';
+import draftTimingsPmp103 from './data/pmp103DraftTimings.json';
+import { Pmp104Masterclass } from './lessons/pmp-10-4/Pmp104Masterclass';
+import draftTimingsPmp104 from './data/pmp104DraftTimings.json';
+import { Pmp105Masterclass } from './lessons/pmp-10-5/Pmp105Masterclass';
+import draftTimingsPmp105 from './data/pmp105DraftTimings.json';
+import { Pmp111Masterclass } from './lessons/pmp-11-1/Pmp111Masterclass';
+import draftTimingsPmp111 from './data/pmp111DraftTimings.json';
+import { Pmp112Masterclass } from './lessons/pmp-11-2/Pmp112Masterclass';
+import draftTimingsPmp112 from './data/pmp112DraftTimings.json';
 import { ShortCfm03 } from './lessons/cfm-0-3/ShortCfm03';
 import { ThumbnailCfm03 } from './lessons/cfm-0-3/ThumbnailCfm03';
 import draftTimingsCfm03 from './data/cfm03DraftTimings.json';
@@ -517,6 +571,197 @@ export const RemotionRoot: React.FC = () => {
               width={1920}
               height={1080}
             />
+          </Folder>
+          <Folder name="PMP-5-5">
+            <Composition
+              id="Pmp55Masterclass"
+              component={Pmp55Masterclass}
+              durationInFrames={draftTimingsPmp55.totalFrames}
+              fps={draftTimingsPmp55.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        </Folder>
+        <Folder name="Station-6-Risk-Issues">
+          <Folder name="PMP-6-1">
+            <Composition
+              id="Pmp61Masterclass"
+              component={Pmp61Masterclass}
+              durationInFrames={draftTimingsPmp61.totalFrames}
+              fps={draftTimingsPmp61.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-6-2">
+            <Composition
+              id="Pmp62Masterclass"
+              component={Pmp62Masterclass}
+              durationInFrames={draftTimingsPmp62.totalFrames}
+              fps={draftTimingsPmp62.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-6-3">
+            <Composition
+              id="Pmp63Masterclass"
+              component={Pmp63Masterclass}
+              durationInFrames={draftTimingsPmp63.totalFrames}
+              fps={draftTimingsPmp63.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-6-4">
+            <Composition
+              id="Pmp64Masterclass"
+              component={Pmp64Masterclass}
+              durationInFrames={draftTimingsPmp64.totalFrames}
+              fps={draftTimingsPmp64.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        </Folder>
+        <Folder name="Station-7-Execution-Control">
+          <Folder name="PMP-7-1">
+            <Composition
+              id="Pmp71Masterclass"
+              component={Pmp71Masterclass}
+              durationInFrames={draftTimingsPmp71.totalFrames}
+              fps={draftTimingsPmp71.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-7-2">
+            <Composition
+              id="Pmp72Masterclass"
+              component={Pmp72Masterclass}
+              durationInFrames={draftTimingsPmp72.totalFrames}
+              fps={draftTimingsPmp72.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-7-3">
+            <Composition
+              id="Pmp73Masterclass"
+              component={Pmp73Masterclass}
+              durationInFrames={draftTimingsPmp73.totalFrames}
+              fps={draftTimingsPmp73.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-7-4">
+            <Composition
+              id="Pmp74Masterclass"
+              component={Pmp74Masterclass}
+              durationInFrames={draftTimingsPmp74.totalFrames}
+              fps={draftTimingsPmp74.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-7-5">
+            <Composition
+              id="Pmp75Masterclass"
+              component={Pmp75Masterclass}
+              durationInFrames={draftTimingsPmp75.totalFrames}
+              fps={draftTimingsPmp75.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        </Folder>
+        <Folder name="Station-8-Closing-Benefits">
+          <Folder name="PMP-8-1">
+            <Composition
+              id="Pmp81Masterclass"
+              component={Pmp81Masterclass}
+              durationInFrames={draftTimingsPmp81.totalFrames}
+              fps={draftTimingsPmp81.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-8-2">
+            <Composition
+              id="Pmp82Masterclass"
+              component={Pmp82Masterclass}
+              durationInFrames={draftTimingsPmp82.totalFrames}
+              fps={draftTimingsPmp82.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-8-3">
+            <Composition
+              id="Pmp83Masterclass"
+              component={Pmp83Masterclass}
+              durationInFrames={draftTimingsPmp83.totalFrames}
+              fps={draftTimingsPmp83.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+          <Folder name="PMP-8-4">
+            <Composition
+              id="Pmp84Masterclass"
+              component={Pmp84Masterclass}
+              durationInFrames={draftTimingsPmp84.totalFrames}
+              fps={draftTimingsPmp84.fps}
+              width={1920}
+              height={1080}
+            />
+          </Folder>
+        </Folder>
+        <Folder name="Station-9-Business-Environment-AI">
+          <Folder name="PMP-9-1">
+            <Composition id="Pmp91Masterclass" component={Pmp91Masterclass} durationInFrames={draftTimingsPmp91.totalFrames} fps={draftTimingsPmp91.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-9-2">
+            <Composition id="Pmp92Masterclass" component={Pmp92Masterclass} durationInFrames={draftTimingsPmp92.totalFrames} fps={draftTimingsPmp92.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-9-3">
+            <Composition id="Pmp93Masterclass" component={Pmp93Masterclass} durationInFrames={draftTimingsPmp93.totalFrames} fps={draftTimingsPmp93.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-9-4">
+            <Composition id="Pmp94Masterclass" component={Pmp94Masterclass} durationInFrames={draftTimingsPmp94.totalFrames} fps={draftTimingsPmp94.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-9-5">
+            <Composition id="Pmp95Masterclass" component={Pmp95Masterclass} durationInFrames={draftTimingsPmp95.totalFrames} fps={draftTimingsPmp95.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-9-6">
+            <Composition id="Pmp96Masterclass" component={Pmp96Masterclass} durationInFrames={draftTimingsPmp96.totalFrames} fps={draftTimingsPmp96.fps} width={1920} height={1080} />
+          </Folder>
+        </Folder>
+        <Folder name="Station-10-Agile-Hybrid">
+          <Folder name="PMP-10-1">
+            <Composition id="Pmp101Masterclass" component={Pmp101Masterclass} durationInFrames={draftTimingsPmp101.totalFrames} fps={draftTimingsPmp101.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-10-2">
+            <Composition id="Pmp102Masterclass" component={Pmp102Masterclass} durationInFrames={draftTimingsPmp102.totalFrames} fps={draftTimingsPmp102.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-10-3">
+            <Composition id="Pmp103Masterclass" component={Pmp103Masterclass} durationInFrames={draftTimingsPmp103.totalFrames} fps={draftTimingsPmp103.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-10-4">
+            <Composition id="Pmp104Masterclass" component={Pmp104Masterclass} durationInFrames={draftTimingsPmp104.totalFrames} fps={draftTimingsPmp104.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-10-5">
+            <Composition id="Pmp105Masterclass" component={Pmp105Masterclass} durationInFrames={draftTimingsPmp105.totalFrames} fps={draftTimingsPmp105.fps} width={1920} height={1080} />
+          </Folder>
+        </Folder>
+        <Folder name="Station-11-Exam-Readiness">
+          <Folder name="PMP-11-1">
+            <Composition id="Pmp111Masterclass" component={Pmp111Masterclass} durationInFrames={draftTimingsPmp111.totalFrames} fps={draftTimingsPmp111.fps} width={1920} height={1080} />
+          </Folder>
+          <Folder name="PMP-11-2">
+            <Composition id="Pmp112Masterclass" component={Pmp112Masterclass} durationInFrames={draftTimingsPmp112.totalFrames} fps={draftTimingsPmp112.fps} width={1920} height={1080} />
           </Folder>
         </Folder>
       </Folder>

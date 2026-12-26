@@ -29,102 +29,165 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import WrenchTimeCalculator from '../../../components/islands/tools/cmrp/WrenchTimeCalculator.tsx';
 import Pillar5KpiDashboardVisual from '../../../components/islands/visuals/cmrp/Pillar5KpiDashboardVisual.tsx';
-import StatGrid from '../../../components/ui/figures/StatGrid.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
 
 <LangSection lang="ar">
 
-تقاس جودة إدارة الأعمال بالأرقام لا بالانطباعات. أربعة مؤشرات تحسم هل المنشأة مخططة أم تفاعلية: زمن المفتاح، والالتزام بالصيانة الوقائية، والالتزام بالجدول، والعمل الإضافي — ويحرسها مؤشرا انحراف التخطيط وتقادم الأوامر.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 14 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — ختام المحطة الرابعة"
+  headline="الأرقام مش بتكدب: 4 مؤشرات تكشف لك فوراً هل مصنعك منضبط ولا بيطفي حرائق!"
+  body="قفلنا دورة حياة أمر الشغل والجدولة. دلوقتي جه وقت التقييم بالأرقام: لو مدير قالك «الفنيين بيتعبوا جداً طول اليوم!»، هل ده معناه إنهم بينتجوا؟ تعال نشوف لغز زمن المفتاح وقاعدة 10%."
+  question="لو مهمة صيانة وقائية شهرية (كل 30 يوم) واتعملت يوم 35... النظام بيحسبها «تمت بنجاح» ولا «متأخرة غير ملتزمة»؟"
+/>
+
+## 1. قبل المصنع: ميكانيكي بيدوّر على مفتاح 14!
+
+تخيل ميكانيكي قاعد في الورشة 8 ساعات، بس 5 ساعات منهم بيدوّر على مفك، وبيسأل على قطعة غيار، وبيستنى العميل — و**ساعتين ونص بس إيده فعلاً جوه الموتور!**
+
+هو ده بالظبط معنى <TermDecoder client:load lang="ar" term="Wrench Time" fullName="Wrench Time (Hands-on Tool Time)" plain="نسبة وقت الفني اللي إيده فعلاً على العدة والمعدة، بعد ما نشيل المشي وانتظار القطع والتصاريح والاجتماعات." analogy="وقت الجراح وهو بيعمل العملية فعلاً، مش وقت تجهيز الأوضة." />! في المصنع العادي النسبة **25%–35%** بس، بينما في مصانع النخبة بتطلع **55%–65%** — يعني **ضعف الإنتاجية بدون ما الفني يتعب أكتر**!
 
 <Pillar5KpiDashboardVisual client:visible lang="ar" />
 
-## 1. زمن المفتاح: لغز الإنتاجية الأكبر
-
-زمن المفتاح (Wrench Time) هو نسبة وقت الفني التي يقضيها ويده على العدة يعمل مباشرة على الأصل، مستبعدا التنقل وانتظار القطع والتصاريح والاجتماعات. المفاجأة: الفني في المصنع غير المخطط يحقق 25% إلى 35% فقط (نحو ساعتين إلى ساعتين ونصف في وردية 8 ساعات)، بينما يحقق مصنع النخبة 55% إلى 65% بالتخطيط وتجميع القطع المسبق — أي ضعف الإنتاجية دون جهد بدني إضافي، بمجرد إزالة العوائق.
-
-<Callout type="tip">
-**الخلاصة الإدارية:** لا تطلب من الفنيين جهدا أكبر بل عوائق أقل. كل دقيقة انتظار قطع أو تصريح تُخصم مباشرة من زمن المفتاح.
-</Callout>
-
-## 2. قاعدة 10% للالتزام بالصيانة الوقائية
-
-لا يكفي تنفيذ الصيانة الوقائية (PM) بل يجب أن تقع داخل نافذة السماح:
+## 2. قاعدة 10% للالتزام بالصيانة الوقائية (<TermDecoder client:load lang="ar" term="PM Compliance" fullName="Preventive Maintenance Compliance" plain="نسبة مهام الصيانة الوقائية اللي اتنفذت جوه نافذة السماح المحددة (التردد ± 10%)." analogy="زي معاد الدواء — لو اتأخرت يومين عن الحد المسموح، مفعوله بيضعف." />)
 
 **نافذة السماح = تردد المهمة ± (10% × التردد)**
 
-فالمهمة الشهرية (30 يوما) نافذتها ±3 أيام: من اليوم 27 إلى اليوم 33. تنفيذها في اليوم 35 يسجلها النظام غير ملتزمة (Non-compliant). والمستهدف العالمي للالتزام الوقائي من 95% إلى 99%، لأن أي تأخير مزمن يعني تراكم مخاطر الأعطال.
+*مثال سريع:* مهمة شهرية (30 يوم) → 10% = 3 أيام ← مسموح تتعمل من **اليوم 27 إلى اليوم 33**!
 
-## 3. بقية المؤشرات الحارسة
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مهمة صيانة وقائية بتتكرر كل 30 يوم. الفني عملها في اليوم 35. النظام بيسجلها إيه؟"
+  hint="النافذة: 30 ± 3 = من يوم 27 ليوم 33 فقط!"
+  options={[
+    {
+      label: 'ملتزمة (Compliant) لأنها اتعملت قريب من الميعاد.',
+      isCorrect: false,
+      feedback: 'لأ! برّه نافذة ±10% (يوم 33) بتتحسب غير ملتزمة فوراً.',
+    },
+    {
+      label: 'غير ملتزمة (Non-compliant) لأنها عدّت اليوم 33.',
+      isCorrect: true,
+      feedback: 'ممتاز! قاعدة 10% سؤال مضمون جداً في امتحان CMRP.',
+    },
+  ]}
+/>
 
-- **الالتزام بالجدول الأسبوعي:** المنجز من المجدول ÷ المجدول، والمستهدف من 80% إلى 85% فأعلى.
-- **نسبة العمل الإضافي:** الإضافي ÷ العادي، والحد الصحي من 5% إلى 10%. تجاوز 20% عرض صريح لسيادة الطوارئ وإرهاق الفريق وتضخم الحوادث.
-- **انحراف التخطيط (Planning Variance):** الفرق بين الساعات المقدرة والفعلية. أداة تعلم مستمر لتحديث مكتبة الأوقات المعيارية لا أداة عقاب للمخطط.
-- **تقادم أوامر الشغل (Aging):** أي أمر يتجاوز 90 يوما في التراكم دون حركة يراجع: إما إلغاء لانتفاء الحاجة، أو إعادة تقييم بالأولوية والتخطيط. التنقية الدورية تحمي صدق مؤشر التراكم.
+## 3. حدود النخبة الـ 4 (احفظهم زي اسمك!)
 
 <StatGrid
   title="حدود النخبة الأربعة لمؤشرات إدارة الأعمال"
   stats={[
-    { value: '55% – 65%', label: 'زمن المفتاح', note: 'مستوى مصنع النخبة — المعتاد 25% إلى 35% فقط في المصنع غير المخطط.', color: 'brand' },
-    { value: '95% – 99%', label: 'الالتزام الوقائي', note: 'المستهدف العالمي للالتزام بالصيانة الوقائية.', color: 'teal' },
-    { value: '80% – 85%', label: 'الالتزام بالجدول', note: 'نسبة المنجز من المجدول إلى المجدول.', color: 'amber' },
-    { value: '5% – 10%', label: 'العمل الإضافي', note: 'الحد الصحي — تجاوز 20% عرض صريح لسيادة الطوارئ.', color: 'rose' },
+    { value: '55% – 65%', label: 'زمن المفتاح', note: 'مستوى مصنع النخبة — المعتاد 25% إلى 35% فقط.', color: 'brand' },
+    { value: '95% – 99%', label: 'الالتزام الوقائي', note: 'المستهدف العالمي (قاعدة ±10%).', color: 'teal' },
+    { value: '80% – 85%', label: 'الالتزام بالجدول', note: 'المنجز من المجدول ÷ المجدول.', color: 'amber' },
+    { value: '5% – 10%', label: 'العمل الإضافي', note: 'الحد الصحي — فوق 20% عرض طوارئ.', color: 'rose' },
   ]}
   caption="احفظ هذه الأرقام — الامتحان يسأل عنها مباشرة."
 />
 
-<Callout type="warn">
-**حدود النخبة الأربعة معا:** زمن مفتاح 55% إلى 65%، والتزام وقائي 95% إلى 99%، والتزام بالجدول 80% إلى 85%، وعمل إضافي 5% إلى 10%. احفظها أرقاما فالامتحان يسأل عنها مباشرة.
-</Callout>
+ومعاهم مؤشرين حراس: <TermDecoder client:load lang="ar" term="Planning Variance" fullName="Planning Variance" plain="الفرق بين الساعات اللي المخطط قدّرها والساعات الفعلية — أداة تعلّم لتحسين الخطط، مش للعقاب!" analogy="مقارنة الوقت المتوقع للطبخة بالوقت الحقيقي عشان تضبط الوصفة." />، و**تقادم أوامر الشغل (Aging)** أي أمر عدّى **90 يوم** يتراجع ويتصفى.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="نسبة العمل الإضافي (Overtime) في مصنعك وصلت 28%! ده معناه إيه؟"
+  hint="الحد الصحي 5% إلى 10% فقط!"
+  options={[
+    {
+      label: 'الفريق مخلص وبيشتغل بجدية عالية.',
+      isCorrect: false,
+      feedback: 'تجاوز 20% معناه غرق في الطوارئ وإرهاق الفنيين وزيادة خطر الحوادث!',
+    },
+    {
+      label: 'عرض صريح لسيادة الطوارئ وغياب التخطيط وإرهاق الكادر.',
+      isCorrect: true,
+      feedback: 'صح! الإضافي المستمر مؤشر خطر إداري وسلامة، مش بطولة.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-The quality of work management is measured in numbers, not impressions. Four indicators decide whether the facility is planned or reactive: wrench time, preventive maintenance compliance, schedule compliance, and overtime — guarded by the planning-variance and work order aging indicators.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 14 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — End of Station 4"
+  headline="Numbers do not lie: 4 KPIs instantly separate planned plants from firefighting shops!"
+  body="Hard-working techs can still waste 70% of their day if planning fails. Wrench time and the 10% PM rule expose reality fast."
+  question="If a monthly 30-day PM is done on day 35, is it compliant?"
+/>
+
+## 1. <TermDecoder client:load lang="en" term="Wrench Time" fullName="Wrench Time (Hands-on Tool Time)" plain="Share of shift time spent actively turning wrenches (typical 25–35%; world-class 55–65%)." analogy="Actual surgery time vs setting up the room." />
 
 <Pillar5KpiDashboardVisual client:visible lang="en" />
 
-## 1. Wrench time: the greatest productivity puzzle
+## 2. The 10% <TermDecoder client:load lang="en" term="PM Compliance" fullName="PM Compliance" plain="Done within ±10% of frequency (e.g., 30-day PM = days 27 to 33)." analogy="Taking medicine inside the safe dosing window." /> rule
 
-Wrench time is the proportion of a technician's time spent with his hand on the tool working directly on the asset, excluding travel, waiting for parts and permits, and meetings. The surprise: a technician in an unplanned plant achieves only 25% to 35% (about two to two and a half hours in an 8-hour shift), while an elite plant achieves 55% to 65% through planning and advance parts kitting — double the productivity without extra physical effort, simply by removing obstacles.
+<QuickCheck
+  client:load
+  lang="en"
+  question="A 30-day PM is completed on day 35. Compliant?"
+  hint="30 ± 3 days = days 27–33."
+  options={[
+    {
+      label: 'Yes, close enough.',
+      isCorrect: false,
+      feedback: 'Outside ±10% counts as non-compliant!',
+    },
+    {
+      label: 'No — non-compliant past day 33.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
-<Callout type="tip">
-**The management takeaway:** do not ask technicians for more effort but for fewer obstacles. Every minute of waiting for parts or a permit is deducted directly from wrench time.
-</Callout>
-
-## 2. The 10% rule for preventive maintenance compliance
-
-Performing preventive maintenance (PM) is not enough; it must fall inside the tolerance window:
-
-**Tolerance window = task frequency ± (10% × frequency)**
-
-The monthly task (30 days) has a window of ±3 days: from day 27 to day 33. Performing it on day 35 makes the system record it as non-compliant. The world target for PM compliance is 95% to 99%, because any chronic delay means an accumulation of failure risk.
-
-## 3. The remaining guard indicators
-
-- **Weekly schedule compliance:** completed scheduled ÷ scheduled, with a target of 80% to 85% or higher.
-- **Overtime ratio:** overtime ÷ regular, with a healthy limit of 5% to 10%. Exceeding 20% is a clear sign of emergency dominance, team exhaustion, and inflated incidents.
-- **Planning Variance:** the difference between the estimated and actual hours. A continuous-learning tool to update the standard time library, not a punishment tool for the planner.
-- **Work order Aging:** any order exceeding 90 days in backlog without movement is reviewed: either cancelled because the need has lapsed, or re-evaluated for priority and planning. Periodic scrubbing protects the credibility of the backlog index.
+## 3. Four world-class limits
 
 <StatGrid
   title="The four elite limits of work management indicators"
   stats={[
-    { value: '55% – 65%', label: 'Wrench time', note: 'Elite plant level — typical is only 25% to 35% in an unplanned plant.', color: 'brand' },
-    { value: '95% – 99%', label: 'PM compliance', note: 'The world target for preventive maintenance compliance.', color: 'teal' },
-    { value: '80% – 85%', label: 'Schedule compliance', note: 'The ratio of completed scheduled hours to scheduled hours.', color: 'amber' },
-    { value: '5% – 10%', label: 'Overtime', note: 'The healthy limit — exceeding 20% is a clear sign of emergency dominance.', color: 'rose' },
+    { value: '55% – 65%', label: 'Wrench time', note: 'Typical is only 25–35%.', color: 'brand' },
+    { value: '95% – 99%', label: 'PM compliance', note: 'World-class target.', color: 'teal' },
+    { value: '80% – 85%', label: 'Schedule compliance', note: 'Completed ÷ scheduled.', color: 'amber' },
+    { value: '5% – 10%', label: 'Overtime', note: '>20% = reactive crisis.', color: 'rose' },
   ]}
-  caption="Memorize these numbers — the exam asks about them directly."
+  caption="Memorize these benchmarks — direct exam territory."
 />
 
-<Callout type="warn">
-**The four elite limits together:** wrench time of 55% to 65%, PM compliance of 95% to 99%, schedule compliance of 80% to 85%, and overtime of 5% to 10%. Memorize them as numbers because the exam asks about them directly.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="Overtime hit 28%. What does that signal?"
+  hint="Healthy limit is 5–10%."
+  options={[
+    {
+      label: 'Super dedicated team.',
+      isCorrect: false,
+      feedback: 'Chronic >20% overtime means burnout, emergencies, and safety risk!',
+    },
+    {
+      label: 'Reactive crisis and exhausted crew.',
+      isCorrect: true,
+      feedback: 'Correct!',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -132,7 +195,7 @@ The monthly task (30 days) has a window of ±3 days: from day 27 to day 33. Perf
 
 ## أداة اليوم: حاسبة زمن المفتاح
 
-وزّع دقائق الوردية على العمل المباشر والتنقل والانتظار والاجتماعات، وشاهد النسبة والحكم عليها فورا.
+وزّع دقائق الوردية على العمل المباشر والتنقل والانتظار والاجتماعات، وشاهد النسبة والحكم عليها فوراً.
 
 </LangSection>
 
@@ -183,9 +246,18 @@ Scenario questions on wrench-time calculation, the 10% rule, overtime, planning 
 ## خلاصة
 
 - **زمن المفتاح المعتاد 25% إلى 35% والعالمي 55% إلى 65%** — والفرق عوائق مزالة لا جهد مضاعف.
-- **قاعدة 10%:** المهمة الشهرية (30 يوما) تقبل من اليوم 27 إلى 33، وما بعدها غير ملتزم.
+- **قاعدة 10%:** المهمة الشهرية (30 يوماً) تقبل من اليوم 27 إلى 33، وما بعدها غير ملتزم.
 - **الحدود العالمية:** التزام وقائي 95% إلى 99%، والتزام بالجدول 80% إلى 85%، وعمل إضافي 5% إلى 10%.
-- **انحراف التخطيط أداة تعلم** وتنقية الأوامر المتجاوزة 90 يوما تحمي صدق التراكم.
+- **انحراف التخطيط أداة تعلم** وتنقية الأوامر المتجاوزة 90 يوماً تحمي صدق التراكم.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 5.1"
+  eyebrow="الخطوة الجاية في القصة — بداية المحطة الخامسة (البشر والقيادة)"
+  headline="الأنظمة والأرقام تمام... بس مين اللي هيشغّل كل ده من غير خناقات بين الإدارات؟"
+  body="أفضل CMMS في العالم بيفشل لو محدش عارف دوره بالظبط! في المحطة الخامسة هنتكلم عن الناس: في الدرس الجاي (5.1) هنبني مصفوفة RACI ونعرف ليه قاعدة «مساءل واحد فقط» بتمنع ضياع المسؤولية!"
+/>
 
 </LangSection>
 
@@ -193,9 +265,18 @@ Scenario questions on wrench-time calculation, the 10% rule, overtime, planning 
 
 ## Summary
 
-- **Typical wrench time of 25% to 35% and world-class of 55% to 65%** — the difference is removed obstacles, not doubled effort.
-- **The 10% rule:** a monthly task (30 days) is accepted from day 27 to 33; beyond that it is non-compliant.
-- **The world limits:** PM compliance of 95% to 99%, schedule compliance of 80% to 85%, and overtime of 5% to 10%.
-- **Planning variance is a learning tool**, and scrubbing orders over 90 days protects the credibility of the backlog.
+- **Wrench time:** typical 25–35%, world-class 55–65%.
+- **10% PM rule:** 30-day PM window is days 27–33.
+- **World-class benchmarks:** PM 95–99%, Schedule 80–85%, OT 5–10%.
+- **Scrub aging backlog (>90 days).**
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 5.1"
+  eyebrow="Next Step in the Story — Start of Station 5 (People & Leadership)"
+  headline="Systems and KPIs are ready — now who runs them without turf wars?"
+  body="Lesson 5.1 builds organizational clarity with RACI and the Single Accountable rule!"
+/>
 
 </LangSection>

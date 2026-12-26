@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -441,7 +441,7 @@ async function main() {
 أكثر من 70% من تطبيقات FMEA تفشل بسبب الخلط بين النمط والسبب والأثر أو الاعتماد الأعمى على رقم RPN! في الدرس الرابع من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح تشريح العطل بدقة، معادلة RPN = S × O × D، مقارنة عملية في ورشة الغلايات بين تسريب زيت خفيف (RPN = 180) وصمام أمان غلاية بخار ملتصق (RPN = 60، شدة 10 قاتلة)، الترتيب الهندسي الصحيح لخفض الخطر (S → O → D)، وشرط الفريق متعدد التخصصات والفرق بين FMEA النوعي وFMECA الكمي.
 
 ذاكر الشرح كاملاً وجرّب «جدول FMEA التفاعلي» و«مختبر الغلايات» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-2-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-2-2
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}

@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-10-1",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_feedback_speed", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_four_values", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_twelve_principles", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_learning_time_roi", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

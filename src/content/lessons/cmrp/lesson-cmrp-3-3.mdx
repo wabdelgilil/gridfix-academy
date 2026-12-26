@@ -29,32 +29,41 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Infographic from '../../../components/ui/figures/Infographic.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import FishboneExplorer from '../../../components/islands/tools/cmrp/FishboneExplorer.tsx';
 import RcaPumpFailureVisual from '../../../components/islands/visuals/cmrp/RcaPumpFailureVisual.tsx';
-import Infographic from '../../../components/ui/figures/Infographic.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
 
 <LangSection lang="ar">
 
-استبدال القطعة المكسورة يعيد الماكينة للعمل اليوم، لكنه لا يمنع العطل التالي. **تحليل الأسباب الجذرية (Root Cause Analysis)** منهجية منظمة تخترق الأعراض السطحية حتى السبب الذي لو عولج لاختفى العطل من المصنع كله. وهذا الدرس يشرح مستويات الأسباب وأدوات التحقيق وقواعد إطلاقه ومأسسته.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 9 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — ختام المحطة التالتة"
+  headline="بدل ما تدي مسكّن للسخونية كل يوم... دور على الميكروب اللي عاملها واقضِ عليه!"
+  body="الـ OEE في 3.2 ورّانا إحنا بنخسر وقت فين. لكن تغيير القطعة المكسورة لوحده زي أخذ خافض حرارة من غير علاج الالتهاب — العطل هيرجع تاني الشهر الجاي! النهارده هنتعلم تحليل الأسباب الجذرية (RCA) عشان العطل يموت مرة واحدة للأبد."
+  question="لو فني ركب محمل غلط وانكسر العمود — هل الحل نخصم له من مرتبه، ولا نسأل «ليه الغلطة دي حصلت أصلاً»؟"
+/>
 
-## 1. المستويات الثلاثة للأسباب: أين يكمن الجذر الحقيقي؟
+## 1. قبل المصنع: خافض الحرارة vs علاج الالتهاب
 
-أكبر فخ في الصيانة هو التوقف عند علاج العرض. ينقسم أي عطل صناعي إلى ثلاثة مستويات متتالية:
+لو عندك سخونية وكل يوم تاخد مسكّن، الحرارة تنزل 4 ساعات وترجع! نفس الشيء في المصنع: تغيير المحمل المكسور بس = مسكّن. <TermDecoder client:load lang="ar" term="RCA" fullName="Root Cause Analysis" plain="منهجية تحقيق منظمة بتنزل تحت الأعراض السطحية لحد السبب النظامي اللي لو اتصلح العطل يختفي من المصنع كله." analogy="الدكتور الشاطر اللي بيعالج سبب العدوى مش بيكتفي بخافض الحرارة." /> بتكشفلك **3 طبقات** لأي عطل:
 
-- **السبب المادي (Physical Cause):** ماذا حدث فيزيائياً للمعدن؟ مثال: انكسر عمود مضخة بالتواء عنيف، أو قفل محمل من الاحتكاك وجفاف الشحم. معرفته وحدها وعلاجه باستبدال القطعة يضمن تكرار العطل خلال أسابيع.
-- **السبب البشري (Human Cause):** ما التصرف الخاطئ الذي وقع؟ مثال: الفني لم يضبط المحاذاة بالليزر، أو وضع شحماً غير مطابق للمواصفات. تنبيه مهني: لوم الأفراد وتوبيخهم ممارسة مرفوضة تخفي الأسباب النظامية الحقيقية.
-- **السبب الكامن المؤسسي (Latent Cause):** لماذا وقع الخطأ البشري؟ مثال: جهاز المحاذاة بالليزر غير متوفر، ولا توجد **إجراءات عمل قياسية (Standard Operating Procedures)** مكتوبة، ولا تدريب للكادر. هذا هو الهدف الحقيقي للتحقيق، ومعالجته تمنع العطل في المنشأة بأكملها لا في الماكينة وحدها.
+1. **السبب المادي (Physical):** إيه اللي اتكسر في المعدن؟ (عمود مكسور، محمل قافش).
+2. **السبب البشري (Human):** إيه التصرف الغلط؟ (الفني حط شحم غلط أو ما عملش محاذاة). *تحذير:* توبيخ الفني عمره ما كان حلاً!
+3. **السبب الكامن المؤسسي (Latent):** *ليه* الفني عمل الغلطة؟ (مفيش جهاز ليزر، مفيش <TermDecoder client:load lang="ar" term="SOP" fullName="Standard Operating Procedure" plain="ورقة خطوات واضحة ومكتوبة بتشرح إزاي نعمل المهمة صح وبأمان كل مرة." analogy="زي وصفة الطبخ المظبوطة بالجرام عشان نفس الطعم يطلع من أي شيف." /> مكتوبة، مفيش تدريب). **ده الهدف الحقيقي للتحقيق!**
 
 <RcaPumpFailureVisual client:visible lang="ar" />
 
-## 2. أدوات التحقيق: عظمة السمكة والأسئلة الخمسة
+## 2. أداتين بسيطتين للتحقيق: عظمة السمكة والأسئلة الخمسة
 
-لجلسة عصف ذهني هندسية مع فريق متعدد التخصصات تستعمل أداتان متكاملتان:
-
-**مخطط إيشيكاوا (Ishikawa) / عظمة السمكة (Fishbone):** أداة بصرية تجمع كل الأسباب المحتملة تحت ست فئات شاملة **(6Ms)** تضمن عدم إغفال أي احتمال: الآلة (Machine) بعيوب التصميم والمكونات، والإنسان (Man) بالمهارات والتدريب والإجهاد، والمادة (Material) بجودة الزيوت وقطع الغيار والخامات، والطريقة (Method) بتعليمات العمل وبطاقات الصيانة، والقياس (Measurement) بمعايرة الحساسات وأجهزة الفحص، والبيئة (Milieu) بالحرارة والرطوبة والأتربة.
+- **عظمة السمكة (<TermDecoder client:load lang="ar" term="Ishikawa 6Ms" fullName="Ishikawa / Fishbone Diagram" plain="رسمة شبه هيكل السمكة بتلم كل الأسباب المحتملة تحت 6 عائلات (6Ms) عشان ما ننساش أي احتمال." analogy="زي قائمة تشخيص بتساعدك تفكر في كل الزوايا بهدوء." />):**
 
 <Infographic
   cols={3}
@@ -70,46 +79,76 @@ import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
   caption="الفئات الست تضمن عدم إغفال أي احتمال أثناء عصف الأسباب الجذرية."
 />
 
-**تقنية الأسئلة الخمسة (5-Whys):** طريقة التعمق الشهيرة بتكرار السؤال «لماذا؟» حتى الوصول إلى النظام الإداري القابل للتصحيح. مثال مضخة كسر عمودها: لماذا توقفت؟ لأن المحمل قفل من الاحتكاك. لماذا؟ لعدم وجود شحم كافٍ. لماذا؟ لأن الفني لم يضخ الشحم في الجولة الوقائية. لماذا؟ لأن نقطة التشحيم مخفية خلف الغطاء ولا يوجد إجراء مكتوب. لماذا لا توجد إجراءات؟ لأن الإدارة لا تملك قسماً للتخطيط ولا سياسة **لبطاقات المهام (Job Packages)**. النتيجة الأخيرة سبب كامن مؤسسي، وحله يحمي المصنع كله.
+- **الأسئلة الخمسة (5-Whys):** كل ما تجاوب سؤال اسأل «ليه؟» تاني! *مثال:* العمود اتكسر ← ليه؟ المحمل قفش ← ليه؟ ناقص شحم ← ليه؟ الفني ما شحموش ← ليه؟ النقطة مستخبية ومفيش إجراء مكتوب ← ليه؟ مفيش قسم تخطيط بيكتب بطاقات مهام! (الرقم 5 مش مقدس — ممكن تقف عند 3 أو 7 المهم توصل لنظام تقدر تصلّحه).
 
-<Callout type="tip">
-**تذكر:** الرقم خمسة ليس مقدساً؛ توقف عن السؤال عندما تصل إلى سياسة أو نظام إداري يمكن تعديله لمنع المشكلة نهائياً، سواء احتاج ذلك ثلاثة أسئلة أو سبعة.
-</Callout>
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في تحقيق عطل محمل اتكرر مرتين، فريقك كتب في التوصية الأخيرة: «تنبيه الفنيين بتوخي الحذر والانتباه». رأيك إيه؟"
+  hint="هل «توخي الحذر» بيغير النظام ولا مجرد لوم للأفراد؟"
+  options={[
+    {
+      label: 'توصية ممتازة وتنهي التحقيق.',
+      isCorrect: false,
+      feedback: 'لأ! ده وقف عند السبب البشري وما وصلش للسبب الكامن — العطل هيتكرر أول ما فني جديد ييجي أو حد يتعب!',
+    },
+    {
+      label: 'توصية ضعيفة ومرفوضة — لازم نصل للسبب الكامن ونغيّر الإجراء أو الأداة أو التدريب.',
+      isCorrect: true,
+      feedback: 'صح 100%! تغيير النظام (SOP مكتوب، أداة ليزر، تدريب عملي) هو اللي بيمنع العطل لكل الفريق.',
+    },
+  ]}
+/>
 
-## 3. متى نحقق؟ وكيف نؤسس الدرس المستفاد؟
+## 3. إمتى نعمل RCA؟ وإزاي نضمن ما يتحبسش في الدرج؟
 
-إطلاق تحقيق جذري لكل مسمار ينكسر يصيب الفريق بالإرهاق و**الشلل التحليلي (Analysis Paralysis)** ويخرج تقارير سطحية. تشترط أفضل الممارسات **معايير إطلاق (Trigger Criteria)** معلنة، مثل: أي حادث يمس سلامة الأفراد أو يسبب مخالفة بيئية خطيرة، أو أي عطل تتجاوز خسائره حداً مالياً معلوماً (مثل 10,000 دولار)، أو أي عطل يتكرر 3 مرات خلال شهر على أصل حرج من الفئة الأولى.
-
-والتحقيق لا ينتهي بكتابة التقرير بل يبدأ بعده، عبر **المأسسة (Institutionalization)**: تحديث إجراءات العمل القياسية (SOPs)، وتعديل بطاقات الصيانة الوقائية في **نظام إدارة الصيانة (CMMS)**، ونشر **الدروس المستفادة (Lessons Learned)** وتطبيق الحلول على كل الماكينات المماثلة في المصنع. تحقيق حبيس الأدراج جهد ضائع بعائد صفر.
-
-ويتكامل ذلك مع **التحسين المستمر (Continuous Improvement)** ومنهج **الإنتاج الرشيق (Lean)** الذي يستهدف **الهدر (Waste)** بأنواعه: الإنتاج الزائد عن الحاجة، والانتظار، والمخزون المكدس، والعيوب المعيبة، والحركة والنقل غير الضروريين.
+مش كل مسمار مكسور هنعمله لجنة تحقيق (ده بيعمل شلل تحليلي!). نضع **معايير إطلاق واضحة** (Trigger Criteria): حادث سلامة/بيئة، أو خسارة فوق حد مالي محدد (مثلاً 10,000 دولار)، أو عطل اتكرر 3 مرات في شهر على أصل فئة A.
 
 <Callout type="myth">
-**أسطورة:** "توقيع مدير الصيانة على التقرير وأرشفته يعني إغلاق التحقيق بنجاح."
-**الحقيقة:** الإغلاق الحقيقي هو التعديل الفعلي: إجراء محدث، وبطاقة صيانة معدلة في النظام، وآلات مماثلة محمية — وإلا تكرر السيناريو نفسه في الوحدة المجاورة.
+**أسطورة:** "توقيع المدير على التقرير وأرشفته = إغلاق التحقيق بنجاح."
+**الحقيقة:** الإغلاق الحقيقي هو **المأسسة**: تحديث الـ SOP وبطاقة الصيانة في نظام CMMS، وتطبيق الحل على **كل المكن المشابه** في المصنع!
 </Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="وقعت نفس المشكلة مرتين: الأولى كلّفت 50 دولار على مروحة صغيرة، والتانية اتكررت 3 مرات في شهر على ضاغط حرج فئة A. تعمل RCA لأنهي؟"
+  hint="معايير الإطلاق (Trigger Criteria) بتحميك من الشلل التحليلي!"
+  options={[
+    {
+      label: 'للاثنين بنفس العمق.',
+      isCorrect: false,
+      feedback: 'التحقيق العميق في كل عطل بسيط يستهلك وقت الفريق ويسبب شللاً تحليلياً!',
+    },
+    {
+      label: 'للضاغط الحرج المتكرر 3 مرات فقط.',
+      isCorrect: true,
+      feedback: 'ممتاز! ركز طاقة التحقيق على الأخطار العالية والتكلفة الكبيرة والأعطال المتكررة على الفئة A.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-Replacing the broken part brings the machine back to work today, but it does not prevent the next failure. **Root Cause Analysis (RCA)** is a structured methodology that penetrates surface symptoms to the cause which, once treated, would eliminate the failure from the entire plant. This lesson explains the cause levels, investigation tools, launch rules, and institutionalization.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 9 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — End of Station 3"
+  headline="Stop giving painkillers to a recurring fever — cure the infection once and for all!"
+  body="OEE showed where minutes leak. Simply replacing broken parts gets the machine running today, but Root Cause Analysis (RCA) stops it from breaking again across the entire plant."
+  question="If a technician mis-greased a bearing and snapped a shaft, should you blame the person or ask why the mistake was possible?"
+/>
 
-## 1. The three cause levels: where does the real root lie?
+## 1. Three cause levels
 
-Maintenance's biggest trap is stopping at symptom treatment. Any industrial failure divides into three successive levels:
-
-- **Physical Cause:** what happened physically to the metal? Example: a pump shaft broke under violent torsion, or a bearing seized from friction and dried grease. Knowing it alone and treating it by replacing the part guarantees failure recurrence within weeks.
-- **Human Cause:** what wrong action occurred? Example: the technician did not perform laser alignment, or applied grease that does not meet specifications. Professional note: blaming and reprimanding individuals is a rejected practice that hides the real systemic causes.
-- **Latent Cause:** why did the human error happen? Example: the laser alignment device is unavailable, there are no written **Standard Operating Procedures (SOPs)**, and no crew training. This is the true target of the investigation; treating it prevents the failure across the entire facility, not just on one machine.
+<TermDecoder client:load lang="en" term="RCA" fullName="Root Cause Analysis" plain="A structured investigation going below surface symptoms to eliminate the systemic cause permanently." analogy="Curing the infection instead of just taking fever medicine." /> uncovers: **Physical** (what broke) → **Human** (the error — never stop at blame!) → **Latent Organizational** (missing tools, training, or <TermDecoder client:load lang="en" term="SOP" fullName="Standard Operating Procedure" plain="Clear written steps ensuring every job is performed safely and accurately every time." analogy="A precise recipe card giving consistent results." />).
 
 <RcaPumpFailureVisual client:visible lang="en" />
 
-## 2. Investigation tools: the fishbone and the five whys
-
-For an engineering brainstorming session with a multidisciplinary team, two complementary tools are used:
-
-**Ishikawa diagram / Fishbone:** a visual tool that collects all probable causes under six comprehensive categories **(6Ms)** that ensure no possibility is overlooked: Machine (design and component defects), Man (skills, training, and stress), Material (quality of oils, spare parts, and raw materials), Method (work instructions and maintenance cards), Measurement (sensor calibration and inspection instruments), and Milieu (heat, humidity, and dust).
+## 2. Fishbone (<TermDecoder client:load lang="en" term="Ishikawa 6Ms" fullName="Ishikawa Diagram" plain="Grouping potential causes under Machine, Man, Material, Method, Measurement, and Milieu." analogy="A structured diagnostic checklist covering every angle." />) & 5-Whys
 
 <Infographic
   cols={3}
@@ -125,24 +164,47 @@ For an engineering brainstorming session with a multidisciplinary team, two comp
   caption="The six categories ensure no possibility is overlooked during root-cause brainstorming."
 />
 
-**The 5-Whys technique:** the famous deep-dive method of repeating the question «Why?» until reaching the administrative system that can be corrected. Example of a pump whose shaft broke: why did it stop? Because the bearing seized from friction. Why? Because of insufficient grease. Why? Because the technician did not pump grease on the preventive round. Why? Because the lubrication point is hidden behind the cover and no written procedure exists. Why are there no procedures? Because management has no planning department and no policy for **Job Packages**. The final result is a latent organizational cause, and solving it protects the entire plant.
+<QuickCheck
+  client:load
+  lang="en"
+  question="An RCA recommends: 'Remind technicians to be more careful.' Verdict?"
+  hint="Does 'be careful' change the system?"
+  options={[
+    {
+      label: 'Good, closes the report fast.',
+      isCorrect: false,
+      feedback: 'No — that stops at human blame and guarantees recurrence!',
+    },
+    {
+      label: 'Rejected — fix the latent system (SOP, tool, or training).',
+      isCorrect: true,
+      feedback: 'Spot on! Systemic fixes protect every shift and every similar machine.',
+    },
+  ]}
+/>
 
-<Callout type="tip">
-**Remember:** the number five is not sacred; stop asking when you reach a policy or administrative system that can be modified to permanently prevent the problem, whether that needs three questions or seven.
-</Callout>
+## 3. Trigger criteria & institutionalization
 
-## 3. When do we investigate? And how do we institutionalize the lesson?
+Trigger RCA for safety/environmental incidents, losses above threshold, or 3+ repeats on Tier A — and close the loop by updating SOPs and CMMS job plans across **all similar assets**.
 
-Launching a root-cause investigation for every broken bolt exhausts the team, causes **Analysis Paralysis**, and produces superficial reports. Best practice requires declared **Trigger Criteria**, such as: any incident affecting personnel safety or causing a serious environmental violation, any failure whose losses exceed a known financial threshold (such as $10,000), or any failure recurring 3 times within a month on a critical tier-1 asset.
-
-The investigation does not end with writing the report but begins after it, through **Institutionalization**: updating standard operating procedures (SOPs), modifying preventive maintenance cards in the **Computerized Maintenance Management System (CMMS)**, publishing **Lessons Learned**, and applying the solutions to all similar machines in the plant. An investigation locked in a drawer is wasted effort with zero return.
-
-This integrates with **Continuous Improvement** and the **Lean** approach, which targets **Waste** in its forms: overproduction beyond need, waiting, piled-up inventory, defective products, and unnecessary motion and transport.
-
-<Callout type="myth">
-**Myth:** "The maintenance manager's signature on the report and its archiving mean the investigation was closed successfully."
-**Fact:** real closure is actual change: an updated procedure, a modified maintenance card in the system, and protected similar machines — otherwise the same scenario repeats in the neighboring unit.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="A $50 fan bolt snaps once vs a Tier A compressor fails 3 times in a month. Where do you run full RCA?"
+  hint="Prevent analysis paralysis using trigger criteria!"
+  options={[
+    {
+      label: 'Both with full formal teams.',
+      isCorrect: false,
+      feedback: 'Too much overhead — focus teams where risk and repeat cost are highest!',
+    },
+    {
+      label: 'The Tier A compressor repeating 3 times.',
+      isCorrect: true,
+      feedback: 'Correct! Clear trigger criteria keep RCA sharp and sustainable.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -205,15 +267,33 @@ Scenario questions on the three cause levels, the six fishbone categories, inves
 - **الأسئلة الخمسة (5-Whys):** تعمق متتالٍ حتى سياسة أو نظام إداري قابل للتصحيح الدائم.
 - **الإطلاق والمأسسة:** حقق عند حوادث السلامة والخسائر الكبيرة والأعطال المتكررة فقط، وحوّل النتائج إلى إجراءات وخطط صيانة محدثة ودروس معممة.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 4.1"
+  eyebrow="الخطوة الجاية في القصة — بداية المحطة الرابعة (أكبر محور في الامتحان!)"
+  headline="كل الخطط الحلوة دي هتفضل حبر على ورق... لو ما حولناهاش لشغل يومي منظم في الـ CMMS!"
+  body="أهلاً بك في محرك التنفيذ اليومي — الركن اللي لوحده عليه 27% من أسئلة امتحان CMRP! في الدرس الجاي (4.1) هنتابع رحلة أمر الشغل من أول ما المشغّل يلاحظ تسريب لحد ما تتقفل مالياً جوه الـ CMMS."
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **The three levels:** the physical level describes what broke, the human level describes the wrong action, and the latent organizational level explains why the error occurred and is the target of the investigation.
-- **The fishbone (Ishikawa):** six probability categories — machine, man, material, method, measurement, and milieu.
-- **The 5-Whys:** successive deep-diving until a policy or administrative system that can be permanently corrected.
-- **Launch and institutionalization:** investigate only safety incidents, major losses, and recurring failures, and convert the results into updated procedures, maintenance plans, and generalized lessons.
+- **The three levels:** physical describes what broke, human describes the wrong action, and latent organizational explains why it happened.
+- **The fishbone (Ishikawa):** 6Ms — machine, man, material, method, measurement, and milieu.
+- **The 5-Whys:** dig until reaching a changeable policy or system.
+- **Launch and institutionalization:** investigate critical/repeat/high-loss failures and embed fixes across similar assets.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 4.1"
+  eyebrow="Next Step in the Story — Start of Station 4 (27% of the Exam!)"
+  headline="Great strategies stay ink on paper without a disciplined daily CMMS execution engine!"
+  body="Lesson 4.1 walks step by step through all 6 stages of the Work Order Lifecycle — and draws the iron wall between Planner and Scheduler!"
+/>
 
 </LangSection>

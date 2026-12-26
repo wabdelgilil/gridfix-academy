@@ -1,0 +1,352 @@
+---
+id: lesson-cmrp-0-1
+course: cmrp
+station: station-cmrp-0
+number: "0.1"
+title: "مرحباً بك في عالم الصيانة والموثوقية (CMRP من الصفر)"
+titleEn: "Welcome to Maintenance & Reliability (CMRP from Zero)"
+minutes: 20
+order: 1
+objectives:
+  - "أن يفرّق المتعلم ببساطة بين الصيانة والموثوقية دون أي تعقيد."
+  - "أن يتعرف على خريطة المصنع وكيف ترتبط محطات كورس CMRP الست ببعضها."
+  - "أن يفهم أهم 6 مصطلحات ستتكرر في كل الكورس (مثل CMMS وأمر الشغل وCBM وRCM)."
+  - "أن يتعرف على أسلوب امتحان CMRP وتوزيع ركائز SMRP الخمس."
+objectivesEn:
+  - "Distinguish Maintenance from Reliability in plain everyday language."
+  - "Read the plant big picture and see how all six CMRP stations connect."
+  - "Understand the 6 core terms recurring throughout the course (CMMS, Work Order, CBM, RCM, etc.)."
+  - "Know the CMRP exam structure and the 5 SMRP pillar weights."
+hasTool: true
+toolName: "خريطة المصنع التفاعلية"
+toolNameEn: "Interactive Plant Map"
+quizId: quiz-cmrp-0-1
+sources:
+  - smrp_bok
+  - smrpco_guide
+---
+
+import Callout from '../../../components/ui/Callout.astro';
+import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Comparison from '../../../components/ui/figures/Comparison.astro';
+import StatGrid from '../../../components/ui/figures/StatGrid.astro';
+import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
+import PlantBigPictureVisual from '../../../components/islands/visuals/cmrp/PlantBigPictureVisual.tsx';
+import { quizCmrp01 } from '../../../data/quiz/cmrp/quiz-cmrp-0-1';
+
+<LangSection lang="ar">
+
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 0 / 21 • STARTER"
+  eyebrow="البداية من الصفر — لا يشترط أي خبرة سابقة!"
+  headline="قبل ما نبدأ أي معادلة أو مصطلح إنجليزي... تعالى نفهم الصورة الكبيرة ببساطة!"
+  body="أغلب كورسات CMRP في السوق بتفترض إنك مهندس صيانة في مصنع بقالك 7 سنين، فتدخل فيك فوراً بكلمات زي CMMS وRCM وWeibull! هنا العكس تماماً: في الـ 10 دقايق الجايين هتبني خريطة ذهنية واضحة وممتعة للمصنع كله، وتخرج عارف كل المصطلحات الأساسية قبل ما تبدأ درس 1.1."
+  question="إيه الفرق بين ميكانيكي شاطر بيصلّح عربيتك بسرعة لما تعطل، وبين نظام بيخلي عربيتك ما تعطلش أصلاً؟"
+/>
+
+## 1. قبل المصنع: إيه الفرق بين «الصيانة» و«الموثوقية»؟
+
+تخيل عندك **عربية** بتوصّلك الشغل كل يوم:
+- لو الكاوتش نزل أو البطارية نامت، وجبت ميكانيكي شاطر صلحها في نص ساعة ← دي **الصيانة (Maintenance)**: إعادة الشيء للعمل بعد ما يتعطل، أو الحفاظ عليه.
+- لكن لو في نظام بيختار أنسب نوع كاوتش، ويقيس ضغطه وحرارة الموتور، ويعرف السبب اللي خلى البطارية تنام كل شهر عشان ما يحصلش تاني ← دي **الموثوقية (Reliability)**: منع العطل أصلاً عشان العربية توصّلك كل يوم بدون مفاجآت!
+
+في شهادة <TermDecoder client:load lang="ar" term="CMRP" fullName="Certified Maintenance & Reliability Professional" plain="شهادة دولية معتمدة من منظمة SMRP بتثبت إنك بتعرف تحافظ على معدات المصنع شغالة بأمان وكفاءة وبأقل تكلفة." analogy="زي رخصة احترافية لإدارة صحة المصنع كله مش بس تصليح المكن." />، إحنا بنتعلّم الاتنين مع بعض — عشان نشتغل بذكاء مش بمجهود مفرط.
+
+## 2. خريطة المصنع التفاعلية: محطات الكورس بتركب إزاي؟
+
+عشان ما تتوهش وسط الدروس وتحس إن كل درس في وادي، اضغط على الـ 4 مناطق في خريطة المصنع تحت وشوف القصة كلها في شاشة واحدة:
+
+<PlantBigPictureVisual client:visible lang="ar" />
+
+## 3. الـ 6 مصطلحات اللي هتسمعها في كل حتة (افهمها مرة واحدة وارتاح!)
+
+بدل ما تتفاجئ بيهم وسط الدروس، اضغط على كل مصطلح منقط تحت واقرأ معناه بالبلدي في سطر واحد:
+
+- **<TermDecoder client:load lang="ar" term="الأصل (Asset)" fullName="Physical Industrial Asset" plain="أي معدة أو ماكينة أو نظام ليه قيمة في المصنع ويساعد في الإنتاج أو السلامة (طلمبة، موتور، غلاية، سير)." analogy="زي العربية أو التلاجة في بيتك — حاجة شغالة بتقدملك خدمة." />:** البطل اللي الكورس كله بيدور حول حمايته.
+- **<TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="برنامج كمبيوتر بيشتغل زي الملف الطبي الإلكتروني لكل معدة: بيتسجل فيه كل عطل، وكل كشف، وكل قطعة غيار اتغيرت، وكل جنيه اتصرف." analogy="زي ملف المريض في المستشفى — من غيره الدكتور مش هيفتكر إنت تعبت كام مرة." />:** ذاكرة المصنع اللي بتخلينا نأخذ قرارات بالأرقام مش بالتخمين.
+- **<TermDecoder client:load lang="ar" term="أمر الشغل (Work Order)" fullName="Work Order (WO)" plain="التذكرة الرسمية المعتمدة اللي بتكلف فريق الصيانة بمهمة محددة جوه الـ CMMS، وبتسجل وقتها وتكلفتها." analogy="زي تذكرة الطلب في المطعم أو أمر العلاج في المستشفى." />:** أي شغل بيتم من غير أمر شغل = شغل ما حصلش في سجلات المصنع!
+- **<TermDecoder client:load lang="ar" term="الصيانة الوقائية (PM)" fullName="Preventive Maintenance" plain="صيانة بنعملها بجدول زمني ثابت (كل شهر أو كل 6 شهور) زي تغيير فلتر أو فحص بسيط — لكنها مش بتناسب كل المعدات." analogy="زي تغيير زيت العربية كل 5,000 كم." />:** مفيدة في أجزاء معينة، وضارة لو عملناها بعشوائية! (وده اللي هتكتشفه في درس 1.1).
+- **<TermDecoder client:load lang="ar" term="المراقبة بالحالة (CBM / PdM)" fullName="Condition-Based / Predictive Maintenance" plain="ما نفكش المعدة إلا لما أجهزة القياس (صوت، اهتزاز، زيت، حرارة) تقول فعلاً إنها بدأت تتعب." analogy="زي تحليل الدم قبل العملية — مش بنفتح بطن المريض كل سنة احتياطي!" />:** أذكى وأرخص طريقة لحماية أغلب المعدات الحديثة.
+- **<TermDecoder client:load lang="ar" term="صيانة الاعتمادية (RCM)" fullName="Reliability-Centered Maintenance" plain="طريقة تفكير منظمة بتسأل: المعدة دي وظيفتها إيه؟ وبتفشل إزاي؟ عشان تختار لكل معدة أنسب تكتيك صيانة يناسبها." analogy="زي ما كل مريض ليه روشتة تناسب حالته مش كل الناس تاخد نفس الدواء." />:** التاج اللي بيجمع كل القرارات الفنية في محطة 2.
+
+## 4. قلب الكورس: تفاعلي (إطفاء حرائق) vs استباقي (تفكير هندسي)
+
+في امتحان CMRP كله، تقريباً كل سؤال سيناريو بيختبر حاجة واحدة: **هل بتفكر بعقلية «إطفاء الحرائق» ولا عقلية «مهندس الموثوقية الاستباقي»؟**
+
+<Comparison
+  title="عقليتين في إدارة المصنع: إطفاء الحرائق أم الموثوقية الاستباقية؟"
+  sides={[
+    {
+      label: 'تفاعلي — إطفاء حرائق (Reactive)',
+      color: 'rose',
+      items: [
+        'نستنى الماكينة تقف وبعدين نجري نصلحها',
+        'شغل طوارئ بالليل وعمل إضافي ضخم',
+        'صيانة بالصوت والواتساب من غير تسجيل CMMS',
+        'تكلفة عالية وخطر أكبر على سلامة الفريق',
+      ],
+    },
+    {
+      label: 'استباقي — هندسة موثوقية (Proactive)',
+      color: 'teal',
+      items: [
+        'نراقب الإشارات المبكرة ونمنع العطل قبل ما يقع',
+        'أكثر من 80% من الشغل مخطط ومجدول بهدوء',
+        'كل مهمة موثقة بأمر شغل جوه نظام CMMS',
+        'إنتاجية أعلى وتكلفة أقل وسلامة محمية',
+      ],
+    },
+  ]}
+  caption="كلما احترت في سؤال امتحان CMRP، اختر الإجابة الأقرب للعقلية الاستباقية!"
+/>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="فريق صيانة شاطر جداً بيصلّح طلمبة بتعطل كل شهر في ساعتين بس! ده معناه إن المصنع ممتاز في الموثوقية ولا ممتاز في رد الفعل؟"
+  hint="افتكر: الصيانة بتصلّح العطل، الموثوقية بتمنع تكراره!"
+  options={[
+    {
+      label: 'ممتاز في الموثوقية لأنهم بيصلحوها بسرعة.',
+      isCorrect: false,
+      feedback: 'لأ! السرعة في التصليح ممتازة كـ «صيانة تفاعلية»، لكن تكرار العطل كل شهر معناه إن الموثوقية ضعيفة ومفيش تحليل جذري يمنع تكراره.',
+    },
+    {
+      label: 'ممتاز في سرعة الإصلاح، لكن ضعيف في الموثوقية لأنه ما منعش العطل من التكرار.',
+      isCorrect: true,
+      feedback: 'برافو! ده بالظبط المفتاح العقلي اللي هيكسّبك في الكورس كله وفي امتحان CMRP.',
+    },
+  ]}
+/>
+
+## 5. خريطة امتحان CMRP الرسمي (5 ركائز • 110 سؤال • 150 دقيقة)
+
+امتحان CMRP من منظمة <TermDecoder client:load lang="ar" term="SMRP" fullName="Society for Maintenance & Reliability Professionals" plain="الهيئة الدولية الرسمية اللي بتصدر شهادة CMRP وتضع المنهج وأوزان الامتحان." analogy="زي الجهة الرسمية اللي بتحط امتحان رخصة الهندسة." /> ما فيهوش حفظ تواريخ — كله **سيناريوهات عملية** موزعة على 5 ركائز:
+
+<StatGrid
+  title="توزيع أسئلة امتحان CMRP الرسمي (110 أسئلة في 150 دقيقة)"
+  stats={[
+    { value: '33', label: 'موثوقية المعدات', note: 'المحطة 1 و 2 — أنماط الأعطال، P-F، RCM، ويبول', color: 'brand' },
+    { value: '25', label: 'إدارة العمل', note: 'المحطة 4 — CMMS، التخطيط، الجدولة، Wrench Time', color: 'rose' },
+    { value: '22', label: 'الأعمال والإدارة', note: 'المحطة 6 — ISO 55000، LCC، ERV، BSC، السلامة', color: 'amber' },
+    { value: '16', label: 'موثوقية العمليات', note: 'المحطة 3 — نظرية القيود، OEE، التحليل الجذري', color: 'teal' },
+    { value: '14', label: 'التنظيم والقيادة', note: 'المحطة 5 — RACI، المهارات، إدارة التغيير', color: 'sky' },
+  ]}
+  caption="لاحظ إن موثوقية المعدات (33) وإدارة العمل (25) لوحدهم أكتر من نص الامتحان (58 من 110)!"
+/>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="وأنت بتذاكر، سمعت كلمة «CMMS» أو «RCM» في درس بدري... هل محتاج تقلق إنك مش حافظ تفاصيلهم؟"
+  hint="إحنا بنفتح الصورة الكبيرة دلوقتي، وكل مصطلح ليه محطته الكاملة!"
+  options={[
+    {
+      label: 'آه، لازم أوقف وأحفظهم من دلوقتي بالمعادلات.',
+      isCorrect: false,
+      feedback: 'لأ خالص! هنا يكفيك تفهم معناهم العام بالبلدي، وكل مصطلح له درسه المفصل والرسوم التفاعلية بتاعته في محطته.',
+    },
+    {
+      label: 'لأ، يكفيني أعرف الفكرة العامة دلوقتي وكل مصطلح ليه خط خطّته التفاعلية في مكانه.',
+      isCorrect: true,
+      feedback: 'ممتاز! وكمان في كل درس هتلاقي زرار «؟» جنب المصطلحات يفكلك شفرتها فوراً في أي وقت.',
+    },
+  ]}
+/>
+
+<Callout type="tip">
+**إزاي تذاكر الكورس ده بأكبر استفادة؟**
+لا تقرأ وتجري! جرّب كل رسمة تفاعلية وحرّك المؤشرات بإيدك، وحلّ «وقفات التفكير السريعة»، واضغط على أي مصطلح تحته خط منقّط. بعدها هتلاقي نفسك فاهم من غير حفظ ممل!
+</Callout>
+
+</LangSection>
+
+<LangSection lang="en">
+
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 0 / 21 • STARTER"
+  eyebrow="Starting from Zero — No Prior Factory Experience Needed!"
+  headline="Before any formula or acronym, let us build the complete picture in plain English!"
+  body="Most CMRP courses assume you have spent 7 years in a heavy plant and immediately throw CMMS, RCM, and Weibull at you. This starter lesson flips that script: in 10 minutes you will see how the entire plant connects and decode the 6 core terms before stepping into Lesson 1.1."
+  question="What is the difference between a great mechanic who fixes your car fast — and a system that keeps it from breaking down in the first place?"
+/>
+
+## 1. Before the factory: Maintenance vs. Reliability
+
+Think of your **daily car**:
+- When the battery dies and a fast mechanic gets it running in 30 minutes → that is **Maintenance** (restoring or preserving the car).
+- Designing a smart checkup routine that picks the right battery and removes the electrical drain so it stops dying every month → that is **Reliability** (preventing failure altogether).
+
+<TermDecoder client:load lang="en" term="CMRP" fullName="Certified Maintenance & Reliability Professional" plain="International credential from SMRP proving you can keep plant assets safe, reliable, and cost-effective." analogy="Like a professional license for running total plant health, not just turning wrenches." /> teaches both working together.
+
+## 2. Interactive Plant Map: how every station fits together
+
+<PlantBigPictureVisual client:visible lang="en" />
+
+## 3. Six terms you will hear everywhere (decoded once!)
+
+- **<TermDecoder client:load lang="en" term="Asset" fullName="Physical Industrial Asset" plain="Any machine or system delivering production or safety value (pump, motor, boiler, conveyor)." analogy="Like the fridge or car in your daily life." />**
+- **<TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="Electronic medical record for every machine tracking faults, parts, work orders, and costs." analogy="Like a hospital patient chart." />**
+- **<TermDecoder client:load lang="en" term="Work Order" fullName="Work Order (WO)" plain="The official approved ticket authorizing maintenance work inside CMMS." analogy="Like a formal treatment order in a hospital." />**
+- **<TermDecoder client:load lang="en" term="PM" fullName="Preventive Maintenance" plain="Scheduled calendar-based maintenance like oil changes or filter swaps." analogy="Servicing your car every 5,000 km." />**
+- **<TermDecoder client:load lang="en" term="CBM / PdM" fullName="Condition-Based / Predictive Maintenance" plain="Intervening only when instruments (sound, vibration, oil, heat) detect real degradation." analogy="Running a blood test instead of doing annual exploratory surgery." />**
+- **<TermDecoder client:load lang="en" term="RCM" fullName="Reliability-Centered Maintenance" plain="Structured framework matching each asset’s function and failure modes to its best tactic." analogy="Prescribing the right medicine for each diagnosis." />**
+
+## 4. Reactive firefighting vs. Proactive reliability
+
+<Comparison
+  title="Two mindsets: Reactive Firefighting vs. Proactive Reliability"
+  sides={[
+    {
+      label: 'Reactive Firefighting',
+      color: 'rose',
+      items: [
+        'Wait for machines to break, then rush repairs',
+        'Heavy night emergencies & overtime',
+        'Unlogged phone/WhatsApp repairs outside CMMS',
+        'High cost and elevated safety risk',
+      ],
+    },
+    {
+      label: 'Proactive Reliability',
+      color: 'teal',
+      items: [
+        'Catch early warnings and prevent breakdowns',
+        '80%+ of work planned and scheduled calmly',
+        'Every job tracked via Work Order in CMMS',
+        'Lower cost, higher uptime, stronger safety',
+      ],
+    },
+  ]}
+  caption="When unsure on a CMRP exam scenario, lean toward the proactive choice!"
+/>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A crew fixes a pump that fails every single month in just 2 hours. Strong reliability or fast reaction?"
+  hint="Maintenance fixes fast; Reliability stops repeat failures!"
+  options={[
+    {
+      label: 'Strong reliability because repair time is short.',
+      isCorrect: false,
+      feedback: 'Fast repair shows responsive maintenance, yet monthly repeat breakdowns prove weak reliability!',
+    },
+    {
+      label: 'Fast repair, but weak reliability because failures keep recurring.',
+      isCorrect: true,
+      feedback: 'Spot on! That mental model unlocks the entire CMRP course.',
+    },
+  ]}
+/>
+
+## 5. Official <TermDecoder client:load lang="en" term="SMRP" fullName="Society for Maintenance & Reliability Professionals" plain="The certifying body behind CMRP and its 5-pillar Body of Knowledge." analogy="The official licensing board setting the exam blueprint." /> Exam Blueprint
+
+<StatGrid
+  title="Official CMRP Exam Distribution (110 Questions in 150 Minutes)"
+  stats={[
+    { value: '33', label: 'Equipment Reliability', note: 'Stations 1 & 2', color: 'brand' },
+    { value: '25', label: 'Work Management', note: 'Station 4', color: 'rose' },
+    { value: '22', label: 'Business & Management', note: 'Station 6', color: 'amber' },
+    { value: '16', label: 'Process Reliability', note: 'Station 3', color: 'teal' },
+    { value: '14', label: 'Organization & Leadership', note: 'Station 5', color: 'sky' },
+  ]}
+  caption="Equipment Reliability (33) + Work Management (25) represent over half the exam (58 of 110)."
+/>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="When you spot CMMS or RCM mentioned early on, do you need to memorize formulas right away?"
+  hint="Every term has its own dedicated interactive lesson later!"
+  options={[
+    {
+      label: 'Yes, pause everything and memorize all math immediately.',
+      isCorrect: false,
+      feedback: 'No need! Just grasp the big idea now; every concept gets its own step-by-step interactive lab.',
+    },
+    {
+      label: 'No — knowing the plain meaning now is enough; click the (?) button anytime.',
+      isCorrect: true,
+      feedback: 'Exactly right! Enjoy the journey one step at a time.',
+    },
+  ]}
+/>
+
+</LangSection>
+
+<LangSection lang="ar">
+
+## قاموس المصطلحات الأساسية
+
+</LangSection>
+
+<LangSection lang="en">
+
+## Starter Glossary
+
+</LangSection>
+
+<GlossaryCard terms={['cmrp-0-1-t1', 'cmrp-0-1-t2', 'cmrp-0-1-t3', 'cmrp-0-1-t4', 'cmrp-0-1-t5', 'cmrp-0-1-t6']} />
+
+<LangSection lang="ar">
+
+## اختبر فهمك السريع (4 أسئلة سهلة)
+
+</LangSection>
+
+<LangSection lang="en">
+
+## Quick Starter Check (4 Easy Questions)
+
+</LangSection>
+
+<ScenarioQuiz quizId="quiz-cmrp-0-1" questions={quizCmrp01.questions} client:load />
+
+<LangSection lang="ar">
+
+## خلاصة
+
+- **الصيانة** تُصلح وتحافظ، بينما **الموثوقية** تمنع العطل من التكرار.
+- **CMMS** هو الملف الطبي الإلكتروني لكل معدة في المصنع، و**أمر الشغل** هو التذكرة الرسمية بداخله.
+- **خريطة الكورس** تمشي منطقياً: المعدة (1–2) ← خط الإنتاج (3) ← الشغل اليومي و CMMS (4) ← البشر (5) ← المال والسلامة (6) ← المحاكي (7).
+- **الامتحان**: 110 سيناريو في 150 دقيقة، ويكافئ دائماً **العقلية الاستباقية**.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 1.1"
+  eyebrow="أنت الآن جاهز 100% لبداية الكورس!"
+  headline="بعد ما فهمت الخريطة كلها... تعالى نبدأ بأول وأهم مفاجأة في هندسة الصيانة!"
+  body="في الدرس الجاي (1.1 — أنماط الأعطال الستة) هتعرف بالرسوم والتجارب الحية ليه 89% من أعطال المعدات الحديثة مش مرتبطة بالعمر، وإزاي العمرة الدورية غير المدروسة ممكن تبوّظ معدة سليمة!"
+/>
+
+</LangSection>
+
+<LangSection lang="en">
+
+## Summary
+
+- **Maintenance** restores; **Reliability** prevents repeat failure.
+- **CMMS** is the plant’s electronic medical record; **Work Order** is the official ticket inside it.
+- **Station map:** Asset (1–2) → Process (3) → Daily CMMS Work (4) → People (5) → Finance & EHS (6) → Mock Exam (7).
+- **Exam:** 110 scenarios in 150 minutes rewarding the **proactive mindset**.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 1.1"
+  eyebrow="You Are Ready!"
+  headline="Now that the full map is crystal clear, let us uncover the biggest surprise in maintenance engineering!"
+  body="Lesson 1.1 reveals why 89% of modern failures are NOT age-related — and how unnecessary calendar overhauls can break healthy machines!"
+/>
+
+</LangSection>

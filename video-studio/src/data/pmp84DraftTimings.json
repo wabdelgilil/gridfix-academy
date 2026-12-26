@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-8-4",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_benefit_gap_disbenefit", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_seven_column_plan", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_post_handover_review", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_protect_target_rule", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

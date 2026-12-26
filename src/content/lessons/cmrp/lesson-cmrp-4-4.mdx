@@ -29,22 +29,31 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Timeline from '../../../components/ui/figures/Timeline.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import WeeklyScheduler from '../../../components/islands/tools/cmrp/WeeklyScheduler.tsx';
 import NetCapacityParkinsonVisual from '../../../components/islands/visuals/cmrp/NetCapacityParkinsonVisual.tsx';
-import Timeline from '../../../components/ui/figures/Timeline.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp44 } from '../../../data/quiz/cmrp/quiz-cmrp-4-4';
 
 <LangSection lang="ar">
 
-إذا كان التخطيط يجيب عن ماذا سنفعل وكيف، فالجدولة (Scheduling) تجيب عن متى سنفعل ذلك بالتحديد ومن الفني المسؤول بالاسم. والجدول الأسبوعي ليس قائمة أمنيات للصيانة بل عقد ملزم ومصافحة رسمية بين الصيانة والإنتاج.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 13 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من درس 4.3"
+  headline="الجدول الأسبوعي مش قائمة أمنيات للصيانة... ده عقد ومصافحة رسمية مع الإنتاج!"
+  body="بعد ما جهزنا حزم العمل 100% في 4.3، دلوقتي جه ميعاد: مين هينزل إمتى؟ وأنهي ساعة الإنتاج هيسلّمنا الماكينة؟ والمفاجأة الكبيرة: ليه لازم نجدول 100% من الطاقة وممنوع نسيب فراغ للطوارئ؟"
+  question="لو سبت 30% من وقت الفريق فاضي في الجدول «احتياطي للطوارئ»... هل فعلاً هيتبقى وقت فاضي ولا الشغل هيتمدد ويملاه؟"
+/>
 
-## 1. الجدول الأسبوعي عقد بين إدارتين
+## 1. قبل المصنع: جدول رحلات المطار!
 
-تلتزم إدارة الإنتاج بإيقاف المعدة وتنظيفها وتبريدها وتسليمها في النافذة المتفق عليها، وتلتزم الصيانة بالبدء فورا وتسليم المعدة جاهزة في الساعة الموعودة. لذلك يعتمد الجدول في اجتماع أسبوعي مشترك قبل نهاية الأسبوع الحالي (عادة ظهر الأربعاء أو الخميس) ليجد المستودع وقتا لتجميع القطع وتجد العمليات وقتا لتجهيز العزل المسبق.
-
-ورفض الإنتاج تسليم المعدة بحجة ضغط المبيعات حجة خاسرة: من لا يختار موعدا للصيانة المخططة تختار له المعدة موعدا للتوقف الكارثي، بتكلفة تفوق المنسقة بثلاثة إلى أربعة أضعاف.
+تخيل شركة طيران بتسيب 30% من مواعيد الطيارين فاضية "عشان لو حصل تأخير" — ده معناه كراسي فاضية وخسارة! الجدول الأسبوعي في المصنع زي جدول الطيران: **اتفاق ملزم** بيتم في اجتماع مشترك قبل نهاية الأسبوع الحالي (الخميس مثلاً).
 
 <Timeline
   title="دورة الجدولة الأسبوعية: من المصافحة إلى التسليم"
@@ -55,88 +64,136 @@ import { quizCmrp44 } from '../../../data/quiz/cmrp/quiz-cmrp-4-4';
     { icon: '🛠️', title: 'التنفيذ الميداني', detail: 'الفني المسجل بالاسم يباشر التنفيذ في النافذة المتفق عليها.', duration: 'نافذة الصيانة' },
     { icon: '✅', title: 'تسليم المعدة للإنتاج', detail: 'البدء الفوري والتسليم جاهزاً في الساعة الموعودة يرفع الالتزام إلى 80–85%.', duration: 'الالتزام بالجدول' },
   ]}
-  caption="الجدول عقد وليس قائمة أمنيات: الإنتاج يوقّع بالتسليم، والصيانة توقّع بالبدء، والالتزام بالجدول يقيس طرفي العقد."
+  caption="الإنتاج يوقّع بالتسليم، والصيانة توقّع بالبدء — الجدول عقد مشترك!"
 />
 
-## 2. قاعدة جدولة 100% من صافي الطاقة
-
-من أشهر أسئلة الامتحان: هل نجدول كامل الطاقة أم نترك فراغا للطوارئ؟ إجابة SMRP قاطعة: نجدول 100% من صافي الطاقة المتاحة بأعمال مخططة جاهزة.
+## 2. صافي الطاقة و<TermDecoder client:load lang="ar" term="قانون باركنسون" fullName="Parkinson's Law" plain="قاعدة نفسية واقعية: الشغل بيتمدد تلقائياً عشان يملا كل الوقت المتاح ليه! يعني لو اديت مهمة ساعتين وقت 4 ساعات، هتاخد الـ 4 ساعات!" analogy="زي طالب معاه أسبوعين يذاكر فصل واحد — بيخلصه ليلة الامتحان!" />
 
 **صافي الطاقة = إجمالي الساعات − (الإجازات + التدريب + الاجتماعات)**
 
-ففريق من 10 فنيين بعمل 40 ساعة (الإجمالي 400) مع إجازة 40 ساعة وتدريب 20 واجتماعات 10 يملك صافيا من 330 ساعة تجدول كلها. والسبب قانون باركنسون: العمل يتمدد تلقائيا ليملأ الوقت المتاح، فجدولة 70% فقط تعني تباطؤ الوتيرة لا شعوريا وضياع الساعات. وعند وقوع طارئ حقيقي نزيح عملا مجدولا منخفض الأولوية بدلا من التخطيط للفراغ مقدما.
+*مثال:* 10 فنيين × 40 ساعة = 400 ساعة. اطرح إجازة (40) + تدريب (20) + اجتماعات (10) ← **صافي الطاقة = 330 ساعة** ودي كلها بتتجدول **100%**!
 
 <NetCapacityParkinsonVisual client:visible lang="ar" />
 
-<Callout type="warn">
-**قانون باركنسون في الجدولة:** الفراغ المجدول عمدا لا يبقى احتياطا بل يتحول إلى تباطؤ. املأ الجدول كاملا بالأعمال الجاهزة، وأزح عند الطوارئ الحقيقية فقط.
-</Callout>
+<QuickCheck
+  client:load
+  lang="ar"
+  question="صافي طاقة فريقك الأسبوع ده 330 ساعة. مدير اقترح تجدول 230 ساعة فقط (70%) وتسيب 100 ساعة فاضية للطوارئ. رأيك إيه؟"
+  hint="افتكر قانون باركنسون وقاعدة SMRP الذهبية!"
+  options={[
+    {
+      label: 'فكرة ذكية ومريحة للفريق.',
+      isCorrect: false,
+      feedback: 'حسب قانون باركنسون، الـ 100 ساعة الفاضية هتضيع في بطء وتباطؤ غير مقصود، ومش هينفعوا حتى لو حصل طارئ!',
+    },
+    {
+      label: 'غلط — جدول 100% من الـ 330 ساعة، ولو حصل طارئ حقيقي نزيح شغلاً منخفض الأولوية.',
+      isCorrect: true,
+      feedback: 'ممتاز! جدولة 100% من صافي الطاقة قاعدة أساسية ثابتة في امتحان CMRP.',
+    },
+  ]}
+/>
 
-## 3. الالتزام بالجدول والتخصيص بالاسم
+## 3. مؤشر <TermDecoder client:load lang="ar" term="الالتزام بالجدول" fullName="Schedule Compliance" plain="نسبة ساعات الشغل اللي اتجدولت وفعلاً خلصت في ميعادها. بيقيس التزام الصيانة والإنتاج مع بعض!" analogy="زي نسبة الطيارات اللي أقلعت فعلاً في ميعادها المعلن." />
 
-يقيس مؤشر الالتزام بالجدول (Schedule Compliance) انضباط المنشأة:
+**الالتزام بالجدول = المنجز من المجدول ÷ إجمالي المجدول × 100%** — المستهدف العالمي: **80% إلى 85%**.
 
-**الالتزام بالجدول = ساعات الأعمال المجدولة المنجزة ÷ إجمالي الساعات المجدولة × 100%**
-
-والمعيار العالمي للنخبة من 80% إلى 85% فأعلى. كل ساعة طارئة دخيلة تزيح ساعة مجدولة وتخفض النسبة بنفس المقدار.
-
-ويشترط المعيار تخصيص كل عمل لفني محدد بالاسم لا لمجموعة مبهمة: المسؤولية الفردية ترفع جودة التنفيذ ودقة التسجيل، وتختصر وقت الصباح الضائع في انتظار التوجيهات.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="أيهما أفضل في الجدول الأسبوعي: كتابة «فريق الميكانيكا يصلّح طلمبة P-104» ولا كتابة اسم فني محدد «المهندس/الفني سامي»؟"
+  hint="المسؤولية الفردية واضحة!"
+  options={[
+    {
+      label: 'كتابة اسم الفريق ككل أسهل وأكثر مرونة.',
+      isCorrect: false,
+      feedback: 'لما الكل يبقى مسؤول محدش بيبقى مسؤول، وبيضيع وقت الصباح في انتظار «مين هياخد الشغلانة؟».',
+    },
+    {
+      label: 'التخصيص بالاسم لفني محدد.',
+      isCorrect: true,
+      feedback: 'صح! التخصيص بالاسم بيرفع المسؤولية وجودة التنفيذ ويختصر وقت ضياع الصباح.',
+    },
+  ]}
+/>
 
 <Callout type="tip">
-**للامتحان:** احفظ المعادلات الثلاث: صافي الطاقة، ثم جدولة 100% من الصافي، ثم الالتزام بالجدول بمستهدف 80% إلى 85%.
+**للامتحان:** احفظ التلاتية: صافي الطاقة ← جدولة **100%** منه ← التزام بالجدول **80%–85%**.
 </Callout>
 
 </LangSection>
 
 <LangSection lang="en">
 
-If planning answers what we will do and how, then scheduling answers exactly when we will do it and which technician is responsible, by name. The weekly schedule is not a wish list for maintenance but a binding contract and a formal handshake between maintenance and production.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 13 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from 4.3"
+  headline="The weekly schedule is a binding handshake with Production — not a wish list!"
+  body="Ready job packages enter a joint weekly schedule locking down exactly when and who."
+  question="If you leave 30% of crew hours unscheduled 'just in case,' do they stay free — or does work stretch to consume them?"
+/>
 
-## 1. The weekly schedule: a contract between two departments
-
-The production department commits to stopping, cleaning, cooling, and handing over the asset within the agreed window, and maintenance commits to starting immediately and handing the asset back ready at the promised hour. Therefore the schedule is finalized in a joint weekly meeting before the end of the current week (usually Wednesday or Thursday noon) so the warehouse finds time to kit the parts and operations find time to prepare pre-isolation.
-
-Production's refusal to hand over the asset on the pretext of sales pressure is a losing argument: whoever does not choose a date for planned maintenance has the asset choose a date for a catastrophic stoppage, at three to four times the coordinated cost.
+## 1. The weekly handshake
 
 <Timeline
   title="The weekly scheduling cycle: from the handshake to handover"
   phases={[
-    { icon: '🤝', title: 'Joint scheduling meeting', detail: 'Wednesday or Thursday noon: approving the contract between maintenance and production and assigning jobs to technicians by name.', duration: 'End of current week' },
-    { icon: '📦', title: 'Parts Kitting', detail: 'The warehouse gathers and earmarks the parts into the job containers.', duration: '+24 hours' },
-    { icon: '🚫', title: 'Pre-isolation preparation', detail: 'Operations stop, clean, and cool the asset and gather the entry permits in advance.', duration: 'Before the window' },
-    { icon: '🛠️', title: 'Field execution', detail: 'The named technician executes the work within the agreed window.', duration: 'Maintenance window' },
-    { icon: '✅', title: 'Handing the asset back', detail: 'Immediate start and on-time ready handover lift compliance to 80–85%.', duration: 'Schedule compliance' },
+    { icon: '🤝', title: 'Joint scheduling meeting', detail: 'Wednesday/Thursday noon: contract signed and jobs assigned by name.', duration: 'End of current week' },
+    { icon: '📦', title: 'Parts Kitting', detail: 'Warehouse stages parts into labeled bins.', duration: '+24 hours' },
+    { icon: '🚫', title: 'Pre-isolation prep', detail: 'Operations isolate, cool, and permit ahead.', duration: 'Before window' },
+    { icon: '🛠️', title: 'Field execution', detail: 'Named technician executes on schedule.', duration: 'Maintenance window' },
+    { icon: '✅', title: 'Handback to Ops', detail: 'On-time delivery drives 80–85% compliance.', duration: 'Schedule compliance' },
   ]}
-  caption="The schedule is a contract, not a wish list: production signs for handover, and maintenance signs for start; schedule compliance measures both parties."
+  caption="Both departments sign the contract."
 />
 
-## 2. The rule of scheduling 100% of net capacity
+## 2. Net capacity & <TermDecoder client:load lang="en" term="Parkinson's Law" fullName="Parkinson's Law" plain="Work expands to fill the time available — scheduling 70% causes subtle slowdown." analogy="A student given 2 weeks for one chapter finishes on the last night." />
 
-One of the most famous exam questions: do we schedule full capacity or leave a void for emergencies? The SMRP answer is categorical: we schedule 100% of the available net capacity with ready planned work.
-
-**Net capacity = total hours − (leave + training + meetings)**
-
-A team of 10 technicians working 40 hours (total 400) with 40 hours of leave, 20 of training, and 10 of meetings owns a net 330 hours that are all scheduled. The reason is Parkinson's Law: work automatically expands to fill the available time, so scheduling only 70% means an unconscious slowdown and lost hours. When a true emergency occurs, we displace a scheduled low-priority job instead of planning the void in advance.
+**Net Capacity = Total Hours − (Leave + Training + Meetings)** → schedule **100%**!
 
 <NetCapacityParkinsonVisual client:visible lang="en" />
 
-<Callout type="warn">
-**Parkinson's Law in scheduling:** a deliberately scheduled void does not remain a reserve but turns into a slowdown. Fill the schedule completely with ready work, and displace only upon true emergencies.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="Net capacity is 330h. Someone proposes scheduling 230h (70%) to leave buffer for emergencies. Verdict?"
+  hint="Remember Parkinson's Law!"
+  options={[
+    {
+      label: 'Smart buffer.',
+      isCorrect: false,
+      feedback: 'No — the 100h buffer evaporates into slower work pace!',
+    },
+    {
+      label: 'Schedule 100% (330h); displace low-priority work only for real emergencies.',
+      isCorrect: true,
+      feedback: 'Spot on! Classic CMRP rule.',
+    },
+  ]}
+/>
 
-## 3. Schedule compliance and assignment by name
+## 3. <TermDecoder client:load lang="en" term="Schedule Compliance" fullName="Schedule Compliance" plain="Completed scheduled hours ÷ Total scheduled hours (World-Class: 80–85%)." analogy="Airline on-time departure rate." />
 
-The Schedule Compliance index measures the facility's discipline:
-
-**Schedule compliance = completed scheduled work hours ÷ total scheduled hours × 100%**
-
-The world-class benchmark is from 80% to 85% or higher. Every intrusive emergency hour displaces a scheduled hour and lowers the ratio by the same amount.
-
-The standard also requires assigning every job to a specific technician by name, not to a vague group: individual responsibility raises execution quality and recording accuracy, and shortens the morning time wasted waiting for directions.
-
-<Callout type="tip">
-**For the exam:** memorize the three equations: net capacity, then scheduling 100% of the net, then schedule compliance with a target of 80% to 85%.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="Better on the schedule: 'Mechanical crew' or a specific technician's name?"
+  hint="Clear individual ownership!"
+  options={[
+    {
+      label: 'Generic crew label.',
+      isCorrect: false,
+      feedback: 'Creates morning waiting time and blurred accountability.',
+    },
+    {
+      label: 'Assign by specific name.',
+      isCorrect: true,
+      feedback: 'Correct! Boosts quality, ownership, and feedback accuracy.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -144,7 +201,7 @@ The standard also requires assigning every job to a specific technician by name,
 
 ## أداة اليوم: محاكي الجدولة الأسبوعية
 
-غيّر عدد الفنيين والساعات المستقطعة ونسبة التحميل وساعات الطوارئ، وراقب صافي الطاقة ونسبة الالتزام لحظيا.
+غيّر عدد الفنيين والساعات المستقطعة ونسبة التحميل وساعات الطوارئ، وراقب صافي الطاقة ونسبة الالتزام لحظياً.
 
 </LangSection>
 
@@ -195,9 +252,18 @@ Scenario questions on the 100% rule, net capacity calculation, meeting timing, a
 ## خلاصة
 
 - **الجدولة تجيب عن متى ومن** وهي عقد ملزم بين الصيانة والإنتاج يعتمد قبل نهاية الأسبوع الحالي.
-- **صافي الطاقة = الإجمالي − الإجازات والتدريب والاجتماعات** ثم يجدول الصافي كاملا بنسبة 100%.
-- **قانون باركنسون** يمنع ترك فراغات عمدا لأن العمل يتمدد ليملأ الوقت المتاح.
+- **صافي الطاقة = الإجمالي − الإجازات والتدريب والاجتماعات** ثم يجدول الصافي كاملاً بنسبة 100%.
+- **قانون باركنسون** يمنع ترك فراغات عمداً لأن العمل يتمدد ليملأ الوقت المتاح.
 - **الالتزام بالجدول = المنجز من المجدول ÷ المجدول** بمستهدف عالمي من 80% إلى 85%، والتخصيص بالاسم يرسخ المسؤولية.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 4.5"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="بعد ما خططنا وجدولنا... إيه لوحة العدادات اللي تقولنا إحنا شاطرين بجد ولا بنضحك على نفسنا؟"
+  body="الدرس الجاي (4.5 — مؤشرات إدارة الأعمال) بيجمع لك أرقام النخبة الـ 4 اللي الامتحان بيسأل عنها مباشرة: زمن المفتاح، الالتزام بالوقائية (قاعدة 10%)، الالتزام بالجدول، والعمل الإضافي!"
+/>
 
 </LangSection>
 
@@ -205,9 +271,18 @@ Scenario questions on the 100% rule, net capacity calculation, meeting timing, a
 
 ## Summary
 
-- **Scheduling answers when and who** and is a binding contract between maintenance and production, finalized before the end of the current week.
-- **Net capacity = total − leave, training, and meetings**, then the net is fully scheduled at 100%.
-- **Parkinson's Law** rules out deliberately leaving voids because work expands to fill the available time.
-- **Schedule compliance = completed scheduled ÷ scheduled** with a world target of 80% to 85%, and assignment by name anchors responsibility.
+- **Scheduling = when & who** (signed before week end).
+- **Schedule 100% of net capacity** (Parkinson’s Law).
+- **Schedule compliance target:** 80–85%.
+- **Assign named technicians.**
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 4.5"
+  eyebrow="Next Step in the Story"
+  headline="Now how do we prove with numbers that planning & scheduling are truly paying off?"
+  body="Lesson 4.5 gathers the 4 elite Work Management KPIs: Wrench Time, PM Compliance (10% rule), Schedule Compliance, and Overtime!"
+/>
 
 </LangSection>

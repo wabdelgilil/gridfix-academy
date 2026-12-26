@@ -1,0 +1,112 @@
+---
+interface Props {
+  variant: 'start' | 'next';
+  lang: 'ar' | 'en';
+  stepLabel: string;
+  eyebrow: string;
+  headline: string;
+  body: string;
+  question?: string;
+}
+
+const { variant, lang, stepLabel, eyebrow, headline, body, question } =
+  Astro.props;
+
+const isStart = variant === 'start';
+const isAr = lang === 'ar';
+
+const containerClasses = isStart
+  ? 'border-[#1482DB]/40 bg-[#EFECE4] dark:border-[#1482DB]/50 dark:bg-slate-800/80'
+  : 'border-[#D9480F]/40 bg-[#EFECE4] dark:border-[#D9480F]/50 dark:bg-slate-800/80';
+
+const stripeClass = isStart ? 'bg-[#1482DB]' : 'bg-[#D9480F]';
+const accentTextClass = isStart
+  ? 'text-[#0c5ba0] dark:text-[#60a5fa]'
+  : 'text-[#b83b0b] dark:text-[#fb923c]';
+const badgeClass = isStart
+  ? 'border-[#1482DB]/30 bg-[#1482DB]/10 text-[#0c5ba0] dark:border-[#60a5fa]/30 dark:bg-[#1482DB]/20 dark:text-[#93c5fd]'
+  : 'border-[#D9480F]/30 bg-[#D9480F]/10 text-[#b83b0b] dark:border-[#fb923c]/30 dark:bg-[#D9480F]/20 dark:text-[#fdba74]';
+---
+
+<aside
+  dir={isAr ? 'rtl' : 'ltr'}
+  lang={lang}
+  class={`relative my-7 overflow-hidden rounded-lg border ${containerClasses}`}
+>
+  <div class={`h-1 w-full ${stripeClass}`}></div>
+
+  <div class="p-5 sm:p-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span
+          class={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border ${badgeClass}`}
+          aria-hidden="true"
+        >
+          {isStart ? (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style="direction: ltr;"
+            >
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="16 8 14 14 8 16 10 10 16 8"></polygon>
+            </svg>
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              style={
+                isAr
+                  ? 'direction: ltr; transform: scaleX(-1);'
+                  : 'direction: ltr;'
+              }
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          )}
+        </span>
+        <div>
+          <div class={`text-xs font-bold tracking-wide ${accentTextClass}`}>
+            {eyebrow}
+          </div>
+          <h3 class="!m-0 !mt-0.5 text-base font-bold text-slate-900 dark:text-slate-100">
+            {headline}
+          </h3>
+        </div>
+      </div>
+
+      <span
+        dir="ltr"
+        class="rounded border border-slate-300 bg-white/80 px-2.5 py-1 font-mono text-[11px] font-bold text-slate-700 dark:border-slate-600 dark:bg-slate-900/70 dark:text-slate-300"
+      >
+        {stepLabel}
+      </span>
+    </div>
+
+    <p class="!mb-0 !mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[15px]">
+      {body}
+    </p>
+
+    {question && (
+      <div class="mt-4 rounded-md border border-slate-300/80 bg-white/85 px-4 py-3 text-sm font-semibold text-slate-900 dark:border-slate-600/80 dark:bg-slate-900/60 dark:text-slate-100">
+        <span class={`me-2 text-xs font-bold ${accentTextClass}`}>
+          {isAr ? 'سؤال الدرس:' : 'Key Question:'}
+        </span>
+        {question}
+      </div>
+    )}
+  </div>
+</aside>

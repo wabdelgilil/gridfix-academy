@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -300,7 +300,7 @@ async function main() {
 لماذا تفشل معظم مشاريع CMMS وبرامج الاعتمادية؟ في الدرس السابع عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح نموذج كوتر للخطوات الثماني للتحول المؤسسي، ونموذج أدكار (ADKAR) لتشخيص مقاومة الأفراد وعلاجها، وفلسفة الموثوقية بقيادة المشغل (ODR) بالحواس الخمس والإدارة البصرية، ومنحنى التحول المالي J وحل تضارب المؤشرات.
 
 ذاكر الشرح كاملاً وجرّب «مسار إدارة التغيير» ومختبر ADKAR و ODR وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-5-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-5-3
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -320,7 +320,7 @@ CMRP, Change Management, Kotter, ADKAR, ODR, إدارة التغيير, نموذ
 نموذج كوتر يبدأ بخلق الإلحاح والمكاسب السريعة خلال 60–90 يوماً، ونموذج ADKAR يعالج مقاومة الأفراد بالتدريب الصبور لا العقاب.
 
 شاهد شرح القيادة وإدارة التغيير الثقافي كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-5-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-5-3
 
 #CMRP #ChangeManagement #Kotter #ADKAR #هندسة_الصيانة #GridFix #Shorts
 

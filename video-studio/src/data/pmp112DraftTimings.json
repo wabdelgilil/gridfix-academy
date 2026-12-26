@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-11-2",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_weighted_gap", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_action_plan_close", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_domain_comparison", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_ready_to_pass", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

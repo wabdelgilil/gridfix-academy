@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 تُقاس جودة إدارة الأعمال بالأرقام لا بالانطباعات! في الدرس الرابع عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح حدود النخبة الأربعة التي يسأل عنها امتحان CMRP مباشرة: زمن المفتاح (55%–65%)، الالتزام بالصيانة الوقائية (95%–99%) وقاعدة نافذة السماح ±10%، الالتزام بالجدول (80%–85%)، والعمل الإضافي (5%–10%)، بالإضافة إلى انحراف التخطيط وتقادم أوامر الشغل (أكبر من 90 يوماً).
 
 ذاكر الشرح كاملاً وجرّب «حاسبة زمن المفتاح» ولوحة مؤشرات الركن الخامس وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-5
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-5
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -427,7 +427,7 @@ CMRP, Wrench Time, PM Compliance, Schedule Compliance, Overtime, Planning Varian
 زمن المفتاح 55–65%، الالتزام الوقائي 95–99% (ضمن نافذة ±10%)، الالتزام بالجدول 80–85%، والعمل الإضافي 5–10%!
 
 شاهد شرح مؤشرات إدارة الأعمال كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-5
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-5
 
 #CMRP #WrenchTime #KPI #الصيانة #هندسة_الصيانة #GridFix #Shorts
 

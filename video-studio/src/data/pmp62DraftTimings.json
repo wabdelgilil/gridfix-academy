@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-6-2",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_hook_response_choice", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_threat_strategies", "startFrame": 1080, "durationFrames": 1200 },
+    { "id": "ch03_worked_emv_comparison", "startFrame": 2280, "durationFrames": 1140 },
+    { "id": "ch04_opportunity_strategies", "startFrame": 3420, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4620, "durationFrames": 780 }
+  ]
+}

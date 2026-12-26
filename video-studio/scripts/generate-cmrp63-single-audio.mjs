@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -300,7 +300,7 @@ async function main() {
 موثوقية الأصول هي خط الدفاع الأول عن الأرواح والبيئة! في الدرس العشرين من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح تسلسل السيطرة على المخاطر (Hierarchy of Controls) في ISO 45001، ومصفوفة المخاطر ومبدأ ALARP، والفرق بين الاستبدال المطابق (RIK) والتعديل المستلزم لدورة MOC كاملة بموجب OSHA 1910.119، وقواعد عزل الطاقة الصارمة (LOTO: قفل لكل فرد، تفريغ الطاقة الكامنة، Test before Touch).
 
 ذاكر الشرح كاملاً وجرّب «أداة تقييم مخاطر MOC» ومختبر هرم السيطرة وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-6-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-6-3
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -320,7 +320,7 @@ CMRP, EHS, MOC, Management of Change, Hierarchy of Controls, ALARP, LOTO, PTW, J
 ابدأ من قمة هرم المخاطر (الإزالة/الاستبدال/الهندسي) لا الـ PPE، ولا تنفذ أي تعديل بلا دورة MOC.
 
 شاهد شرح السلامة والبيئة ونظام إدارة التغيير MOC كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-6-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-6-3
 
 #CMRP #MOC #LOTO #السلامة_المهنية #هندسة_الصيانة #GridFix #Shorts
 

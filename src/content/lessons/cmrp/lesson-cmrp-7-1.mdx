@@ -26,93 +26,110 @@ sources:
 ---
 
 import Callout from '../../../components/ui/Callout.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import CmrpMockExam from '../../../components/islands/tools/cmrp/CmrpMockExam.tsx';
 import ExamBlueprintPacingVisual from '../../../components/islands/visuals/cmrp/ExamBlueprintPacingVisual.tsx';
-import LangSection from '../../../components/ui/LangSection.astro';
 
 <LangSection lang="ar">
 
-وصلت إلى المحطة الأخيرة: هنا لا تتعلم معلومة جديدة، بل تختبر جاهزيتك الكاملة كما ستواجهها في قاعة الامتحان — 110 أسئلة سيناريو في 150 دقيقة، موزعة بنفس نسب ركائز SMRP الخمس، مع تقرير تشخيصي يكشف أضعف ركيزة لديك.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 21 / 21 • FINAL"
+  eyebrow="ألف مبروك — وصلت للمحطة الأخيرة!"
+  headline="دلوقتي مش وقت حفظ جديد... وقت اختبار عقليتك كمهندس موثوقية محترف!"
+  body="من أول درس نولان وهيب لحد السلامة وإدارة التغيير (MOC)، إنت لميت الصورة الكاملة! المحاكي ده بيحطك في أجواء الامتحان الحقيقي بالظبط: 110 سؤال سيناريو في 150 دقيقة بتوزيع ركائز SMRP الرسمي."
+  question="لو اتبقى معاك 10 دقايق ولسه 8 أسئلة ما جاوبتش عليهم... تسيبهم فاضيين ولا تخمّن بذكاء؟"
+/>
 
-## 1. خريطة الامتحان الحقيقي
+## 1. قبل الامتحان: استراتيجية الماراثون!
 
-- **110 أسئلة** كلها سيناريوهات عملية، لا حفظ مصطلحات مجرد.
-- **150 دقيقة** أي نحو 82 ثانية للسؤال الواحد — السرعة جزء من الاختبار.
-- **التوزيع الرسمي**: موثوقية المعدات 33 سؤالاً، الأعمال والإدارة 22، إدارة العمل 25، موثوقية العمليات 16، التنظيم والقيادة 14.
-- **لا خصم على الخطأ**: السؤال المتروك صفر مضمون، والتخمين المدروس أفضل من الترك دائماً.
+اللي بيجري ماراثون ما بيبدأش بأقصى سرعة في أول 500 متر عشان ما يقفش! نفس الشيء في الـ **150 دقيقة** بتاعة امتحان CMRP (حوالي **82 ثانية** لكل سؤال):
+
+- **110 أسئلة** كلها سيناريوهات عملية — مفيش حفظ مجرد.
+- **التوزيع الرسمي (<TermDecoder client:load lang="ar" term="SMRP Pillars" fullName="SMRP 5 Pillars Blueprint" plain="الركائز الخمس اللي بيتقسم عليها الامتحان: موثوقية المعدات (33)، إدارة العمل (25)، الأعمال والإدارة (22)، موثوقية العمليات (16)، التنظيم والقيادة (14)." analogy="زي خريطة درجات الامتحان عشان تعرف فين أكبر وزن." />).**
+- **مفيش خصم على الخطأ!** السؤال الفاضي = صفر مضمون.
 
 <ExamBlueprintPacingVisual client:visible lang="ar" />
 
-## 2. استراتيجيات النجاح من أول محاولة
+## 2. خطة النجاح في 3 جولات
 
-### الإقصاء قبل الاختيار (Elimination Technique)
+1. **الإقصاء أولاً:** احذف الإجابتين المستحيلتين (التفكير التفاعلي / المتطرف) ← احتمالك يقفز من **25% إلى 50%**!
+2. **3 جولات زمنية:** الجولة الأولى للفوري فقط (~60%) ← التانية للمتوسطة ← التالتة خمّن الباقي ولا تترك سؤالاً فارغاً.
+3. **العقلية الاستباقية:** لو احترت، اختار إجابة مهندس الموثوقية (المراقبة بالحالة، التخطيط، التحليل الجذري، السلامة) مش عقلية إطفاء الحرائق!
 
-لا تبحث عن الإجابة الصحيحة أولاً — احذف المستحيلتين أولاً. معظم أسئلة CMRP تحتوي خياراً بديهياً خاطئاً (التفكير التفاعلي) وآخر متطرفاً، فيرتفع احتمالك من 25% إلى 50% قبل أن تبدأ التفكير الجاد.
-
-### إدارة الوقت على ثلاث جولات (Pacing Strategy)
-
-- **الجولة الأولى**: أجب الفوري فقط (نحو 60% من الأسئلة) ولا تتجاوز دقيقة للسؤال.
-- **الجولة الثانية**: عُد للأسئلة المتوسطة المحجوبة بعلامة.
-- **الجولة الثالثة**: خمّن الباقي — لا تترك سؤالاً فارغاً أبداً.
-
-### العقلية الاستباقية (Proactive Mindset)
-
-عند الحيرة بين خيارين اسأل نفسك: أيهما يختار مهندس الموثوقية الاستباقي؟ الامتحان يكافئ التفكير الوقائي (التحليل الجذري، المراقبة المشروطة، التخطيط) ويعاقب العقلية التفاعلية (إطفاء الحرائق، الاستبدال بالزمن، خفض الميزانية العشوائي).
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في سؤال سيناريو طويل متبقي عليه 30 ثانية ومش متأكد 100% من الإجابة. تتصرف إزاي؟"
+  hint="لا خصم على الإجابة الخطأ!"
+  options={[
+    {
+      label: 'أسيبه فاضي عشان ما يخصمليش درجات.',
+      isCorrect: false,
+      feedback: 'لأ! مفيش خصم على الخطأ في CMRP — السؤال الفاضي صفر مضمون.',
+    },
+    {
+      label: 'أحذف الإجابتين التفاعليتين وأختار الأقرب للعقلية الاستباقية فوراً.',
+      isCorrect: true,
+      feedback: 'ممتاز! كده رفعت فرصتك بذكاء ومش ضيّعت وقت باقي الأسئلة.',
+    },
+  ]}
+/>
 
 <Callout type="tip">
-**قاعدة الـ 70%**: عتبة النجاح في هذا المحاكي 70%. إن سجلت أقل في ركيزة واحدة فقط، فراجع دروسها ثم أعد المحاكاة — أما إن كان الضعف عاماً فأعد المحطات الست بترتيب التقرير.
+**قاعدة الـ 70%:** عتبة الجاهزية هنا 70%. أي ركيزة تحت **50%** ← راجع دروسها كاملة. بين **50% و70%** ← راجع خلاصاتها وأخطاءك. فوق **70%** ← جاهز تماماً!
 </Callout>
-
-## 3. كيف تقرأ تقريرك التشخيصي
-
-بعد الإنهاء ستحصل على نسبتك الإجمالية ونتيجتك في كل ركيزة مع مراجعة أخطائك مشروحة. القاعدة العملية:
-
-1. ركيزة تحت 50%: أعد دروسها كاملة.
-2. ركيزة بين 50% و70%: راجع خلاصاتها وأخطاءك فيها فقط.
-3. ركيزة فوق 70%: حافظ عليها بجولة قصيرة (20 سؤالاً) قبل الامتحان بأيام.
 
 </LangSection>
 
 <LangSection lang="en">
 
-You have reached the final station: here you learn no new fact, but test your full readiness exactly as you will face it in the exam room — 110 scenario questions in 150 minutes, distributed in the same proportions as the five SMRP pillars, with a diagnostic report that reveals your weakest pillar.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 21 / 21 • FINAL"
+  eyebrow="Congratulations — You Reached the Finish Line!"
+  headline="Test your reliability mindset in a true 110-question, 150-minute simulation!"
+  body="From Nowlan & Heap all the way through MOC and LOTO, you have the full blueprint. Sit the official-ratio mock exam and diagnose any remaining weak pillar."
+  question="With 10 minutes left and 8 questions unanswered — leave them blank or make educated guesses?"
+/>
 
-## 1. The map of the real exam
-
-- **110 questions**, all practical scenarios, not abstract term memorization.
-- **150 minutes**, i.e., about 82 seconds per question — speed is part of the test.
-- **The official distribution**: equipment reliability 33 questions, business & management 22, work management 25, process reliability 16, organization & leadership 14.
-- **No penalty for wrong answers**: a skipped question is a guaranteed zero, and a considered guess is always better than leaving it blank.
+## 1. Exam pacing & <TermDecoder client:load lang="en" term="SMRP Pillars" fullName="SMRP 5-Pillar Exam Blueprint" plain="Equipment Reliability (33), Work Management (25), Business & Management (22), Process Reliability (16), Organization & Leadership (14)." analogy="The exam scoreboard showing where the biggest weight sits." />
 
 <ExamBlueprintPacingVisual client:visible lang="en" />
 
-## 2. First-time success strategies
+## 2. Three-round pacing & proactive mindset
 
-### Elimination before selection
+- **Round 1:** immediate answers (~60%).
+- **Round 2:** flagged medium questions.
+- **Round 3:** educated guesses — zero blanks!
 
-Do not look for the correct answer first — eliminate the two impossible ones first. Most CMRP questions contain one obviously wrong choice (reactive thinking) and one extreme choice, so your odds rise from 25% to 50% before you begin serious reasoning.
-
-### Three-round time management (pacing)
-
-- **Round one**: answer only the immediate ones (about 60% of the questions) and do not exceed one minute per question.
-- **Round two**: return to the medium questions you flagged.
-- **Round three**: guess the rest — never leave a question blank.
-
-### The proactive mindset
-
-When torn between two options, ask yourself: which one would the proactive reliability engineer choose? The exam rewards preventive thinking (root cause analysis, condition monitoring, planning) and punishes the reactive mindset (firefighting, time-based replacement, arbitrary budget cuts).
+<QuickCheck
+  client:load
+  lang="en"
+  question="No penalty for wrong answers — unsure on a tough scenario with 30 seconds left. Move?"
+  hint="Always eliminate reactive answers first!"
+  options={[
+    {
+      label: 'Leave it blank to avoid penalties.',
+      isCorrect: false,
+      feedback: 'Guaranteed zero! There is no guessing penalty.',
+    },
+    {
+      label: 'Eliminate the two reactive options and pick the proactive choice.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
 <Callout type="tip">
-**The 70% rule**: the pass threshold in this simulator is 70%. If you score below that in only one pillar, review its lessons and rerun the simulation — but if the weakness is general, redo the six stations in the order of the report.
+**The 70% readiness rule:** below 50% → redo pillar lessons; 50–70% → review summaries & misses; above 70% → ready for exam day!
 </Callout>
-
-## 3. How to read your diagnostic report
-
-After completion you will get your overall percentage and your result per pillar, along with a review of your explained mistakes. The practical rule:
-
-1. A pillar below 50%: redo its lessons completely.
-2. A pillar between 50% and 70%: review only its summaries and your mistakes within it.
-3. A pillar above 70%: maintain it with a short round (20 questions) a few days before the exam.
 
 </LangSection>
 
@@ -143,15 +160,32 @@ Choose the full simulation (110 questions) for a realistic experience, or a shor
 - **العقلية**: الاستباقي ينجح والتفاعلي يرسب؛ اختر إجابة مهندس الموثوقية لا فني الطوارئ.
 - **التقرير**: شخص ضعفك بالركيزة وراجعه بتركيز قبل أن تدفع رسوم التسجيل.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="COURSE COMPLETE • 21 / 21"
+  eyebrow="تمت الرحلة بنجاح!"
+  headline="كل الـ 21 درس بين إيديك الآن — ابدأ المحاكاة وتوكل على الله!"
+  body="بالتوفيق في امتحان CMRP الدولي. لو في أي ركيزة ظهر فيها ضعف في تقريرك، ارجع لها مباشرة وجرّب أدواتها التفاعلية تاني لحد ما تتخطى 70% بثقة تامة!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **The exam**: 110 scenarios in 150 minutes with the official pillar distribution, and no penalty for wrong answers.
-- **The strategy**: eliminate the impossible, then three time rounds, then guess the rest — and never leave a question blank.
-- **The mindset**: the proactive one passes and the reactive one fails; choose the reliability engineer's answer, not the emergency technician's.
-- **The report**: pinpoint your weakness by pillar and review it with focus before you pay the registration fee.
+- **Exam:** 110 scenarios in 150 minutes, no penalty for guessing.
+- **Strategy:** elimination + 3 pacing rounds + proactive mindset.
+- **Diagnostic report:** target any pillar below 70%.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="COURSE COMPLETE • 21 / 21"
+  eyebrow="Journey Complete!"
+  headline="All 21 interactive lessons are behind you — launch your simulation!"
+  body="Best of luck on your CMRP exam. Revisit any pillar under 70% in your diagnostic report until you pass with confidence!"
+/>
 
 </LangSection>

@@ -30,64 +30,90 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Timeline from '../../../components/ui/figures/Timeline.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import ChangeManagementFlow from '../../../components/islands/tools/cmrp/ChangeManagementFlow.tsx';
 import ChangeCultureJCurveVisual from '../../../components/islands/visuals/cmrp/ChangeCultureJCurveVisual.tsx';
-import Timeline from '../../../components/ui/figures/Timeline.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp53 } from '../../../data/quiz/cmrp/quiz-cmrp-5-3';
 
 <LangSection lang="ar">
 
-فشل معظم مشاريع أنظمة الصيانة المحوسبة وبرامج الاعتمادية ليس عيباً في المعادلات أو البرمجيات، بل في **إدارة التغيير الثقافي (Change Management)** : لا تُفرض الموثوقية بالقرارات الفوقية، بل تُقاد عبر مراحل منهجية تغير سلوك الأفراد أولاً.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 17 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — ختام المحطة الخامسة"
+  headline="التغيير مش قرار بيتعلق على الحيط... ده قيادة ناس بتتحرك من الخوف للثقة!"
+  body="أغلب مشاريع CMMS والموثوقية بتفشل بسبب مقاومة الناس مش عيب البرامج! درس النهارده بيعلّمك تقود المؤسسة بـ «كوتر»، وتفهم كل فرد بـ «أدكار»، وتحوّل المشغّل لأول خط دفاع عن الماكينة (ODR)."
+  question="لو فني كبير وخبرته نادرة رافض يستخدم التابلت الجديد... هل ده تمرد ولا خوف من الإحراج قدام الأصغر؟"
+/>
 
-## 1. نموذج كوتر للخطوات الثماني (Kotter Model)
-
-منهجية **جون كوتر (Kotter)** تقود التحول عبر ثماني مراحل متسلسلة:
-
-1. **خلق الإحساس بالإلحاح (Urgency)** : كسر الاطمئنان الكاذب بإظهار خسائر التوقف ومقارنة المنافسين وإثبات أن ثقافة رد الفعل تهدد الوظائف ذاتها — وهي الخطوة الأولى الإلزامية دائماً.
-2. **تشكيل التحالف القيادي الموجه (Guiding Coalition)** : فريق يضم قادة مؤثرين من الصيانة والتشغيل والسلامة والإمداد، لا مهندسي الصيانة وحدهم.
-3. **بناء الرؤية (Vision)** : صياغة هدف بسيط وجذاب يُشرح في دقائق، مثل مصنع بلا أعطال مفاجئة.
-4. **توصيل الرؤية (Communication)** : تكرارها عبر كل قناة — الطوابير الصباحية واللوحات البصرية والاجتماعات — أضعاف ما يظنه القائد كافياً.
-5. **تمكين العاملين وإزالة العقبات (Empowerment)** : توفير الأدوات الدقيقة والتمويل وتبسيط السياسات التي تعاقب المبلِّغ عن العيوب.
-6. **تحقيق المكاسب السريعة (Quick Wins)** : نتائج ملموسة خلال 60 إلى 90 يوماً على معدة حرجة بتكلفة منخفضة لإسكات المشككين وحماية دعم الإدارة.
-7. **ترسيخ المكتسبات (Consolidation)** : استغلال الزخم لتوسيع التخطيط والجدولة والتشحيم الدقيق على باقي الخطوط دون إعلان نصر مبكر.
-8. **تثبيت الثقافة الجديدة (Institutionalization)** : ربط الترقية والمكافآت والتوظيف بالسلوك الاستباقي حتى تصبح الموثوقية طريقة العمل الطبيعية.
+## 1. نموذج <TermDecoder client:load lang="ar" term="Kotter" fullName="Kotter's 8-Step Change Model" plain="خارطة طريق من 8 خطوات لقيادة تغيير ناجح في المصنع كله — بتبدأ دايماً بخلق الإحساس بالإلحاح وتنتهي بتثبيت الثقافة." analogy="زي بناء عادة صحية في بيت كامل خطوة ورا خطوة." />
 
 <Timeline
   title="خطوات نموذج كوتر الثماني"
   phases={[
-    { title: '1. خلق الإحساس بالإلحاح', detail: 'كسر الاطمئنان الكاذب بإظهار خسائر التوقف ومقارنة المنافسين (Urgency).', icon: '🔥' },
-    { title: '2. تشكيل التحالف القيادي الموجه', detail: 'فريق من قادة الصيانة والتشغيل والسلامة والإمداد (Guiding Coalition).', icon: '🤝' },
-    { title: '3. بناء الرؤية', detail: 'هدف بسيط وجذاب يُشرح في دقائق، كمصنع بلا أعطال مفاجئة (Vision).', icon: '🎯' },
-    { title: '4. توصيل الرؤية', detail: 'تكرارها عبر كل قناة أضعاف ما يظنه القائد كافياً (Communication).', icon: '📢' },
-    { title: '5. تمكين العاملين وإزالة العقبات', detail: 'توفير الأدوات الدقيقة والتمويل وتبسيط السياسات (Empowerment).', icon: '🛠' },
-    { title: '6. تحقيق المكاسب السريعة', detail: 'نتائج ملموسة على معدة حرجة بتكلفة منخفضة لإسكات المشككين (Quick Wins).', icon: '⚡', duration: '60 – 90 يوماً' },
-    { title: '7. ترسيخ المكتسبات', detail: 'استغلال الزخم لتوسيع التخطيط والجدولة والتشحيم على باقي الخطوط (Consolidation).', icon: '📈' },
-    { title: '8. تثبيت الثقافة الجديدة', detail: 'ربط الترقية والمكافآت والتوظيف بالسلوك الاستباقي (Institutionalization).', icon: '🏁' },
+    { title: '1. خلق الإحساس بالإلحاح', detail: 'كسر الاطمئنان الكاذب بإظهار خسائر التوقف (Urgency).', icon: '🔥' },
+    { title: '2. تشكيل التحالف القيادي', detail: 'قادة من الصيانة والتشغيل والسلامة والإمداد.', icon: '🤝' },
+    { title: '3. بناء الرؤية', detail: 'هدف بسيط وجذاب يُشرح في دقائق.', icon: '🎯' },
+    { title: '4. توصيل الرؤية', detail: 'تكرارها عبر كل قناة باستمرار.', icon: '📢' },
+    { title: '5. تمكين العاملين', detail: 'توفير الأدوات وإزالة العقبات.', icon: '🛠' },
+    { title: '6. المكاسب السريعة', detail: 'نتائج ملموسة في 60–90 يوماً (Quick Wins).', icon: '⚡', duration: '60 – 90 يوماً' },
+    { title: '7. ترسيخ المكتسبات', detail: 'توسيع النجاح لباقي الخطوط.', icon: '📈' },
+    { title: '8. تثبيت الثقافة', detail: 'ربط الترقية والمكافآت بالسلوك الجديد.', icon: '🏁' },
   ]}
-  caption="ثماني مراحل متسلسلة تبدأ بخلق الإلحاح وتنتهي بجعل الموثوقية طريقة العمل الطبيعية."
+  caption="أول خطوة إلزامية دائماً: خلق الإحساس بالإلحاح!"
 />
 
 <Callout type="warn">
-**منحنى التحول المالي (J-Curve):** في البداية قد ترتفع التكاليف قليلاً لتطهير التراكمات المزمنة والتدريب، ولا يصح مطالبة البرنامج بخفض 20% من الميزانية في شهره الأول. المكاسب السريعة المحددة تشتري صبر الإدارة ريثما تنعكس الوفورات الكبرى.
+**منحنى التحول المالي (J-Curve):** في الأول التكاليف بتزيد شوية للتدريب وتنقية التراكمات، فالمكاسب السريعة (60–90 يوم) بتشتري لك صبر الإدارة!
 </Callout>
 
-## 2. نموذج أدكار للتغيير الفردي (ADKAR Model)
+## 2. تشخيص الفرد بنموذج <TermDecoder client:load lang="ar" term="ADKAR" fullName="Awareness, Desire, Knowledge, Ability, Reinforcement" plain="5 حلقات بتفسر ليه موظف معين مش متقبل التغيير: وعي ← رغبة ← معرفة ← قدرة ← تعزيز." analogy="زي تعلم السواقة: لازم تقتنع، تحب، تتعلم، تقدر، وتتشجع." />
 
-بينما يقود كوتر المؤسسة، يعالج نموذج **أدكار (ADKAR)** رحلة كل موظف عبر خمس حلقات متسلسلة: **الوعي (Awareness)** بأسباب التغيير، و**الرغبة (Desire)** والمصلحة الشخصية منه، و**المعرفة (Knowledge)** بكيفية استخدام الأدوات الجديدة، و**القدرة (Ability)** على التطبيق العملي دون خوف، و**التعزيز (Reinforcement)** بالمكافأة المستمرة لمنع الانتكاس.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="فني خبير جداً رافض يسجل أوامر الشغل على التابلت الجديد. إيه التشخيص القيادي الأصح؟"
+  hint="فكر في حلقات ADKAR: المعرفة (Knowledge) والقدرة (Ability)!"
+  options={[
+    {
+      label: 'فني متمرد لازم يتخصم له أو يتنقل فوراً.',
+      isCorrect: false,
+      feedback: 'خسارة كبيرة لخبرة نادرة وتشخيص خاطئ! التمرد غالباً مش السبب الحقيقي.',
+    },
+    {
+      label: 'نقص معرفة/قدرة وخوف من الإحراج — الحل تدريب فردي صبور يحفظ الكرامة.',
+      isCorrect: true,
+      feedback: 'ممتاز! ده الجواب القيادي النموذجي في الامتحان والواقع.',
+    },
+  ]}
+/>
 
-<Callout type="tip">
-**تشخيص قيادي:** رفض الفني الخبير استخدام الحاسوب اللوحي سببه غالباً نقص القدرة أو المعرفة والخوف من الإحراج أمام الصغار، لا التمرد. العلاج تدريب فردي صبور يحفظ الكرامة وواجهات مبسطة — لا العقوبة ولا الاستغناء عن الخبرة النادرة.
-</Callout>
+## 3. قبل المصنع: مالك العربية و<TermDecoder client:load lang="ar" term="ODR" fullName="Operator Driven Reliability" plain="فلسفة بتخلي مشغّل الماكينة أول خط دفاع بالحواس الخمس: نظافة، فحص بسيط، تشحيم أولي، وإبلاغ مبكر." analogy="زي صاحب العربية: مش بيفك الموتور، بس بيراقب الزيت والكاوتش والحرارة!" />
 
-## 3. الموثوقية بقيادة المشغل (ODR)
-
-فلسفة **الموثوقية بقيادة المشغل (Operator Driven Reliability)** تجعل المشغل خط الدفاع الأول عن الأصل على مدار الساعة: نظافة أساسية، وفحص **بالحواس الخمس** (رائحة الزيت المحترق، سخونة الغلاف، صوت غريب، تسريب مبكر)، وتزييت أولي بسيط، وإبلاغ مبكر عن أدق التغيرات. التشبيه المضيء هو مالك السيارة: لا يفكك المحرك لكنه يتفقد الزيت والإطارات والحرارة لحماية رحلته. وتُسهَّل المهمة **بالإدارة البصرية (Visual Controls)** : نطاقات خضراء وحمراء على العدادات وعلامات واضحة لمناسيب الزيت وقوائم تفتيش مبسطة.
-
-## 4. تضارب المؤشرات وجذر الصراع
-
-الجذر الهيكلي لحرب التشغيل والصيانة غالباً ليس شخصياً بل في **تضارب المؤشرات والحوافز** : مكافأة الإنتاج على الأطنان الفورية فقط تدفع مدير الإنتاج لإلغاء نوافذ الصيانة واستهلاك الماكينة حتى الانهيار. الحل توحيد المؤشرات الاستراتيجية مثل الفاعلية الشاملة (OEE) والتكلفة لكل طن سليم ومؤشر صحة الأصل، لتتحول الاعتمادية إلى مسؤولية مشتركة.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="إيه الجذر الحقيقي للحرب الدائمة بين مدير الإنتاج ومدير الصيانة في أغلب المصانع؟"
+  hint="كل واحد بيتحاسب ويتكافأ على إيه؟"
+  options={[
+    {
+      label: 'تضارب المؤشرات والحوافز (الإنتاج على الأطنان فقط vs الصيانة على التكلفة فقط).',
+      isCorrect: true,
+      feedback: 'صح 100%! الحل توحيد المؤشرات مثل OEE والتكلفة لكل طن سليم عشان المصلحة تبقى واحدة.',
+    },
+    {
+      label: 'سوء النية الشخصية بين المديرين.',
+      isCorrect: false,
+      feedback: 'المشكلة في النظام والحوافز مش الأشخاص!',
+    },
+  ]}
+/>
 
 <ChangeCultureJCurveVisual client:visible lang="ar" />
 
@@ -95,55 +121,74 @@ import { quizCmrp53 } from '../../../data/quiz/cmrp/quiz-cmrp-5-3';
 
 <LangSection lang="en">
 
-Most computerized maintenance system projects and reliability programs fail not because of defective equations or software, but due to **cultural change management**: reliability cannot be imposed by top-down decisions; it must be led through systematic stages that change people's behavior first.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 17 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — End of Station 5"
+  headline="Reliability never sticks by memo — it grows by leading people through change!"
+  body="Most CMMS and reliability initiatives fail on culture, not engineering. Lesson 5.3 unites Kotter, ADKAR, and ODR."
+  question="When a seasoned technician refuses the new tablet, is it rebellion — or fear of embarrassment?"
+/>
 
-## 1. Kotter's 8-step model
-
-The **Kotter** methodology leads transformation through eight sequential stages:
-
-1. **Create a sense of urgency**: break false complacency by showing downtime losses, comparing competitors, and proving that a reactive culture threatens the jobs themselves — this is always the mandatory first step.
-2. **Form the guiding coalition**: a team of influential leaders from maintenance, operations, safety, and supply — not maintenance engineers alone.
-3. **Build the vision**: craft a simple, compelling goal explainable in minutes, such as a plant with no sudden failures.
-4. **Communicate the vision**: repeat it through every channel — morning briefings, visual boards, and meetings — far more than the leader thinks is enough.
-5. **Empower employees and remove obstacles**: provide precision tools, funding, and simplify the policies that punish those who report defects.
-6. **Generate quick wins**: tangible results within 60 to 90 days on a critical asset at low cost, to silence skeptics and protect management support.
-7. **Consolidate gains**: use the momentum to expand planning, scheduling, and precision lubrication to the remaining lines without declaring early victory.
-8. **Institutionalize the new culture**: tie promotion, rewards, and hiring to proactive behavior so reliability becomes the natural way of working.
+## 1. <TermDecoder client:load lang="en" term="Kotter" fullName="Kotter's 8-Step Model" plain="8 steps leading org-wide transformation, starting with Urgency." analogy="Building a lasting healthy habit across an entire company." />
 
 <Timeline
   title="The eight steps of Kotter's model"
   phases={[
-    { title: '1. Create a sense of urgency', detail: 'Break false complacency by showing downtime losses and comparing competitors (Urgency).', icon: '🔥' },
-    { title: '2. Form the guiding coalition', detail: 'A team of maintenance, operations, safety, and supply leaders (Guiding Coalition).', icon: '🤝' },
-    { title: '3. Build the vision', detail: 'A simple, compelling goal explainable in minutes, like a plant with no sudden failures (Vision).', icon: '🎯' },
-    { title: '4. Communicate the vision', detail: 'Repeat it through every channel far more than the leader thinks is enough (Communication).', icon: '📢' },
-    { title: '5. Empower and remove obstacles', detail: 'Provide precision tools, funding, and simplify policies (Empowerment).', icon: '🛠' },
-    { title: '6. Generate quick wins', detail: 'Tangible results on a critical asset at low cost to silence skeptics (Quick Wins).', icon: '⚡', duration: '60 – 90 days' },
-    { title: '7. Consolidate gains', detail: 'Use the momentum to expand planning, scheduling, and lubrication to the remaining lines (Consolidation).', icon: '📈' },
-    { title: '8. Institutionalize the new culture', detail: 'Tie promotion, rewards, and hiring to proactive behavior (Institutionalization).', icon: '🏁' },
+    { title: '1. Urgency', detail: 'Break complacency with real downtime data.', icon: '🔥' },
+    { title: '2. Coalition', detail: 'Ops, Maintenance, Safety & Supply leaders.', icon: '🤝' },
+    { title: '3. Vision', detail: 'Simple goal explainable in minutes.', icon: '🎯' },
+    { title: '4. Communicate', detail: 'Repeat across every channel.', icon: '📢' },
+    { title: '5. Empower', detail: 'Remove blockers and equip teams.', icon: '🛠' },
+    { title: '6. Quick Wins', detail: 'Tangible results in 60–90 days.', icon: '⚡', duration: '60–90 days' },
+    { title: '7. Consolidate', detail: 'Scale wins across lines.', icon: '📈' },
+    { title: '8. Institutionalize', detail: 'Anchor into culture & rewards.', icon: '🏁' },
   ]}
-  caption="Eight sequential stages that start with creating urgency and end by making reliability the natural way of working."
+  caption="Step 1 is always Urgency."
 />
 
-<Callout type="warn">
-**The J-Curve of transformation:** at the start, costs may rise slightly to clear chronic backlogs and training, and it is wrong to demand a 20% budget cut in the first month. Targeted quick wins buy management patience until the major savings materialize.
-</Callout>
+## 2. <TermDecoder client:load lang="en" term="ADKAR" fullName="Awareness, Desire, Knowledge, Ability, Reinforcement" plain="5 steps guiding each individual through change." analogy="Aware → Want it → Learn → Practice → Reinforce." />
 
-## 2. The ADKAR model of individual change
+<QuickCheck
+  client:load
+  lang="en"
+  question="A veteran tech avoids the new CMMS tablet. Best leadership diagnosis?"
+  hint="Think Knowledge & Ability!"
+  options={[
+    {
+      label: 'Punish for insubordination.',
+      isCorrect: false,
+      feedback: 'Destroys trust and risks losing rare expertise!',
+    },
+    {
+      label: 'Gap in Knowledge/Ability & fear of embarrassment — coach privately.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
-While Kotter leads the organization, the **ADKAR** model addresses each employee's journey across five sequential rings: **Awareness** of the reasons for change, **Desire** and personal interest in it, **Knowledge** of how to use the new tools, **Ability** to apply it practically without fear, and **Reinforcement** through continuous reward to prevent relapse.
+## 3. <TermDecoder client:load lang="en" term="ODR" fullName="Operator Driven Reliability" plain="Making operators the asset's first line of defense using the five senses." analogy="Like a car owner checking oil, tires, and temp gauge." />
 
-<Callout type="tip">
-**A leadership diagnosis:** an expert technician's refusal to use a tablet is usually caused by a lack of ability or knowledge and the fear of embarrassment in front of younger colleagues, not by rebellion. The remedy is patient one-on-one training that preserves dignity and simplified interfaces — not punishment or dispensing with rare expertise.
-</Callout>
-
-## 3. Operator Driven Reliability (ODR)
-
-The philosophy of **Operator Driven Reliability (ODR)** makes the operator the first line of defense for the asset around the clock: basic cleanliness, inspection with the **five senses** (the smell of burned oil, housing overheating, strange noise, early leaks), simple first-line lubrication, and early reporting of the slightest changes. The illuminating analogy is the car owner: they do not disassemble the engine but check the oil, tires, and temperature to protect their journey. The task is made easier by **visual controls**: green and red zones on gauges, clear markings for oil levels, and simplified inspection checklists.
-
-## 4. Conflicting indicators and the root of conflict
-
-The structural root of the operations-and-maintenance war is often not personal but lies in **conflicting KPIs and incentives**: rewarding production only on instantaneous tonnage pushes the production manager to cancel maintenance windows and run the machine until collapse. The solution is to unify strategic indicators such as Overall Equipment Effectiveness (OEE), cost per good shipped ton, and an asset health index, so that reliability becomes a shared responsibility.
+<QuickCheck
+  client:load
+  lang="en"
+  question="Root cause of Ops vs Maintenance turf wars?"
+  hint="Check how managers are rewarded!"
+  options={[
+    {
+      label: 'Conflicting KPIs (output tons vs maintenance budget).',
+      isCorrect: true,
+      feedback: 'Correct! Align both around OEE and cost per good ton.',
+    },
+    {
+      label: 'Personal stubbornness.',
+      isCorrect: false,
+      feedback: 'Fix the incentives, not just the personalities!',
+    },
+  ]}
+/>
 
 <ChangeCultureJCurveVisual client:visible lang="en" />
 
@@ -209,16 +254,33 @@ Scenario questions on the first urgency step, the operator philosophy, the ADKAR
 - **المكاسب السريعة** خلال 60 إلى 90 يوماً تحمي دعم الإدارة عبر منحنى التحول.
 - **توحيد المؤشرات** مثل الفاعلية الشاملة ينهي حرب التشغيل والصيانة.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 6.1"
+  eyebrow="الخطوة الجاية في القصة — بداية المحطة السادسة (لغة المال والإدارة العليا)"
+  headline="الناس والأنظمة تمام... دلوقتي إزاي تقنع المدير المالي يوافق على ميزانيتك بلغة الفلوس؟"
+  body="المدير المالي ما بيشتريش «موثوقية» — بيشتري عائد ومخاطرة أقل! في المحطة السادسة هنتعلم ISO 55000، وفخ الشراء الأرخص (LCC)، ومؤشر ERV العالمي!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **Kotter's model**: eight stages that start with creating urgency and end with institutionalizing the new culture.
-- **The ADKAR model**: five individual rings — awareness, desire, knowledge, ability, and reinforcement.
-- **Operator Driven Reliability (ODR)** makes the operator the asset guardian through the five senses and visual controls.
-- **Quick wins** within 60 to 90 days protect management support across the J-curve.
-- **Unifying KPIs**, such as OEE, ends the operations-and-maintenance war.
+- **Kotter:** 8 steps starting with urgency.
+- **ADKAR:** Awareness, Desire, Knowledge, Ability, Reinforcement.
+- **ODR:** Operators defend assets with 5 senses.
+- **Unify KPIs** to align Ops & Maintenance.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 6.1"
+  eyebrow="Next Step in the Story — Start of Station 6 (Business & Finance)"
+  headline="Now how do you convince the CFO to fund reliability in financial language?"
+  body="Lesson 6.1 unpacks ISO 55000, the LCC iceberg trap, and the 2–3% ERV benchmark!"
+/>
 
 </LangSection>

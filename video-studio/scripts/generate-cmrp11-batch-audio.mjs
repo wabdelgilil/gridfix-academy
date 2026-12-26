@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -491,7 +491,7 @@ async function main() {
 هل العمرة الوقائية بالتقويم الزمني تطيل عمر المعدات فعلاً؟ في أول درس من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح بالفيزياء والأرقام دراسة نولان وهيب (1978)، المعادلة الشرطية λ(t)، المنحنيات الستة للأعطال (A إلى F)، مع دراسة حالة واقعية لطلمبة التغذية P-104 وتوفير 92% من التكلفة بالتحول إلى المراقبة المشروطة بالحالة (CBM)، بالإضافة إلى فخ شائع في امتحان CMRP.
 
 ذاكر الشرح كاملاً وجرّب أداة «مستكشف المنحنيات الستة التفاعلية» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-1-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-1-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}

@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-7-4",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_vanity_vs_actionable", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_trend_threshold", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_activity_vs_outcome", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_kpi_ownership_loop", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

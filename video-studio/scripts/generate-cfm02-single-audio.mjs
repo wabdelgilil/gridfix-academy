@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -137,13 +137,13 @@ function writeYoutubeGuide() {
     'كل ما تحتاج معرفته للتقديم على شهادة مدير المنشأة المعتمد (CFM) من IFMA: طريقا الأهلية الرسميان (3 سنوات بتخصص FM أو 5 سنوات لأي تخصص آخر)، هيكل الـ 120 سؤالاً (100 محسوب + 20 تجريبي)، التقديم عبر منصة CAMP والامتحان في Prometric، وشرط الـ 30 يوماً لتقييم الأخلاقيات والتجديد كل 3 سنوات.',
     '',
     'احسب أهليتك مجاناً الآن:',
-    'https://gridfix.net/cfm/lessons/lesson-0-2',
+    'https://academy.gridfix.net/cfm/lessons/lesson-0-2',
     '',
     '## 📱 الفيديو القصير (YouTube Short 9:16)',
     '### عنوان الشورت',
     'هل شهادة CFM تحتاج كورس إلزامي؟ شروط IFMA الرسمية #Shorts',
     '### وصف الشورت',
-    'اعرف الفرق بين الخيار الأول (3 سنوات) والخيار الثاني (5 سنوات) في شروط CFM الرسمية. التفاصيل على GridFix Academy: https://gridfix.net/cfm/lessons/lesson-0-2',
+    'اعرف الفرق بين الخيار الأول (3 سنوات) والخيار الثاني (5 سنوات) في شروط CFM الرسمية. التفاصيل على GridFix Academy: https://academy.gridfix.net/cfm/lessons/lesson-0-2',
     '',
   ].join('\n');
   fs.writeFileSync(META_OUT_FILE, guide, 'utf8');

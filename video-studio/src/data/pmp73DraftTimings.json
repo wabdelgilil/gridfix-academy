@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-7-3",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_ccb_gate", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_baseline_sync", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_impact_radar", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_emergency_path", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

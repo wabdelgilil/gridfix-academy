@@ -2,6 +2,49 @@ import type { GlossaryTerm } from './cfm';
 
 export const cmrpGlossary: GlossaryTerm[] = [
   {
+    id: 'cmrp-0-1-t1',
+    term: 'Asset',
+    ar: 'الأصل الصناعي: أي معدة أو ماكينة أو نظام له قيمة في المصنع ويساهم في الإنتاج أو السلامة (مثل الطلمبة أو الموتور أو الغلاية أو خط التعبئة).',
+    en: 'Any physical machine, equipment, or system that delivers value, production, or safety in a facility (e.g., pump, motor, boiler, conveyor).',
+    course: 'cmrp',
+  },
+  {
+    id: 'cmrp-0-1-t2',
+    term: 'Maintenance vs. Reliability',
+    ar: 'الصيانة هي إعادة المعدة للعمل بعد العطل أو الحفاظ عليها بحالتها، أما الموثوقية فهي منع العطل أصلاً وضمان استمرار المعدة في أداء وظيفتها دون مفاجآت.',
+    en: 'Maintenance restores or preserves an asset so it can run; Reliability prevents failures from happening so it performs its function predictably.',
+    course: 'cmrp',
+  },
+  {
+    id: 'cmrp-0-1-t3',
+    term: 'CMMS',
+    abbreviation: 'CMMS',
+    ar: 'نظام إدارة الصيانة المحوسب (Computerized Maintenance Management System): بمثابة الملف الطبي الإلكتروني لكل معدة في المصنع، تُسجَّل فيه الأعطال وأوامر الشغل والقطع والتكاليف.',
+    en: 'Computerized Maintenance Management System: the electronic medical record of every plant asset tracking work orders, parts, history, and costs.',
+    course: 'cmrp',
+  },
+  {
+    id: 'cmrp-0-1-t4',
+    term: 'Work Order',
+    ar: 'أمر الشغل: الوثيقة الرسمية المعتمدة التي تكلف فريق الصيانة بمهمة محددة داخل نظام CMMS وتوثق خطواتها وساعاتها وتكلفتها.',
+    en: 'The formal approved document authorizing maintenance work inside a CMMS and tracking steps, hours, parts, and cost.',
+    course: 'cmrp',
+  },
+  {
+    id: 'cmrp-0-1-t5',
+    term: 'Reactive vs. Proactive Maintenance',
+    ar: 'الصيانة التفاعلية (إطفاء الحرائق) تنتظر العطل ليقع ثم تصلحه بعجلة وتكلفة عالية، أما الاستباقية فترصد العلامات المبكرة وتخطط وتمنع العطل بهدوء.',
+    en: 'Reactive maintenance waits for breakdowns and fights fires expensively; proactive maintenance catches early signs, plans calmly, and prevents failures.',
+    course: 'cmrp',
+  },
+  {
+    id: 'cmrp-0-1-t6',
+    term: 'SMRP 5 Pillars',
+    ar: 'الركائز الخمس لهيئة محترفي الصيانة والموثوقية (SMRP) التي يتوزع عليها امتحان CMRP الرسمي: الأعمال والإدارة، موثوقية العمليات، موثوقية المعدات، التنظيم والقيادة، وإدارة العمل.',
+    en: 'The five Body of Knowledge pillars defined by SMRP for the CMRP exam: Business & Management, Process Reliability, Equipment Reliability, Organization & Leadership, and Work Management.',
+    course: 'cmrp',
+  },
+  {
     id: 'cmrp-1-1-t1',
     term: 'The Six Failure Curves',
     ar: 'الأنماط الستة لاحتمالية الفشل المشروط التي اكتشفها نولان وهيب في دراسة الطيران المدني عام 1978، وأثبتت أن 89% من الأعطال عشوائية ولا ترتبط بالعمر الزمني.',

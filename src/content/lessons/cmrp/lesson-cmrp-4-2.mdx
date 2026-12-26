@@ -29,33 +29,39 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Infographic from '../../../components/ui/figures/Infographic.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import RIMECalculator from '../../../components/islands/tools/cmrp/RIMECalculator.tsx';
 import RimeLoudestVoiceVisual from '../../../components/islands/visuals/cmrp/RimeLoudestVoiceVisual.tsx';
-import Infographic from '../../../components/ui/figures/Infographic.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
 
 <LangSection lang="ar">
 
-في المصانع غير المنضبطة تسود متلازمة الصوت الأعلى (Loudest Voice Syndrome): المشرف الأعلى صوتا أو المدير الأكبر نفوذا يفرض صيانة معداته أولا ولو كانت مكيف مكتب، بينما تنتظر خطوط الإنتاج الحرجة في الطابور. الحل معيار رياضي موضوعي يحمي الجدول من الضغوط: مؤشر RIME.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 11 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من درس 4.1"
+  headline="في مرحلة حراسة البوابة... إزاي نحكم بالعدل من غير «اللي صوته أعلى يمشي كلامه»؟"
+  body="أمر الشغل اتفتح في درس 4.1، ودلوقتي جالنا 50 طلب شغل مع بعض! مدير عايز تكييف مكتبه يتصلح فوراً، ومشغّل بيبلغ عن تسريب في طلمبة غلاية. مين يخش الأول؟ ده دور مؤشر RIME العادل!"
+  question="عندك طلمبة غلاية حرجة (9) محتاجة صيانة وقائية (8)، وتكييف مكتب مدير (2) محتاج دهان وتجميل (3)... الأرقام هتقول إيه؟"
+/>
 
-## 1. معادلة مؤشر RIME ومنطقها
+## 1. قبل المصنع: «متلازمة الصوت الأعلى»!
 
-مؤشر ترتيب نفقات الصيانة (RIME) يساوي حرجية المعدة (ECR) مضروبة في فئة العمل وأهميته (WCR)، على مقياس من 1 إلى 100:
+في أي مصنع من غير معيار واضح، بتظهر **متلازمة الصوت الأعلى** (<TermDecoder client:load lang="ar" term="Loudest Voice Syndrome" fullName="Loudest Voice Syndrome" plain="إن طلبات الشغل تتنفذ بناءً على صوت المشرف أو نفوذ المدير، مش على خطورة العطل الحقيقية." analogy="زي اللي بيقف في آخر طابور الدكتور بس بيدخل الأول عشان صوته عالي!" />). الحل؟ رقم موضوعي اسمه <TermDecoder client:load lang="ar" term="RIME" fullName="Ranking Index for Maintenance Expenditures" plain="مؤشر من 1 إلى 100 بيضرب حرجية المعدة × أهمية الشغلانة، عشان مفيش حد يجادل في الأولوية!" analogy="زي نظام النقاط العادل في طابور الطوارئ." />.
 
-**RIME = حرجية الأصل (ECR من 1 إلى 10) × فئة العمل (WCR من 1 إلى 10)**
+**RIME = حرجية الأصل (ECR: 1–10) × فئة العمل (WCR: 1–10)**
 
-- **حرجية الأصل (ECR):** الأهمية الاستراتيجية للمعدة. نقطة الاختناق 10، والأصل الرئيسي من فئة A يساوي 8، والنظام المساعد 4، والملحق غير الحرج 1 أو 2.
-- **فئة العمل (WCR):** طبيعة المهمة الهندسية. خطر السلامة والبيئة الداهم 10، والصيانة الوقائية والتنبؤية 8 أو 9، والتصحيحية المخططة 6، والدهان والتجميل 1 أو 2.
-
-مثال يكشف قوة الأداة: طلمبة الغلاية الرئيسية (حرجية 9) مع صيانة وقائية (فئة 8) تحقق 72، بينما مكيف مكتب المدير (حرجية 2) مع إصلاح تجميلي (فئة 3) يحقق 6. لا مجال للجدل بعد الأرقام.
+- **مثال سريع:** طلمبة غلاية (9) × صيانة وقائية (8) = **72**! تكييف مكتب (2) × تجميل (3) = **6**! خلص الجدال!
 
 <RimeLoudestVoiceVisual client:visible lang="ar" />
 
-## 2. فئات الأولوية الأربع وحوكمة كسر الجدول
-
-تترجم الدرجة إلى أربع فئات: الأولى (72 فأعلى) طوارئ حتمية يجوز معها كسر الجدول، والثانية (48 فأعلى) أولوية عليا تدخل خطة الأسبوع القادم، والثالثة (24 فأعلى) أولوية متوسطة تجدول خلال أسابيع، والرابعة ما دون ذلك أعمال تجميلية تؤجل للعمرات الكبرى.
+## 2. فئات الأولوية الأربع ومتى نكسر الجدول؟
 
 <Infographic
   title="فئات أولوية RIME"
@@ -69,44 +75,77 @@ import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
   caption="RIME = حرجية الأصل (ECR) × فئة العمل (WCR) — معيار موضوعي يحمي الجدول من متلازمة الصوت الأعلى."
 />
 
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مدير إدارة كبيرة اتصل وطلب إيقاف صيانة طلمبة الغلاية (RIME = 72) عشان يصلحوا تكييف مكتبه (RIME = 6). تتصرف إزاي؟"
+  hint="قاعدة كسر الجدول بتقول: الطوارئ الحقيقية فقط وبموافقة مشتركة موثقة!"
+  options={[
+    {
+      label: 'أبعت الفنيين للمكتب فوراً عشان أرضي المدير.',
+      isCorrect: false,
+      feedback: 'دي بالظبط متلازمة الصوت الأعلى اللي بتوقع المصانع في الطوارئ والخسائر!',
+    },
+    {
+      label: 'أعرض الرقم الموضوعي (72 مقابل 6) وأحافظ على الجدول — ولا يُكسر إلا لطوارئ سلامة أو توقف كامل بموافقة مشتركة.',
+      isCorrect: true,
+      feedback: 'صح! الأرقام بتحميك وبتخلي القرار هندسي عادل مش شخصي.',
+    },
+  ]}
+/>
+
 <Callout type="warn">
-**قاعدة كسر الجدول:** لا يزيح أي عمل دخيل (Break-in) عملا مجدولا إلا بمعايير الطوارئ الحقيقية: خطر وشيك على الأرواح، أو كارثة بيئية، أو توقف كامل للمصنع — وبموافقة كتابية مشتركة من مديري الإنتاج والصيانة.
+**قاعدة كسر الجدول:** ممنوع عمل دخيل (Break-in) يزيح عملاً مجدولاً إلا لطوارئ حقيقية (خطر أرواح، كارثة بيئية، توقف كامل) وبموافقة كتابية مشتركة.
 </Callout>
 
-## 3. قياس الأعمال المتراكمة بالأسابيع
+## 3. قياس <TermDecoder client:load lang="ar" term="Backlog" fullName="Maintenance Backlog" plain="كل أوامر الشغل المعتمدة والجاهزة اللي مستنية دورها في الجدول — بنقيسها بعدد الأسابيع مش بعدد الأوراق!" analogy="زي شغل متراكم يكفي الورشة كام أسبوع لو مفيش طلبات جديدة دخلت." />
 
-الأعمال المتراكمة (Backlog) هي أوامر الشغل المعتمدة والجاهزة التي تنتظر الجدولة، وتقاس بالأسابيع:
+**التراكم بالأسابيع = ساعات الأعمال الجاهزة ÷ طاقة الفريق الأسبوعية**
 
-**التراكم بالأسابيع = إجمالي ساعات الأعمال الجاهزة ÷ طاقة الفريق الأسبوعية**
+*مثال:* `4000 ÷ 1000 = 4 أسابيع` (في قلب المعدل العالمي الصحي: **2 إلى 6 أسابيع**!).
 
-فـ 4000 ساعة جاهزة مع طاقة 1000 ساعة أسبوعيا تعني تراكما صحيا من 4 أسابيع. المعدل العالمي الصحي يتراوح من 2 إلى 6 أسابيع: أقل من أسبوعين يعني عمالة عاطلة بلا مخزون عمل، وأكثر من 6 أسابيع يعني تأخرا خطيرا في الصيانة.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="لو الـ Backlog في مصنعك وصل أقل من أسبوع واحد (مثلاً 0.5 أسبوع)... هل ده خبر حلو ولا إنذار خطر؟"
+  hint="المعدل الصحي من 2 إلى 6 أسابيع!"
+  options={[
+    {
+      label: 'خبر ممتاز يعني المصنع فاضي ونظيف 100%!',
+      isCorrect: false,
+      feedback: 'ده فخ! أقل من أسبوعين معناه عمالة عاطلة وغياب تخطيط مسبق — أو إن الأعطال ما بتتسجلش أصلاً!',
+    },
+    {
+      label: 'إنذار خطر — يعني العمالة عاطلة أو في شغل كتير بيتم برّه نظام CMMS.',
+      isCorrect: true,
+      feedback: 'ممتاز! الـ Backlog الصحي (2–6 أسابيع) بيضمن شغل جاهز باستمرار للفريق ومن غير تأخير خطير.',
+    },
+  ]}
+/>
 
 <Callout type="tip">
-**النسبة الاستباقية المستهدفة:** في مصانع النخبة تمثل الأعمال الاستباقية المخططة 80% إلى 85% من ساعات الصيانة، ولا تتجاوز الطوارئ التفاعلية 15% إلى 20%. انقلاب النسبة علامة انهيار إداري.
+**النسبة المستهدفة في مصانع النخبة:** 80%–85% أعمال استباقية مخططة، وأقل من 15%–20% طوارئ.
 </Callout>
 
 </LangSection>
 
 <LangSection lang="en">
 
-In undisciplined plants the Loudest Voice Syndrome prevails: the loudest supervisor or the most influential manager forces maintenance of his equipment first even if it is an office AC unit, while critical production lines wait in the queue. The solution is an objective mathematical criterion that protects the schedule from pressure: the RIME index.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 11 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from 4.1"
+  headline="At the screening gate, how do numbers beat politics and the loudest voice?"
+  body="Fifty requests hit your desk at once. The RIME index replaces shouting with one objective score!"
+  question="Main boiler pump PM (9 × 8) vs office AC paint touch-up (2 × 3) — which wins?"
+/>
 
-## 1. The RIME index equation and its logic
-
-The Repair Importance Number (RIME) equals equipment criticality (ECR) multiplied by the work class and its importance (WCR), on a scale from 1 to 100:
-
-**RIME = Asset criticality (ECR, 1 to 10) × Work class (WCR, 1 to 10)**
-
-- **Equipment critical rating (ECR):** the strategic importance of the asset. A bottleneck is 10, a main tier-A asset equals 8, a support system 4, and a non-critical accessory 1 or 2.
-- **Work class rating (WCR):** the nature of the engineering task. An imminent safety and environmental hazard is 10, preventive and predictive maintenance 8 or 9, planned corrective 6, painting and cosmetics 1 or 2.
-
-An example reveals the tool's power: the main boiler pump (criticality 9) with preventive maintenance (class 8) scores 72, while the manager's office AC unit (criticality 2) with cosmetic repair (class 3) scores 6. There is no room for argument after the numbers.
+## 1. Beating <TermDecoder client:load lang="en" term="Loudest Voice Syndrome" fullName="Loudest Voice Syndrome" plain="Letting shouting supervisors dictate maintenance priorities instead of actual risk." analogy="Someone skipping the ER line just by yelling loudest." /> with <TermDecoder client:load lang="en" term="RIME" fullName="Ranking Index for Maintenance Expenditures" plain="Objective priority score from 1 to 100: Asset Criticality (1–10) × Work Class (1–10)." analogy="A fair triage score for work orders." />
 
 <RimeLoudestVoiceVisual client:visible lang="en" />
 
-## 2. The four priority tiers and the governance of breaking the schedule
-
-The score translates into four tiers: tier one (72 and above) is a mandatory emergency that justifies breaking the schedule, tier two (48 and above) is a top priority entering next week's plan, tier three (24 and above) is a medium priority scheduled within weeks, and tier four and below is cosmetic work deferred to the major overhauls.
+## 2. Four priority tiers
 
 <Infographic
   title="RIME priority tiers"
@@ -117,24 +156,48 @@ The score translates into four tiers: tier one (72 and above) is a mandatory eme
     { title: '24 – 47', detail: 'Medium — scheduled within weeks.', icon: '📅', color: 'brand' },
     { title: '< 24', detail: 'Cosmetic — deferred to major overhauls.', icon: '🪞', color: 'ink' },
   ]}
-  caption="RIME = asset criticality (ECR) × work class (WCR) — an objective criterion protecting the schedule from the loudest-voice syndrome."
+  caption="Objective score protecting the schedule."
 />
 
-<Callout type="warn">
-**The break-in rule:** no intrusive work (Break-in) displaces scheduled work except under true emergency criteria: an imminent danger to lives, an environmental catastrophe, or a complete plant shutdown — and with the joint written approval of the production and maintenance managers.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="An executive demands pulling techs off a boiler pump (RIME 72) to fix an office AC (RIME 6). Best response?"
+  hint="Only true emergencies break the schedule!"
+  options={[
+    {
+      label: 'Send techs to the office immediately.',
+      isCorrect: false,
+      feedback: 'That destroys schedule discipline and exposes critical assets!',
+    },
+    {
+      label: 'Use objective RIME numbers and protect the schedule.',
+      isCorrect: true,
+      feedback: 'Spot on! Numbers depersonalize priority decisions.',
+    },
+  ]}
+/>
 
-## 3. Measuring backlog in weeks
+## 3. Measuring <TermDecoder client:load lang="en" term="Backlog" fullName="Maintenance Backlog" plain="Ready, approved work waiting to be scheduled — measured in crew-weeks (healthy: 2 to 6 weeks)." analogy="Weeks of prepped work queued cleanly for your crew." />
 
-Backlog is the approved, ready work orders waiting for scheduling, and it is measured in weeks:
-
-**Backlog in weeks = total ready work hours ÷ the crew's weekly capacity**
-
-4000 ready hours with a weekly capacity of 1000 hours means a healthy backlog of 4 weeks. The healthy world rate ranges from 2 to 6 weeks: less than two weeks means idle labor with no work inventory, and more than 6 weeks means a serious delay in maintenance.
-
-<Callout type="tip">
-**The target proactive ratio:** in elite plants, planned proactive work represents 80% to 85% of maintenance hours, and reactive emergencies do not exceed 15% to 20%. A reversed ratio is a sign of administrative collapse.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="Backlog dropped to 0.5 crew-weeks. Good news or warning?"
+  hint="Healthy target is 2 to 6 crew-weeks!"
+  options={[
+    {
+      label: 'Awesome — zero waiting work!',
+      isCorrect: false,
+      feedback: 'Below 2 weeks signals idle crew capacity or unlogged work!',
+    },
+    {
+      label: 'Warning — idle labor or missing planning pipeline.',
+      isCorrect: true,
+      feedback: 'Correct! Healthy backlog sits at 2–6 weeks.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -194,8 +257,17 @@ Scenario questions on RIME calculation, the governance of break-in work, and bac
 
 - **RIME = حرجية الأصل × فئة العمل** على مقياس من 1 إلى 100، وهو الدرع الرياضي ضد متلازمة الصوت الأعلى.
 - **الفئة الأولى (72 فأعلى)** وحدها تجيز كسر الجدول الأسبوعي وبموافقة مشتركة موثقة.
-- **التراكم الصحي من 2 إلى 6 أسابيع عمالة** محسوبا بقسمة الساعات الجاهزة على الطاقة الأسبوعية.
+- **التراكم الصحي من 2 إلى 6 أسابيع عمالة** محسوباً بقسمة الساعات الجاهزة على الطاقة الأسبوعية.
 - **المستهدف العالمي:** أعمال استباقية بنسبة 80% إلى 85% وطوارئ دون 20%.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 4.3"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="اخترنا أولوية الشغلانة بالعدل... إزاي نجهزها عشان الفني يخلصها من أول مرة من غير ما يضيع نص يومه؟"
+  body="أهلاً بك في درس التخطيط الاحترافي وحزمة العمل (4.3)! هنشوف سر تجهيز شنطة العمليات كاملة قبل ما الفني يتحرك من الورشة."
+/>
 
 </LangSection>
 
@@ -203,9 +275,18 @@ Scenario questions on RIME calculation, the governance of break-in work, and bac
 
 ## Summary
 
-- **RIME = asset criticality × work class** on a scale of 1 to 100, the mathematical shield against the loudest-voice syndrome.
-- **Tier one (72 and above)** alone allows breaking the weekly schedule, with documented joint approval.
-- **Healthy backlog is 2 to 6 crew-weeks**, calculated by dividing the ready hours by the weekly capacity.
-- **The world target:** proactive work at 80% to 85% and emergencies below 20%.
+- **RIME = asset criticality × work class** (1–100).
+- **Tier 1 (≥72)** justifies breaking the schedule.
+- **Healthy backlog:** 2–6 crew-weeks.
+- **Target mix:** 80–85% proactive, below 20% reactive.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 4.3"
+  eyebrow="Next Step in the Story"
+  headline="Priority is locked — now how do we prep the job so the technician finishes right first time?"
+  body="Lesson 4.3 unpacks the 6 mandatory pieces of a Ready-to-Schedule Job Package!"
+/>
 
 </LangSection>

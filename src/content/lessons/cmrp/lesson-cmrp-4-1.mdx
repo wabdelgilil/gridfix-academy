@@ -29,39 +29,44 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
-import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
-import WorkOrderFlow from '../../../components/islands/tools/cmrp/WorkOrderFlow.tsx';
-import WorkOrderLifecycleVisual from '../../../components/islands/visuals/cmrp/WorkOrderLifecycleVisual.tsx';
-import FlowChart from '../../../components/ui/figures/FlowChart.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
+import FlowChart from '../../../components/ui/figures/FlowChart.astro';
+import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
+import WorkOrderFlow from '../../../components/islands/tools/cmrp/WorkOrderFlow.tsx';
+import CmmsTicketJourneyVisual from '../../../components/islands/visuals/cmrp/CmmsTicketJourneyVisual.tsx';
+import WorkOrderLifecycleVisual from '../../../components/islands/visuals/cmrp/WorkOrderLifecycleVisual.tsx';
 import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
 
 <LangSection lang="ar">
 
-إدارة الأعمال (Work Management) هي الركن الخامس من أركان SMRP وأكبرها في امتحان CMRP بنحو 27% من الأسئلة. فمهما كانت استراتيجيات الموثوقية متقدمة، تظل حبرا على ورق دون محرك تنفيذ يومي منضبط يحول الخطط إلى أوامر شغل منجزة وموثقة.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 10 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — بداية المحطة الرابعة (27% من الامتحان)"
+  headline="إزاي نحول خطط الموثوقية لشغل يومي منضبط جوه نظام CMMS؟"
+  body="إدارة الأعمال هي أكبر ركن في امتحان CMRP (حوالي 30 سؤال!). فلو معاك أحدث استراتيجيات الموثوقية في العالم، لكن الفنيين بيشتغلوا بالصوت والواتساب من غير تسجيل — كل تاريخ المعدات وتكاليفها هتضيع!"
+  question="لو فني صلّح طلمبة في المصنع وما كتبش عليها «أمر شغل» في النظام... إيه الكارثة اللي هتحصل بعد سنة؟"
+/>
 
-## 1. محرك التنفيذ اليومي ولماذا يهيمن على الامتحان
+## 1. قبل المصنع: الملف الطبي في المستشفى!
 
-الفرق بين المصنع المتطور والمصنع الغارق في إطفاء الحرائق ليس في جودة الخطط بل في جودة التنفيذ. لذلك يمنح الامتحان هذا الركن أكثر من ربع الأسئلة (نحو 30 سؤالا): لأنه يختبر هل تعمل المنشأة بنظام أم بردود فعل.
+تخيل دكتور بيعالج مريض كل شهر بس **من غير ما يكتب أي سطر في ملفه الطبي**! بعد سنة حد يسأله: "المريض ده أخد كام دواء وتعب كام مرة؟" — مش هيعرف يجاوب!
 
-القاعدة الذهبية هنا صارمة: أي عمل صيانة ينفذ في الميدان دون أمر شغل مسجل في نظام إدارة الصيانة المحوسب (CMMS) هو عمل لم يحدث في سجلات المنشأة. فبدون التسجيل يضيع تاريخ الأصل وتكلفته الحقيقية، ويستحيل حساب متوسط الوقت بين الأعطال (MTBF) ومتوسط زمن الإصلاح (MTTR).
+<TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="هو الملف الطبي الإلكتروني لكل معدة في المصنع: بيتسجل فيه كل عطل، وكل أمر شغل، وكل قطعة غيار، وكل جنيه اتصرف." analogy="زي نظام المستشفى اللي بيحفظ تاريخ المريض عشان الدكتور يعالج صح." /> هو بالظبط الملف الطبي للمصنع. والقاعدة الذهبية صارمة: **أي صيانة اتعملت برّه نظام CMMS = صيانة ما حصلتش في السجلات!**
 
 <Callout type="warn">
-**القاعدة الذهبية لنظام CMMS:** لا توجد صيانة خارج النظام. العمل غير المسجل يمحو ذاكرة المصنع، ويخفي التكلفة الحقيقية لكل معدة، ويجعل تحليل الأعطال المتكررة مستحيلا.
+**القاعدة الذهبية:** لا توجد صيانة خارج النظام. الشغل غير المسجل بيمحو ذاكرة المصنع ويستحيل معاه حساب MTBF أو MTTR أو معرفة أكتر معدة بتصرف فلوس.
 </Callout>
 
-## 2. المراحل الست لدورة حياة أمر الشغل
+## 2. تابع رحلة التذكرة في 6 مراحل!
 
-يسير كل عمل صيانة في المنشآت الاحترافية عبر ست مراحل متسلسلة:
+اضغط على كل محطة تحت وتابع قصة تسريب بسيط في الطلمبة P-104 من أول ما المشغّل شافه لحد ما اتقفل مالياً:
 
-1. **اكتشاف العمل (Work Identification):** يرصد المشغل أو الفني الخلل ويسجل طلب عمل (Work Request) يصف الأعراض بدقة مع رقم الأصل.
-2. **التصفية وحراسة البوابة (Screening & Gatekeeping):** مراجعة يومية مشتركة بين الصيانة والتشغيل لاعتماد الطلبات الحقيقية ودمج المكررة ورفض غير المجدية قبل التخطيط.
-3. **التخطيط التفصيلي (Detailed Planning):** يجيب المخطط (Planner) عن ماذا وكيف: الخطوات، المهارات، الأدوات، التصاريح، وحجز قطع الغيار.
-4. **الجدولة والتنسيق (Scheduling):** يجيب المجدول (Scheduler) عن متى ومن: حجز نافذة تسليم المعدة مع الإنتاج وتسمية الفنيين في الجدول الأسبوعي.
-5. **التنفيذ والتغذية الراجعة (Execution & Feedback):** تنفيذ حزمة العمل ميدانيا وتسجيل الساعات الفعلية والقطع المستهلكة وملاحظات الفحص.
-6. **الإغلاق الفني والمالي (Closure):** ترحيل التكاليف إلى مركز تكلفة الأصل وتحليل الانحراف عن المخطط وتحديث سجل التاريخ.
-
-طلب العمل (Work Request) إشعار مبدئي غير معتمد، بينما أمر الشغل (Work Order) وثيقة رسمية معتمدة وممولة تخضع للجدولة والتنفيذ.
+<CmmsTicketJourneyVisual client:visible lang="ar" />
 
 <WorkOrderLifecycleVisual client:visible lang="ar" />
 
@@ -69,60 +74,83 @@ import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
   title="المراحل الست لدورة حياة أمر الشغل"
   steps={[
     { title: 'اكتشاف العمل', detail: 'رصد الخلل وتسجيل طلب عمل مع وصف الأعراض ورقم الأصل.', icon: '🔎', type: 'start' },
-    { title: 'تصفية وحراسة بوابة', detail: 'مراجعة يومية مشتركة تعتمد الحقيقي وترفض المجدي وتدمج المكرر.', icon: '🚧', type: 'decision' },
+    { title: 'تصفية وحراسة بوابة', detail: 'مراجعة يومية مشتركة تعتمد الحقيقي وترفض غير المجدي وتدمج المكرر.', icon: '🚧', type: 'decision' },
     { title: 'تخطيط تفصيلي', detail: 'المخطط يجيب: ماذا وكيف — خطوات ومهارات وتصاريح وقطع غيار.', icon: '📐' },
     { title: 'جدولة وتنسيق', detail: 'المجدول يجيب: متى ومن — نافذة تسليم مع الإنتاج وتسمية الفنيين.', icon: '🗓' },
     { title: 'تنفيذ وتغذية راجعة', detail: 'تنفيذ حزمة العمل وتسجيل الساعات الفعلية والقطع المستهلكة.', icon: '🔧' },
     { title: 'إغلاق فني ومالي', detail: 'ترحيل التكاليف وتحليل الانحراف وتحديث سجل تاريخ الأصل.', icon: '🏁', type: 'end' },
   ]}
-  caption="العمل غير المسجل خارج النظام محوٌ لذاكرة المصنع — كل مرحلة تبني على ما سبقها وتُسدّد للتالية."
+  caption="كل مرحلة بتسلم للي بعدها بوضوح: طلب العمل إشعار مبدئي غير معتمد، وأمر الشغل وثيقة رسمية ممولة."
 />
 
-## 3. الفصل الحاسم: المخطط مقابل المجدول
+## 3. أشهر فخ في الامتحان: المخطط مقابل المجدول!
 
-من أكثر الأسئلة تكرارا في الامتحان التمييز بين الدورين:
+- **<TermDecoder client:load lang="ar" term="المخطط" fullName="Maintenance Planner" plain="الشخص اللي بيجهّز المستقبل الفني: بيجاوب على سؤال (ماذا وكيف؟) — الخطوات، القطع، الأدوات، التصاريح." analogy="زي اللي بيجهز مقادير الطبخة وطريقتها كاملة قبل ما نولّع البوتاجاز." />** — *لا يسمي عمال ولا يطارد طوارئ اليوم.*
+- **<TermDecoder client:load lang="ar" term="المجدول" fullName="Maintenance Scheduler" plain="الشخص اللي بينسّق الأسبوع الحالي: بيجاوب على سؤال (متى ومن؟) — يحجز المعدة مع الإنتاج ويكتب أسماء الفنيين." analogy="زي اللي بيحدد ميعاد الغداء ومين هيقف يطبخ." />** — *يرتب المواعيد والأسماء فقط.*
 
-- **مخطط الصيانة (Planner):** يجيب عن ماذا وكيف. يركز على المستقبل الفني: يزور الموقع، يكتب الخطوات، يحدد التصاريح، ويحجز القطع. لا يطارد طوارئ اليوم ولا يسمي العمال.
-- **منسق الجدولة (Scheduler):** يجيب عن متى ومن. يركز على التوقيت والتنسيق: يجتمع أسبوعيا مع الإنتاج لحجز المعدة ويطابق ساعات الفنيين المتاحة مع الأعمال الجاهزة.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مين الشخص المسؤول عن تحديد رقم قطعة الغيار وحجزها وكتابة خطوات الفك والتركيب، ومين اللي بيحدد الفني «أحمد» هينزل يوم الثلاثاء الساعة 9؟"
+  hint="المخطط = ماذا وكيف • المجدول = متى ومن!"
+  options={[
+    {
+      label: 'المجدول يكتب الخطوات ويحجز القطع، والمخطط يكتب اسم أحمد والميعاد.',
+      isCorrect: false,
+      feedback: 'لأ، إنت عكستهم! احفظها: التخطيط (ماذا وكيف) ← الجدولة (متى ومن).',
+    },
+    {
+      label: 'المخطط (الخطوات والقطع) — والمجدول (اسم أحمد ويوم الثلاثاء).',
+      isCorrect: true,
+      feedback: 'ممتاز! الفصل ده من أكتر الأسئلة تكراراً في امتحان CMRP.',
+    },
+  ]}
+/>
 
-<Callout type="tip">
-**للتذكر في الامتحان:** المخطط للمستقبل والتفاصيل الفنية، والمجدول للأسبوع الحالي والأسماء والمواعيد. أي خلط بينهما في الإجابة خطأ مؤكد.
-</Callout>
+## 4. التغذية الراجعة والإغلاق
 
-## 4. التغذية الراجعة والإغلاق يغلقان دائرة التعلم
+تأخير إغلاق أمر الشغل بيتركه "حصّالة مفتوحة" تتسرب ليها ساعات وقطع غلط، وبيبوظ مؤشر الأعمال المتراكمة! عشان كده **التغذية الراجعة الدقيقة** من الفني (ساعات فعلية + قطع مستهلكة + سبب العطل) هي اللي بتعلّم المخطط ومهندس الموثوقية.
 
-التغذية الراجعة للفني (Craft Feedback) ليست عبارة إنشائية مثل تم الإصلاح بنجاح، بل بيانات: الساعات الفعلية، القطع المستبدلة وحالتها، السبب الظاهري للعطل، وأسباب تجاوز الوقت المخطط. بها يحسن المخطط خططه القادمة ويبني مهندس الموثوقية تحليله.
-
-وتأخير الإغلاق يترك أمر الشغل وعاء ماليا مفتوحا تتسرب إليه ساعات وقطع لا تخصه، ويشوه مؤشر الأعمال المتراكمة بأعمال انتهت فعلا لكنها تظهر كأنها قيد الانتظار.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="فني خلّص إصلاح الطلمبة وكتب في خانة الملاحظات: «تم الإصلاح بنجاح». هل التغذية الراجعة دي كافية؟"
+  hint="هل «تم الإصلاح» فيها ساعات فعلية أو سبب عطل أو قطع متغيرة تفيد مهندس الموثوقية؟"
+  options={[
+    {
+      label: 'آه طبعاً، المهم الطلمبة اشتغلت!',
+      isCorrect: false,
+      feedback: 'جملة إنشائية بلا قيمة تحليلية! مش هنعرف نطور خططنا ولا نحلل الأعطال المتكررة.',
+    },
+    {
+      label: 'لأ، لازم بيانات حقيقية: ساعات فعلية، قطع مستبدلة، سبب ظاهري، وملاحظات الفحص.',
+      isCorrect: true,
+      feedback: 'صح! البيانات الدقيقة هي الوقود اللي بيطور المخطط ويحسّن الموثوقية.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-Work Management is the fifth pillar of SMRP and the largest in the CMRP exam at about 27% of the questions. However advanced the reliability strategies may be, they remain ink on paper without a disciplined daily execution engine that turns plans into completed, documented work orders.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 10 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Start of Station 4 (27% of the Exam)"
+  headline="Turning reliability strategies into disciplined daily execution inside CMMS!"
+  body="Work Management holds ~27% of the CMRP exam. Without recorded work orders, even the best strategy turns into unmeasurable firefighting."
+  question="If a technician repairs a pump without logging a work order in CMMS, what happens to your plant memory a year later?"
+/>
 
-## 1. The daily execution engine and why it dominates the exam
+## 1. Before the factory: the hospital patient chart
 
-The difference between an advanced plant and one drowning in firefighting is not the quality of the plans but the quality of execution. That is why the exam gives this pillar more than a quarter of the questions (about 30): it tests whether the facility works by system or by reactions.
+Imagine a doctor never writing notes in a patient's chart — nobody could track past treatments or costs. <TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="The electronic medical record for every machine: logging faults, parts, hours, and costs." analogy="Just like a hospital chart for your assets." /> follows one iron rule: **if it is not in the CMMS, it never happened!**
 
-The golden rule here is strict: any maintenance work executed in the field without a work order recorded in the Computerized Maintenance Management System (CMMS) is work that never happened in the facility's records. Without recording, the asset's history and its true cost are lost, and calculating Mean Time Between Failures (MTBF) and Mean Time To Repair (MTTR) becomes impossible.
+## 2. Follow one real ticket through all 6 stages
 
-<Callout type="warn">
-**The CMMS golden rule:** there is no maintenance outside the system. Unrecorded work erases the plant's memory, hides the true cost of each asset, and makes recurring failure analysis impossible.
-</Callout>
-
-## 2. The six stages of the work order lifecycle
-
-Every maintenance task in professional facilities travels through six sequential stages:
-
-1. **Work Identification:** the operator or technician spots the fault and logs a Work Request describing the symptoms accurately with the asset number.
-2. **Screening & Gatekeeping:** a joint daily review between maintenance and operations that approves genuine requests, merges duplicates, and rejects non-beneficial ones before planning.
-3. **Detailed Planning:** the planner (Planner) answers what and how: steps, skills, tools, permits, and reserving spare parts.
-4. **Scheduling:** the scheduler (Scheduler) answers when and who: reserving the machine-release window with production and naming technicians on the weekly schedule.
-5. **Execution & Feedback:** executing the work package in the field and recording actual hours, consumed parts, and inspection notes.
-6. **Closure:** posting costs to the asset's cost center, analyzing the variance from plan, and updating the history record.
-
-A Work Request is a preliminary, unapproved notice, while a Work Order is a formal, approved, funded document subject to scheduling and execution.
+<CmmsTicketJourneyVisual client:visible lang="en" />
 
 <WorkOrderLifecycleVisual client:visible lang="en" />
 
@@ -136,25 +164,50 @@ A Work Request is a preliminary, unapproved notice, while a Work Order is a form
     { title: 'Execution & feedback', detail: 'Executing the work package and recording actual hours and consumed parts.', icon: '🔧' },
     { title: 'Closure', detail: 'Posting costs, variance analysis, and updating the asset history record.', icon: '🏁', type: 'end' },
   ]}
-  caption="Unrecorded work outside the system erases the plant's memory — each stage builds on the previous one and feeds the next."
+  caption="Unrecorded work outside the system erases plant memory."
 />
 
-## 3. The decisive separation: planner versus scheduler
+## 3. Classic exam distinction: <TermDecoder client:load lang="en" term="Planner" fullName="Maintenance Planner" plain="Answers WHAT and HOW (steps, parts, tools, permits) for future work." analogy="Prepares the full recipe and ingredients before cooking." /> vs <TermDecoder client:load lang="en" term="Scheduler" fullName="Maintenance Scheduler" plain="Answers WHEN and WHO (production window + named technicians)." analogy="Sets dinner time and who cooks." />
 
-One of the most repeated exam questions is distinguishing the two roles:
+<QuickCheck
+  client:load
+  lang="en"
+  question="Who writes job steps and reserves parts, and who assigns Technician Ahmed for Tuesday at 9 AM?"
+  hint="Planner = What & How • Scheduler = When & Who!"
+  options={[
+    {
+      label: 'Scheduler writes steps; Planner assigns Ahmed.',
+      isCorrect: false,
+      feedback: 'Backwards! Keep the two roles strictly separated.',
+    },
+    {
+      label: 'Planner writes steps & reserves parts; Scheduler assigns Ahmed & Tuesday.',
+      isCorrect: true,
+      feedback: 'Spot on! One of the most tested CMRP rules.',
+    },
+  ]}
+/>
 
-- **Planner:** answers what and how. Focuses on the technical future: visits the site, writes the steps, defines the permits, and reserves the parts. Does not chase today's emergencies or name the workers.
-- **Scheduler:** answers when and who. Focuses on timing and coordination: meets weekly with production to reserve the machine and matches the technicians' available hours with the ready work.
+## 4. Feedback & closure
 
-<Callout type="tip">
-**For the exam:** the planner belongs to the future and the technical details, and the scheduler to the current week, the names, and the dates. Any confusion between them in an answer is a certain error.
-</Callout>
-
-## 4. Feedback and closure close the learning loop
-
-Craft feedback is not a boilerplate phrase such as "fixed successfully", but data: actual hours, the replaced parts and their condition, the apparent cause of failure, and the reasons for exceeding the planned time. Through it the planner improves his next plans and the reliability engineer builds his analysis.
-
-Delaying closure leaves the work order as an open financial vessel into which hours and parts that do not belong to it seep, and distorts the backlog indicator with work that actually finished yet still appears as if it were pending.
+<QuickCheck
+  client:load
+  lang="en"
+  question="A technician closes a ticket saying only 'Fixed successfully.' Enough?"
+  hint="Does that help future planning or root-cause analysis?"
+  options={[
+    {
+      label: 'Yes, as long as the pump runs.',
+      isCorrect: false,
+      feedback: 'Zero data for improving plans or tracking failure causes!',
+    },
+    {
+      label: 'No — log actual hours, parts replaced, observed cause, and notes.',
+      isCorrect: true,
+      feedback: 'Correct! Data-rich feedback closes the continuous learning loop.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -213,10 +266,19 @@ Scenario questions on the lifecycle, screening, feedback, and the separation bet
 ## خلاصة
 
 - **دورة الحياة ست مراحل:** اكتشاف ثم تصفية ثم تخطيط ثم جدولة ثم تنفيذ ثم إغلاق فني ومالي.
-- **لا صيانة خارج نظام CMMS:** العمل غير المسجل يمحو تاريخ الأصل ويجعل حساب MTBF مستحيلا.
-- **المخطط يجيب عن ماذا وكيف، والمجدول يجيب عن متى ومن** — فصل صارم يختبره الامتحان دائما.
+- **لا صيانة خارج نظام CMMS:** العمل غير المسجل يمحو تاريخ الأصل ويجعل حساب MTBF مستحيلاً.
+- **المخطط يجيب عن ماذا وكيف، والمجدول يجيب عن متى ومن** — فصل صارم يختبره الامتحان دائماً.
 - **التصفية اليومية** تحمي المخطط من الطلبات المكررة وغير المجدية قبل دخولها التخطيط.
 - **التغذية الراجعة الدقيقة والإغلاق السريع** يغلقان دائرة التحسين ويحميان دقة التكاليف والتراكم.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 4.2"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="في مرحلة حراسة البوابة... مين يقرر أنهي طلب شغل يدخل الأول من غير ما يغلبنا «الصوت الأعلى»؟"
+  body="أكيد مش المدير اللي بيزعق أكتر! في الدرس الجاي (4.2 — مصفوفة RIME) هنتعلم المعادلة العادلة اللي بتحط كل أمر شغل في مكانه الصح وتحمي جدول الصيانة!"
+/>
 
 </LangSection>
 
@@ -224,10 +286,19 @@ Scenario questions on the lifecycle, screening, feedback, and the separation bet
 
 ## Summary
 
-- **A six-stage lifecycle:** identification, then screening, then planning, then scheduling, then execution, then technical and financial closure.
-- **No maintenance outside the CMMS:** unrecorded work erases the asset history and makes MTBF calculation impossible.
-- **The planner answers what and how, and the scheduler answers when and who** — a strict separation the exam always tests.
-- **Daily screening** protects the planner from duplicate and non-beneficial requests before they enter planning.
-- **Accurate feedback and fast closure** close the improvement loop and protect cost and backlog accuracy.
+- **A six-stage lifecycle:** identification, screening, planning, scheduling, execution, closure.
+- **No maintenance outside CMMS.**
+- **Planner = what & how; Scheduler = when & who.**
+- **Daily screening** blocks noise before planning.
+- **Rich feedback & fast closure** keep costs and backlog accurate.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 4.2"
+  eyebrow="Next Step in the Story"
+  headline="At the screening gate, how do we prioritize work fairly instead of serving whoever shouts loudest?"
+  body="Lesson 4.2 introduces the RIME Index — an objective number protecting your schedule from politics!"
+/>
 
 </LangSection>

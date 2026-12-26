@@ -13,4 +13,5 @@ public/audio/
 video-studio/out/
 video-studio/public/audio/
 video-studio/whisper.cpp/
+video-studio/audio.cpp/
 deliverables/

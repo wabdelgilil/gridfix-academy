@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 استبدال القطعة المكسورة يعيد الماكينة للعمل اليوم، لكنه لا يمنع العطل التالي! في الدرس التاسع من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح المستويات الثلاثة للأسباب (المادي والبشري والكامن المؤسسي)، ولماذا يُعد لوم الفني فخاً إدارياً، وكيفية تطبيق مخطط إيشيكاوا / عظمة السمكة (6Ms) وتقنية الأسئلة الخمسة (5-Whys) ومعايير إطلاق التحقيق لتجنب الشلل التحليلي، وصولاً إلى مأسسة الحلول في SOP وCMMS ومنهج Lean.
 
 ذاكر الشرح كاملاً وجرّب «مستكشف عظمة السمكة» ومختبر تشريح الأعطال وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-3-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-3-3
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -426,7 +426,7 @@ CMRP, RCA, Root Cause Analysis, التحليل الجذري للأعطال, عظ
 استبدال القطعة التالفة يعالج العَرَض فقط! التحقيق الحقيقي لا يتوقف عند لوم الفني، بل يبحث عن السبب الكامن المؤسسي (غياب SOP وبطاقات CMMS) ليحمي المصنع كله.
 
 شاهد شرح التحليل الجذري للأعطال (RCA) ومخطط عظمة السمكة كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-3-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-3-3
 
 #CMRP #RCA #التحليل_الجذري #عظمة_السمكة #هندسة_الصيانة #GridFix #Shorts
 

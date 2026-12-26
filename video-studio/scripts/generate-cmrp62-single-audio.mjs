@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -300,7 +300,7 @@ async function main() {
 كيف تقيس أداء الصيانة بشكل متوازن وتكشف فخ التأشير الشكلي؟ في الدرس التاسع عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح أبعاد بطاقة الأداء المتوازن الأربعة (BSC)، والفرق بين المؤشرات القيادية (Leading) والتأخيرية (Lagging)، ومسألة محلولة لحساب MTBF (245 ساعة) و MTTR (5 ساعات) والإتاحة التشغيلية (98.0%)، وتشخيص ظاهرة التأشير الشكلي (Pencil Whipping).
 
 ذاكر الشرح كاملاً وجرّب «محاكي بطاقة الأداء» ومختبر MTBF و MTTR وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-6-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-6-2
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -320,7 +320,7 @@ CMRP, Balanced Scorecard, BSC, Leading, Lagging, MTBF, MTTR, Availability, Penci
 التشخيص: التأشير الشكلي في الورق (Pencil Whipping) أو مهام PM غير مبنية على RCM!
 
 شاهد شرح بطاقة الأداء المتوازن و MTBF و MTTR كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-6-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-6-2
 
 #CMRP #BSC #MTBF #MTTR #الصيانة #هندسة_الصيانة #GridFix #Shorts
 

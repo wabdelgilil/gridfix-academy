@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -436,7 +436,7 @@ async function main() {
 هل كل جدول صيانة وقائية يُسمى صيانة اعتمادية (RCM)؟ في الدرس الخامس من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح معيار SAE JA1011 والأسئلة السبعة الإلزامية بالترتيب، لماذا تختلف خطة مضختين متطابقتين بسبب سياق التشغيل، كيف نعالج الأعطال المخفية (مولد الطوارئ وصمامات PRV) بمهمة اكتشاف العطل (FFT)، ومنطق شجرة القرار المتدرج مع قاعدة إعادة التصميم الإلزامية للسلامة.
 
 ذاكر الشرح كاملاً وجرّب «شجرة قرار RCM» و«مختبر الأعطال المخفية» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-2-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-2-3
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}

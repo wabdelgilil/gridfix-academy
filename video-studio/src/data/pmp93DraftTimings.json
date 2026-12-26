@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-9-3",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_training_vs_adoption", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_kotter_resistance", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_champions_incentives", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_behavior_measurement", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

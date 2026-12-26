@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-8-1",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_incomplete_closure", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_closing_checklist", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_three_proofs", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_warranty_ops_handover", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

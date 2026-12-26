@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -451,7 +451,7 @@ async function main() {
 هل العطل يعني توقف المعدة تماماً؟ في الدرس الثاني من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح بالفيزياء والأرقام منحنى P-F، الفرق بين النقطة P والنقطة F، قاعدة نصف الفاصل الزمني (P-F / 2) بمثال محلول، التسلسل الهرمي لتقنيات الكشف من الموجات فوق الصوتية (1x) حتى الانهيار الكامل (100x)، مع مقارنة حية في معمل التشخيص بين الكاميرا الحرارية FLIR ومجهر تحليل الزيوت على صندوق التروس GBX-201 وفخ امتحان CMRP الشهير.
 
 ذاكر الشرح كاملاً وجرّب «محاكي منحنى P-F» و«معمل تشخيص صندوق التروس التفاعلي» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-1-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-1-2
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}

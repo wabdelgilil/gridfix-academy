@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -431,7 +431,7 @@ async function main() {
 هل الاستبدال الوقائي الدوري يرفع الموثوقية دائماً؟ في الدرس السادس من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح كيف يحدد معامل الشكل بيتا (β) التكتيك الصحيح بين وفيات الرضع (β أقل من 1) والفشل العشوائي (β = 1) والتآكل المرتبط بالعمر (β أكبر من 1)، ومعنى العمر المميز إيتا (η = 63.2%)، مع مسألة محلولة على التوربينة الغازية لحساب MTBF و MTTR والإتاحة الذاتية (99.5%) ودور حزم العمل المجهزة (Kitting).
 
 ذاكر الشرح كاملاً وجرّب «مستكشف ويبول» و«مختبر التوربينة الغازية» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-2-4
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-2-4
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -450,7 +450,7 @@ CMRP, Weibull, تحليل ويبول, MTBF, MTTR, الإتاحة الذاتية,
 في وفيات الرضع (β = 0.65) الصيانة بالزمن تزيد الأعطال! الصيانة الوقائية بالزمن تنجح فقط عند التآكل المرتبط بالعمر (β أكبر من 1) مثل بطانات الفرامل (β = 3.8).
 
 شاهد شرح تحليل ويبول وMTBF وMTTR كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-2-4
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-2-4
 
 #CMRP #Weibull #تحليل_ويبول #MTBF #MTTR #هندسة_الصيانة #GridFix #Shorts
 

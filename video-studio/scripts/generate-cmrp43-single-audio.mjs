@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 لماذا يقضي الفني 25% إلى 35% فقط من يومه في عمل مباشر على المعدة؟ في الدرس الثاني عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح فلسفة التخطيط (80–90% من وقت المخطط للأعمال المستقبلية)، والمكونات الستة الإلزامية لحزمة العمل الجاهزة للجدولة (SOPs، السلامة LOTO/PTW، تجميع قطع الغيار Kitting، الأدوات الخاصة، تقدير الساعات، والرسومات الهندسية)، وقاعدة منع جدولة أي عمل غير مكتمل الجاهزية.
 
 ذاكر الشرح كاملاً وجرّب «باني حزمة العمل» ومختبر Wrench Time وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-3
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -427,7 +427,7 @@ CMRP, Job Package, Wrench Time, Parts Kitting, LOTO, حزمة العمل, تخط
 حزمة العمل المكتملة (RTS) بـ 6 عناصر إلزامية ترفع العمل المباشر فوق 55%!
 
 شاهد شرح التخطيط الاحترافي وحزمة العمل كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-3
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-3
 
 #CMRP #WrenchTime #JobPackage #تخطيط_الصيانة #هندسة_الصيانة #GridFix #Shorts
 

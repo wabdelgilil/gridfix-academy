@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -315,7 +315,7 @@ async function main() {
 كيف تحسم تداخل الاختصاصات في المصنع وتبني حوكمة صيانة قوية؟ في الدرس الخامس عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح مصفوفة المسؤوليات RACI وقاعدة المساءل الواحد (حرف A واحد فقط)، والمقارنة بين الهيكل المركزي واللامركزي والنموذج الهجين، وثقافة ملكية الأصل المشتركة بين الصيانة والتشغيل، ومعدل الإشراف الميداني الصحي (6 إلى 8 فنيين للمشرف الواحد).
 
 ذاكر الشرح كاملاً وجرّب «أداة مصفوفة RACI» ومختبر الهياكل التنظيمية وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-5-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-5-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -335,7 +335,7 @@ CMRP, RACI, مصفوفة المسؤوليات, الهيكل التنظيمي, Sp
 في مصفوفة RACI: المنفذون (R) قد يتعددون، أما المساءل (A) فواحد فقط، ومعدل الإشراف الصحي 6 إلى 8 فنيين للمشرف.
 
 شاهد شرح الهيكل التنظيمي ومصفوفة RACI كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-5-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-5-1
 
 #CMRP #RACI #حوكمة_الصيانة #الصيانة #هندسة_الصيانة #GridFix #Shorts
 

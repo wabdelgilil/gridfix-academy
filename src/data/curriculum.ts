@@ -703,6 +703,36 @@ export const curriculum: PlanStation[] = [
     ],
   },
   {
+    id: 'station-cmrp-0',
+    courseId: 'cmrp',
+    number: 0,
+    title: 'البداية من الصفر: خريطة عالم الصيانة و CMRP',
+    titleEn: 'Start From Zero: The CMRP & Maintenance Map',
+    icon: '🧭',
+    badge: 'تمهيدي',
+    badgeEn: 'Starter',
+    examWeight: 0,
+    status: 'live',
+    description:
+      'تمهيد بصري بسيط قبل أي معادلات: الفرق بين الصيانة والموثوقية، خريطة المصنع، وأهم 6 مصطلحات أساسية.',
+    descriptionEn:
+      'A zero-jargon visual starter: maintenance vs. reliability, the plant big picture, and the 6 core terms.',
+    lessons: [
+      {
+        id: 'lesson-cmrp-0-1',
+        station: 'station-cmrp-0',
+        number: '0.1',
+        title: 'مرحباً بك في عالم الصيانة والموثوقية (CMRP من الصفر)',
+        titleEn: 'Welcome to Maintenance & Reliability (CMRP from Zero)',
+        minutes: 20,
+        order: 1,
+        status: 'live',
+        toolName: 'خريطة المصنع التفاعلية',
+        toolNameEn: 'Interactive Plant Map',
+      },
+    ],
+  },
+  {
     id: 'station-cmrp-1',
     courseId: 'cmrp',
     number: 1,

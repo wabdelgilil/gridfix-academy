@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -401,7 +401,7 @@ async function main() {
 المصنع ليس مجموع سرعات ماكيناته، بل سرعة أضعف حلقة فيه! في الدرس السابع من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح نظرية القيود (TOC)، مثال خط التعبئة (80 زجاجة/دقيقة وخسارة $24,000/ساعة عند التوقف)، خطوات التركيز الخمس، وآلية الطبلة والمخزن المؤقت والحبل (Drum-Buffer-Rope) لحماية التدفق وتوجيه الصيانة التنبؤية إلى معدة الاختناق أولاً.
 
 ذاكر الشرح كاملاً وجرّب «محاكي الاختناق» و«خط التعبئة التفاعلي» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-3-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-3-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -421,7 +421,7 @@ CMRP, نظرية القيود, TOC, نقاط الاختناق, Bottleneck, Drum 
 وجه الصيانة التنبؤية وقطع الغيار التأمينية لنقطة الاختناق أولاً.
 
 شاهد شرح نظرية القيود والطبلة والحبل كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-3-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-3-1
 
 #CMRP #نظرية_القيود #نقاط_الاختناق #الصيانة #GridFix #Shorts
 

@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-6-1",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_single_supplier_risk", "startFrame": 0, "durationFrames": 1140 },
+    { "id": "ch02_qualitative_matrix", "startFrame": 1140, "durationFrames": 1080 },
+    { "id": "ch03_qualitative_vs_emv", "startFrame": 2220, "durationFrames": 1200 },
+    { "id": "ch04_risk_register_anatomy", "startFrame": 3420, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4620, "durationFrames": 780 }
+  ]
+}

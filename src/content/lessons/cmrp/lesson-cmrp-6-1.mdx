@@ -30,132 +30,159 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import LifeCycleCostCalculator from '../../../components/islands/tools/cmrp/LifeCycleCostCalculator.tsx';
 import LccErvIcebergVisual from '../../../components/islands/visuals/cmrp/LccErvIcebergVisual.tsx';
-import StatGrid from '../../../components/ui/figures/StatGrid.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp61 } from '../../../data/quiz/cmrp/quiz-cmrp-6-1';
 
 <LangSection lang="ar">
 
-المدير المالي لا يشتري «موثوقية»، بل يشتري عائداً ومخاطرة أقل. هذا الدرس يعلمك لغة الإدارة العليا: كيف تترجم أهداف الشركة إلى خطة أصول، وكيف تثبت بالأرقام أن الصيانة الاستباقية استثمار يدر أرباحاً لا بند مصروفات يُخفض عند أول ضائقة.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 18 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — بداية المحطة السادسة"
+  headline="المدير المالي ما بيشتريش «اهتزاز ورولمان بلي» — بيشتري أرباح وحماية للمصنع!"
+  body="أنت دلوقتي مهندس موثوقية كامل! باقي خطوة واحدة عشان تقنع الإدارة العليا: تتكلم بلغة الفلوس (ISO 55000، تكلفة دورة الحياة LCC، ومؤشر ERV)."
+  question="لو بتشتري عربية: تختار الرخيصة اللي بتاكل بنزين وبتعطل كل شهر... ولا الأغلى شوية اللي موفّرة واعتمادية على 10 سنين؟"
+/>
 
-## 1. خطة إدارة الأصول الاستراتيجية (SAMP) ومعيار ISO 55000
+## 1. قبل المصنع: فخ العربية الرخيصة و<TermDecoder client:load lang="ar" term="LCC" fullName="Life Cycle Cost" plain="إجمالي كل جنيه هتدفعه على المعدة من يوم شرائها لحد ما تتباع خردة: شراء + كهرباء + صيانة + قطع + توقف!" analogy="سعر العربية في المعرض هو قمة جبل الجليد بس — البنزين والتصليح هما الجبل اللي تحت المية!" />
 
-خطة إدارة الأصول الاستراتيجية (Strategic Asset Management Plan) هي الوثيقة التوجيهية العليا التي يحددها معيار ISO 55000، ووظيفتها ترجمة الأهداف التجارية الكبرى للشركة إلى أهداف صيانة واعتمادية محددة وقابلة للقياس عبر دورة حياة الأصول كاملة.
+سعر الشراء الأولي (<TermDecoder client:load lang="ar" term="CapEx" fullName="Capital Expenditure" plain="الفلوس الكبيرة اللي بتدفعها مرة واحدة عند الشراء أو التجديد الكبير." analogy="ثمن شراء العربية نفسها." />) ما بيمثلش غير **10%–20%** فقط من التكلفة الكلية! الباقي كله نفقات تشغيلية (<TermDecoder client:load lang="ar" term="OpEx" fullName="Operating Expenditure" plain="الفلوس اللي بتدفعها باستمرار كل سنة: صيانة، قطع، كهرباء، وعمالة." analogy="البنزين وتغيير الزيت وتصليح الورشة كل سنة." />).
 
-- **من مركز تكلفة (Cost Center) إلى محرك قيمة (Value Driver):** النظرة المتأخرة ترى الصيانة بالوعة مصروفات، بينما ترى فلسفة SMRP أن كل ساعة إتاحة إضافية تتحول إلى أطنان منتجة وأرباح تفوق كلفة الصيانة أضعافاً.
-- **الخيط الذهبي:** يجب أن يتصل الهدف الأعلى للشركة بالخطة الاستراتيجية، ثم بوثيقة SAMP، ثم بخطط إدارة الأصول، نزولاً إلى مهام الصيانة الوقائية التي ينفذها الفني كل يوم — أي انقطاع في هذا الخيط يجعل العمل اليومي منفصلاً عن استراتيجية الشركة.
-
-<Callout type="tip">
-**للدفاع عن ميزانيتك أمام المدير المالي:** لا تتحدث عن عدد أوامر الشغل، بل عن حماية الطاقة الإنتاجية وتكلفة الفرصة البديلة للتوقف. خفض الميزانية 25% قد يرفع التوقفات غير المخططة 40%، فتخسر الشركة أضعاف ما وفرته ظاهرياً.
-</Callout>
-
-## 2. تكلفة دورة الحياة (LCC) وفخ السعر الأرخص
-
-تكلفة دورة الحياة (Life Cycle Cost) هي إجمالي ما يكلفه الأصل منذ الفكرة والتصميم والشراء والتركيب، مروراً بسنوات التشغيل والصيانة وقطع الغيار وخسائر التوقف والطاقة، وحتى التكهين النهائي مخصوماً منه القيمة التخريدية.
-
-- **النفقات الرأسمالية (CapEx):** مدفوعات الشراء والتجديدات الكبرى لمرة واحدة.
-- **النفقات التشغيلية (OpEx):** الإنفاق المستمر على التشغيل والصيانة والقطع والعمالة.
-- **القاعدة الذهبية:** سعر الشراء الأولي لا يمثل عادة سوى 10% إلى 20% فقط من إجمالي LCC، فاختيار العرض الأرخص شراءً هو الفخ الأشهر في المشتريات.
-
-المثال القياسي: خط تعبئة بعمر 10 سنوات. المورد (أ): شراء 500,000 دولار وصيانة سنوية 120,000 دولار، فالإجمالي 500,000 + (10 × 120,000) = 1,700,000 دولار. المورد (ب): شراء 800,000 دولار وصيانة سنوية 30,000 دولار، فالإجمالي 800,000 + (10 × 30,000) = 1,100,000 دولار. الخيار (ب) الأغلى شراءً يوفر صافي 600,000 دولار.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="خط تعبئة عمره 10 سنين: عرض (أ) سعره 500 ألف وصيانة 120 ألف/سنة. عرض (ب) سعره 800 ألف وصيانة 30 ألف/سنة. أنهي الأرخص فعلياً؟"
+  hint="احسب: الشراء + (10 × الصيانة السنوية)!"
+  options={[
+    {
+      label: 'عرض (أ) لأنه أرخص بـ 300 ألف عند الشراء.',
+      isCorrect: false,
+      feedback: 'فخ الشراء الأرخص! (أ) = 500 + 1,200 = 1,700,000 دولار!',
+    },
+    {
+      label: 'عرض (ب) لأنه بيوفر صافي 600,000 دولار على 10 سنين!',
+      isCorrect: true,
+      feedback: 'ممتاز! (ب) = 800 + 300 = 1,100,000 دولار فقط (وفر 600 ألف!).',
+    },
+  ]}
+/>
 
 <LccErvIcebergVisual client:visible lang="ar" />
 
-## 3. مؤشر تكلفة الصيانة إلى القيمة الاستبدالية (ERV)
+## 2. <TermDecoder client:load lang="ar" term="ISO 55000" fullName="ISO 55000 & SAMP" plain="المعيار الدولي لإدارة الأصول، ووثيقته العليا SAMP بتربط أهداف الشركة الكبيرة بأوامر شغل الفني كل يوم." analogy="زي الخيط الذهبي اللي بيربط رؤية صاحب المصنع بشغل الورشة." />
 
-قيمة الاستبدال التقديرية (Estimated Replacement Value) هي كلفة بناء مصنع أو أصل مطابق بالكامل بالأسعار الراهنة. وبما أن الأرقام المطلقة لا تقارن بين المصانع، اعتمد مقياس SMRP النسبة المعيارية:
+المطلوب هو نقل الصيانة من **مركز تكلفة (Cost Center)** إلى **محرك قيمة (Value Driver)**.
 
-تكلفة الصيانة كنسبة من ERV = (إجمالي تكلفة الصيانة السنوية ÷ قيمة ERV) × 100
-
-- **2% إلى 3%:** المعدل العالمي للشركات الرائدة (World-Class).
-- **3.5% إلى 5%:** أداء متوسط يغلب عليه العمل التفاعلي.
-- **أكثر من 6%:** بيئة إطفاء حرائق وهدر فادح.
-
-مثال: مصنع قيمته 500 مليون دولار وينفق 40 مليون دولار صيانة سنوياً، فالنسبة (40 ÷ 500) × 100 = 8%، أي نحو ثلاثة إلى أربعة أضعاف المعدل العالمي، وهذا دليل ثقافة رد فعل مفرطة لا دليل اهتمام بالصيانة.
+## 3. مؤشر <TermDecoder client:load lang="ar" term="ERV" fullName="Estimated Replacement Value" plain="تكلفة بناء نفس المصنع بالظبط بأسعار النهارده — بنقسم عليها تكلفة الصيانة السنوية عشان نقارن مصانع مختلفة بعدل!" analogy="زي مقارنة مصروف صيانة شقتين بالنسبة لسعر كل شقة مش بالجنيه المطلق." />
 
 <StatGrid
   title="مؤشر تكلفة الصيانة نسبة إلى القيمة الاستبدالية (ERV)"
   stats={[
     { value: '2% – 3%', label: 'المعدل العالمي للريادة', note: 'الشركات الرائدة (World-Class).', color: 'teal' },
     { value: '3.5% – 5%', label: 'أداء متوسط', note: 'يغلب عليه العمل التفاعلي.', color: 'amber' },
-    { value: '+6%', label: 'هدر فادح', note: 'بيئة إطفاء حرائق وإهدار للموارد.', color: 'rose' },
-    { value: '8%', label: 'مثال المصنع', note: 'مصنع 500 مليون ينفق 40 مليوناً سنوياً — ثلاثة إلى أربعة أضعاف المعدل.', color: 'brand' },
+    { value: '+6%', label: 'هدر فادح', note: 'بيئة إطفاء حرائق وإهدار.', color: 'rose' },
+    { value: '8%', label: 'مثال المصنع', note: 'مصنع 500 مليون ينفق 40 مليوناً سنوياً.', color: 'brand' },
   ]}
-  caption="مقياس SMRP المعياري للتقارب بين المصانع؛ الأرقام المطلقة لا تصلح للمقارنة."
+  caption="مقياس SMRP المعياري للمقارنة بين المصانع."
 />
 
-## 4. الأهداف الذكية (SMART) والدفاع عن الميزانية
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مصنع قيمته الاستبدالية 500 مليون دولار وبيصرف 40 مليون دولار صيانة سنوياً (8%). ده معناه إيه؟"
+  hint="المعدل العالمي 2% إلى 3%!"
+  options={[
+    {
+      label: 'إدارة ممتازة بتصرف بسخاء على صيانة معداتها.',
+      isCorrect: false,
+      feedback: 'لأ! 8% معناها 3 لـ 4 أضعاف المعدل العالمي — ده دليل إطفاء حرائق وطوارئ وهدر ضخم!',
+    },
+    {
+      label: 'هدر تفاعلي كبير ناتج عن غياب التخطيط والموثوقية.',
+      isCorrect: true,
+      feedback: 'صح! لما الصيانة تتحول لاستباقية، النسبة بتنزل لمنطقة 2%–3%.',
+    },
+  ]}
+/>
 
-الأهداف الذكية (SMART Objectives) هي أهداف محددة (Specific) وقابلة للقياس (Measurable) وقابلة للتحقيق (Achievable) ومرتبطة باستراتيجية الشركة (Relevant) ومحددة بإطار زمني (Time-bound). قول «نسعى لتحسين الصيانة وإرضاء الإنتاج» هدف مرفوض لأنه فضفاض لا يُقاس ولا يُحاسب عليه أحد. الصياغة الصحيحة: «خفض التوقف غير المخطط لخط التعبئة 1 من 6% إلى أقل من 2.5% بنهاية الربع الرابع».
-
-<Callout type="warn">
-**مفهوم خاطئ:** «شراء التكنولوجيا أو خفض الميزانية قرار مالي بحت لا علاقة له بالهندسة.»
-**الحقيقة:** كل قرار مالي في الأصول قرار هندسي مؤجل الدفع: التوفير اليوم في الزيوت والتدريب والقطع يتحول إلى أعطال طارئة وعمل إضافي وقطع مستعجلة تكلف أضعافاً خلال أشهر.
-</Callout>
+## 4. الأهداف الذكية (<TermDecoder client:load lang="ar" term="SMART" fullName="Specific, Measurable, Achievable, Relevant, Time-bound" plain="صياغة هدف واضح برقم وتاريخ محدد عشان نقدر نقيسه ونتحاسب عليه." analogy="«خفض التوقف من 6% إلى 2.5% بنهاية الربع الرابع» بدل «تحسين الأداء»!" />)
 
 </LangSection>
 
 <LangSection lang="en">
 
-The CFO does not buy "reliability"; they buy a return and less risk. This lesson teaches you the language of senior management: how to translate company goals into an asset plan, and how to prove with numbers that proactive maintenance is a profit-generating investment rather than an expense line to be cut at the first squeeze.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 18 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Start of Station 6"
+  headline="The CFO does not buy vibration meters — they buy profit and lower risk!"
+  body="Station 6 teaches the executive language of value: ISO 55000, Life Cycle Cost (LCC), and % of ERV."
+  question="When buying a car, is the cheapest sticker price always the cheapest car over 10 years?"
+/>
 
-## 1. The Strategic Asset Management Plan (SAMP) and ISO 55000
+## 1. <TermDecoder client:load lang="en" term="LCC" fullName="Life Cycle Cost" plain="Total ownership cost from design and purchase through operations, energy, repairs, and disposal." analogy="Sticker price is only the tip of the iceberg!" /> (<TermDecoder client:load lang="en" term="CapEx" fullName="Capital Expenditure" plain="One-time upfront purchase or major upgrade." analogy="Buying the car." /> vs <TermDecoder client:load lang="en" term="OpEx" fullName="Operating Expenditure" plain="Ongoing annual running & maintenance costs." analogy="Fuel and repairs every year." />)
 
-The Strategic Asset Management Plan (SAMP) is the top-level guiding document defined by ISO 55000; its function is to translate the company's major business goals into specific, measurable maintenance and reliability objectives across the full asset life cycle.
-
-- **From cost center to value driver**: the outdated view treats maintenance as an expense sink, while the SMRP philosophy sees every additional hour of availability turning into produced tons and profits that exceed the cost of maintenance many times over.
-- **The golden thread**: the company's top objective must connect to the strategic plan, then to the SAMP, then to asset management plans, down to the preventive maintenance tasks the technician performs every day — any break in this thread detaches daily work from company strategy.
-
-<Callout type="tip">
-**To defend your budget in front of the CFO:** do not talk about the number of work orders, but about protecting production capacity and the opportunity cost of downtime. Cutting the budget by 25% may raise unplanned downtime by 40%, and the company loses many times what it seemingly saved.
-</Callout>
-
-## 2. Life Cycle Cost (LCC) and the cheaper-price trap
-
-Life Cycle Cost (LCC) is the total cost of an asset from concept, design, purchase, and installation, through the years of operation, maintenance, spares, downtime losses, and energy, up to final disposal net of salvage value.
-
-- **Capital expenditures (CapEx)**: one-time purchase payments and major renewals.
-- **Operating expenditures (OpEx)**: the ongoing spending on operation, maintenance, parts, and labor.
-- **The golden rule**: the initial purchase price typically represents only 10% to 20% of the total LCC, so picking the cheapest purchase offer is the best-known procurement trap.
-
-The standard example: a packaging line with a 10-year life. Supplier (A): $500,000 purchase and $120,000 annual maintenance, so the total is 500,000 + (10 × 120,000) = $1,700,000. Supplier (B): $800,000 purchase and $30,000 annual maintenance, so the total is 800,000 + (10 × 30,000) = $1,100,000. Choice (B), the more expensive to buy, saves a net $600,000.
+<QuickCheck
+  client:load
+  lang="en"
+  question="10-year packaging line: Option A ($500k + $120k/yr) vs Option B ($800k + $30k/yr). Cheaper total LCC?"
+  hint="Add upfront price + 10 years of annual cost!"
+  options={[
+    {
+      label: 'Option A ($500k upfront).',
+      isCorrect: false,
+      feedback: 'LCC trap! A totals $1.7M.',
+    },
+    {
+      label: 'Option B — saves $600,000 net!',
+      isCorrect: true,
+      feedback: 'Correct! B totals only $1.1M.',
+    },
+  ]}
+/>
 
 <LccErvIcebergVisual client:visible lang="en" />
 
-## 3. Maintenance cost as a percentage of ERV
-
-Estimated Replacement Value (ERV) is the cost of building a fully equivalent plant or asset at current prices. Since absolute numbers cannot be compared between plants, the SMRP metric adopts the standard ratio:
-
-Maintenance cost as a % of ERV = (Total annual maintenance cost ÷ ERV value) × 100
-
-- **2% to 3%**: the world-class benchmark for leading companies.
-- **3.5% to 5%**: average performance dominated by reactive work.
-- **More than 6%**: a firefighting environment with serious waste.
-
-Example: a plant worth $500 million spends $40 million on maintenance each year, so the ratio is (40 ÷ 500) × 100 = 8%, roughly three to four times the world-class rate — evidence of an over-reactive culture, not of care for maintenance.
+## 2. <TermDecoder client:load lang="en" term="ISO 55000" fullName="ISO 55000 & SAMP" plain="International standard linking executive goals down to daily PM tasks." analogy="The golden thread connecting boardroom to shop floor." /> & <TermDecoder client:load lang="en" term="ERV" fullName="Estimated Replacement Value" plain="Today's cost to rebuild the entire plant — used to benchmark maintenance cost fairly." analogy="Comparing maintenance spend as a % of asset value." />
 
 <StatGrid
   title="Maintenance cost as a percentage of ERV"
   stats={[
-    { value: '2% – 3%', label: 'World-class benchmark', note: 'Leading companies (World-Class).', color: 'teal' },
-    { value: '3.5% – 5%', label: 'Average performance', note: 'Dominated by reactive work.', color: 'amber' },
-    { value: '+6%', label: 'Serious waste', note: 'A firefighting environment and resource waste.', color: 'rose' },
-    { value: '8%', label: 'The plant example', note: 'A $500M plant spending $40M a year — three to four times the benchmark.', color: 'brand' },
+    { value: '2% – 3%', label: 'World-class', note: 'Industry leaders.', color: 'teal' },
+    { value: '3.5% – 5%', label: 'Average', note: 'Reactive-leaning.', color: 'amber' },
+    { value: '+6%', label: 'Severe waste', note: 'Firefighting mode.', color: 'rose' },
+    { value: '8%', label: 'Plant example', note: '$40M / $500M ERV.', color: 'brand' },
   ]}
-  caption="The standard SMRP metric for comparing plants; absolute numbers are not suitable for comparison."
+  caption="Standard SMRP benchmark across plants."
 />
 
-## 4. SMART objectives and defending the budget
-
-SMART objectives are Specific, Measurable, Achievable, Relevant to the company's strategy, and Time-bound. Saying "we aim to improve maintenance and satisfy production" is a rejected goal because it is vague, unmeasurable, and unaccountable. The correct wording: "reduce unplanned downtime on packaging line 1 from 6% to below 2.5% by the end of Q4".
-
-<Callout type="warn">
-**Misconception:** "Buying technology or cutting the budget is a purely financial decision with no connection to engineering."
-**Fact:** every financial decision on assets is engineering debt deferred: today's savings on lubricants, training, and parts turn into emergency failures, overtime, and expedited parts costing many times over within months.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="A $500M plant spends $40M/yr on maintenance (8% of ERV). Verdict?"
+  hint="World-class target is 2–3%."
+  options={[
+    {
+      label: 'Great generosity.',
+      isCorrect: false,
+      feedback: '8% indicates massive reactive firefighting waste!',
+    },
+    {
+      label: 'Severe reactive waste — 3–4× world-class.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -218,15 +245,33 @@ Scenario questions on defending the budget in value terms, LCC calculations, the
 - **نسبة الصيانة إلى ERV** هي المقياس العالمي للمقارنة، ومعدل الريادة 2% إلى 3%، و8% تعني هدراً تفاعلياً فادحاً.
 - **الأهداف الذكية** محددة وقابلة للقياس والتحقيق ومرتبطة بالاستراتيجية ومؤقتة، وهي لغة الدفاع عن الميزانية أمام الإدارة العليا.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 6.2"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="عرفنا لغة الفلوس... دلوقتي إزاي نراقب مستقبل المصنع من تابلوه القيادة مش من المراية الخلفية؟"
+  body="الدرس الجاي (6.2 — بطاقة الأداء المتوازن BSC ومؤشرات Leading vs Lagging) هيوريك بتشبيه عربية حي الفرق بين اللي تقدر تغيّره النهارده واللي خلاص فات!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **SAMP** is the ISO 55000 document that translates company goals into measurable asset plans and shifts maintenance from a cost center to a value driver.
-- **LCC** = purchase + the sum of annual costs over the life, and purchase price is only 10% to 20% of the total — the cheapest to buy is often the most expensive.
-- **The maintenance-to-ERV ratio** is the global comparison metric, with a world-class benchmark of 2% to 3%; 8% means critical reactive waste.
-- **SMART objectives** are specific, measurable, achievable, strategically relevant, and time-bound — the language for defending the budget in front of senior management.
+- **SAMP / ISO 55000:** value driver, not cost center.
+- **LCC:** purchase is only 10–20%.
+- **ERV benchmark:** 2–3% world-class.
+- **SMART objectives** defend budgets clearly.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 6.2"
+  eyebrow="Next Step in the Story"
+  headline="How do we steer the future with leading indicators instead of staring into the rearview mirror?"
+  body="Lesson 6.2 introduces the Balanced Scorecard (BSC) and the Car Dashboard analogy for Leading vs Lagging KPIs!"
+/>
 
 </LangSection>

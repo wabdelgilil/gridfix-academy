@@ -29,37 +29,35 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
+import Infographic from '../../../components/ui/figures/Infographic.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import JobPackageBuilder from '../../../components/islands/tools/cmrp/JobPackageBuilder.tsx';
 import WrenchTimeJobPackageVisual from '../../../components/islands/visuals/cmrp/WrenchTimeJobPackageVisual.tsx';
-import Infographic from '../../../components/ui/figures/Infographic.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
 
 <LangSection lang="ar">
 
-تثبت دراسات SMRP أن الفني في بيئة غير مخططة يقضي 25% إلى 35% فقط من يومه في عمل مباشر على المعدة، والباقي يضيع في البحث عن الأدوات وانتظار القطع والتصاريح. التخطيط الاحترافي هو الرافعة التي ترفع هذه النسبة فوق 55% بإزالة كل عائق قبل نزول الفريق إلى الموقع.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 12 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من درس 4.2"
+  headline="ليه الفني في المصنع الفوضوي بيشتغل فعلياً ساعتين ونص بس في الوردية الـ 8 ساعات؟"
+  body="السبب مش إن الفني كسول! السبب إنه نازل الموقع من غير خطوات مكتوبة، فيرجع يدور على مفك، وبعدين يكتشف إن القطعة مش في المخزن، وبعدين يستنى تصريح السلامة! التخطيط وحزمة العمل هما الحل اللي بيزود الإنتاجية للضعف."
+  question="هل الجراح بيدخل غرفة العمليات الأول وبعدين يبعت يشتري المشرط والخيوط، ولا كل حاجة بتكون مرصوصة جاهزة في صينية معقمة؟"
+/>
+
+## 1. قبل المصنع: صينية الجرّاح المعقّمة!
+
+عمرك شفت جرّاح بيسيب المريض مفتوح على الترابيزة وينزل الصيدلية يدوّر على شاش؟ طبعاً لأ! كل حاجة بتبقى جاهزة قدامه في صينية معقمة قبل العملية. في الصيانة، "صينية الجرّاح" دي اسمها <TermDecoder client:load lang="ar" term="Job Package" fullName="Planned Job Package" plain="ملف متكامل فيه كل حاجة الفني محتاجها عشان يخلّص الشغلانة من أول مرة من غير ما يقف: خطوات، تصاريح، قطع، أدوات، وساعات." analogy="زي صينية العمليات الجاهزة أو مقادير الشيف الموزونة قبل ما يولّع النار." />.
 
 <WrenchTimeJobPackageVisual client:visible lang="ar" />
 
-## 1. فلسفة التخطيط: المخطط مهندس المستقبل
-
-المخطط المحترف يخصص 80% إلى 90% من وقته لأعمال الأسبوع القادم وما بعده: ما المشكلة تحديدا، وكيف نحلها بأمان وبجودة من أول مرة. فإذا غرق المخطط في إطفاء حرائق اليوم وتوزيع العدد والرد على النداءات اللحظية، توقف تدفق الأعمال المخططة وعاد المصنع إلى التفاعلية المزمنة.
-
-<Callout type="warn">
-**القاعدة الذهبية للتخطيط:** لا ترسل فنيين إلى الموقع ليفكروا في طريقة الفك أو ليبحثوا عن القطع؛ كل ذلك يجب أن يكون محلولا ومكتوبا ومحجوزا مسبقا داخل حزمة العمل.
-</Callout>
-
-## 2. المكونات الستة لحزمة العمل المخططة
-
-لينال أمر الشغل صفة جاهز للجدولة (RTS) يجب أن تضم حزمة العمل (Job Package) ستة عناصر:
-
-1. **إجراءات العمل القياسية (SOPs):** خطوات دقيقة تشمل الخلوصات ومعايير القبول، فتقضي على التباين بين الفنيين وتمنع الأعطال المبكرة الناتجة عن أخطاء التركيب.
-2. **خطة السلامة والتصاريح (LOTO / PTW):** نقاط عزل الطاقة وتصاريح العمل الساخن والأماكن المغلقة معدة قبل تحرك الفريق.
-3. **تجميع قطع الغيار (Parts Kitting):** كل القطع محجوزة ومجمعة فعليا في صندوق المهمة بالمستودع ومحرزة فلا تصرف لعمل آخر بالخطأ.
-4. **الأدوات الخاصة ومعدات الرفع:** المحاذاة بالليزر ومفاتيح العزم المعايرة والأوناش محجوزة مسبقا فلا يتوقف العمل بانتظار معدة.
-5. **تقدير ساعات العمالة والتخصصات:** عدد الفنيين وساعات كل تخصص (ميكانيكا وكهرباء وأجهزة) بدقة لتوازن الجدول.
-6. **الرسومات والمخططات الهندسية:** رسومات التجميع المقطعية ومخططات التوصيل وجداول عزوم الربط مرفقة بالأمر.
+## 2. المكونات الستة عشان الشغلانة تبقى <TermDecoder client:load lang="ar" term="RTS" fullName="Ready to Schedule" plain="حالة رسمية معناها إن حزمة العمل كاملة 100% والقطع موجودة في المخزن، يعني المجدول مسموح له يحطها في جدول الأسبوع." analogy="زي لمبة خضراء بتقول «اتفضل ابدأ»." />
 
 <Infographic
   title="المكونات الستة لحزمة العمل الجاهزة للجدولة (RTS)"
@@ -75,66 +73,121 @@ import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
   caption="حزمة العمل تجيب عن كل ما قد يوقف الفني ميدانياً: ماذا، بأي خطوات، بأي قطع، بأي أدوات، بأي تصاريح، وكم ساعة."
 />
 
-## 3. قاعدة الجاهزية قبل الجدولة
+ومعنى <TermDecoder client:load lang="ar" term="Parts Kitting" fullName="Parts Kitting & Staging" plain="تجميع كل قطع الغيار الخاصة بأمر الشغل جوه صندوق واحد في المخزن مكتوب عليه رقم الأمر عشان ما تتصرفش لحد تاني." analogy="زي شنطة السفر الجاهزة جنب الباب." /> و<TermDecoder client:load lang="ar" term="LOTO" fullName="Lockout / Tagout" plain="إجراءات عزل الطاقة (كهرباء، بخار، ضغط) بقفل وبطاقة تحذير عشان المعدة ما تشتغلش أبداً وإيد الفني جواها." analogy="زي ما تقفل مفتاح الكهرباء العمومي وتخلي المفتاح في جيبك قبل ما تصلح سلك." />.
 
-القاعدة الحتمية: يحظر جدولة أي أمر شغل لم تكتمل حزمته ولم تصل قطعه إلى المستودع. إرسال فنيين إلى معدة مفتوحة ثم اكتشاف غياب القطع يعني معدات متوقفة دون جدوى وساعات مهدرة كان يمكن تجنبها بقرار مكتبي واحد.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="المخطط الماهر بيخصص 85% من وقته لشغل الأسبوع الجاي، ولا لمطاردة طوارئ النهارده وتوزيع العدة؟"
+  hint="المخطط هو مهندس المستقبل!"
+  options={[
+    {
+      label: 'مطاردة طوارئ النهارده وتوزيع العدة على الفنيين.',
+      isCorrect: false,
+      feedback: 'لو المخطط غرق في طوارئ اليوم، خط أنابيب التخطيط بيتوقف والمصنع بيرجع للفوضى!',
+    },
+    {
+      label: '80%–90% من وقته لتخطيط أعمال الأسبوع القادم وما بعده.',
+      isCorrect: true,
+      feedback: 'صح! مشرف الميدان يتابع تنفيذ اليوم، والمخطط يبني جودة المستقبل.',
+    },
+  ]}
+/>
 
-ودقة تقدير الساعات عمود الجدولة الفقري: تقدير خاطئ يعني إما تكدسا يربك تسليم المعدات للإنتاج، أو فراغا مقنعا يخفي بطالة الفنيين. لذا يراجع انحراف التخطيط دوريا لتحديث مكتبة الأوقات المعيارية في نظام CMMS.
-
-<Callout type="tip">
-**للامتحان:** حزمة العمل الكاملة تجيب عن كل ما قد يوقف الفني ميدانيا: ماذا أفعل، بأي خطوات، بأي قطع، بأي أدوات، بأي تصاريح، وكم ساعة أحتاج.
+<Callout type="warn">
+**قاعدة الجاهزية الصارمة:** ممنوع تماماً جدولة أي أمر شغل لسه قطعه ما وصلتش المخزن! ده بيخلّي المعدة تتفك وتقف من غير فايدة.
 </Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="أمر شغل جاهز فيه كل الرسومات والتصاريح، لكن الرولمان بلي هيوصل المخزن يوم الأربعاء... هل ندخله جدول يوم الاثنين عشان نكسب وقت ونفك المعدة بدري؟"
+  hint="قاعدة: لا جدولة قبل اكتمال 100% من الحزمة والقطع!"
+  options={[
+    {
+      label: 'آه، نفكها الاتنين ونستنى البلي يوم الأربعاء.',
+      isCorrect: false,
+      feedback: 'كارثة! هتوقف المعدة يومين زيادة من غير داعي وتسيبها مفتوحة للتراب (وفيات الرضع!).',
+    },
+    {
+      label: 'لأ، يفضل برّه الجدول لحد ما القطعة تدخل المخزن وتتجمع في الصندوق.',
+      isCorrect: true,
+      feedback: 'ممتاز! الانضباط في قاعدة RTS بيحمي وقت الفنيين والمعدات معاً.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-SMRP studies prove that a technician in an unplanned environment spends only 25% to 35% of his day in direct work on the asset; the rest is lost searching for tools and waiting for parts and permits. Professional planning is the lever that raises this ratio above 55% by removing every obstacle before the team goes down to the site.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 12 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from 4.2"
+  headline="Why do technicians in chaotic plants only get 2.5 hours of real tool time per 8-hour shift?"
+  body="It is never laziness — it is missing prep! Walking back for tools, hunting parts, and waiting on permits steals over half the day."
+  question="Does a surgeon open the patient first and then send someone to buy sutures — or is the full tray staged beforehand?"
+/>
+
+## 1. The surgeon's tray: <TermDecoder client:load lang="en" term="Job Package" fullName="Planned Job Package" plain="Everything a tech needs to finish right first time: SOP, permits, kitted parts, special tools, hours, drawings." analogy="Like a sterile surgical tray ready before incision." />
 
 <WrenchTimeJobPackageVisual client:visible lang="en" />
 
-## 1. The philosophy of planning: the planner as engineer of the future
-
-The professional planner allocates 80% to 90% of his time to next week's work and beyond: what the problem is exactly, and how to solve it safely and with quality the first time. If the planner drowns in putting out today's fires, distributing headcount, and answering momentary calls, the flow of planned work stops and the plant returns to chronic reactivity.
-
-<Callout type="warn">
-**The golden rule of planning:** do not send technicians to the site to figure out the disassembly method or to search for parts; all of that must be resolved, written, and reserved in advance inside the work package.
-</Callout>
-
-## 2. The six components of the planned job package
-
-For a work order to earn the Ready to Schedule (RTS) status, the work package (Job Package) must include six elements:
-
-1. **Standard Operating Procedures (SOPs):** precise steps including clearances and acceptance criteria, eliminating variation among technicians and preventing early failures caused by installation errors.
-2. **Safety plan and permits (LOTO / PTW):** energy isolation points and hot-work and confined-space permits prepared before the team moves.
-3. **Parts Kitting:** all parts reserved and actually gathered into the job's container in the warehouse and earmarked so they cannot be erroneously issued to another job.
-4. **Special tools and lifting equipment:** laser alignment, calibrated torque wrenches, and cranes reserved in advance so work does not stop waiting for equipment.
-5. **Labor hour and craft estimates:** the number of technicians and the hours of each craft (mechanics, electricians, and instruments) accurately, to balance the schedule.
-6. **Drawings and engineering diagrams:** cross-section assembly drawings, wiring diagrams, and bolt-torque charts attached to the order.
+## 2. Six components for <TermDecoder client:load lang="en" term="RTS" fullName="Ready to Schedule" plain="Status confirming 100% of the plan and parts are ready in the storeroom." analogy="The green light before scheduling." />
 
 <Infographic
   title="The six components of a Ready to Schedule (RTS) job package"
   cols={3}
   items={[
-    { title: '1. Standard procedures (SOPs)', detail: 'Precise steps with clearances and acceptance criteria eliminating technician variation.', icon: '📋', color: 'brand' },
-    { title: '2. Safety and permits (LOTO/PTW)', detail: 'Energy isolation points and hot-work and confined-space permits ready.', icon: '🦺', color: 'rose' },
-    { title: '3. Parts Kitting', detail: 'Parts earmarked by name in the warehouse container so they are not issued elsewhere.', icon: '📦', color: 'amber' },
-    { title: '4. Special tools', detail: 'Laser alignment, calibrated torque wrenches, and cranes reserved in advance.', icon: '🛠️', color: 'teal' },
-    { title: '5. Hour and craft estimates', detail: 'Number of technicians and hours per craft (mechanical/electrical/instruments) accurately.', icon: '⏱️', color: 'sky' },
-    { title: '6. Engineering drawings', detail: 'Cross-section assembly drawings, wiring diagrams, and bolt-torque charts.', icon: '📐', color: 'brand' },
+    { title: '1. Standard procedures (SOPs)', detail: 'Clearances and acceptance criteria.', icon: '📋', color: 'brand' },
+    { title: '2. Safety and permits (LOTO/PTW)', detail: 'Energy isolation ready before start.', icon: '🦺', color: 'rose' },
+    { title: '3. Parts Kitting', detail: 'Parts bagged and reserved by WO number.', icon: '📦', color: 'amber' },
+    { title: '4. Special tools', detail: 'Laser alignment & cranes booked ahead.', icon: '🛠️', color: 'teal' },
+    { title: '5. Hour and craft estimates', detail: 'Accurate hours per trade.', icon: '⏱️', color: 'sky' },
+    { title: '6. Engineering drawings', detail: 'Cutaways, wiring, torque specs.', icon: '📐', color: 'brand' },
   ]}
-  caption="The job package answers everything that might stop the technician in the field: what, with which steps, which parts, which tools, which permits, and how many hours."
+  caption="Every barrier removed before the technician steps into the field."
 />
 
-## 3. The readiness-before-scheduling rule
+<QuickCheck
+  client:load
+  lang="en"
+  question="All drawings and permits are ready, but the bearing arrives Wednesday. Should you start dismantling Monday?"
+  hint="Never schedule incomplete work!"
+  options={[
+    {
+      label: 'Yes, save time by tearing it down early.',
+      isCorrect: false,
+      feedback: 'No — leaves the machine open to dust (infant mortality) and wastes downtime!',
+    },
+    {
+      label: 'No — hold until parts arrive and are kitted.',
+      isCorrect: true,
+      feedback: 'Correct! Strict RTS discipline protects both wrench time and uptime.',
+    },
+  ]}
+/>
 
-The mandatory rule: it is prohibited to schedule any work order whose package has not been completed and whose parts have not reached the warehouse. Sending technicians to an open asset and then discovering the parts are missing means needlessly stopped equipment and wasted hours that could have been avoided with a single office decision.
-
-Accurate hour estimation is the backbone of scheduling: a wrong estimate means either a pile-up that disrupts handing assets back to production, or a disguised void hiding technician idleness. Hence the planning variance is reviewed periodically to update the standard time library in the CMMS.
-
-<Callout type="tip">
-**For the exam:** the complete job package answers everything that might stop the technician in the field: what to do, with which steps, with which parts, with which tools, with which permits, and how many hours I need.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="How much of a Planner's time belongs on future work (next week and beyond)?"
+  hint="Planners architect the future; supervisors run today."
+  options={[
+    {
+      label: 'Chase today’s emergencies most of the day.',
+      isCorrect: false,
+      feedback: 'That kills the planning pipeline!',
+    },
+    {
+      label: '80% to 90% on future work packages.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -194,8 +247,17 @@ Scenario questions on the package components, parts kitting, the planner role, a
 
 - **المخطط مهندس المستقبل:** من 80% إلى 90% من وقته لأعمال الأسبوع القادم وما بعده لا لطوارئ اليوم.
 - **حزمة العمل ستة عناصر:** إجراءات قياسية، سلامة وتصاريح، قطع مجمعة، أدوات خاصة، تقدير ساعات، رسومات هندسية.
-- **لا جدولة قبل الجاهزية الكاملة:** القطع غير المحرزة في المستودع تعني عملا ممنوعا من الجدول.
-- **دقة تقدير الساعات** أساس الجدولة، ويراجع انحرافها دوريا لتحسين الخطط القادمة.
+- **لا جدولة قبل الجاهزية الكاملة:** القطع غير المحرزة في المستودع تعني عملاً ممنوعاً من الجدول.
+- **دقة تقدير الساعات** أساس الجدولة، ويراجع انحرافها دورياً لتحسين الخطط القادمة.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 4.4"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="حزم العمل جاهزة 100%... دلوقتي إزاي نوزعها على الأسبوع ونتفق مع الإنتاج على الميعاد؟"
+  body="أهلاً بك في درس الجدولة الأسبوعية (4.4)! هنتعلم قانون باركنسون، وليه بنجدول 100% من صافي الطاقة بالظبط من غير ما نسيب فراغ للطوارئ!"
+/>
 
 </LangSection>
 
@@ -203,9 +265,18 @@ Scenario questions on the package components, parts kitting, the planner role, a
 
 ## Summary
 
-- **The planner is the engineer of the future:** 80% to 90% of his time goes to next week's work and beyond, not today's emergencies.
-- **A six-element job package:** standard procedures, safety and permits, kitted parts, special tools, hour estimates, and engineering drawings.
-- **No scheduling before full readiness:** parts not earmarked in the warehouse mean work barred from the schedule.
-- **Hour-estimation accuracy** is the backbone of scheduling, and its variance is reviewed periodically to improve the coming plans.
+- **Planner:** 80–90% future work.
+- **Six job-package elements** make a job RTS.
+- **No scheduling without kitted parts.**
+- **Track planning variance** to refine standard hours.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 4.4"
+  eyebrow="Next Step in the Story"
+  headline="Work packages are 100% ready — now how do we slot them into the week with Production?"
+  body="Lesson 4.4 covers the weekly handshake, net capacity, and why we schedule 100% (Parkinson’s Law)!"
+/>
 
 </LangSection>

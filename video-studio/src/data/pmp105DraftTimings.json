@@ -1,0 +1,12 @@
+{
+  "lessonId": "pmp-10-5",
+  "fps": 30,
+  "totalFrames": 5400,
+  "chapters": [
+    { "id": "ch01_burnup_exposes_creep", "startFrame": 0, "durationFrames": 1080 },
+    { "id": "ch02_velocity_not_weapon", "startFrame": 1080, "durationFrames": 1080 },
+    { "id": "ch03_worked_velocity_drop", "startFrame": 2160, "durationFrames": 1200 },
+    { "id": "ch04_flow_throughput", "startFrame": 3360, "durationFrames": 1200 },
+    { "id": "ch05_outro", "startFrame": 4560, "durationFrames": 840 }
+  ]
+}

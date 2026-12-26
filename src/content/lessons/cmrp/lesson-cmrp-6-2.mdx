@@ -30,163 +30,199 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
-import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
-import BalancedScorecard from '../../../components/islands/tools/cmrp/BalancedScorecard.tsx';
-import BscMtbfVisual from '../../../components/islands/visuals/cmrp/BscMtbfVisual.tsx';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
 import Comparison from '../../../components/ui/figures/Comparison.astro';
-import LangSection from '../../../components/ui/LangSection.astro';
+import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
+import BalancedScorecard from '../../../components/islands/tools/cmrp/BalancedScorecard.tsx';
+import LeadingLaggingGaugeVisual from '../../../components/islands/visuals/cmrp/LeadingLaggingGaugeVisual.tsx';
+import BscMtbfVisual from '../../../components/islands/visuals/cmrp/BscMtbfVisual.tsx';
 import { quizCmrp62 } from '../../../data/quiz/cmrp/quiz-cmrp-6-2';
 
 <LangSection lang="ar">
 
-من يقاس بعدسة مالية ضيقة واحدة — «كم أنفقت هذا الشهر؟» — سيخفض الزيوت والتدريب والوقائية ليظهر وفراً مؤقتاً، ثم يدفع الكلفة كوارث بعد أشهر. هذا الدرس يعلمك القياس المتوازن: أربعة أبعاد، ومؤشرات تقود المستقبل لا تكتفي برواية الماضي، وثلاثة أرقام تحسم موثوقية أي معدة.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 19 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من درس 6.1"
+  headline="مستحيل تسوق عربية وإنت باصص في المراية الخلفية بس!"
+  body="اللي بيحاسب مدير الصيانة على «كام صرفت الشهر اللي فات؟» بس بيبص في المراية الخلفية. في درس النهارده هنوازن الأبعاد الأربعة في بطاقة الأداء المتوازن (BSC)، ونكشف لغز «التأشير الشكلي» (Pencil Whipping)!"
+  question="لو الالتزام بالصيانة الوقائية 98% ممتاز، لكن الأعطال المفاجئة في نفس الوقت بتزيد... إيه اللي بيحصل في الخفاء؟"
+/>
 
-## 1. بطاقة الأداء المتوازن (BSC) وأبعادها الأربعة
+## 1. قبل المصنع: تابلوه العربية vs المراية الخلفية!
 
-بطاقة الأداء المتوازن (Balanced Scorecard) إطار وضعه كابلان ونورتون (Kaplan and Norton) لمواءمة الصيانة مع استراتيجية الشركة عبر أربعة أبعاد تربطها علاقات سببية:
+بدّل بين **تشبيه العربية** و**جوه المصنع** وشوف الفرق في 5 ثوانٍ:
 
-- **البعد المالي (Financial):** كيف نبدو أمام المساهمين؟ مثل تكلفة الصيانة كنسبة من ERV، وتكلفة الصيانة لكل وحدة منتجة.
-- **بعد العملاء والشركاء (Customer):** كيف يرانا العميل الداخلي وهو الإنتاج؟ مثل الإتاحة التشغيلية ومعدل تلبية طلبات العمل في موعدها.
-- **بعد العمليات الداخلية (Internal Processes):** أين يجب أن نتفوق تشغيلياً؟ مثل الالتزام بالجدول الأسبوعي (90% فأكثر) ونسبة العمل الاستباقي.
-- **بعد التعلم والنمو (Learning and Growth):** كيف نبني قدرات الغد؟ مثل ساعات تدريب الفنيين وتغطية مصفوفة الجدارات.
+<LeadingLaggingGaugeVisual client:visible lang="ar" />
+
+## 2. بطاقة الأداء المتوازن (<TermDecoder client:load lang="ar" term="BSC" fullName="Balanced Scorecard" plain="إطار من 4 أبعاد بيمنع التركيز على المال بس: تعلم ونمو ← عمليات داخلية ← عملاء ← نتائج مالية." analogy="زي شهادة صحة كاملة بتقيس القلب والضغط والسكر مش الوزن لوحده." />)
 
 <Infographic
   title="الأبعاد الأربعة لبطاقة الأداء المتوازن (BSC)"
   cols={4}
   items={[
-    { title: 'المالي (Financial)', detail: 'بمَ يبدو الأمر للمساهمين؟ تكلفة الصيانة كنسبة من ERV، والتكلفة لكل وحدة منتجة.', icon: '💰', color: 'sky' },
-    { title: 'العملاء (Customer)', detail: 'بمَ يرانا العميل الداخلي (الإنتاج)؟ الإتاحة التشغيلية، والتلبية في الموعد.', icon: '🤝', color: 'teal' },
-    { title: 'العمليات الداخلية', detail: 'أين نتفوق؟ الالتزام بالجدول الأسبوعي (90% فأكثر)، ونسبة العمل الاستباقي.', icon: '⚙️', color: 'brand' },
-    { title: 'التعلم والنمو', detail: 'قدرات الغد: ساعات التدريب، وتغطية مصفوفة الجدارات.', icon: '📚', color: 'rose' },
+    { title: 'المالي (Financial)', detail: 'بمَ يبدو الأمر للمساهمين؟ تكلفة الصيانة كنسبة من ERV.', icon: '💰', color: 'sky' },
+    { title: 'العملاء (Customer)', detail: 'الإتاحة التشغيلية والتلبية في الموعد للإنتاج.', icon: '🤝', color: 'teal' },
+    { title: 'العمليات الداخلية', detail: 'الالتزام بالجدول الأسبوعي ونسبة العمل الاستباقي.', icon: '⚙️', color: 'brand' },
+    { title: 'التعلم والنمو', detail: 'قدرات الغد: التدريب ومصفوفة الجدارات.', icon: '📚', color: 'rose' },
   ]}
-  caption="تربط الأبعاد علاقات سببية من الأسفل إلى الأعلى: تعلم ونمو ← عمليات داخلية ← عملاء ← نتائج مالية."
+  caption="العلاقة سببية من الأسفل للأعلى: حسّن القيادي (التدريب والتخطيط) تتحسن النتائج المالية تلقائياً."
 />
 
-<Callout type="tip">
-**القاعدة الذهبية:** النتائج المالية والإنتاجية لا تدار مباشرة لأنها حدثت وانتهت؛ من يرد خفض التكلفة والتوقف فليحسن المؤشرات القيادية في الأسفل (التدريب، جودة التخطيط، الالتزام الوقائي)، فيتحسن التأخيري تلقائياً.
-</Callout>
-
-## 2. المؤشرات القيادية (Leading) مقابل التأخيرية (Lagging)
-
-المؤشرات القيادية (Leading Indicators) تقيس المدخلات والأنشطة التي نتحكم فيها اليوم للتنبؤ بالمستقبل والتأثير فيه: نسبة الالتزام بالصيانة الوقائية، إنجاز مسارات الفحص التنبؤي، ساعات التدريب، نسبة تجهيز القطع (Kitting). وهي كعداد السرعة ومستوى الوقود يوجهان حركتك للأمام.
-
-المؤشرات التأخيرية (Lagging Indicators) تقيس النتائج النهائية بعد وقوعها ولا يمكن تغييرها بأثر رجعي: ساعات التوقف غير المخططة، التكلفة الإجمالية، معدل الحوادث، متوسط وقت الإصلاح. وهي كمرآة الرؤية الخلفية توضح ما تجاوزته خلفك.
-
-اعتماد مؤشر تأخيري واحد — كساعات التوقف — لتقييم مدير الصيانة ومكافأته خطأ علمي: يدفع الفريق لإخفاء التوقفات أو تأجيل الوقائية الضرورية، ويتجاهل العوامل المشتركة كأخطاء التشغيل وجودة الخامات.
-
 <Comparison
-  title="مؤشرات قيادية أم تأخيرية: كيف تقيس وما الذي تنبئ به؟"
+  title="مؤشرات قيادية أم تأخيرية؟"
   sides={[
     {
       label: 'تأخيرية (Lagging)',
       color: 'rose',
-      items: ['تقيس النتائج بعد وقوعها ولا تتغير رجعياً (مرآة الرؤية الخلفية)', 'ساعات التوقف غير المخططة', 'التكلفة الإجمالية ومعدل الحوادث', 'متوسط وقت الإصلاح (MTTR)', 'اعتمادها وحدها للتقييم يدفع للإخفاء'],
+      items: ['نتائج بعد وقوعها (مرآة خلفية)', 'ساعات التوقف غير المخططة', 'التكلفة الإجمالية والحوادث', 'MTTR و MTBF'],
     },
     {
       label: 'قيادية (Leading)',
       color: 'teal',
-      items: ['تُدار اليوم وتوجه المستقبل (عداد السرعة ومستوى الوقود)', 'نسبة الالتزام بالصيانة الوقائية', 'إنجاز مسارات الفحص التنبؤي (PdM)', 'ساعات التدريب ونسبة تجهيز القطع (Kitting)', 'تحسينها يرفع النتائج التأخيرية لاحقاً'],
+      items: ['مدخلات نتحكم بها اليوم (عداد السرعة والوقود)', 'الالتزام بالصيانة الوقائية', 'مسارات الفحص التنبؤي (PdM)', 'التدريب ونسبة تجهيز القطع (Kitting)'],
     },
   ]}
-  caption="القيادي مدخل يُدار؛ التأخيري نتيجة تُروى. لا تقيّم ولا تكافئ بمؤشر تأخيري وحيد."
+  caption="القيادي مدخل يُدار؛ التأخيري نتيجة تُروى."
 />
 
-## 3. حسابات الموثوقية: MTBF و MTTR والإتاحة
+## 3. مراجعة سريعة على حسابات الموثوقية
 
-متوسط الوقت بين الأعطال (Mean Time Between Failures) يقيس الموثوقية (Reliability): ‏MTBF = ساعات التشغيل الفعلية ÷ عدد الأعطال. وكلما ارتفع دل على متانة الأصل وجودة الوقائية.
-
-متوسط وقت الإصلاح (Mean Time to Repair) يقيس قابلية الصيانة (Maintainability) وسرعة الاستجابة: ‏MTTR = إجمالي ساعات الإصلاح ÷ عدد مرات الإصلاح. وانخفاضه يعكس توفر القطع وحزم العمل والمهارات.
-
-الإتاحة التشغيلية (Operational Availability) هي نسبة الجاهزية للإنتاج: ‏الإتاحة = MTBF ÷ (MTBF + MTTR). وتتحسن إما برفع MTBF (منع الأعطال) أو بخفض MTTR (تسريع الإصلاح).
-
-المثال القياسي: وحدة مجدولة 1000 ساعة، توقفت 4 مرات بإجمالي 20 ساعة. ساعات التشغيل الصافية = 1000 − 20 = 980 ساعة. ‏MTBF = 980 ÷ 4 = 245 ساعة. ‏MTTR = 20 ÷ 4 = 5 ساعات. الإتاحة = 245 ÷ (245 + 5) = 245 ÷ 250 = 98.0%.
+وحدة مجدولة **1000 ساعة**، توقفت **4 مرات** بإجمالي **20 ساعة**:
+- التشغيل الصافي = `1000 − 20 = 980` ساعة.
+- `MTBF = 980 ÷ 4 = 245` ساعة.
+- `MTTR = 20 ÷ 4 = 5` ساعات.
+- `الإتاحة = 245 ÷ (245 + 5) = 98.0%`.
 
 <BscMtbfVisual client:visible lang="ar" />
 
+<QuickCheck
+  client:load
+  lang="ar"
+  question="فخ الامتحان الأشهر: الالتزام الوقائي 98% (قيادي رائع!) لكن الأعطال المفاجئة عمالة تنفجر وتزيد (تأخيري كارثي!). تشخيصك إيه؟"
+  hint="فكر: هل الفحص بيتعمل بجد على المعدة ولا مجرد علامة صح على الورق؟"
+  options={[
+    {
+      label: 'نضاعف عدد مهام الصيانة الوقائية الحالية فوراً.',
+      isCorrect: false,
+      feedback: 'مضاعفة مهام غلط أو غير مبنية على RCM هتزود التدخل البشري وتضاعف الأعطال!',
+    },
+    {
+      label: 'ظاهرة التأشير الشكلي (Pencil Whipping) أو مهام PM غير مبنية على RCM.',
+      isCorrect: true,
+      feedback: 'ممتاز! إغلاق ورقي بدون فحص حقيقي أو مهام في غير محلها هما التفسير الوحيد للتناقض ده.',
+    },
+  ]}
+/>
+
 <Callout type="warn">
-**فخ الامتحان الأشهر:** التزام وقائي 98% (قيادي ممتاز) مع انفجار الأعطال (تأخيري سيئ) تشخيصه ظاهرة التأشير الشكلي (Pencil Whipping) — إغلاق ورقي دون فحص حقيقي — أو مهام وقائية غير مبنية على RCM تعالج أنماط فشل خاطئة وتسبب أعطالاً مبكرة. ومضاعفة مهام خاطئة تزيد التدخل البشري وتضاعف الأعطال.
+**تشخيص ارتفاع MTTR:** لما يطول وقت الإصلاح، المشكلة مش متانة المعدة — المشكلة **سرعة الاستجابة** (انتظار قطع، غياب حزم عمل، نقص أدوات وتدريب). العلاج: تجهيز القطع مسبقاً (Kitting) والتخطيط، مش شراء ماكينة جديدة!
 </Callout>
 
-## 4. تشخيص ارتفاع MTTR
-
-عندما يرتفع متوسط وقت الإصلاح وثبت تكرار الأعطال، فالمشكلة في سرعة الاستجابة لا في متانة الأصل: انتظار قطع غير متوفرة، غياب حزم العمل والإجراءات القياسية، صعوبة الوصول للمعدة، نقص الأدوات والتدريب. العلاج تجهيز القطع مسبقاً (Kitting) وتحسين حزم العمل وسهولة الوصول وتدريب الفنيين — لا شراء ماكينة جديدة ولا إلغاء إجراءات السلامة ولا معاقبة الورديات.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="لو زمن الإصلاح (MTTR) ارتفع من 3 ساعات إلى 9 ساعات رغم إن عدد الأعطال ثابت... تعالج إيه؟"
+  hint="MTTR يقيس قابلية الصيانة وسرعة الاستجابة!"
+  options={[
+    {
+      label: 'توفير القطع المسبق (Kitting)، حزم العمل (SOP)، الأدوات والتدريب.',
+      isCorrect: true,
+      feedback: 'صح! ده يقلص وقت الانتظار ويرجع MTTR لمستواه الصحي.',
+    },
+    {
+      label: 'إلغاء إجراءات السلامة LOTO لتسريع الفنيين.',
+      isCorrect: false,
+      feedback: 'خطأ قاتل! لا مساومة أبداً على السلامة.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-Whoever is measured by one narrow financial lens — "how much did you spend this month?" — will cut lubricants, training, and preventive work to show temporary savings, then pay the cost in disasters months later. This lesson teaches you balanced measurement: four perspectives, indicators that lead the future rather than merely narrate the past, and three numbers that decide the reliability of any asset.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 19 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from 6.1"
+  headline="You can never drive forward staring only into the rearview mirror!"
+  body="Lesson 6.2 balances four perspectives with BSC and exposes the classic pencil-whipping paradox."
+  question="PM compliance is 98% — yet breakdowns keep soaring! What is happening behind the clipboard?"
+/>
 
-## 1. The Balanced Scorecard (BSC) and its four perspectives
+## 1. Car dashboard vs plant KPIs
 
-The Balanced Scorecard (BSC) is a framework developed by Kaplan and Norton to align maintenance with company strategy across four perspectives linked by causal relationships:
+<LeadingLaggingGaugeVisual client:visible lang="en" />
 
-- **Financial**: how do we appear to shareholders? Such as maintenance cost as a percentage of ERV and maintenance cost per produced unit.
-- **Customer**: how do we appear to our internal customer, production? Such as operational availability and the on-time rate for fulfilling work requests.
-- **Internal processes**: where must we excel operationally? Such as weekly schedule compliance (90% or more) and the proactive work ratio.
-- **Learning and growth**: how do we build tomorrow's capabilities? Such as technician training hours and competency matrix coverage.
+## 2. <TermDecoder client:load lang="en" term="BSC" fullName="Balanced Scorecard" plain="4 linked perspectives: Learning & Growth → Internal Processes → Customer → Financial." analogy="A full health checkup rather than checking weight alone." />
 
 <Infographic
   title="The four Balanced Scorecard (BSC) perspectives"
   cols={4}
   items={[
-    { title: 'Financial', detail: 'How do we appear to shareholders? Maintenance cost as % of ERV, cost per produced unit.', icon: '💰', color: 'sky' },
-    { title: 'Customer', detail: 'How do we appear to the internal customer (production)? Operational availability, on-time fulfilment.', icon: '🤝', color: 'teal' },
-    { title: 'Internal processes', detail: 'Where must we excel? Weekly schedule compliance (90%+) and proactive work ratio.', icon: '⚙️', color: 'brand' },
-    { title: 'Learning and growth', detail: 'Tomorrow\'s capabilities: training hours, competency matrix coverage.', icon: '📚', color: 'rose' },
+    { title: 'Financial', detail: 'Maintenance cost as % of ERV.', icon: '💰', color: 'sky' },
+    { title: 'Customer', detail: 'Operational availability & on-time service.', icon: '🤝', color: 'teal' },
+    { title: 'Internal processes', detail: 'Schedule compliance & proactive share.', icon: '⚙️', color: 'brand' },
+    { title: 'Learning and growth', detail: 'Training hours & competency coverage.', icon: '📚', color: 'rose' },
   ]}
-  caption="Causal links run from the bottom up: learning and growth ← internal processes ← customer ← financial results."
+  caption="Manage leading inputs to lift lagging outcomes."
 />
-
-<Callout type="tip">
-**The golden rule:** financial and production results cannot be managed directly because they have already happened; whoever wants lower cost and downtime should improve the leading indicators at the bottom (training, planning quality, preventive compliance), and the lagging ones will improve automatically.
-</Callout>
-
-## 2. Leading versus lagging indicators
-
-Leading indicators measure the inputs and activities we control today to predict and influence the future: preventive maintenance compliance, completion of predictive inspection routes, training hours, and the kitting rate. They are like the speedometer and fuel gauge steering your movement forward.
-
-Lagging indicators measure final results after they occur and cannot be changed retroactively: unplanned downtime hours, total cost, accident rate, and mean time to repair. They are like the rear-view mirror showing what you have already passed.
-
-Basing the evaluation and reward of a maintenance manager on a single lagging indicator — such as downtime hours — is a scientific error: it pushes the team to hide downtime or postpone necessary preventive work, and ignores shared factors such as operating errors and raw material quality.
 
 <Comparison
-  title="Leading or lagging indicators: what do you measure and what do they predict?"
+  title="Leading or lagging?"
   sides={[
-    {
-      label: 'Lagging',
-      color: 'rose',
-      items: ['Measure results after the fact; they cannot change retroactively (rear-view mirror)', 'Unplanned downtime hours', 'Total cost and accident rate', 'Mean time to repair (MTTR)', 'Using them alone for evaluation pushes teams to hide'],
-    },
-    {
-      label: 'Leading',
-      color: 'teal',
-      items: ['Managed today to steer the future (speedometer and fuel gauge)', 'Preventive maintenance compliance', 'Predictive inspection route completion (PdM)', 'Training hours and the kitting rate', 'Improving them lifts the lagging results later'],
-    },
+    { label: 'Lagging', color: 'rose', items: ['Rearview mirror results', 'Unplanned downtime', 'Total cost & incidents', 'MTTR & MTBF'] },
+    { label: 'Leading', color: 'teal', items: ['Dashboard inputs managed today', 'PM compliance', 'PdM route completion', 'Training & kitting rate'] },
   ]}
-  caption="A leading indicator is an input managed; a lagging one is a result narrated. Never evaluate or reward with a single lagging indicator."
+  caption="Never evaluate solely on a single lagging metric."
 />
-
-## 3. Reliability calculations: MTBF, MTTR, and availability
-
-Mean Time Between Failures (MTBF) measures reliability: MTBF = actual operating hours ÷ number of failures. The higher it is, the more it indicates asset robustness and preventive quality.
-
-Mean Time to Repair (MTTR) measures maintainability and response speed: MTTR = total repair hours ÷ number of repairs. Its decrease reflects the availability of parts, job packages, and skills.
-
-Operational availability is the readiness ratio for production: Availability = MTBF ÷ (MTBF + MTTR). It improves either by raising MTBF (preventing failures) or by lowering MTTR (speeding up repair).
-
-The standard example: a unit scheduled for 1000 hours stopped 4 times for a total of 20 hours. Net operating hours = 1000 − 20 = 980 hours. MTBF = 980 ÷ 4 = 245 hours. MTTR = 20 ÷ 4 = 5 hours. Availability = 245 ÷ (245 + 5) = 245 ÷ 250 = 98.0%.
 
 <BscMtbfVisual client:visible lang="en" />
 
-<Callout type="warn">
-**The most famous exam trap:** 98% preventive compliance (excellent leading) with exploding failures (bad lagging) is diagnosed as pencil whipping — paper sign-off without a real inspection — or preventive tasks not built on RCM that address the wrong failure modes and cause early failures. Multiplying wrong tasks increases human intervention and multiplies the failures.
-</Callout>
+<QuickCheck
+  client:load
+  lang="en"
+  question="98% PM compliance yet rising breakdowns — diagnosis?"
+  hint="Think Pencil Whipping or bad PM tasks!"
+  options={[
+    {
+      label: 'Double the existing PMs immediately.',
+      isCorrect: false,
+      feedback: 'Doubling wrong tasks only drives more infant mortality!',
+    },
+    {
+      label: 'Pencil whipping (paper sign-off) or PMs not grounded in RCM.',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
-## 4. Diagnosing a rising MTTR
-
-When mean time to repair rises while the failure rate stays constant, the problem is in response speed, not asset robustness: waiting for unavailable parts, missing job packages and standard procedures, difficult access to the asset, and a lack of tools and training. The cure is pre-staging parts (Kitting), improving job packages, easier access, and technician training — not buying a new machine, not cancelling safety procedures, and not punishing shifts.
+<QuickCheck
+  client:load
+  lang="en"
+  question="MTTR tripled from 3h to 9h while failure count stayed flat. Best fix?"
+  hint="MTTR measures maintainability & readiness."
+  options={[
+    {
+      label: 'Improve parts kitting, job packages, tools, and training.',
+      isCorrect: true,
+      feedback: 'Correct!',
+    },
+    {
+      label: 'Bypass LOTO to work faster.',
+      isCorrect: false,
+      feedback: 'Unacceptable safety violation!',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -202,7 +238,7 @@ When mean time to repair rises while the failure rate stays constant, the proble
 
 ## Today's tool: Balanced Scorecard Simulator
 
-Move the sliders of the four perspectives and watch the balance average and the weakest perspective, and remember that improving the leading floor is what lifts the lagging results above it.
+Move the sliders of the four perspectives and watch the balance average and the weakest perspective.
 
 </LangSection>
 
@@ -234,7 +270,7 @@ Move the sliders of the four perspectives and watch the balance average and the 
 
 ## Review what you learned
 
-Scenario questions on critiquing the single indicator, calculating MTBF, MTTR, and availability, allocating the scorecard perspectives, and diagnosing pencil whipping and rising repair time.
+Scenario questions on BSC, MTBF/MTTR/Availability, pencil whipping, and rising MTTR.
 
 </LangSection>
 
@@ -249,15 +285,33 @@ Scenario questions on critiquing the single indicator, calculating MTBF, MTTR, a
 - **MTBF** = التشغيل ÷ الأعطال، **MTTR** = الإصلاح ÷ مراته، **الإتاحة** = MTBF ÷ (MTBF + MTTR) — والمثال القياسي 245 ساعة و5 ساعات و98.0%.
 - **التأشير الشكلي** ومهام غير مبنية على RCM يفسران التزاماً مرتفعاً مع أعطال متزايدة؛ وارتفاع MTTR يعالج بالقطع والحزم والتدريب.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 6.3"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="باقي أهم مسؤولية على كتفك: حماية الأرواح قبل أي تغيير في المصنع!"
+  body="الدرس الجاي (6.3 — السلامة وإدارة التغيير MOC) بيشرح هرم السيطرة على المخاطر، مبدأ ALARP، ولماذا تركيب صمام بديل «بنفس القطر» قد يسبب كارثة!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **BSC** balances four perspectives: financial, customer, internal processes, and learning and growth — linked by a causal chain from leading to lagging.
-- **Leading** indicators are inputs managed today (preventive compliance, training, kitting); **lagging** indicators are results that have occurred and cannot change retroactively (downtime, cost).
-- **MTBF** = operating hours ÷ failures, **MTTR** = repair hours ÷ repairs, **Availability** = MTBF ÷ (MTBF + MTTR) — the standard example: 245 hours, 5 hours, and 98.0%.
-- **Pencil whipping** and tasks not built on RCM explain high compliance with rising failures; a rising MTTR is treated with parts, job packages, and training.
+- **BSC:** 4 balanced perspectives.
+- **Leading** drives **Lagging**.
+- **MTBF = 245h, MTTR = 5h, Avail = 98.0%** in the worked example.
+- **Pencil whipping** explains high PM% + rising failures.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 6.3"
+  eyebrow="Next Step in the Story"
+  headline="One last crucial pillar before the final mock exam: keeping lives safe!"
+  body="Lesson 6.3 covers the Hierarchy of Controls, ALARP, LOTO, and Management of Change (MOC)!"
+/>
 
 </LangSection>

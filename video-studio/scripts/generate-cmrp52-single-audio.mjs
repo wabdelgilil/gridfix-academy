@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -300,7 +300,7 @@ async function main() {
 إرسال الفنيين إلى دورات عشوائية هدر للمال والوقت! في الدرس السادس عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح تحليل الفجوة المهارية (Skills Gap Analysis)، ومصفوفة الجدارات بمستوياتها الأربعة لمنع وفيات الرضع، ونموذج كيركباتريك لتقييم التدريب حتى السلوك والنتائج (ROI)، وبرنامج تعدد المهارات (Multi-Skilling) لرفع زمن المفتاح.
 
 ذاكر الشرح كاملاً وجرّب «محلل الفجوة المهارية» ومصفوفة الجدارات وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-5-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-5-2
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -320,7 +320,7 @@ CMRP, Skills Gap, Competency Matrix, Kirkpatrick, Multi-Skilling, الفجوة �
 نموذج كيركباتريك يقيس التطبيق الميداني والنتائج، والمستوى 3 في مصفوفة الجدارات يحمي المعدات من وفيات الرضع.
 
 شاهد شرح الفجوة المهارية وتطوير الكفاءات كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-5-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-5-2
 
 #CMRP #تدريب_الصيانة #Kirkpatrick #هندسة_الصيانة #GridFix #Shorts
 

@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 وداعاً لمتلازمة الصوت الأعلى في الصيانة! في الدرس الحادي عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح معادلة مؤشر RIME (حرجية الأصل ECR × فئة العمل WCR من 1 إلى 100)، وكيف تتغلب طلمبة الغلاية (72) على مكيف مكتب المدير (6)، والفئات الأربع للأولوية وقاعدة كسر الجدول، وحساب الأعمال المتراكمة بالأسابيع (المعدل الصحي 2 إلى 6 أسابيع)، والنسبة الاستباقية 80% إلى 85%.
 
 ذاكر الشرح كاملاً وجرّب «حاسبة RIME» ومختبر فرز الأولويات وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-2
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -426,7 +426,7 @@ CMRP, RIME, مؤشر RIME, Backlog, الأعمال المتراكمة, فرز ا
 مؤشر RIME يضرب حرجية الأصل في فئة العمل من 1 إلى 100: طلمبة الغلاية (72) تتقدم فوراً على مكيف مكتب المدير (6) بالأرقام!
 
 شاهد شرح مصفوفة RIME وحساب Backlog كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-2
 
 #CMRP #RIME #Backlog #الصيانة #هندسة_الصيانة #GridFix #Shorts
 

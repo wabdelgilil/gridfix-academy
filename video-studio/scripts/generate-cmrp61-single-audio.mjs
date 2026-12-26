@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -300,7 +300,7 @@ async function main() {
 المدير المالي لا يشتري موثوقية بل عائداً ومخاطرة أقل! في الدرس الثامن عشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح خطة إدارة الأصول الاستراتيجية (SAMP) في ISO 55000، والخيط الذهبي، وتكلفة دورة الحياة (LCC) وفخ السعر الأرخص (10%–20% فقط CapEx)، ومؤشر تكلفة الصيانة إلى القيمة الاستبدالية ERV (المعدل العالمي 2%–3%)، والأهداف الذكية SMART.
 
 ذاكر الشرح كاملاً وجرّب «حاسبة تكلفة دورة الحياة (LCC)» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-6-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-6-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -320,7 +320,7 @@ CMRP, ISO 55000, SAMP, LCC, Life Cycle Cost, ERV, CapEx, OpEx, SMART, إدارة
 المورد الأغلى شراءً بصيانة أقل وفّر 600,000 دولار على مدى 10 سنوات.
 
 شاهد شرح إدارة الأصول ISO 55000 و LCC كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-6-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-6-1
 
 #CMRP #ISO55000 #LCC #إدارة_الأصول #هندسة_الصيانة #GridFix #Shorts
 

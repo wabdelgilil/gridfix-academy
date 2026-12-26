@@ -29,97 +29,143 @@ sources:
 
 import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
+import StoryBridge from '../../../components/ui/StoryBridge.astro';
+import LangSection from '../../../components/ui/LangSection.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
+import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
+import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import SkillsGapAnalyzer from '../../../components/islands/tools/cmrp/SkillsGapAnalyzer.tsx';
 import CompetencyKirkpatrickVisual from '../../../components/islands/visuals/cmrp/CompetencyKirkpatrickVisual.tsx';
-import LangSection from '../../../components/ui/LangSection.astro';
 import { quizCmrp52 } from '../../../data/quiz/cmrp/quiz-cmrp-5-2';
 
 <LangSection lang="ar">
 
-إرسال الفنيين إلى دورات عشوائية دون تحديد الاحتياج هدر للمال والوقت. التدريب الاحترافي يبدأ بحصر المهارة المطلوبة، وقياس مستوى الفني الحالي، ثم سد الفجوة فقط — وهذا هو جوهر هذا الدرس.
+<StoryBridge
+  variant="start"
+  lang="ar"
+  stepLabel="STEP 16 / 21 • CMRP"
+  eyebrow="فين إحنا من القصة؟ — نكمل من درس 5.1"
+  headline="بدل ما تبعت الفنيين دورات عشوائية... قيس الفجوة الأول ودرّب بس على اللي ناقص!"
+  body="بعد ما رسمنا الأدوار في 5.1، دلوقتي بنسأل: مين يعرف يستخدم جهاز الليزر ومين لسه مبتدئ؟ تكليف فني غير مؤهل بمهمة حرجة هو الطريق السريع لـ «وفيات الرضع» اللي شفناها في درس 1.1!"
+  question="لو بعتّ فنيين دورة واستبيان نهاية اليوم قال إنهم «انبسطوا جداً بالمدرب والقاعة»... هل ده يثبت إن الأعطال هتقل؟"
+/>
 
-## 1. تحليل الفجوة المهارية (Skills Gap Analysis)
+## 1. قبل المصنع: تدريب الطيار على المحاكي!
 
-**تحليل الفجوة المهارية (Skills Gap Analysis)** مقارنة منظمة بين الجدارات المطلوبة للتعامل مع أصول المصنع (المحاذاة بالليزر، تحليل الاهتزازات، الهيدروليكا، الاتزان الديناميكي، عزل الطاقة) والمستوى الفعلي للكادر الحالي، لتحديد الاحتياج التدريبي الدقيق. من دونه يتحول التدريب إلى نشاط شكلي لا يخفض الأعطال.
+مفيش شركة طيران بتطلّع طيار مبتدئ يقود طيارة حقيقية لأنه «حضر محاضرة حلوة»! لازم تقيس مستواه على سُلّم واضح. في المصنع، الأداة دي اسمها <TermDecoder client:load lang="ar" term="Competency Matrix" fullName="Competency Matrix (4 Levels)" plain="جدول بسيط بيوضح مستوى كل فني في كل مهارة من 1 (مبتدئ) لـ 4 (خبير ومدرب) عشان ما نكلّفش حد بمهمة أكبر من مستواه." analogy="زي شهادة الرخصة اللي بتحدد مين يقدر يسوق ملاكي ومين نقل تقيل." />:
+
+- **مستوى 1 — مبتدئ (Novice):** معرفة نظرية، ما يشتغلش لوحده.
+- **مستوى 2 — تحت الإشراف:** بيشتغل بإيده تحت عين خبير.
+- **مستوى 3 — مستقل ومتمكن:** الهدف التشغيلي! بيعمل الشغلانة صح من أول مرة.
+- **مستوى 4 — خبير ومدرب:** بيحل المشاكل المعقدة وبيدرّب غيره على رأس العمل (<TermDecoder client:load lang="ar" term="OJT" fullName="On-the-Job Training" plain="التدريب العملي المباشر جنب المعدة الحقيقية تحت إشراف خبير، مش بس كلام في قاعة." analogy="إنك تتعلم السباحة في المية مع مدرب مش من كتاب." />).
 
 <Callout type="tip">
-**حكمة القيادة:** السؤال الأخطر ليس «ماذا لو دربناهم ثم رحلوا؟» بل «ماذا لو لم ندربهم وبقوا؟» — فتكلفة الكادر غير المؤهل من وفيات الرضع وتلف المعدات والحوادث تفوق ميزانية التدريب بعشرات الأضعاف.
+**حكمة القيادة:** السؤال الأخطر مش «ماذا لو درّبناهم ثم مشيوا؟»، بل **«ماذا لو ما درّبناهمش وفضلوا؟»**.
 </Callout>
-
-## 2. مصفوفة الجدارات (Competency Matrix)
-
-جدول بصري يعرض الفنيين مقابل المهارات المطلوبة على سلم من أربعة مستويات:
-
-- **المستوى 1: مبتدئ (Novice)** : معرفة نظرية عامة، لا يعمل بمفرده ويحتاج مرافقة دائمة.
-- **المستوى 2: تحت الإشراف (Supervised)** : ينفذ الخطوات الأساسية بيده بتوجيه مباشر من فني أقدم.
-- **المستوى 3: مستقل ومتمكن (Competent)** : الهدف التشغيلي؛ ينجز المهمة بأعلى جودة من أول مرة وفق إجراءات العمل القياسية (SOPs).
-- **المستوى 4: خبير ومدرب (Coach)** : مرجع استشاري يحل المشكلات المعقدة ويدرب الأجيال الجديدة على رأس العمل (OJT).
-
-تكليف فني دون المستوى الثالث بعمل حرج — كتركيب المحامل بجهاز التسخين الحثي — سبب مباشر لظاهرة **وفيات الرضع (Infant Mortality)** حيث تفشل المعدة في أسبوعها الأول. المصفوفة تمنع التكليف العشوائي وتوجه التدريب على رأس العمل (On-the-Job Training) بدقة.
 
 <CompetencyKirkpatrickVisual client:visible lang="ar" />
 
-## 3. نموذج كيركباتريك (Kirkpatrick Model)
+## 2. نموذج <TermDecoder client:load lang="ar" term="Kirkpatrick" fullName="Kirkpatrick 4-Level Evaluation" plain="4 درجات بنقيس بيهم هل التدريب فعلاً جاب نتيجة ولا كان مجرد فسحة: رد الفعل ← التعلم ← السلوك ← النتائج والعائد." analogy="هل الطالب انبسط بالدرس؟ ← نجح في الامتحان؟ ← طبّق في الشغل؟ ← الأعطال فعلاً قلت؟" />
 
-المنهجية العالمية لتقييم أثر التدريب عبر أربعة مستويات متصاعدة:
+<QuickCheck
+  client:load
+  lang="ar"
+  question="بعد دورة محاذاة بالليزر، استبيان السعادة طلع 95%. إيه أعلى وأصدق دليل (المستوى 3 و4) إن التدريب نجح فعلاً؟"
+  hint="رد الفعل (المستوى 1) أضعف دليل!"
+  options={[
+    {
+      label: 'تصوير الفنيين وهما مبتسمين مع الشهادات.',
+      isCorrect: false,
+      feedback: 'ده مستوى 1 (رد الفعل) فقط — لا يثبت اكتساب مهارة ولا خفض أعطال!',
+    },
+    {
+      label: 'مراقبة استخدام الليزر فعلياً في الورشة (السلوك) وانخفاض أعطال المحامل (النتائج).',
+      isCorrect: true,
+      feedback: 'ممتاز! ده الجوهر الحقيقي لقياس أثر التدريب والعائد على الاستثمار (ROI).',
+    },
+  ]}
+/>
 
-1. **رد الفعل (Reaction)** : استبيان رضا المتدربين عن القاعة والمدرب — مؤشر شكلي لا يضمن اكتساب أي مهارة.
-2. **التعلم (Learning)** : اختبار المعرفة والمفاهيم بعد الدورة مباشرة.
-3. **السلوك (Behavior)** : التطبيق الميداني الفعلي — هل يستخدم الفني جهاز الليزر على المضخات في الورشة؟
-4. **النتائج (Results)** : الأثر التشغيلي والمالي — انخفاض أعطال المحامل، وتراجع زمن الإصلاح (MTTR)، وتوفير قطع الغيار، ويمتد إلى **العائد على الاستثمار (ROI)**.
+## 3. تعدد المهارات (<TermDecoder client:load lang="ar" term="Multi-Skilling" fullName="Multi-Skilling / Cross-Skilling" plain="تدريب الميكانيكي على مهام كهرباء بسيطة آمنة (والعكس) عشان ما يضيعش ساعتين مستني تخصص تاني يفصل سلكين!" analogy="زي سباك شاطر بيعرف كمان يقفل محبس الكهرباء الصغير بأمان." />)
 
-<Callout type="warn">
-**فخ شائع:** الاكتفاء باستبيان السعادة في نهاية الدورة (المستوى الأول) خداع تدريبي؛ لا يثبت أن الفني اكتسب المهارة أو طبقها أو أنها خفضت الأعطال.
-</Callout>
-
-## 4. تعدد المهارات (Multi-Skilling)
-
-**تعدد المهارات (Cross-Skilling)** يعني تدريب الفني الميكانيكي على مهام كهربائية بسيطة معتمدة (فصل وعزل المحرك الصغير وتطبيق القفل والوسم) وتدريب الكهربائي على مهام ميكانيكية أساسية. يزيل ذلك حواجز التخصص الضيقة التي تعطل العمل — كانتظار الميكانيكي ساعتين لوصول كهربائي لفصل سلكين — ويرفع زمن العمل الفعلي (Wrench Time) مباشرة.
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ميكانيكي بيقف ساعتين مستني كهربائي عشان يفصل سلك موتور صغير. إيه أسرع حل هندسي؟"
+  hint="تعدد المهارات يزيل حواجز التخصص الضيقة!"
+  options={[
+    {
+      label: 'تطبيق تعدد المهارات (Multi-Skilling) بتدريب معتمد وآمن لرفع زمن المفتاح.',
+      isCorrect: true,
+      feedback: 'صح! ده بيرفع زمن المفتاح مباشرة من غير ما نعيّن عمالة زيادة.',
+    },
+    {
+      label: 'إلغاء إجراءات عزل الطاقة عشان الميكانيكي يبدأ فوراً.',
+      isCorrect: false,
+      feedback: 'خطر قاتل ومرفوض تماماً! السلامة خط أحمر.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="en">
 
-Sending technicians to random courses without defining the need is a waste of money and time. Professional training starts by inventorying the required skill, measuring the current technician level, and then closing only the gap — and that is the essence of this lesson.
+<StoryBridge
+  variant="start"
+  lang="en"
+  stepLabel="STEP 16 / 21 • CMRP"
+  eyebrow="Where We Are in the Story — Continuing from 5.1"
+  headline="Stop sending crews to random classes — measure the gap and train precisely!"
+  body="Assigning an under-trained technician to a critical bearing job directly drives infant mortality (Lesson 1.1)."
+  question="If a course ends with 95% happy survey ratings, does that prove bearing failures will drop?"
+/>
 
-## 1. Skills Gap Analysis
-
-Skills Gap Analysis is a systematic comparison between the competencies required to work on the plant's assets (laser alignment, vibration analysis, hydraulics, dynamic balancing, energy isolation) and the actual level of the current workforce, to define the precise training need. Without it, training degenerates into a formality that does not reduce failures.
-
-<Callout type="tip">
-**Leadership wisdom:** the most serious question is not "What if we train them and they leave?" but "What if we do not train them and they stay?" — because the cost of untrained staff, in infant mortality, equipment damage, and accidents, outweighs the training budget by tens of times.
-</Callout>
-
-## 2. Competency Matrix
-
-A visual table showing technicians against the required skills on a four-level ladder:
-
-- **Level 1: Novice**: general theoretical knowledge; does not work alone and needs constant accompaniment.
-- **Level 2: Supervised**: performs the basic steps by hand under the direct guidance of a senior technician.
-- **Level 3: Competent**: the operational target; completes the task at top quality on the first attempt per Standard Operating Procedures (SOPs).
-- **Level 4: Coach**: a consulting reference who solves complex problems and trains new generations on the job (OJT).
-
-Assigning a technician below level 3 to a critical task — such as installing bearings with an induction heater — is a direct cause of **infant mortality**, where the asset fails within its first week. The matrix prevents random assignment and targets On-the-Job Training precisely.
+## 1. <TermDecoder client:load lang="en" term="Competency Matrix" fullName="4-Level Competency Matrix" plain="Grid mapping every technician from Level 1 (Novice) to Level 4 (Coach) per skill." analogy="A pilot license defining who is cleared to fly solo." /> & <TermDecoder client:load lang="en" term="OJT" fullName="On-the-Job Training" plain="Hands-on coaching on real equipment beside an expert." analogy="Learning to swim in the pool, not from a slide deck." />
 
 <CompetencyKirkpatrickVisual client:visible lang="en" />
 
-## 3. The Kirkpatrick model
+## 2. <TermDecoder client:load lang="en" term="Kirkpatrick" fullName="Kirkpatrick 4-Level Model" plain="Reaction → Learning → Behavior → Results & ROI." analogy="Did they like it → Pass the test → Apply it → Did failures fall?" />
 
-The world-recognized methodology for evaluating training impact across four ascending levels:
+<QuickCheck
+  client:load
+  lang="en"
+  question="After laser alignment training, the smile-sheet hit 95%. Best proof it worked?"
+  hint="Levels 3 & 4 prove real value!"
+  options={[
+    {
+      label: 'Group photos holding certificates.',
+      isCorrect: false,
+      feedback: 'Level 1 reaction proves zero skill transfer!',
+    },
+    {
+      label: 'Field tool usage (Behavior) + fewer bearing failures (Results).',
+      isCorrect: true,
+      feedback: 'Spot on!',
+    },
+  ]}
+/>
 
-1. **Reaction**: a trainee satisfaction survey about the room and the trainer — a superficial indicator that guarantees no skill acquisition.
-2. **Learning**: a knowledge and concepts test right after the course.
-3. **Behavior**: actual field application — does the technician use the laser tool on the pumps in the workshop?
-4. **Results**: the operational and financial impact — lower bearing failures, shorter repair time (MTTR), spare parts savings, and extending to **Return on Investment (ROI)**.
+## 3. <TermDecoder client:load lang="en" term="Multi-Skilling" fullName="Multi-Skilling / Cross-Skilling" plain="Safely training crafts across minor adjacent tasks to cut wait time and raise wrench time." analogy="A mechanic safely certified to isolate small motors." />
 
-<Callout type="warn">
-**A common trap:** stopping at the happiness survey at the end of the course (level 1) is a training deception; it proves neither that the technician acquired the skill, nor that they applied it, nor that it reduced failures.
-</Callout>
-
-## 4. Multi-Skilling
-
-Multi-Skilling (Cross-Skilling) means training the mechanical technician on approved simple electrical tasks (disconnecting and isolating a small motor and applying lockout/tagout) and training the electrician on basic mechanical tasks. This removes the narrow trade barriers that stall work — such as a mechanic waiting two hours for an electrician to disconnect two wires — and directly raises the actual work time (Wrench Time).
+<QuickCheck
+  client:load
+  lang="en"
+  question="Mechanics wait 2 hours for electricians just to disconnect small motors. Best fix?"
+  hint="Never sacrifice LOTO safety!"
+  options={[
+    {
+      label: 'Certified Multi-Skilling program.',
+      isCorrect: true,
+      feedback: 'Correct! Boosts wrench time safely.',
+    },
+    {
+      label: 'Skip isolation to save time.',
+      isCorrect: false,
+      feedback: 'Deadly violation!',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -183,16 +229,33 @@ Scenario questions on the Kirkpatrick levels, the competency matrix, multi-skill
 - **التدريب على رأس العمل (OJT)** ينقل المهارة العملية بإشراف خبير وإجراءات قياسية.
 - **تعدد المهارات** يزيل انتظار التخصصات ويرفع زمن المفتاح.
 
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 5.3"
+  eyebrow="الخطوة الجاية في القصة"
+  headline="الفنيين اتدربوا... بس لسه في مقاومة للتغيير من «إحنا متعودين على القديم»!"
+  body="أغلب مشاريع الموثوقية بتفشل بسبب الثقافة مش الهندسة! في الدرس الجاي (5.3) هنتعلم كوتر وأدكار والموثوقية بقيادة المشغل (ODR)!"
+/>
+
 </LangSection>
 
 <LangSection lang="en">
 
 ## Summary
 
-- **Skills Gap Analysis** compares the required against the actual to target training precisely instead of randomly.
-- **The Competency Matrix** has four levels: novice, supervised, competent, and coach.
-- **The Kirkpatrick model** has four levels: reaction, learning, behavior, and results with return.
-- **On-the-Job Training (OJT)** transfers practical skill under expert supervision and standard procedures.
-- **Multi-Skilling** removes cross-trade waiting and raises wrench time.
+- **Skills Gap Analysis** targets real needs.
+- **Competency Matrix:** Levels 1–4.
+- **Kirkpatrick:** Reaction → Learning → Behavior → Results.
+- **Multi-Skilling** eliminates waiting waste.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 5.3"
+  eyebrow="Next Step in the Story"
+  headline="Crews are trained — now how do we overcome cultural resistance?"
+  body="Lesson 5.3 unlocks Kotter, ADKAR, the J-Curve, and Operator Driven Reliability (ODR)!"
+/>
 
 </LangSection>

@@ -1,0 +1,32 @@
+{
+  "lessonId": "pmp-5-5",
+  "fps": 30,
+  "totalFrames": 5346,
+  "chapters": [
+    {
+      "id": "ch01_hook_clash",
+      "startFrame": 0,
+      "durationFrames": 1298
+    },
+    {
+      "id": "ch02_integration_role",
+      "startFrame": 1298,
+      "durationFrames": 1060
+    },
+    {
+      "id": "ch03_worked_example",
+      "startFrame": 2358,
+      "durationFrames": 1098
+    },
+    {
+      "id": "ch04_data_info_reports",
+      "startFrame": 3456,
+      "durationFrames": 1573
+    },
+    {
+      "id": "ch05_outro",
+      "startFrame": 5029,
+      "durationFrames": 317
+    }
+  ]
+}

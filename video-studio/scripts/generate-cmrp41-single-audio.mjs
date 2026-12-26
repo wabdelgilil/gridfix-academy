@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 إدارة الأعمال (Work Management) هي أكبر ركن في امتحان CMRP بنسبة 27% (~30 سؤالاً)! في الدرس العاشر من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح القاعدة الذهبية لنظام CMMS (أي صيانة خارج النظام لم تحدث)، والفرق بين طلب العمل وأمر الشغل، والمراحل الست لدورة الحياة، والفصل الحاسم بين المخطط (ماذا وكيف) والمجدول (متى ومن)، وأهمية التغذية الراجعة والإغلاق المالي السريع.
 
 ذاكر الشرح كاملاً وجرّب «مخطط تدفق أمر الشغل» ومختبر CMMS وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -427,7 +427,7 @@ CMRP, CMMS, Work Order, أمر الشغل, إدارة الأعمال, Work Manag
 والمخطط يجيب عن: ماذا وكيف (المستقبل الفني)، بينما المجدول يجيب عن: متى ومن (الأسبوع الحالي).
 
 شاهد شرح دورة حياة أمر الشغل كاملة على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-4-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-4-1
 
 #CMRP #CMMS #أمر_الشغل #الصيانة #هندسة_الصيانة #GridFix #Shorts
 

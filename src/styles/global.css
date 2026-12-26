@@ -463,3 +463,115 @@ html[lang='en'] {
     color: inherit !important;
   }
 }
+
+/* ===== Reusable Science Book Motion Utilities ===== */
+@keyframes gf-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gf-wobble {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-2px, 1px) rotate(-0.8deg);
+  }
+  40% {
+    transform: translate(2px, -1px) rotate(0.9deg);
+  }
+  60% {
+    transform: translate(-1.5px, -1px) rotate(-0.5deg);
+  }
+  80% {
+    transform: translate(1.5px, 1px) rotate(0.6deg);
+  }
+}
+
+@keyframes gf-pulse-heat {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes gf-float-particle {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(24px) translateX(4px);
+    opacity: 0;
+  }
+}
+
+@keyframes gf-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gf-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-spin 4s linear infinite;
+}
+
+.gf-spin-fast {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-spin 1.6s linear infinite;
+}
+
+.gf-wobble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-wobble 0.28s ease-in-out infinite;
+}
+
+.gf-pulse-heat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-pulse-heat 1.4s ease-in-out infinite;
+}
+
+.gf-dust {
+  animation: gf-float-particle 2.4s ease-in infinite;
+}
+
+.gf-fade-slide {
+  animation: gf-fade-slide 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-spin,
+  .gf-spin-fast,
+  .gf-wobble,
+  .gf-pulse-heat,
+  .gf-dust,
+  .gf-fade-slide {
+    animation: none !important;
+  }
+}

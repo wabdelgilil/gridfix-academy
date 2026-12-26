@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -407,7 +407,7 @@ async function main() {
 رقم واحد يحكم الحوار بين الصيانة والإنتاج والجودة: كفاءة المعدات الكلية (OEE)! في الدرس الثامن من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح معادلة OEE (الإتاحة × الأداء × الجودة) بمثال محسوب بدقة لوردية 8 ساعات (63.3%)، الخسائر الست الكبرى في TPM، العدو الخفي للأداء (التوقفات الدقيقة أقل من 5 دقائق)، تقنية التبديل السريع للقوالب SMED في أقل من 10 دقائق، والمعيار العالمي للنخبة الصناعية (85% فأكثر).
 
 ذاكر الشرح كاملاً وجرّب «حاسبة OEE» ومختبر SMED وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-3-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-3-2
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
@@ -427,7 +427,7 @@ CMRP, OEE, كفاءة المعدات الكلية, الخسائر الست ال�
 انحشار 15 ثانية متكرر لا يسجله المشغل يسرق ساعتين إلى ثلاث ساعات من طاقة اليوم!
 
 شاهد شرح OEE والخسائر الست الكبرى وتقنية SMED كاملاً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-3-2
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-3-2
 
 #CMRP #OEE #TPM #SMED #الصيانة #GridFix #Shorts
 

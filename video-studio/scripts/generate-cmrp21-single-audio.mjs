@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+﻿import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -447,7 +447,7 @@ async function main() {
 أخطر أخطاء الصيانة التقليدية محاولة صيانة كل مسمار ومحرك بنفس الدرجة! في الدرس الثالث من كورس محترف الصيانة والموثوقية (CMRP) على أكاديمية GridFix، نشرح معادلة الخطر (الاحتمالية × العواقب) على مصفوفة الـ 25 خلية، الأبعاد الأربعة لعواقب الفشل وأولوية السلامة غير القابلة للتفاوض (EHS)، التصنيف الثلاثي (A / B / C) وسياسة المخزون وقطع الغيار لكل فئة، كيف تغيّر الازدواجية (Redundancy) حرجية نفس المضخة على مخطط P&ID، والفرق الحاسم لامتحان CMRP بين حرجية الأصل الثابتة وأولوية أمر الشغل الديناميكية.
 
 ذاكر الشرح كاملاً وجرّب «مصفوفة الحرجية» و«مختبر الازدواجية P&ID» وكويز السيناريوهات مجاناً على منصة GridFix Academy:
-https://gridfix.net/cmrp/lesson-cmrp-2-1
+https://academy.gridfix.net/cmrp/lessons/lesson-cmrp-2-1
 
 ## الفصول الزمنية (Chapters)
 ${chaptersMd}
