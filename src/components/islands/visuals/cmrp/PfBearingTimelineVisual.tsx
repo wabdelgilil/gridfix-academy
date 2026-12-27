@@ -143,6 +143,7 @@ const STAGES: Stage[] = [
 ];
 
 const BALL_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+const RIVET_ANGLES = [22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5];
 
 export default function PfBearingTimelineVisual({
   lang = 'ar',
@@ -153,10 +154,13 @@ export default function PfBearingTimelineVisual({
 
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const gridId = `${uid}-grid`;
+  const housingId = `${uid}-housing`;
+  const deckId = `${uid}-deck`;
   const outerId = `${uid}-outer`;
   const innerId = `${uid}-inner`;
   const ballId = `${uid}-ball`;
   const cageId = `${uid}-cage`;
+  const brassId = `${uid}-brass`;
   const heatId = `${uid}-heat`;
   const shaftId = `${uid}-shaft`;
 
@@ -177,7 +181,11 @@ export default function PfBearingTimelineVisual({
   const stage =
     STAGES.find((s) => day <= s.maxDay) ?? STAGES[STAGES.length - 1];
   const crackLevel = Math.max(0, Math.min(1, (day - 5) / 25));
-  const isUltrasound = day >= 5 && day <= 17;
+  const isUltrasound = day >= 5 && day <= 10;
+  const isVibration = day >= 11 && day <= 17;
+  const isTribology = day >= 18;
+  const isThermal = day >= 23;
+  const isAudible = day >= 27;
   const isSevere = day >= 24;
   const isFailed = day === 30;
   const daysLeft = Math.max(0, 30 - day);
@@ -216,17 +224,17 @@ export default function PfBearingTimelineVisual({
       </div>
 
       <div className="grid gap-4 p-5 lg:grid-cols-12 lg:items-center">
-        {/* 3D Cutaway Bearing Drafting Canvas */}
+        {/* 3D Cutaway Pillow-Block Bearing Drafting Canvas */}
         <div className="rounded-lg border border-slate-300/90 bg-[#F7F5F0] p-3 dark:border-slate-700 dark:bg-slate-950/60 lg:col-span-7">
           <svg
-            viewBox="0 0 460 230"
+            viewBox="0 0 460 232"
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
             aria-label={
               isAr
-                ? 'مقطع ثلاثي الأبعاد لمحمل كروي 6312 يوضح مراحل التدهور على منحنى P-F'
-                : '3D cutaway of ball bearing 6312 illustrating P-F degradation stages'
+                ? 'مقطع ثلاثي الأبعاد لمحمل كروي 6312 داخل كرسي تثبيت حديدي يوضح مراحل التدهور على منحنى P-F'
+                : '3D cutaway of ball bearing 6312 inside a bolted cast-iron pillow block illustrating P-F degradation stages'
             }
           >
             <defs>
@@ -243,172 +251,363 @@ export default function PfBearingTimelineVisual({
                   strokeWidth="0.7"
                 />
               </pattern>
-              <radialGradient id={outerId} cx="36%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#f1f5f9" />
-                <stop offset="46%" stopColor="#64748b" />
-                <stop offset="86%" stopColor="#334155" />
+              <linearGradient
+                id={housingId}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#94a3b8" />
+                <stop offset="45%" stopColor="#475569" />
+                <stop offset="100%" stopColor="#1e293b" />
+              </linearGradient>
+              <linearGradient id={deckId} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#94a3b8" />
+                <stop offset="25%" stopColor="#64748b" />
+                <stop offset="100%" stopColor="#1e293b" />
+              </linearGradient>
+              <radialGradient id={outerId} cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stopColor="#f8fafc" />
+                <stop offset="40%" stopColor="#94a3b8" />
+                <stop offset="76%" stopColor="#475569" />
                 <stop offset="100%" stopColor="#0f172a" />
               </radialGradient>
-              <radialGradient id={innerId} cx="38%" cy="32%" r="68%">
-                <stop offset="0%" stopColor="#e2e8f0" />
-                <stop offset="52%" stopColor="#475569" />
+              <radialGradient id={innerId} cx="36%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#f1f5f9" />
+                <stop offset="48%" stopColor="#64748b" />
                 <stop offset="100%" stopColor="#0f172a" />
               </radialGradient>
               <radialGradient id={ballId} cx="30%" cy="26%" r="70%">
                 <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="42%" stopColor="#cbd5e1" />
-                <stop offset="78%" stopColor="#475569" />
+                <stop offset="38%" stopColor="#e2e8f0" />
+                <stop offset="76%" stopColor="#475569" />
                 <stop offset="100%" stopColor="#0f172a" />
               </radialGradient>
               <linearGradient id={cageId} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#fcd34d" />
-                <stop offset="55%" stopColor="#b45309" />
+                <stop offset="0%" stopColor="#fef08a" />
+                <stop offset="50%" stopColor="#d97706" />
                 <stop offset="100%" stopColor="#78350f" />
               </linearGradient>
-              <radialGradient id={shaftId} cx="35%" cy="35%" r="68%">
-                <stop offset="0%" stopColor="#94a3b8" />
-                <stop offset="55%" stopColor="#334155" />
+              <linearGradient id={brassId} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#fde68a" />
+                <stop offset="55%" stopColor="#d97706" />
+                <stop offset="100%" stopColor="#78350f" />
+              </linearGradient>
+              <radialGradient id={shaftId} cx="34%" cy="32%" r="70%">
+                <stop offset="0%" stopColor="#cbd5e1" />
+                <stop offset="50%" stopColor="#475569" />
                 <stop offset="100%" stopColor="#0f172a" />
               </radialGradient>
               <radialGradient id={heatId} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor={stage.color} stopOpacity="0.65" />
+                <stop
+                  offset="0%"
+                  stopColor={isFailed ? '#dc2626' : stage.color}
+                  stopOpacity="0.68"
+                />
+                <stop offset="55%" stopColor={stage.color} stopOpacity="0.28" />
                 <stop offset="100%" stopColor={stage.color} stopOpacity="0" />
               </radialGradient>
             </defs>
 
-            <rect width="460" height="230" fill={`url(#${gridId})`} rx="6" />
+            <rect width="460" height="232" fill={`url(#${gridId})`} rx="6" />
 
             {/* Top tag */}
             <text
               x="16"
-              y="22"
+              y="18"
               fill="#334155"
-              fontSize="10"
+              fontSize="9.5"
               fontFamily="monospace"
               fontWeight="700"
             >
-              BEARING 6312-2Z • CUTAWAY
+              BEARING 6312-2Z • PILLOW BLOCK
             </text>
             <text
-              x="292"
-              y="22"
+              x="294"
+              y="18"
               textAnchor="end"
               fill={stage.color}
-              fontSize="10"
+              fontSize="9.5"
               fontFamily="monospace"
               fontWeight="800"
             >
-              DAY {day}/30 • LEFT {daysLeft}d
+              D{day}/30 • LEFT {daysLeft}d
             </text>
 
-            {/* Steel base pedestal & ground shadow */}
+            {/* Ground shadow under baseplate */}
             <ellipse
               cx="154"
-              cy="208"
-              rx="92"
+              cy="214"
+              rx="122"
               ry="8"
-              fill="rgba(15,23,42,0.2)"
+              fill="rgba(15,23,42,0.22)"
             />
+
+            {/* Chamfered steel deck plate flush at y=194 */}
             <rect
-              x="98"
-              y="188"
-              width="112"
+              x="36"
+              y="194"
+              width="236"
               height="16"
               rx="2"
-              fill="#475569"
+              fill={`url(#${deckId})`}
+              stroke="#0f172a"
+              strokeWidth="1.5"
+            />
+            <line
+              x1="40"
+              y1="196.5"
+              x2="268"
+              y2="196.5"
+              stroke="rgba(255,255,255,0.36)"
+              strokeWidth="1"
+            />
+
+            {/* Cast-iron pillow-block mounting ears flush on y=194 */}
+            <path
+              d="M 48 194 L 48 176 L 62 172 L 94 172 L 98 194 Z"
+              fill={`url(#${housingId})`}
               stroke="#0f172a"
               strokeWidth="1.4"
             />
-            <rect
-              x="110"
-              y="182"
-              width="88"
-              height="8"
-              rx="1.5"
-              fill="#64748b"
+            <path
+              d="M 260 194 L 260 176 L 246 172 L 214 172 L 210 194 Z"
+              fill={`url(#${housingId})`}
               stroke="#0f172a"
-              strokeWidth="1.2"
+              strokeWidth="1.4"
             />
+            {/* Hex anchor bolts + washers on mounting ears */}
+            {[72, 236].map((bx) => (
+              <g key={bx}>
+                <rect
+                  x={bx - 8}
+                  y="169"
+                  width="16"
+                  height="3"
+                  rx="0.8"
+                  fill="#94a3b8"
+                  stroke="#0f172a"
+                  strokeWidth="0.9"
+                />
+                <rect
+                  x={bx - 5.5}
+                  y="163"
+                  width="11"
+                  height="6"
+                  rx="1"
+                  fill="#e2e8f0"
+                  stroke="#0f172a"
+                  strokeWidth="1.1"
+                />
+                <line
+                  x1={bx - 2}
+                  y1="163"
+                  x2={bx - 2}
+                  y2="169"
+                  stroke="#64748b"
+                  strokeWidth="0.8"
+                />
+                <line
+                  x1={bx + 2}
+                  y1="163"
+                  x2={bx + 2}
+                  y2="169"
+                  stroke="#64748b"
+                  strokeWidth="0.8"
+                />
+              </g>
+            ))}
 
-            {/* Bearing cutaway assembly */}
+            {/* Cast-iron pillow-block bearing housing body & split-cap flanges */}
             <g className={isSevere && !isFailed ? 'gf-wobble' : undefined}>
-              {/* Thermal glow starting at oil/IR stages */}
-              {day >= 20 && (
+              {/* Thermal glow halo behind/around housing at IR & later stages */}
+              {isThermal && (
                 <circle
                   cx="154"
                   cy="112"
-                  r={78 + crackLevel * 14}
+                  r={84 + crackLevel * 14}
                   fill={`url(#${heatId})`}
                   className="gf-pulse-heat"
                 />
               )}
 
-              {/* Ultrasound sensor probe & arcs */}
+              {/* Split-cap horizontal ear flanges at y=112 */}
+              <rect
+                x="56"
+                y="98"
+                width="24"
+                height="28"
+                rx="3"
+                fill={`url(#${housingId})`}
+                stroke="#0f172a"
+                strokeWidth="1.4"
+              />
+              <rect
+                x="228"
+                y="98"
+                width="24"
+                height="28"
+                rx="3"
+                fill={`url(#${housingId})`}
+                stroke="#0f172a"
+                strokeWidth="1.4"
+              />
+              {/* Split line seam */}
+              <line
+                x1="56"
+                y1="112"
+                x2="80"
+                y2="112"
+                stroke="#0f172a"
+                strokeWidth="1.3"
+              />
+              <line
+                x1="228"
+                y1="112"
+                x2="252"
+                y2="112"
+                stroke="#0f172a"
+                strokeWidth="1.3"
+              />
+              {/* Split-cap hex bolts */}
+              {[68, 240].map((hx) => (
+                <g key={hx}>
+                  <rect
+                    x={hx - 4.5}
+                    y="92"
+                    width="9"
+                    height="6"
+                    rx="1"
+                    fill="#cbd5e1"
+                    stroke="#0f172a"
+                    strokeWidth="1"
+                  />
+                  <rect
+                    x={hx - 3.5}
+                    y="126"
+                    width="7"
+                    height="4.5"
+                    rx="0.8"
+                    fill="#64748b"
+                    stroke="#0f172a"
+                    strokeWidth="0.9"
+                  />
+                </g>
+              ))}
+
+              {/* Lower cast-iron pedestal legs connecting housing to ears */}
+              <path
+                d="M 86 156 L 94 194 L 214 194 L 222 156 Z"
+                fill={`url(#${housingId})`}
+                stroke="#0f172a"
+                strokeWidth="1.4"
+              />
+
+              {/* Circular cast-iron bearing shoulder */}
+              <circle
+                cx="154"
+                cy="112"
+                r="82"
+                fill={`url(#${housingId})`}
+                stroke="#0f172a"
+                strokeWidth="1.8"
+              />
+
+              {/* Top grease/oil fitting nipple (Zerk boss) */}
+              <rect
+                x="146"
+                y="26"
+                width="16"
+                height="6"
+                rx="1.2"
+                fill="#64748b"
+                stroke="#0f172a"
+                strokeWidth="1.1"
+              />
+              <rect
+                x="150.5"
+                y="20"
+                width="7"
+                height="6"
+                rx="1"
+                fill={`url(#${brassId})`}
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <circle
+                cx="154"
+                cy="18.5"
+                r="2.4"
+                fill="#fde68a"
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+
+              {/* Ultrasound sensor probe & concentric acoustic arcs */}
               {isUltrasound && (
                 <g aria-hidden="true">
-                  <rect
-                    x="148"
-                    y="22"
-                    width="12"
-                    height="14"
-                    rx="2"
-                    fill="#0284c7"
-                    stroke="#0f172a"
-                    strokeWidth="1.2"
-                  />
-                  <line
-                    x1="154"
-                    y1="36"
-                    x2="154"
-                    y2="44"
-                    stroke="#0f172a"
-                    strokeWidth="2.5"
-                  />
                   <path
-                    d="M 136 46 Q 154 58 172 46"
+                    d="M 134 38 Q 154 50 174 38"
                     fill="none"
                     stroke="#0284c7"
-                    strokeWidth="1.8"
-                    opacity="0.7"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
                   />
                   <path
-                    d="M 126 52 Q 154 68 182 52"
+                    d="M 122 46 Q 154 62 186 46"
                     fill="none"
                     stroke="#38bdf8"
                     strokeWidth="1.4"
-                    opacity="0.55"
+                    strokeLinecap="round"
+                    opacity="0.78"
                   />
                 </g>
               )}
 
-              {/* Rear depth bevel ring */}
-              <circle
-                cx="157"
-                cy="115"
-                r="76"
-                fill="#1e293b"
-                stroke="#0f172a"
-                strokeWidth="1.6"
-              />
-              {/* Outer race steel body */}
+              {/* Vibration FFT spectrum badge */}
+              {isVibration && (
+                <g aria-hidden="true">
+                  <rect
+                    x="188"
+                    y="24"
+                    width="82"
+                    height="26"
+                    rx="4"
+                    fill="#0f172a"
+                    stroke="#1482DB"
+                    strokeWidth="1.3"
+                  />
+                  <path
+                    d="M 194 42 L 204 42 L 208 32 L 212 42 L 224 42 L 229 29 L 234 42 L 246 42 L 250 35 L 254 42 L 264 42"
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              )}
+
+              {/* Outer race steel ring (cutaway face) */}
               <circle
                 cx="154"
                 cy="112"
-                r="76"
+                r="72"
                 fill={`url(#${outerId})`}
                 stroke="#0f172a"
-                strokeWidth="2"
+                strokeWidth="1.8"
               />
-              {/* Grease raceway channel */}
+              {/* Raceway chamfer recess */}
               <circle
                 cx="154"
                 cy="112"
                 r="60"
-                fill={day >= 18 ? '#3b1d12' : '#0f172a'}
+                fill={isTribology ? '#3b1d12' : '#0f172a'}
                 stroke="#334155"
-                strokeWidth="1.5"
+                strokeWidth="1.4"
               />
-              {/* Metallic grease film highlight ring */}
+              {/* Grease lubrication film highlight ring */}
               <circle
                 cx="154"
                 cy="112"
@@ -416,15 +615,15 @@ export default function PfBearingTimelineVisual({
                 fill="none"
                 stroke={
                   day <= 4
-                    ? 'rgba(52,211,153,0.45)'
+                    ? 'rgba(52,211,153,0.48)'
                     : day <= 17
-                      ? 'rgba(56,189,248,0.35)'
-                      : 'rgba(249,115,22,0.45)'
+                      ? 'rgba(56,189,248,0.38)'
+                      : 'rgba(249,115,22,0.46)'
                 }
-                strokeWidth="14"
+                strokeWidth="13.5"
               />
 
-              {/* Spinning brass retainer cage + 8 steel balls */}
+              {/* Spinning brass retainer cage + 8 steel balls — EXACT transform origin preserved */}
               <g
                 className={isFailed ? undefined : 'gf-spin'}
                 style={{
@@ -438,9 +637,23 @@ export default function PfBearingTimelineVisual({
                   r="48"
                   fill="none"
                   stroke={`url(#${cageId})`}
-                  strokeWidth="4.2"
-                  strokeDasharray={isFailed ? '14 14' : '22 10'}
+                  strokeWidth="4.4"
+                  strokeDasharray={isFailed ? '14 14' : '24 9'}
                 />
+                {RIVET_ANGLES.map((deg) => {
+                  const rad = (deg * Math.PI) / 180;
+                  return (
+                    <circle
+                      key={`rivet-${deg}`}
+                      cx={154 + Math.cos(rad) * 48}
+                      cy={112 + Math.sin(rad) * 48}
+                      r="1.9"
+                      fill="#78350f"
+                      stroke="#fef08a"
+                      strokeWidth="0.6"
+                    />
+                  );
+                })}
                 {BALL_ANGLES.map((deg) => {
                   const rad = (deg * Math.PI) / 180;
                   return (
@@ -448,7 +661,7 @@ export default function PfBearingTimelineVisual({
                       key={deg}
                       cx={154 + Math.cos(rad) * 48}
                       cy={112 + Math.sin(rad) * 48}
-                      r="10.4"
+                      r="10.2"
                       fill={`url(#${ballId})`}
                       stroke="#0f172a"
                       strokeWidth="1.2"
@@ -461,10 +674,19 @@ export default function PfBearingTimelineVisual({
               <circle
                 cx="154"
                 cy="112"
-                r="35"
+                r="34.5"
                 fill={`url(#${innerId})`}
                 stroke="#0f172a"
-                strokeWidth="2"
+                strokeWidth="1.8"
+              />
+              {/* Machined inner bevel */}
+              <circle
+                cx="154"
+                cy="112"
+                r="26"
+                fill="none"
+                stroke="rgba(255,255,255,0.2)"
+                strokeWidth="1"
               />
               {/* Steel shaft bore */}
               <circle
@@ -473,12 +695,12 @@ export default function PfBearingTimelineVisual({
                 r="21"
                 fill={`url(#${shaftId})`}
                 stroke="#64748b"
-                strokeWidth="1.6"
+                strokeWidth="1.5"
               />
               {/* Keyway notch on shaft */}
               <rect x="150" y="89" width="8" height="6" rx="1" fill="#0f172a" />
 
-              {/* Growing outer-race fatigue spall / crack */}
+              {/* Growing outer-race fatigue spall / micro-crack */}
               {day >= 6 && (
                 <path
                   d={`M 140 ${168 - crackLevel * 3} L ${154 + crackLevel * 12} ${164 + crackLevel * 4} L ${164 + crackLevel * 22} ${154 - crackLevel * 4}`}
@@ -489,26 +711,65 @@ export default function PfBearingTimelineVisual({
                 />
               )}
 
-              {/* Metallic debris specks in grease at oil/tribology stage */}
-              {day >= 18 && (
+              {/* Metallic iron wear flakes suspended in grease at tribology stage */}
+              {isTribology && (
                 <g fill="#fbbf24" opacity={Math.min(1, (day - 17) / 8)}>
-                  <circle cx="122" cy="146" r="1.8" />
-                  <circle cx="178" cy="152" r="2.1" />
-                  <circle cx="164" cy="160" r="1.5" />
-                  <circle cx="136" cy="158" r="1.9" />
-                  <circle cx="188" cy="138" r="1.6" />
+                  <circle cx="122" cy="146" r="1.9" />
+                  <circle cx="178" cy="152" r="2.2" />
+                  <circle cx="164" cy="160" r="1.6" />
+                  <circle cx="136" cy="158" r="2.0" />
+                  <circle cx="188" cy="138" r="1.7" />
+                  <circle cx="116" cy="132" r="1.5" />
+                  <circle cx="192" cy="122" r="1.6" />
                 </g>
               )}
 
-              {/* Catastrophic fracture crack at Point F */}
+              {/* Audible grinding shockwaves & smoke wisps */}
+              {isAudible && (
+                <g aria-hidden="true">
+                  <path
+                    d="M 244 82 L 258 72 L 252 86 L 266 78"
+                    fill="none"
+                    stroke="#dc2626"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M 64 82 L 50 72 L 56 86 L 42 78"
+                    fill="none"
+                    stroke="#dc2626"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M 184 50 Q 194 34 184 20"
+                    fill="none"
+                    stroke="#64748b"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                    className="gf-smoke-rise"
+                  />
+                </g>
+              )}
+
+              {/* Catastrophic fracture crack & sparks at Point F */}
               {isFailed && (
-                <path
-                  d="M 110 86 L 144 106 L 136 128 L 194 148"
-                  fill="none"
-                  stroke="#ef4444"
-                  strokeWidth="3.6"
-                  strokeLinecap="round"
-                />
+                <g>
+                  <path
+                    d="M 108 84 L 144 106 L 136 128 L 196 149"
+                    fill="none"
+                    stroke="#ef4444"
+                    strokeWidth="3.6"
+                    strokeLinecap="round"
+                  />
+                  <g stroke="#fde047" strokeWidth="1.9" strokeLinecap="round">
+                    <line x1="154" y1="62" x2="146" y2="46" />
+                    <line x1="164" y1="64" x2="174" y2="48" />
+                    <line x1="192" y1="96" x2="206" y2="86" />
+                  </g>
+                </g>
               )}
             </g>
 
@@ -518,7 +779,7 @@ export default function PfBearingTimelineVisual({
                 x="0"
                 y="0"
                 width="138"
-                height="174"
+                height="176"
                 rx="8"
                 fill="#0f172a"
                 stroke={stage.color}
@@ -610,13 +871,13 @@ export default function PfBearingTimelineVisual({
                 fontSize="10"
                 fontFamily="monospace"
                 fontWeight="700"
-                fill={day >= 23 ? '#fb923c' : '#e2e8f0'}
+                fill={isThermal ? '#fb923c' : '#e2e8f0'}
               >
                 {stage.temp}
               </text>
               <rect
                 x="14"
-                y="148"
+                y="150"
                 width="110"
                 height="16"
                 rx="3"
@@ -624,7 +885,7 @@ export default function PfBearingTimelineVisual({
               />
               <text
                 x="69"
-                y="159.5"
+                y="161.5"
                 textAnchor="middle"
                 fontSize="8.5"
                 fontFamily="monospace"

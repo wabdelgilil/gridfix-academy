@@ -9,7 +9,7 @@ export default function PfHalfIntervalVisual({
 }: PfHalfIntervalVisualProps) {
   const [pfDays, setPfDays] = useState(40);
   const [inspectDays, setInspectDays] = useState(20);
-  const [onsetOffset, setOnsetOffset] = useState(1); // Days after inspection #1
+  const [onsetOffset, setOnsetOffset] = useState(1);
   const isAr = lang === 'ar';
 
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
@@ -19,7 +19,6 @@ export default function PfHalfIntervalVisual({
   const maxRecommended = Math.floor(pfDays / 2);
   const totalHorizon = Math.max(100, pfDays + inspectDays + 20);
 
-  // Inspection pings starting at day 0
   const pings: number[] = [];
   for (let d = 0; d <= totalHorizon; d += inspectDays) {
     pings.push(d);
@@ -28,7 +27,6 @@ export default function PfHalfIntervalVisual({
   const pointP = onsetOffset;
   const pointF = pointP + pfDays;
 
-  // First inspection strictly at or after Point P and strictly before Point F
   const caughtDay = pings.find((d) => d >= pointP && d < pointF) ?? null;
   const missed = caughtDay === null;
   const netLeadTime = caughtDay !== null ? pointF - caughtDay : 0;
@@ -39,6 +37,35 @@ export default function PfHalfIntervalVisual({
   const mapX = (d: number) => 42 + (d / totalHorizon) * 516;
   const pX = mapX(pointP);
   const fX = mapX(pointF);
+  const spanPx = fX - pX;
+
+  // Collision guards for narrow P-F spans
+  const isTightSpan = spanPx < 88;
+  const pLabelAnchor: 'end' | 'middle' = isTightSpan ? 'end' : 'middle';
+  const pLabelX = isTightSpan ? Math.max(40, pX - 4) : pX;
+  const fLabelAnchor: 'start' | 'middle' = isTightSpan ? 'start' : 'middle';
+  const fLabelX = isTightSpan ? Math.min(562, fX + 4) : fX;
+
+  const pillWidth = pfDays < 20 ? 64 : 74;
+  const rawPillCenter = (pX + fX) / 2;
+  const pillCenter = Math.min(
+    558 - pillWidth / 2,
+    Math.max(42 + pillWidth / 2, rawPillCenter)
+  );
+
+  // Subtle tick marks along the horizontal axis
+  const tickStep = totalHorizon > 140 ? 25 : 20;
+  const axisTicks: number[] = [];
+  for (let t = 0; t <= totalHorizon; t += tickStep) {
+    axisTicks.push(t);
+  }
+
+  const caughtPx = caughtDay !== null ? mapX(caughtDay) : 0;
+  const caughtPillX = Math.min(532, Math.max(44, caughtPx - 28));
+  const netBarW = caughtDay !== null ? Math.max(4, fX - caughtPx) : 0;
+  const netFitsInside = netBarW >= 54;
+
+  const missedBadgeCenter = Math.min(520, Math.max(78, fX));
 
   const statusColor = missed
     ? '#dc2626'
@@ -113,7 +140,7 @@ export default function PfHalfIntervalVisual({
         {/* Drafting-paper SVG Timeline */}
         <div className="rounded-lg border border-slate-300/90 bg-[#F7F5F0] p-3 dark:border-slate-700 dark:bg-slate-950/60">
           <svg
-            viewBox="0 0 600 220"
+            viewBox="0 0 600 232"
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
@@ -138,63 +165,127 @@ export default function PfHalfIntervalVisual({
                 />
               </pattern>
               <linearGradient id={wedgeId} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#0284c7" stopOpacity="0.28" />
-                <stop offset="55%" stopColor="#d97706" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#dc2626" stopOpacity="0.48" />
+                <stop offset="0%" stopColor="#0284c7" stopOpacity="0.22" />
+                <stop offset="55%" stopColor="#d97706" stopOpacity="0.30" />
+                <stop offset="100%" stopColor="#dc2626" stopOpacity="0.44" />
               </linearGradient>
             </defs>
 
-            <rect width="600" height="220" fill={`url(#${gridId})`} rx="6" />
+            <rect width="600" height="232" fill={`url(#${gridId})`} rx="6" />
 
-            {/* P-F Degradation Wedge */}
+            {/* Reference healthy condition band */}
+            <rect
+              x="42"
+              y="74"
+              width={Math.max(0, pX - 42)}
+              height="86"
+              fill="#16a34a"
+              fillOpacity="0.06"
+            />
+
+            {/* P-F Degradation Wedge with smooth area fill */}
             <path
-              d={`M ${pX} 74 Q ${(pX + fX) / 2} 84 ${fX} 152 L ${pX} 152 Z`}
+              d={`M ${pX} 74 Q ${(pX + fX) / 2} 84 ${fX} 160 L ${pX} 160 Z`}
               fill={`url(#${wedgeId})`}
               stroke={missed ? '#dc2626' : '#0284c7'}
-              strokeWidth="1.6"
+              strokeWidth="1.5"
+              strokeOpacity="0.7"
             />
+
+            {/* Vertical subtle baseline grid ticks */}
+            {axisTicks.map((t) => {
+              const tx = mapX(t);
+              return (
+                <g key={t}>
+                  <line
+                    x1={tx}
+                    y1="156"
+                    x2={tx}
+                    y2="164"
+                    stroke="#64748b"
+                    strokeWidth="1.2"
+                  />
+                  <line
+                    x1={tx}
+                    y1="74"
+                    x2={tx}
+                    y2="156"
+                    stroke="rgba(100,116,139,0.12)"
+                    strokeWidth="0.8"
+                    strokeDasharray="2 3"
+                  />
+                </g>
+              );
+            })}
+
             {/* Degradation Curve Line */}
             <path
-              d={`M 42 74 L ${pX} 74 Q ${(pX + fX) / 2} 84 ${fX} 152`}
+              d={`M 42 74 L ${pX} 74 Q ${(pX + fX) / 2} 84 ${fX} 160`}
               fill="none"
               stroke="#0f172a"
-              strokeWidth="2.5"
+              strokeWidth="2.6"
               strokeLinecap="round"
             />
 
             {/* Main horizontal time axis */}
             <line
               x1="42"
-              y1="152"
+              y1="160"
               x2="564"
-              y2="152"
+              y2="160"
               stroke="#334155"
               strokeWidth="2"
             />
+            <polygon points="564,160 558,156.5 558,163.5" fill="#334155" />
 
-            {/* Point P vertical marker */}
+            {/* Left Y-axis condition label */}
+            <text
+              x="36"
+              y="77"
+              textAnchor="end"
+              fontSize="7.5"
+              fontFamily="monospace"
+              fontWeight="700"
+              fill="#475569"
+            >
+              OK
+            </text>
+            <text
+              x="36"
+              y="163"
+              textAnchor="end"
+              fontSize="7.5"
+              fontFamily="monospace"
+              fontWeight="700"
+              fill="#dc2626"
+            >
+              FAIL
+            </text>
+
+            {/* Point P vertical marker & guarded label */}
             <line
               x1={pX}
-              y1="44"
+              y1="28"
               x2={pX}
-              y2="152"
+              y2="160"
               stroke="#0284c7"
               strokeWidth="1.8"
               strokeDasharray="4 3"
             />
+            <circle cx={pX} cy="74" r="8.5" fill="#0284c7" fillOpacity="0.2" />
             <circle
               cx={pX}
               cy="74"
-              r="6"
+              r="5.5"
               fill="#0284c7"
               stroke="#ffffff"
               strokeWidth="1.8"
             />
             <text
-              x={pX}
-              y="36"
-              textAnchor="middle"
-              fontSize="11"
+              x={pLabelX}
+              y="22"
+              textAnchor={pLabelAnchor}
+              fontSize="10.5"
               fontFamily="monospace"
               fontWeight="800"
               fill="#0284c7"
@@ -202,29 +293,30 @@ export default function PfHalfIntervalVisual({
               P (D{pointP})
             </text>
 
-            {/* Point F vertical marker */}
+            {/* Point F vertical marker & guarded label */}
             <line
               x1={fX}
-              y1="44"
+              y1="28"
               x2={fX}
-              y2="152"
+              y2="160"
               stroke="#dc2626"
               strokeWidth="1.8"
               strokeDasharray="4 3"
             />
+            <circle cx={fX} cy="160" r="8.5" fill="#dc2626" fillOpacity="0.2" />
             <circle
               cx={fX}
-              cy="152"
-              r="6"
+              cy="160"
+              r="5.5"
               fill="#dc2626"
               stroke="#ffffff"
               strokeWidth="1.8"
             />
             <text
-              x={fX}
-              y="36"
-              textAnchor="middle"
-              fontSize="11"
+              x={fLabelX}
+              y="22"
+              textAnchor={fLabelAnchor}
+              fontSize="10.5"
               fontFamily="monospace"
               fontWeight="800"
               fill="#dc2626"
@@ -232,28 +324,44 @@ export default function PfHalfIntervalVisual({
               F (D{pointF})
             </text>
 
-            {/* P-F Interval bracket above curve */}
+            {/* P-F Interval bracket above curve — guarded against overlap */}
             <line
               x1={pX}
-              y1="54"
+              y1="44"
               x2={fX}
-              y2="54"
+              y2="44"
+              stroke="#475569"
+              strokeWidth="1.5"
+            />
+            <line
+              x1={pX}
+              y1="40"
+              x2={pX}
+              y2="48"
+              stroke="#475569"
+              strokeWidth="1.4"
+            />
+            <line
+              x1={fX}
+              y1="40"
+              x2={fX}
+              y2="48"
               stroke="#475569"
               strokeWidth="1.4"
             />
             <rect
-              x={(pX + fX) / 2 - 36}
-              y="45"
-              width="72"
+              x={pillCenter - pillWidth / 2}
+              y="35"
+              width={pillWidth}
               height="16"
               rx="3"
-              fill="#1e293b"
+              fill="#0f172a"
             />
             <text
-              x={(pX + fX) / 2}
-              y="56"
+              x={pillCenter}
+              y="46"
               textAnchor="middle"
-              fontSize="9.5"
+              fontSize={pfDays < 20 ? '8.5' : '9.5'}
               fontFamily="monospace"
               fontWeight="700"
               fill="#f8fafc"
@@ -269,19 +377,19 @@ export default function PfHalfIntervalVisual({
                 <g key={d}>
                   <line
                     x1={px}
-                    y1={isCatch ? 82 : 142}
+                    y1={isCatch ? 82 : 149}
                     x2={px}
-                    y2="162"
+                    y2="170"
                     stroke={isCatch ? '#16a34a' : '#64748b'}
-                    strokeWidth={isCatch ? 2.8 : 1.8}
+                    strokeWidth={isCatch ? 2.6 : 1.7}
                   />
                   <polygon
-                    points={`${px},162 ${px - 6},174 ${px + 6},174`}
+                    points={`${px},169 ${px - 5.5},180 ${px + 5.5},180`}
                     fill={isCatch ? '#16a34a' : '#334155'}
                   />
                   <text
                     x={px}
-                    y="188"
+                    y="194"
                     textAnchor="middle"
                     fontSize="8.5"
                     fontFamily="monospace"
@@ -293,16 +401,18 @@ export default function PfHalfIntervalVisual({
                   {isCatch && (
                     <g>
                       <rect
-                        x={px - 28}
-                        y="62"
+                        x={caughtPillX}
+                        y="61"
                         width="56"
-                        height="16"
+                        height="17"
                         rx="3"
-                        fill="#16a34a"
+                        fill="#15803d"
+                        stroke="#ffffff"
+                        strokeWidth="1"
                       />
                       <text
-                        x={px}
-                        y="73"
+                        x={caughtPillX + 28}
+                        y="72.5"
                         textAnchor="middle"
                         fontSize="8.5"
                         fontFamily="monospace"
@@ -321,25 +431,49 @@ export default function PfHalfIntervalVisual({
             {caughtDay !== null && (
               <g>
                 <rect
-                  x={mapX(caughtDay)}
-                  y="198"
-                  width={Math.max(4, fX - mapX(caughtDay))}
-                  height="11"
-                  rx="2"
+                  x={caughtPx}
+                  y="206"
+                  width={netBarW}
+                  height="13"
+                  rx="2.5"
                   fill="#16a34a"
-                  opacity="0.85"
+                  opacity="0.9"
                 />
-                <text
-                  x={(mapX(caughtDay) + fX) / 2}
-                  y="206.5"
-                  textAnchor="middle"
-                  fontSize="8"
-                  fontFamily="monospace"
-                  fontWeight="800"
-                  fill="#ffffff"
-                >
-                  NET: {netLeadTime}d
-                </text>
+                {netFitsInside ? (
+                  <text
+                    x={(caughtPx + fX) / 2}
+                    y="215.5"
+                    textAnchor="middle"
+                    fontSize="8"
+                    fontFamily="monospace"
+                    fontWeight="800"
+                    fill="#ffffff"
+                  >
+                    NET: {netLeadTime}d
+                  </text>
+                ) : (
+                  <g>
+                    <rect
+                      x={Math.min(526, fX + 6)}
+                      y="206"
+                      width="52"
+                      height="13"
+                      rx="2.5"
+                      fill="#15803d"
+                    />
+                    <text
+                      x={Math.min(526, fX + 6) + 26}
+                      y="215.5"
+                      textAnchor="middle"
+                      fontSize="7.8"
+                      fontFamily="monospace"
+                      fontWeight="800"
+                      fill="#ffffff"
+                    >
+                      NET: {netLeadTime}d
+                    </text>
+                  </g>
+                )}
               </g>
             )}
 
@@ -347,16 +481,18 @@ export default function PfHalfIntervalVisual({
             {missed && (
               <g>
                 <rect
-                  x={Math.min(480, Math.max(42, fX - 36))}
-                  y="108"
-                  width="72"
-                  height="20"
+                  x={missedBadgeCenter - 38}
+                  y="112"
+                  width="76"
+                  height="22"
                   rx="4"
                   fill="#dc2626"
+                  stroke="#ffffff"
+                  strokeWidth="1.2"
                 />
                 <text
-                  x={Math.min(516, Math.max(78, fX))}
-                  y="121.5"
+                  x={missedBadgeCenter}
+                  y="126.5"
                   textAnchor="middle"
                   fontSize="9.5"
                   fontFamily="monospace"

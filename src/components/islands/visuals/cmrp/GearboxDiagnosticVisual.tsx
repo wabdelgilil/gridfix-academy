@@ -38,6 +38,20 @@ function createGearPath(
 
 const BIG_GEAR = createGearPath(0, 0, 74, 60, 16);
 const SMALL_GEAR = createGearPath(0, 0, 48, 36, 10);
+const BIG_HOLES = [0, 60, 120, 180, 240, 300];
+const SMALL_HOLES = [0, 90, 180, 270];
+const COVER_BOLTS: [number, number][] = [
+  [104, 40],
+  [168, 40],
+  [236, 40],
+  [304, 40],
+  [364, 40],
+  [104, 218],
+  [168, 218],
+  [236, 218],
+  [304, 218],
+  [364, 218],
+];
 
 interface ModeMeta {
   labelAr: string;
@@ -163,6 +177,7 @@ export default function GearboxDiagnosticVisual({
   const steelId = `${uid}-steel`;
   const shaftId = `${uid}-shaft`;
   const oilId = `${uid}-oil`;
+  const brassId = `${uid}-brass`;
   const flirId = `${uid}-flir`;
   const ironbowId = `${uid}-ironbow`;
 
@@ -206,7 +221,7 @@ export default function GearboxDiagnosticVisual({
           {/* 3D Cutaway Gearbox Canvas */}
           <div className="rounded-lg border border-slate-300/90 bg-[#F7F5F0] p-2.5 dark:border-slate-700 dark:bg-slate-950/60 lg:col-span-8">
             <svg
-              viewBox="0 0 580 260"
+              viewBox="0 0 580 264"
               className="h-auto w-full"
               style={{ direction: 'ltr' }}
               role="img"
@@ -232,8 +247,9 @@ export default function GearboxDiagnosticVisual({
                 </pattern>
                 <linearGradient id={casingId} x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stopColor="#cbd5e1" />
-                  <stop offset="48%" stopColor="#64748b" />
-                  <stop offset="100%" stopColor="#334155" />
+                  <stop offset="30%" stopColor="#64748b" />
+                  <stop offset="85%" stopColor="#334155" />
+                  <stop offset="100%" stopColor="#1e293b" />
                 </linearGradient>
                 <linearGradient
                   id={steelId}
@@ -242,8 +258,9 @@ export default function GearboxDiagnosticVisual({
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#e2e8f0" />
-                  <stop offset="45%" stopColor="#64748b" />
+                  <stop offset="0%" stopColor="#f1f5f9" />
+                  <stop offset="42%" stopColor="#94a3b8" />
+                  <stop offset="78%" stopColor="#475569" />
                   <stop offset="100%" stopColor="#1e293b" />
                 </linearGradient>
                 <linearGradient id={shaftId} x1="0%" y1="0%" x2="0%" y2="100%">
@@ -253,8 +270,14 @@ export default function GearboxDiagnosticVisual({
                   <stop offset="100%" stopColor="#1e293b" />
                 </linearGradient>
                 <linearGradient id={oilId} x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.65" />
-                  <stop offset="100%" stopColor="#92400e" stopOpacity="0.88" />
+                  <stop offset="0%" stopColor="#fde68a" stopOpacity="0.68" />
+                  <stop offset="28%" stopColor="#f59e0b" stopOpacity="0.78" />
+                  <stop offset="100%" stopColor="#92400e" stopOpacity="0.94" />
+                </linearGradient>
+                <linearGradient id={brassId} x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#fde68a" />
+                  <stop offset="55%" stopColor="#d97706" />
+                  <stop offset="100%" stopColor="#78350f" />
                 </linearGradient>
                 <radialGradient id={flirId} cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stopColor="#fcfdbf" stopOpacity="0.92" />
@@ -276,31 +299,39 @@ export default function GearboxDiagnosticVisual({
                 </linearGradient>
               </defs>
 
-              <rect width="580" height="260" fill={`url(#${gridId})`} rx="6" />
+              <rect width="580" height="264" fill={`url(#${gridId})`} rx="6" />
 
-              {/* Ground shadow & steel baseplate */}
+              {/* Ground shadow & beveled steel skid baseplate */}
               <ellipse
                 cx="236"
-                cy="240"
+                cy="244"
                 rx="192"
                 ry="8"
-                fill="rgba(15,23,42,0.18)"
+                fill="rgba(15,23,42,0.22)"
               />
               <rect
-                x="56"
+                x="52"
                 y="224"
-                width="360"
-                height="14"
+                width="368"
+                height="15"
                 rx="2"
-                fill="#475569"
+                fill={`url(#${casingId})`}
                 stroke="#0f172a"
-                strokeWidth="1.4"
+                strokeWidth="1.5"
               />
-              {[76, 176, 296, 396].map((bx) => (
+              <line
+                x1="56"
+                y1="226.5"
+                x2="416"
+                y2="226.5"
+                stroke="rgba(255,255,255,0.36)"
+                strokeWidth="1"
+              />
+              {[72, 174, 296, 396].map((bx) => (
                 <rect
                   key={bx}
                   x={bx}
-                  y="228"
+                  y="229"
                   width="10"
                   height="6"
                   rx="1"
@@ -310,9 +341,9 @@ export default function GearboxDiagnosticVisual({
                 />
               ))}
 
-              {/* Input / Output rotating shafts */}
+              {/* Input / Output rotating shafts (output stops cleanly at x=416, 12px from card) */}
               <rect
-                x="30"
+                x="28"
                 y="122"
                 width="74"
                 height="14"
@@ -324,30 +355,101 @@ export default function GearboxDiagnosticVisual({
               <rect
                 x="368"
                 y="122"
-                width="68"
+                width="48"
                 height="14"
                 rx="2"
                 fill={`url(#${shaftId})`}
                 stroke="#0f172a"
                 strokeWidth="1.3"
               />
+              {/* Shaft keyway cue */}
+              <rect
+                x="34"
+                y="124"
+                width="26"
+                height="3"
+                rx="0.8"
+                fill="#0f172a"
+                opacity="0.65"
+              />
+              <rect
+                x="392"
+                y="124"
+                width="18"
+                height="3"
+                rx="0.8"
+                fill="#0f172a"
+                opacity="0.65"
+              />
 
-              {/* Cast-iron gearbox housing outer shell */}
+              {/* Cast-iron gearbox outer housing shell with stiffening ribs */}
               <rect
                 x="96"
                 y="34"
-                width="280"
+                width="278"
                 height="190"
                 rx="10"
                 fill={`url(#${casingId})`}
                 stroke="#0f172a"
                 strokeWidth="2"
               />
+              {/* Top specular chamfer lip */}
+              <line
+                x1="106"
+                y1="37"
+                x2="364"
+                y2="37"
+                stroke="rgba(255,255,255,0.42)"
+                strokeWidth="1.2"
+              />
+
+              {/* Input / Output bearing caps & dark nitrile lip seals */}
+              <rect
+                x="84"
+                y="108"
+                width="14"
+                height="42"
+                rx="2"
+                fill={`url(#${casingId})`}
+                stroke="#0f172a"
+                strokeWidth="1.4"
+              />
+              <rect
+                x="79"
+                y="118"
+                width="5"
+                height="22"
+                rx="1"
+                fill="#1e293b"
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <rect
+                x="372"
+                y="108"
+                width="14"
+                height="42"
+                rx="2"
+                fill={`url(#${casingId})`}
+                stroke="#0f172a"
+                strokeWidth="1.4"
+              />
+              <rect
+                x="386"
+                y="118"
+                width="5"
+                height="22"
+                rx="1"
+                fill="#1e293b"
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+
               {/* Cutaway window cavity */}
               <rect
                 x="108"
                 y="46"
-                width="256"
+                width="254"
                 height="166"
                 rx="6"
                 fill="#0f172a"
@@ -355,16 +457,71 @@ export default function GearboxDiagnosticVisual({
                 strokeWidth="1.4"
               />
 
-              {/* Oil sump bath inside bottom of gearbox */}
+              {/* Perimeter hex cover bolts */}
+              {COVER_BOLTS.map(([bx, by]) => (
+                <g key={`${bx}-${by}`}>
+                  <circle
+                    cx={bx}
+                    cy={by}
+                    r="3.2"
+                    fill="#e2e8f0"
+                    stroke="#0f172a"
+                    strokeWidth="0.9"
+                  />
+                  <circle cx={bx} cy={by} r="1.1" fill="#475569" />
+                </g>
+              ))}
+
+              {/* Oil sump bath with translucent amber gradient & curved meniscus */}
               <rect
                 x="110"
                 y="168"
-                width="252"
+                width="250"
                 height="42"
                 rx="3"
                 fill={`url(#${oilId})`}
               />
-              {/* Metal debris flakes visible in oil analysis mode */}
+              <path
+                d="M 110 168 Q 172 164 235 168 T 360 168"
+                fill="none"
+                stroke="#fef08a"
+                strokeWidth="1.4"
+                opacity="0.7"
+              />
+
+              {/* Oil sight-glass gauge on right housing wall */}
+              <rect
+                x="363"
+                y="156"
+                width="8"
+                height="24"
+                rx="2"
+                fill="#1e293b"
+                stroke="#cbd5e1"
+                strokeWidth="0.9"
+              />
+              <rect
+                x="364.5"
+                y="168"
+                width="5"
+                height="10.5"
+                rx="1"
+                fill="#f59e0b"
+              />
+
+              {/* Magnetic drain plug on bottom-left corner */}
+              <rect
+                x="116"
+                y="214"
+                width="16"
+                height="8"
+                rx="1.2"
+                fill={mode === 'oil' ? '#059669' : '#64748b'}
+                stroke="#0f172a"
+                strokeWidth="1.1"
+              />
+
+              {/* Metal wear debris flakes visible in oil analysis mode */}
               {mode === 'oil' && (
                 <g fill="#fef08a">
                   {[
@@ -377,15 +534,22 @@ export default function GearboxDiagnosticVisual({
                     [292, 185],
                     [318, 196],
                     [336, 182],
+                    [126, 204],
                   ].map(([fx, fy]) => (
                     <circle key={`${fx}-${fy}`} cx={fx} cy={fy} r="2.2" />
                   ))}
                 </g>
               )}
 
-              {/* Counter-rotating helical/spur gears */}
+              {/* Counter-rotating machined spur gears with lightening holes */}
               <g transform="translate(194, 129)">
-                <g style={{ animation: 'spin 12s linear infinite' }}>
+                <g
+                  style={{
+                    transformBox: 'view-box',
+                    transformOrigin: '0px 0px',
+                    animation: 'spin 12s linear infinite',
+                  }}
+                >
                   <path
                     d={BIG_GEAR}
                     fill={`url(#${steelId})`}
@@ -395,24 +559,52 @@ export default function GearboxDiagnosticVisual({
                   <circle
                     cx="0"
                     cy="0"
-                    r="42"
+                    r="44"
                     fill="#1e293b"
-                    stroke="#64748b"
+                    stroke="#94a3b8"
                     strokeWidth="1.3"
                   />
+                  {BIG_HOLES.map((deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    return (
+                      <circle
+                        key={`bh-${deg}`}
+                        cx={Math.cos(rad) * 29}
+                        cy={Math.sin(rad) * 29}
+                        r="7"
+                        fill="#0f172a"
+                        stroke="#475569"
+                        strokeWidth="1.1"
+                      />
+                    );
+                  })}
                   <circle
                     cx="0"
                     cy="0"
-                    r="14"
+                    r="15"
                     fill="#334155"
-                    stroke="#cbd5e1"
-                    strokeWidth="1.4"
+                    stroke="#e2e8f0"
+                    strokeWidth="1.5"
+                  />
+                  <rect
+                    x="-3"
+                    y="-17"
+                    width="6"
+                    height="5"
+                    rx="0.8"
+                    fill="#0f172a"
                   />
                 </g>
               </g>
 
               <g transform="translate(301, 129)">
-                <g style={{ animation: 'spin 7.5s linear infinite reverse' }}>
+                <g
+                  style={{
+                    transformBox: 'view-box',
+                    transformOrigin: '0px 0px',
+                    animation: 'spin 7.5s linear infinite reverse',
+                  }}
+                >
                   <path
                     d={SMALL_GEAR}
                     fill={`url(#${steelId})`}
@@ -422,37 +614,51 @@ export default function GearboxDiagnosticVisual({
                   <circle
                     cx="0"
                     cy="0"
-                    r="21"
+                    r="23"
                     fill="#1e293b"
-                    stroke="#64748b"
+                    stroke="#94a3b8"
                     strokeWidth="1.3"
                   />
+                  {SMALL_HOLES.map((deg) => {
+                    const rad = (deg * Math.PI) / 180;
+                    return (
+                      <circle
+                        key={`sh-${deg}`}
+                        cx={Math.cos(rad) * 14.5}
+                        cy={Math.sin(rad) * 14.5}
+                        r="3.8"
+                        fill="#0f172a"
+                        stroke="#475569"
+                        strokeWidth="1"
+                      />
+                    );
+                  })}
                   <circle
                     cx="0"
                     cy="0"
-                    r="10"
+                    r="9.5"
                     fill="#334155"
-                    stroke="#cbd5e1"
-                    strokeWidth="1.4"
+                    stroke="#e2e8f0"
+                    strokeWidth="1.3"
                   />
                 </g>
               </g>
 
-              {/* Oil sampling drain valve on bottom right */}
+              {/* Brass oil sampling valve on bottom right */}
               <rect
-                x="376"
-                y="182"
-                width="22"
-                height="10"
+                x="374"
+                y="186"
+                width="20"
+                height="9"
                 rx="1.5"
-                fill="#64748b"
+                fill={`url(#${brassId})`}
                 stroke="#0f172a"
                 strokeWidth="1.2"
               />
               <rect
-                x="394"
-                y="178"
-                width="6"
+                x="390"
+                y="179"
+                width="5.5"
                 height="18"
                 rx="1"
                 fill={mode === 'oil' ? '#059669' : '#334155'}
@@ -460,7 +666,7 @@ export default function GearboxDiagnosticVisual({
                 strokeWidth="1.2"
               />
 
-              {/* Mode-specific sensor overlay */}
+              {/* Mode-specific 3D sensor probes */}
               {mode === 'ultrasound' && (
                 <g>
                   <circle
@@ -481,82 +687,115 @@ export default function GearboxDiagnosticVisual({
                     strokeDasharray="4 4"
                     opacity="0.85"
                   />
-                  <line
-                    x1="256"
-                    y1="34"
-                    x2="256"
-                    y2="111"
+                  {/* Tapered waveguide steel probe tip */}
+                  <polygon
+                    points="253,34 259,34 257,108 255,108"
+                    fill="#cbd5e1"
                     stroke="#0284c7"
-                    strokeWidth="2"
-                    strokeDasharray="3 3"
+                    strokeWidth="1"
                   />
                   <rect
-                    x="246"
-                    y="16"
-                    width="20"
-                    height="18"
+                    x="247"
+                    y="12"
+                    width="18"
+                    height="22"
                     rx="3"
                     fill="#0284c7"
                     stroke="#0f172a"
                     strokeWidth="1.3"
+                  />
+                  <rect
+                    x="251"
+                    y="16"
+                    width="10"
+                    height="5"
+                    rx="1"
+                    fill="#bae6fd"
                   />
                 </g>
               )}
 
               {mode === 'oil' && (
                 <g>
-                  {/* Sample bottle */}
+                  {/* Golden sample stream from brass valve into glass bottle */}
+                  <path
+                    d="M 393 197 L 399 205"
+                    stroke="#fbbf24"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                  />
+                  {/* Clear glass bottle with cap collar & settling iron flakes */}
                   <rect
-                    x="396"
+                    x="394"
                     y="200"
-                    width="18"
-                    height="24"
+                    width="16"
+                    height="4"
+                    rx="1"
+                    fill="#059669"
+                    stroke="#0f172a"
+                    strokeWidth="1"
+                  />
+                  <rect
+                    x="391"
+                    y="204"
+                    width="22"
+                    height="26"
+                    rx="3"
+                    fill="#f8fafc"
+                    fillOpacity="0.45"
+                    stroke="#059669"
+                    strokeWidth="1.6"
+                  />
+                  <rect
+                    x="392.5"
+                    y="212"
+                    width="19"
+                    height="16.5"
                     rx="2"
                     fill="#f59e0b"
-                    fillOpacity="0.85"
-                    stroke="#059669"
-                    strokeWidth="1.8"
+                    fillOpacity="0.82"
                   />
-                  <line
-                    x1="397"
-                    y1="196"
-                    x2="405"
-                    y2="200"
-                    stroke="#fbbf24"
-                    strokeWidth="2"
-                  />
-                  <circle cx="405" cy="214" r="1.6" fill="#fef08a" />
-                  <circle cx="401" cy="218" r="1.4" fill="#fef08a" />
+                  <circle cx="399" cy="222" r="1.6" fill="#fef08a" />
+                  <circle cx="406" cy="225" r="1.4" fill="#fef08a" />
                 </g>
               )}
 
               {mode === 'vibration' && (
                 <g>
-                  {/* Triaxial accelerometer mounted on bearing cap */}
+                  {/* Hex piezoelectric accelerometer stud on bearing cap */}
                   <rect
-                    x="92"
-                    y="98"
-                    width="16"
+                    x="84"
+                    y="94"
+                    width="14"
                     height="14"
                     rx="2"
                     fill="#1482DB"
                     stroke="#0f172a"
                     strokeWidth="1.3"
                   />
-                  <line
-                    x1="100"
-                    y1="98"
-                    x2="100"
-                    y2="82"
-                    stroke="#1482DB"
-                    strokeWidth="2"
-                  />
-                  {/* Mini FFT sparkline badge */}
+                  {/* Shielded coaxial cable arc leading to FFT badge */}
                   <path
-                    d="M 118 68 L 130 68 L 134 56 L 139 68 L 154 68 L 159 50 L 164 68 L 178 68 L 182 59 L 187 68 L 204 68"
+                    d="M 91 94 Q 91 66 116 64"
+                    fill="none"
+                    stroke="#1482DB"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <rect
+                    x="116"
+                    y="48"
+                    width="96"
+                    height="30"
+                    rx="4"
+                    fill="#0f172a"
+                    stroke="#1482DB"
+                    strokeWidth="1.3"
+                  />
+                  <path
+                    d="M 122 70 L 132 70 L 136 58 L 141 70 L 156 70 L 161 52 L 166 70 L 180 70 L 184 61 L 189 70 L 204 70"
                     fill="none"
                     stroke="#38bdf8"
-                    strokeWidth="2"
+                    strokeWidth="1.9"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
@@ -565,19 +804,30 @@ export default function GearboxDiagnosticVisual({
 
               {mode === 'thermography' && (
                 <g>
+                  {/* IR camera dashed scan cone */}
+                  <polygon
+                    points="38,54 218,74 224,186"
+                    fill="#f97316"
+                    fillOpacity="0.08"
+                    stroke="#dc2626"
+                    strokeWidth="1"
+                    strokeDasharray="4 3"
+                  />
+                  {/* Ironbow heatmap over gear mesh interface */}
                   <circle cx="256" cy="129" r="76" fill={`url(#${flirId})`} />
+                  {/* Vertical Ironbow legend scale */}
                   <rect
-                    x="388"
+                    x="394"
                     y="46"
-                    width="14"
-                    height="120"
+                    width="13"
+                    height="118"
                     rx="2"
                     fill={`url(#${ironbowId})`}
                     stroke="#475569"
                     strokeWidth="1"
                   />
                   <text
-                    x="395"
+                    x="400.5"
                     y="40"
                     textAnchor="middle"
                     fontSize="8.5"
@@ -588,8 +838,8 @@ export default function GearboxDiagnosticVisual({
                     115°
                   </text>
                   <text
-                    x="395"
-                    y="177"
+                    x="400.5"
+                    y="175"
                     textAnchor="middle"
                     fontSize="8.5"
                     fontFamily="monospace"

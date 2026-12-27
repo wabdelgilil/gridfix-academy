@@ -143,7 +143,10 @@ export default function PfCostEscalationVisual({
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const gridId = `${uid}-grid`;
   const skidId = `${uid}-skid`;
+  const pedestalId = `${uid}-pedestal`;
+  const shaftId = `${uid}-shaft`;
   const glowId = `${uid}-glow`;
+  const brassId = `${uid}-brass`;
 
   return (
     <figure
@@ -186,7 +189,7 @@ export default function PfCostEscalationVisual({
         </div>
 
         <div className="grid gap-4 lg:grid-cols-12 lg:items-center">
-          {/* 3D Motor Skid SVG */}
+          {/* 3D Motor + Coupled Bearing Pedestal Skid SVG */}
           <div className="rounded-lg border border-slate-300/90 bg-[#F7F5F0] p-3 dark:border-slate-700 dark:bg-slate-950/60 lg:col-span-6">
             <svg
               viewBox="0 0 380 225"
@@ -195,8 +198,8 @@ export default function PfCostEscalationVisual({
               role="img"
               aria-label={
                 isAr
-                  ? 'حالة المحرك الكهربائي عند مرحلة الكشف المختارة'
-                  : 'Electric motor skid condition at the selected detection stage'
+                  ? 'حالة المحرك الكهربائي والقارنة وكرسي المحمل عند مرحلة الكشف المختارة'
+                  : 'Electric motor, flexible coupling, and bearing pedestal condition at the selected detection stage'
               }
             >
               <defs>
@@ -214,14 +217,43 @@ export default function PfCostEscalationVisual({
                   />
                 </pattern>
                 <linearGradient id={skidId} x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#64748b" />
+                  <stop offset="0%" stopColor="#94a3b8" />
+                  <stop offset="22%" stopColor="#64748b" />
+                  <stop offset="85%" stopColor="#334155" />
+                  <stop offset="100%" stopColor="#0f172a" />
+                </linearGradient>
+                <linearGradient
+                  id={pedestalId}
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stopColor="#cbd5e1" />
+                  <stop offset="48%" stopColor="#64748b" />
                   <stop offset="100%" stopColor="#1e293b" />
+                </linearGradient>
+                <linearGradient id={shaftId} x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#f8fafc" />
+                  <stop offset="35%" stopColor="#cbd5e1" />
+                  <stop offset="70%" stopColor="#475569" />
+                  <stop offset="100%" stopColor="#0f172a" />
+                </linearGradient>
+                <linearGradient id={brassId} x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#fde68a" />
+                  <stop offset="50%" stopColor="#d97706" />
+                  <stop offset="100%" stopColor="#78350f" />
                 </linearGradient>
                 <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
                   <stop
                     offset="0%"
                     stopColor={active.color}
-                    stopOpacity="0.45"
+                    stopOpacity="0.58"
+                  />
+                  <stop
+                    offset="55%"
+                    stopColor={active.color}
+                    stopOpacity="0.22"
                   />
                   <stop
                     offset="100%"
@@ -233,54 +265,88 @@ export default function PfCostEscalationVisual({
 
               <rect width="380" height="225" fill={`url(#${gridId})`} rx="6" />
 
+              {/* Thermal glow across bearing pedestal & coupling at late stages */}
               {active.hot && (
                 <ellipse
-                  cx="196"
-                  cy="126"
-                  rx="110"
-                  ry="68"
+                  cx="266"
+                  cy="132"
+                  rx={active.failed ? 88 : 74}
+                  ry={active.failed ? 56 : 46}
                   fill={`url(#${glowId})`}
                   className="gf-pulse-heat"
                 />
               )}
 
-              {/* Baseplate steel skid */}
+              {/* Ground shadow & machined steel skid baseplate */}
               <ellipse
                 cx="190"
-                cy="198"
-                rx="145"
+                cy="202"
+                rx="168"
                 ry="8"
-                fill="rgba(15,23,42,0.2)"
+                fill="rgba(15,23,42,0.22)"
               />
+              {/* Bottom I-beam skid flange */}
               <rect
-                x="48"
+                x="24"
+                y="194"
+                width="332"
+                height="5"
+                rx="1"
+                fill="#1e293b"
+                stroke="#0f172a"
+                strokeWidth="1.2"
+              />
+              {/* Main top steel skid deck seated at y=180 */}
+              <rect
+                x="24"
                 y="180"
-                width="284"
-                height="14"
+                width="332"
+                height="15"
                 rx="2"
                 fill={`url(#${skidId})`}
                 stroke="#0f172a"
                 strokeWidth="1.5"
               />
-              {[68, 184, 302].map((bx) => (
-                <rect
-                  key={bx}
-                  x={bx}
-                  y="184"
-                  width="10"
-                  height="6"
-                  rx="1"
-                  fill="#cbd5e1"
-                  stroke="#0f172a"
-                  strokeWidth="0.9"
-                />
+              {/* Specular top edge bevel on skid */}
+              <line
+                x1="28"
+                y1="182"
+                x2="352"
+                y2="182"
+                stroke="rgba(255,255,255,0.4)"
+                strokeWidth="1"
+              />
+              {/* Anchor bolts with washers */}
+              {[42, 130, 224, 330].map((bx) => (
+                <g key={bx}>
+                  <rect
+                    x={bx - 2}
+                    y="177.5"
+                    width="12"
+                    height="2.5"
+                    rx="0.6"
+                    fill="#94a3b8"
+                    stroke="#0f172a"
+                    strokeWidth="0.7"
+                  />
+                  <rect
+                    x={bx}
+                    y="185"
+                    width="8"
+                    height="5"
+                    rx="0.8"
+                    fill="#cbd5e1"
+                    stroke="#0f172a"
+                    strokeWidth="0.9"
+                  />
+                </g>
               ))}
 
-              {/* Reused approved 3D RibbedMotorUnitSvg */}
+              {/* Reused approved 3D RibbedMotorUnitSvg: 39 + 168 * (252 / 300) = 180.12 (flush on y=180 deck) */}
               <g className={active.vibrate ? 'gf-wobble' : undefined}>
                 <svg
-                  x="76"
-                  y="32"
+                  x="32"
+                  y="39"
                   width="228"
                   height="168"
                   viewBox="0 0 380 300"
@@ -294,20 +360,338 @@ export default function PfCostEscalationVisual({
                 </svg>
               </g>
 
-              {/* Top-left compact readout */}
+              {/* Coupled flexible jaw coupling + 3D driven bearing pedestal on right */}
+              <g className={active.vibrate ? 'gf-wobble' : undefined}>
+                {/* Precision alignment shims under pedestal feet */}
+                <rect
+                  x="266"
+                  y="177"
+                  width="64"
+                  height="3"
+                  fill="#cbd5e1"
+                  stroke="#0f172a"
+                  strokeWidth="0.8"
+                />
+
+                {/* Cast-iron pedestal base ears flush on shims */}
+                <rect
+                  x="264"
+                  y="167"
+                  width="68"
+                  height="10"
+                  rx="1.5"
+                  fill={`url(#${pedestalId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.4"
+                />
+                {/* Pedestal hold-down hex bolts */}
+                {[274, 322].map((hx) => (
+                  <g key={hx}>
+                    <rect
+                      x={hx - 4}
+                      y="162"
+                      width="8"
+                      height="5"
+                      rx="0.8"
+                      fill="#e2e8f0"
+                      stroke="#0f172a"
+                      strokeWidth="0.9"
+                    />
+                  </g>
+                ))}
+
+                {/* Pedestal A-frame housing rising to shaft centerline y=132.5 */}
+                <path
+                  d="M 274 167 L 281 124 L 315 124 L 322 167 Z"
+                  fill={`url(#${pedestalId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.5"
+                />
+                {/* Horizontal stiffening rib */}
+                <line
+                  x1="280"
+                  y1="149"
+                  x2="316"
+                  y2="149"
+                  stroke="#1e293b"
+                  strokeWidth="1.2"
+                />
+
+                {/* Driven horizontal steel shaft passing through coupling & pedestal */}
+                <rect
+                  x="256"
+                  y="125"
+                  width="86"
+                  height="15"
+                  rx="2"
+                  fill={`url(#${shaftId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.4"
+                />
+                {/* Keyway bevel at driven shaft end */}
+                <rect
+                  x="324"
+                  y="127"
+                  width="14"
+                  height="3.5"
+                  rx="0.8"
+                  fill="#0f172a"
+                  opacity="0.7"
+                />
+
+                {/* Flexible jaw coupling connecting motor hub (230, 132.5) to driven shaft (256, 132.5) */}
+                <rect
+                  x="236"
+                  y="115"
+                  width="8"
+                  height="35"
+                  rx="1.5"
+                  fill="#475569"
+                  stroke="#0f172a"
+                  strokeWidth="1.2"
+                />
+                {/* Elastomer spider insert */}
+                <rect
+                  x="244"
+                  y="117"
+                  width="7"
+                  height="31"
+                  rx="1"
+                  fill={active.hot ? '#ea580c' : '#f59e0b'}
+                  stroke="#0f172a"
+                  strokeWidth="1.1"
+                />
+                <rect
+                  x="251"
+                  y="115"
+                  width="8"
+                  height="35"
+                  rx="1.5"
+                  fill="#64748b"
+                  stroke="#0f172a"
+                  strokeWidth="1.2"
+                />
+                {/* Coupling safety guard dashed arch */}
+                <path
+                  d="M 233 111 Q 247 104 261 111"
+                  fill="none"
+                  stroke="#475569"
+                  strokeWidth="1.4"
+                  strokeDasharray="3 2"
+                />
+
+                {/* Bearing housing outer circular cap */}
+                <circle
+                  cx="298"
+                  cy="132.5"
+                  r="19"
+                  fill={`url(#${pedestalId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.6"
+                />
+                <circle
+                  cx="298"
+                  cy="132.5"
+                  r="13"
+                  fill="#1e293b"
+                  stroke="#475569"
+                  strokeWidth="1.2"
+                />
+                {/* Inner shaft nose ring */}
+                <circle
+                  cx="298"
+                  cy="132.5"
+                  r="7.5"
+                  fill={`url(#${shaftId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.1"
+                />
+                {/* Brass grease fitting nipple on top of bearing cap */}
+                <rect
+                  x="295"
+                  y="108"
+                  width="6"
+                  height="6"
+                  rx="1"
+                  fill={`url(#${brassId})`}
+                  stroke="#0f172a"
+                  strokeWidth="0.9"
+                />
+                <rect
+                  x="296.5"
+                  y="104"
+                  width="3"
+                  height="4"
+                  rx="0.6"
+                  fill="#fde68a"
+                  stroke="#0f172a"
+                  strokeWidth="0.8"
+                />
+
+                {/* Live status beacon LED on pedestal shoulder */}
+                <circle
+                  cx="315"
+                  cy="116"
+                  r="7"
+                  fill={active.color}
+                  opacity="0.35"
+                  className={
+                    active.hot ? 'gf-beacon-ping-alert' : 'gf-beacon-ping'
+                  }
+                />
+                <circle
+                  cx="315"
+                  cy="116"
+                  r="4.2"
+                  fill={active.color}
+                  stroke="#ffffff"
+                  strokeWidth="1.3"
+                />
+              </g>
+
+              {/* Stage-specific physical cues */}
+              {active.id === 'ultrasound' && (
+                <g aria-hidden="true">
+                  {/* Ultrasound acoustic arcs above bearing cap */}
+                  <path
+                    d="M 284 96 Q 298 106 312 96"
+                    fill="none"
+                    stroke="#0284c7"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 277 88 Q 298 102 319 88"
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    opacity="0.8"
+                  />
+                  {/* Minimal acoustic sensor tip */}
+                  <rect
+                    x="294"
+                    y="66"
+                    width="8"
+                    height="18"
+                    rx="2"
+                    fill="#0284c7"
+                    stroke="#0f172a"
+                    strokeWidth="1.1"
+                  />
+                  <line
+                    x1="298"
+                    y1="84"
+                    x2="298"
+                    y2="103"
+                    stroke="#0f172a"
+                    strokeWidth="1.8"
+                  />
+                </g>
+              )}
+
+              {active.id === 'vibration' && (
+                <g aria-hidden="true">
+                  {/* Mini FFT sparkline waveform above pedestal */}
+                  <path
+                    d="M 256 82 L 266 82 L 270 70 L 274 88 L 280 82 L 290 82 L 294 64 L 299 90 L 304 82 L 314 82 L 318 74 L 322 82 L 334 82"
+                    fill="none"
+                    stroke="#16a34a"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <rect
+                    x="266"
+                    y="96"
+                    width="12"
+                    height="8"
+                    rx="1.5"
+                    fill="#16a34a"
+                    stroke="#0f172a"
+                    strokeWidth="0.9"
+                  />
+                </g>
+              )}
+
+              {(active.id === 'audible' || active.id === 'pointf') && (
+                <g aria-hidden="true">
+                  {/* Rising smoke plumes from overheated bearing pedestal */}
+                  <path
+                    d="M 294 102 Q 286 84 296 68 Q 306 54 296 38"
+                    fill="none"
+                    stroke={active.failed ? '#475569' : '#94a3b8'}
+                    strokeWidth="4.2"
+                    strokeLinecap="round"
+                    className="gf-smoke-rise"
+                  />
+                  <path
+                    d="M 304 106 Q 312 88 302 72 Q 292 58 304 42"
+                    fill="none"
+                    stroke={active.failed ? '#dc2626' : '#ea580c'}
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                    className="gf-smoke-rise-delay"
+                  />
+                  {/* Audible shockwave zigzags */}
+                  <path
+                    d="M 326 110 L 338 102 L 334 114 L 346 108"
+                    fill="none"
+                    stroke={active.color}
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              )}
+
+              {active.failed && (
+                <g aria-hidden="true">
+                  {/* Sparks flying off coupling & pedestal */}
+                  <g stroke="#fde047" strokeWidth="1.8" strokeLinecap="round">
+                    <line x1="248" y1="114" x2="240" y2="100" />
+                    <line x1="252" y1="112" x2="256" y2="96" />
+                    <line x1="244" y1="120" x2="232" y2="110" />
+                    <line x1="286" y1="116" x2="274" y2="104" />
+                  </g>
+                  <rect
+                    x="270"
+                    y="14"
+                    width="94"
+                    height="22"
+                    rx="4"
+                    fill="#991b1b"
+                    stroke="#fef08a"
+                    strokeWidth="1.2"
+                  />
+                  <text
+                    x="317"
+                    y="28.5"
+                    textAnchor="middle"
+                    fontSize="9"
+                    fontFamily="monospace"
+                    fontWeight="800"
+                    fill="#ffffff"
+                  >
+                    SEIZED • F
+                  </text>
+                </g>
+              )}
+
+              {/* Top-left compact readout — well clear of terminal box (y=70.4) and cowl (y=101.7) */}
               <rect
                 x="14"
-                y="14"
-                width="108"
-                height="34"
+                y="10"
+                width="112"
+                height="36"
                 rx="5"
                 fill="#0f172a"
                 stroke={active.color}
                 strokeWidth="1.6"
               />
               <text
-                x="68"
-                y="27"
+                x="70"
+                y="23.5"
                 textAnchor="middle"
                 fontSize="8"
                 fontFamily="monospace"
@@ -316,15 +700,50 @@ export default function PfCostEscalationVisual({
                 COST INDEX
               </text>
               <text
-                x="68"
-                y="41"
+                x="70"
+                y="38.5"
                 textAnchor="middle"
-                fontSize="12"
+                fontSize="12.5"
                 fontFamily="monospace"
                 fontWeight="800"
                 fill={active.color}
               >
                 {active.multLabel}
+              </text>
+
+              {/* Assembly tags under skid */}
+              <text
+                x="130"
+                y="216"
+                textAnchor="middle"
+                fontSize="8.5"
+                fontFamily="monospace"
+                fontWeight="700"
+                fill="#475569"
+              >
+                MOTOR M-102
+              </text>
+              <text
+                x="247"
+                y="216"
+                textAnchor="middle"
+                fontSize="8"
+                fontFamily="monospace"
+                fontWeight="700"
+                fill="#64748b"
+              >
+                CPLG
+              </text>
+              <text
+                x="298"
+                y="216"
+                textAnchor="middle"
+                fontSize="8.5"
+                fontFamily="monospace"
+                fontWeight="700"
+                fill="#475569"
+              >
+                BEARING 6312
               </text>
             </svg>
           </div>
