@@ -5,18 +5,18 @@ station: station-cmrp-2
 number: "2.3"
 title: "صيانة الاعتمادية RCM وشجرة القرار"
 titleEn: "Reliability-Centered Maintenance & Decision Logic"
-minutes: 45
+minutes: 55
 order: 3
 objectives:
-  - "أن يعدد المتعلم الأسئلة السبعة الإلزامية لمعيار SAE JA1011 بالترتيب."
-  - "أن يفسر سياق التشغيل ولماذا تختلف خطط المعدات المتطابقة."
-  - "أن يميز الأعطال المخفية ويحدد مهمة اكتشاف العطل المناسبة."
-  - "أن يطبق شجرة قرارات RCM للوصول إلى التكتيك الأمثل."
+  - "أن يعدد المتعلم الأسئلة السبعة الإلزامية لمعيار SAE JA1011 بالترتيب ويطبقها بالأرقام على معدة صناعية حقيقية."
+  - "أن يفسر سياق التشغيل (Operating Context) ويشرح بالأرقام لماذا تختلف خطط المعدات المتطابقة ميكانيكياً."
+  - "أن يميز الأعطال المخفية (Hidden Failures) ويحسب فترة اختبار اكتشاف العطل (FFI) بدقة رياضية باستخدام التقريب للأسفل."
+  - "أن يقارن المهام الاستباقية الثلاث بالإجراءات الافتراضية الثلاثة ويطبق شجرة قرارات RCM للوصول إلى التكتيك الأمثل."
 objectivesEn:
-  - "List the seven mandatory SAE JA1011 RCM questions in order."
-  - "Explain operating context and why identical assets need different plans."
-  - "Identify hidden failures and specify the right failure-finding task."
-  - "Apply the RCM decision tree to reach the optimal tactic."
+  - "List the seven mandatory SAE JA1011 RCM questions in order and apply them quantitatively to a real industrial asset."
+  - "Explain operating context and prove numerically why identical hardware receives opposite maintenance plans."
+  - "Identify hidden failures and calculate the failure-finding interval (FFI) accurately while rounding down for safety."
+  - "Compare the three proactive tasks against the three default actions and apply the RCM decision tree to select the optimal tactic."
 hasTool: true
 toolName: "شجرة قرار RCM"
 toolNameEn: "RCM Decision Tree"
@@ -37,6 +37,10 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import RCMDecisionTree from '../../../components/islands/tools/cmrp/RCMDecisionTree.tsx';
 import RcmContextAndHiddenVisual from '../../../components/islands/visuals/cmrp/RcmContextAndHiddenVisual.tsx';
+import RcmSevenQuestionsMatrixVisual from '../../../components/islands/visuals/cmrp/RcmSevenQuestionsMatrixVisual.tsx';
+import RcmHiddenSafetyTestVisual from '../../../components/islands/visuals/cmrp/RcmHiddenSafetyTestVisual.tsx';
+import RcmProactiveVsDefaultVisual from '../../../components/islands/visuals/cmrp/RcmProactiveVsDefaultVisual.tsx';
+import RcmFfiCalculatorVisual from '../../../components/islands/visuals/cmrp/RcmFfiCalculatorVisual.tsx';
 import { quizCmrp23 } from '../../../data/quiz/cmrp/quiz-cmrp-2-3';
 
 <LangSection lang="ar">
@@ -45,99 +49,269 @@ import { quizCmrp23 } from '../../../data/quiz/cmrp/quiz-cmrp-2-3';
   variant="start"
   lang="ar"
   stepLabel="STEP 5 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 2.2"
-  headline="جميل، عرفنا الأعطال المحتملة... إيه المنهجية الرسمية اللي تحولها لخطة صيانة ذكية؟"
-  body="جمعنا دلوقتي 3 خيوط قوية: في 1.1 فهمنا أنماط الأعطال، في 1.2 عرفنا منحنى P-F، وفي 2.2 فككنا العطل بـ FMEA. درس النهارده هو التاج اللي بيجمعهم كلهم: منهجية صيانة الاعتمادية (RCM)!"
-  question="جهاز إنذار الدخان في بيتك قاعد ساكت طول السنة — هل لو بطاريته خلصت هتسمع منه صوت؟ وده شبه إيه في المصنع؟"
+  eyebrow="أين نقف في المسار — امتداداً لدرس 2.2 (FMEA)"
+  headline="رسمنا خريطة أنماط الفشل وأولويات المخاطر... ما المنهجية الرسمية التي تحوّل ذلك إلى خطة صيانة منضبطة بالأرقام؟"
+  body="اكتملت لدينا أربع ركائز هندسية مترابطة: في الدرس 1.1 فهمنا أنماط الفشل الستة ولماذا تضر العمرات العشوائية بالمعدات، وفي الدرس 1.2 درسنا منحنى P-F وكيف نختار فترة الفحص، وفي الدرس 2.1 رتبنا حرجية الأصول، وفي الدرس 2.2 فككنا كل عطل عبر FMEA. يجمع هذا الدرس كل هذه الأدوات تحت سقف منهجية عالمية واحدة: صيانة الاعتمادية (RCM)."
+  question="لو نفدت بطارية جهاز كشف الدخان في منزلك اليوم، هل يخبرك بصوت واضح؟ وما المعدات داخل المصنع التي تتوقف في نفس الصمت الخطير؟"
 />
 
-## 1. قبل المصنع: إنذار الدخان ومولد الطوارئ
+## 1. قبل المصنع: إنذار الدخان وصمام الأمان الصامت
 
-تخيل عندك **مروحة سقف** لو وقفت هتحس فوراً بالحر. لكن **جهاز كشف الدخان** قاعد ساكت في السقف 364 يوم — لو بطاريته ماتت مفيش حد هيعرف إلا يوم الحريق لا قدر الله! عشان كده فيه زرار "Test" بنضغطه كل شهر.
+في الحياة اليومية، إذا توقفت مروحة السقف فإنك تشعر بارتفاع الحرارة فوراً وتدرك وقوع العطل خلال ثوانٍ. على النقيض من ذلك، يبقى **جهاز كشف الدخان** ساكناً في السقف طوال العام؛ فإذا نفدت بطاريته أو تلف حساسه فلن يصدر أي إنذار، ولن يكتشف أحد أنه متوقف إلا في اللحظة الحرجة لوقوع حريق. لهذا السبب يزوَّد كل جهاز بزر اختبار دوري (`Test`).
 
-في المصنع، ده بالظبط الفرق بين **الوظيفة الظاهرة** و**الوظيفة المخفية**، والمنهجية اللي بتنظّم كل ده اسمها <TermDecoder client:load lang="ar" term="RCM" fullName="Reliability-Centered Maintenance" plain="أقوى طريقة تفكير عالمية لبناء خطة صيانة من الصفر: مش بنسأل «نغيّر إيه؟»، بنسأل الأول «المعدة دي وظيفتها إيه في المكان ده؟»." analogy="زي دكتور بيسمع شكوى المريض وتاريخه الأول قبل ما يكتب أي روشتة." />.
+داخل المصنع، يمثل هذا الفارق خط الفصل الأول في هندسة الاعتمادية بين **الوظيفة الظاهرة (`Evident Function`)** و**الوظيفة المخفية (`Hidden Function`)**. فصيانة مروحة النقل أو مضخة الإنتاج المباشرة أسهل لأن توقفها يكشف نفسه للمشغلين فوراً؛ أما صمام أمان الغلاية (`PRV`) ومولد الديزل الاحتياطي ومفتاح فصل الضغط العالي فقد تفشل جميعاً في صمت بينما يعمل خط الإنتاج بشكل يبدو طبيعياً تماماً.
 
-## 2. الأسئلة السبعة الإلزامية (قانون SAE JA1011)
+لإنهاء عصر الاجتهادات الشخصية والاعتماد الأعمى على جداول الكتالوجات العامة، طوّر قطاع الطيران المدني في ستينيات القرن العشرين (تقرير نولان وهيب الشهير على طائرة `Boeing 747`) ثم رسّخها **جون موبراي (`John Moubray`)** في كتابه المرجعي *RCM II* منهجية <TermDecoder client:load lang="ar" term="RCM" fullName="Reliability-Centered Maintenance" plain="منهجية هندسية منظمة لبناء استراتيجية الصيانة انطلاقاً من وظيفة الأصل داخل سياق تشغيله وعواقب فقدان تلك الوظيفة، لا من قائمة قطع الغيار." analogy="تشبه طبيباً متخصصاً يفهم وظيفة العضو وتاريخ المريض وبيئته قبل كتابة أي دواء." />. وهي تجيب عن سؤال جوهري واحد: كيف نحافظ على استمرار الأصول المادية في أداء الوظائف المطلوبة منها بأقل تكلفة ومخاطر ممكنة؟
 
-عشان أي دراسة تتسمى **RCM** بجد (مش مجرد قائمة تزييت)، معيار <TermDecoder client:load lang="ar" term="SAE JA1011" fullName="SAE JA1011 Evaluation Criteria for RCM" plain="المعيار الدولي الرسمي اللي بيحط شروط صارمة: أي دراسة ما تجاوبش على الـ 7 أسئلة دول بالترتيب ما يتقالش عليها RCM." analogy="زي شهادة الفحص الرسمي اللي بتفرق بين المنتج الأصلي والتقليد." /> بيشترط الـ 7 أسئلة دول بالترتيب:
+---
 
-1. **الوظائف:** المعدة دي مطلوبة تعمل إيه بالظبط؟
-2. **الأعطال الوظيفية:** ممكن تفشل في ده إزاي؟
-3. **أنماط الفشل:** إيه السبب الجذري؟ (الجزء اللي جاي من FMEA!)
-4. **آثار الفشل:** إيه اللي هيحصل لما تعطل؟
-5. **عواقب الفشل:** بتأثر على السلامة ولا البيئة ولا الإنتاج؟
-6. **المهام الاستباقية:** إيه أنسب مهمة تمنع العطل؟
-7. **الإجراءات الافتراضية:** طب لو مفيش مهمة مجدية، نعمل إيه؟
+## 2. الأسئلة السبعة الإلزامية وفق معيار SAE JA1011
 
-## 3. سياق التشغيل: نفس الحديد، خطتين عكس بعض!
+كثيراً ما تُباع قوائم تزييت وفحص عامة على أنها «دراسة RCM»، رغم أنها تفتقر لأي أساس وظيفي. لمنع هذا الخلط، أصدرت جمعية مهندسي السيارات المعيار الدولي الصارم <TermDecoder client:load lang="ar" term="SAE JA1011" fullName="SAE JA1011 Evaluation Criteria for RCM" plain="المعيار الدولي الذي يحدد الشروط الدنيا لأي عملية كي تُعتمد بوصفها RCM حقيقية؛ ويشترط الإجابة المتسلسلة عن الأسئلة السبعة بدءاً بتعريف الوظائف." analogy="الدمغة الرسمية التي تفصل بين المعيار الهندسي المعتمد والقوائم التجارية العامة." />، وينص بوضوح على أن **أي دراسة تتخطى سؤالاً واحداً أو تعكس الترتيب لا تُعد RCM.**
+
+فيما يلي الأسئلة السبعة بالترتيب الإلزامي ومتطلباتها التطبيقية:
+
+1. **الوظائف ومعايير الأداء (`Functions`):** ما هي الوظائف ومعايير الأداء المطلوبة من الأصل في سياق تشغيله الحالي؟ يجب توثيق **قيم كمية واضحة** — فلا يكفي القول «ضخ المياه»، بل «ضخ 150 م³/ساعة عند ضغط طرد 12 بار».
+2. **الأعطال الوظيفية (`Functional Failures`):** بأي طرق يمكن للأصل أن يفشل في تحقيق هذه الوظائف؟ وهنا نُعرّف <TermDecoder client:load lang="ar" term="العطل الوظيفي" fullName="Functional Failure" plain="عجز الأصل عن أداء وظيفته بالمستوى الأدائي المطلوب في سياق تشغيله، سواء كان توقفاً كلياً أو هبوطاً جزئياً عن الحد المقبول." analogy="مضخة ما زال عمودها يدور لكنها تضخ 130 م³/ساعة بدلاً من 150 م³/ساعة المطلوبة." />؛ فيجب تسجيل **الفشل الكلي** (توقف التدفق تماماً) و**الفشل الجزئي** (انخفاض التدفق إلى أقل من 142 م³/ساعة أو الضغط إلى أقل من 11.4 بار).
+3. **أنماط الفشل (`Failure Modes`):** ما السبب الجذري المحدد الذي يؤدي إلى كل عطل وظيفي؟ تُستورد هذه البيانات مباشرةً من **تحليل FMEA (الدرس 2.2)**، بصياغة دقيقة على مستوى المكوّن والآلية الفيزيائية (مثل «تآكل المحمل 6312 بسبب تلوث الشحم») بدلاً من العبارات المبهمة مثل «عطل ميكانيكي».
+4. **آثار الفشل (`Failure Effects`):** ماذا يحدث عملياً عند وقوع كل نمط فشل؟ نُسجّل الأدلة المرئية أو المقروءة في غرفة التحكم، هل يتوقف الخط، هل ينشأ خطر سلامة، وما قطع الغيار وزمن الإصلاح المتوقع (`MTTR`).
+5. **عواقب الفشل (`Failure Consequences`):** كيف يؤثر كل فشل على المنشأة؟ يُصنّف كل نمط فشل في إحدى أربع فئات مرتبة بالأولوية: **مخفي (`Hidden`)**، **سلامة أو بيئة (`Safety/Environmental`)**، **تشغيلي اقتصادي (`Operational`)**، أو **غير تشغيلي (`Non-Operational`)**.
+6. **المهام الاستباقية (`Proactive Tasks`):** ما المهمة الفعالة تقنياً والمجدية لمنع العطل أو التنبؤ به قبل وقوعه؟ وتشمل ثلاثة أنواع فقط: **المراقبة المشروطة بالحالة (`On-Condition / CBM`)**، **الإصلاح المجدول (`Scheduled Restoration`)**، أو **الاستبدال المجدول (`Scheduled Discard`)**.
+7. **الإجراءات الافتراضية (`Default Actions`):** ماذا نفعل إذا لم توجد مهمة استباقية مناسبة ومجدية؟ هنا ثلاثة خيارات حصرية: **مهمة اكتشاف العطل (`FFT`)** للمخفي، **إعادة التصميم الإلزامية (`Mandatory Redesign`)** لأعطال السلامة والبيئة، أو **التشغيل حتى العطل (`RTF`)** للحالات الاقتصادية غير الحرجة.
+
+### مثال صناعي متكامل: مضخة تغذية الغلاية `P-201`
+
+لنطبّق الأسئلة السبعة بالأرقام على مضخة طرد مركزي حرجة لتغذية غلاية بخار تعمل بمعدل `150 م³/ساعة` عند ضغط `12 بار` ودرجة حرارة `105°C` على مدار `24 ساعة`:
+
+- **السؤال 1 (الوظيفة):** ضخ مياه تغذية الغلاية بمعدل `150 م³/ساعة (±5%)` وضغط طرد `12 بار (±0.6 بار)` باستمرار دون تسريب خارجي.
+- **السؤال 2 (الأعطال الوظيفية):** فشل كلي بتوقف التدفق إلى `0 م³/ساعة`؛ وفشل جزئي بهبوط التدفق إلى أقل من `142 م³/ساعة` أو الضغط إلى أقل من `11.4 بار` أو تجاوز تسريب الحشوة `5 نقط/دقيقة`.
+- **السؤال 3 (أنماط الفشل):** تآكل المحمل الأمامي `6312` بسبب تلوث الشحم بالأتربة؛ تلف وجهي الحشوة الميكانيكية (`SiC/SiC`) بسبب التجويف؛ وتكلس مفتاح فصل الضغط العالي `PSH-201`.
+- **السؤال 4 (آثار الفشل):** يرفع المحمل الاهتزاز من `1.8` إلى `7.1 mm/s` والحرارة إلى `92°C` مع توقف إصلاح لمدة `6 ساعات` وتكلفة قطع `$1,400`. وتنفث الحشوة بخاراً ساخناً بدرجة `105°C` قرب ممر المشغلين. أما المفتاح `PSH-201` فلا يُظهر أي إشارة في غرفة التحكم أثناء السكون.
+- **السؤال 5 (عواقب الفشل):** المحمل يمثل عاقبة **تشغيلية (`O`)** بخسارة توقف `$4,000/ساعة` (`$24,000` إجمالاً)؛ الحشوة تمثل عاقبة **سلامة (`S`)** لخطر الحروق؛ والمفتاح `PSH-201` يمثل عاقبة **مخفية (`H`)** لخطر الفشل المزدوج.
+- **السؤال 6 (المهام الاستباقية):** للمحمل `6312` نعتمد قياس اهتزاز مشروط بالحالة (`CBM`) كل أسبوعين لأن فترة `P-F` تساوي `6 أسابيع` (دورية الفحص أقل من نصف `P-F`). وللحشوة نعتمد فحصاً بصرياً وحرارياً أسبوعياً مع ضبط `NPSH`. أما المفتاح الساكن فلا يمتلك علامة إنذار `P-F` موثوقة.
+- **السؤال 7 (الإجراءات الافتراضية):** نُجدول للمفتاح `PSH-201` مهمة اكتشاف عطل (`FFT`) بالمعايرة والاختبار كل `3 أشهر`. ولخطر الرذاذ الساخن من الحشوة نركب **درع أمان هندسياً (`Splash Guard`)** كإعادة تصميم تزيل تعرض الأفراد للخطر.
+
+<RcmSevenQuestionsMatrixVisual client:visible lang="ar" />
+
+> **ربط منهجي مع الدروس السابقة:** تُغذي مخرجات **تحليل الحرجية (`2.1`)** قرار «أي أصل يستحق دراسة RCM كاملة»، بينما يمدّنا **تحليل FMEA (`2.2`)** بقائمة أنماط الفشل وآثارها، ويعطينا **منحنى P-F (`1.2`)** أساس تحديد دورية الفحص التنبؤي في السؤال السادس.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="ليه خطة صيانة مضخة تبريد في محطة نووية بتختلف 180 درجة عن نفس المضخة والموديل بالظبط لو اتركبت لري حديقة المصنع؟"
-  hint="RCM لا تحمي الحديد — هي بتحمي «الوظيفة» في بيئتها!"
+  question="قدّم مهندس جدولاً يضم 40 مهمة تزييت وفحص يومي لمحركات الإنتاج وسمّاه «خطة RCM». ما حكم معيار SAE JA1011؟"
+  hint="راجع نقطة البداية الإلزامية في المعيار."
   options={[
     {
-      label: 'بسبب اختلاف اسم الشركة الصانعة أو عمر المضخة.',
+      label: 'مقبولة لأن المخرج النهائي هو قائمة مهام قابلة للتنفيذ.',
       isCorrect: false,
-      feedback: 'الاتنين نفس الموديل بالظبط! الفرق كله في خطورة الوظيفة والمكان اللي شغالة فيه.',
+      feedback: 'هذه قائمة صيانة وقائية تقليدية (PM) وليست RCM مبنية على الوظيفة.',
+    },
+    {
+      label: 'مرفوضة بوصفها دراسة RCM؛ لأنها لم تبدأ بتعريف الوظائف ومعايير الأداء والأعطال الوظيفية والعواقب بالتسلسل.',
+      isCorrect: true,
+      feedback: 'إجابة صحيحة. تخطي أي سؤال من الأسئلة السبعة أو البدء من المهام مباشرة يُسقط صفة RCM وفق معيار SAE JA1011.',
+    },
+  ]}
+/>
+
+---
+
+## 3. سياق التشغيل (`Operating Context`): نفس الحديد، خطتان متعاكستان
+
+من أعمق مبادئ هندسة الموثوقية أن **الصيانة لا تحمي قطعة الحديد؛ بل تحمي الوظيفة المطلوبة منها داخل بيئتها.** هذا الإطار يُعرف باسم <TermDecoder client:load lang="ar" term="سياق التشغيل" fullName="Operating Context" plain="مجموعة الظروف الحقيقية المحيطة بتشغيل المعدة: الحمل، الحرارة، الاستمرارية، وجود بديل احتياطي، وشدة أثر التوقف على السلامة والبيئة والإنتاج." analogy="إطار سيارة سباق وإطار سيارة مدينة يشتركان في الفكرة الأساسية، لكن اختلاف بيئة التشغيل يفرض مواصفات وصيانة مختلفتين تماماً." />.
+
+لنفترض وجود مضختين متطابقتين من نفس المصنّع ونفس الطراز (`KSB-150-315`)، بنفس المروحة والمحمل والمانع الميكانيكي:
+
+| معيار المقارنة | المضخة `P-101A` — تبريد خط حرج | المضخة `P-101B` — ري حديقة المصنع |
+| :--- | :--- | :--- |
+| **الوظيفة** | إزالة الحرارة الحرجة دون انقطاع `24/7` | ري المسطحات الخضراء `4 ساعات/يوم` |
+| **الاحتياطي (`Redundancy`)** | ازدواجية إلزامية `1+1` تعمل تلقائياً | لا يوجد بديل احتياطي |
+| **أثر التوقف على السلامة** | خطر سلامة وبيئة جسيم | صفر أثر على السلامة أو البيئة |
+| **خسارة التوقف المالية** | تتجاوز `$50,000 / ساعة` | صفر خسارة إنتاجية |
+| **خطة RCM المعتمدة** | `CBM` مستمرة + اختبار احتياطي `FFT` | تشغيل مدروس حتى العطل (`RTF`) |
+
+هذا المثال يوضح لماذا يفشل النسخ الحرفي لجداول الصانع (`OEM Copy-Paste`)؛ فكتيّب المصنّع واحد لكلا المضختين، لكن سياق التشغيل يغيّر التكتيك الأمثل جذرياً. إن إنفاق `$4,500` سنوياً على حساسات اهتزاز لمضخة ري حديقة قد يعادل ثمن استبدال المضخة نفسها، بينما يُعد المبلغ ذاته استثماراً ضئيلاً جداً أمام حماية خط إنتاج يخسر `$50,000` في كل ساعة توقف.
+
+<RcmContextAndHiddenVisual client:visible lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="لماذا تختلف خطة صيانة مضخة تبريد في وحدة حرجة عن خطة نفس المضخة تماماً لو استُخدمت لري حديقة المصنع؟"
+  hint="تذكّر: RCM تحمي الوظيفة في بيئتها."
+  options={[
+    {
+      label: 'بسبب اختلاف اسم المورد أو لون الطلاء الخارجي.',
+      isCorrect: false,
+      feedback: 'الطراز متطابق تماماً؛ الفارق الجوهري يكمن في الوظيفة والعواقب.',
     },
     {
       label: 'بسبب اختلاف سياق التشغيل (Operating Context) وعواقب الفشل.',
       isCorrect: true,
-      feedback: 'ممتاز! في المفاعل النووي عطلها كارثة (مراقبة متقدمة + بديل احتياطي)، وفي الحديقة عطلها بسيط جداً (تشتغل لحد ما تعطل ونغيرها).',
+      feedback: 'صحيح تماماً. تغيّر سياق التشغيل يغيّر شدة العاقبة ويقلب التكتيك المعتمد من CBM متقدمة إلى RTF مدروس.',
     },
   ]}
 />
 
-## 4. الأعطال المخفية ومهمة اكتشاف العطل (FFT)
+---
 
-- **وظيفة ظاهرة (Evident):** المشغّل بيلاحظ عطلها فوراً (مروحة وقفت، تسريب باين).
-- **وظيفة مخفية (Hidden):** أنظمة أمان واحتياط ساكنة طول الوقت — زي صمامات الأمان (PRV)، وكاشفات الدخان، ومولدات الديزل الاحتياطية. لو باظت مفيش حد بياخد باله غير لحظة الطوارئ!
+## 4. الأعطال المخفية وحساب فترة اختبار الأمان (`FFI`)
 
-<Callout type="warn">
-**الحل الإلزامي للمخفي:** <TermDecoder client:load lang="ar" term="FFT" fullName="Failure-Finding Task" plain="اختبار تشغيل تجريبي دوري مجدول عشان نتأكد إن جهاز الأمان الاحتياطي شغال وحي ومستعد للطوارئ." analogy="زي الضغط على زرار Test في جهاز كشف الدخان كل شهر." />. ممنوع تماماً تسيب مولد طوارئ "يشتغل لحد ما يعطل"!
+كل نمط فشل في RCM إما **ظاهر (`Evident`)** يلاحظه المشغل أثناء العمل المعتاد، أو **مخفي (`Hidden`)** يخص أجهزة الحماية والاحتياط الساكنة مثل:
+
+- صمامات الأمان وتنفيس الضغط (`PRV / PSV`).
+- مولدات الديزل الاحتياطية للطوارئ (`Standby Generators`).
+- مضخات مكافحة الحريق الاحتياطية (`Fire Pumps`).
+- كاشفات الغاز والدخان ومفاتيح الفصل العالي (`Trips / Interlocks`).
+
+تكمن خطورة الأعطال المخفية في أنها تُنشئ <TermDecoder client:load lang="ar" term="الفشل المزدوج" fullName="Multiple Failure" plain="وقوع حادثين معاً في نفس اللحظة: فشل المعدة المحمية أو ارتفاع ضغطها، بينما جهاز الحماية الاحتياطي كان معطلاً بالفعل في صمت دون علم أحد." analogy="اندلاع ماس كهربائي في منزل بطارية إنذار الحريق فيه فارغة تماماً." />. والحل المنهجي الإلزامي لها هو <TermDecoder client:load lang="ar" term="FFT" fullName="Failure-Finding Task" plain="اختبار تشغيل وظيفي دوري متعمد يثبت أن جهاز الحماية الساكن ما زال سليماً وجاهزاً للاستجابة عند الطلب." analogy="الضغط الشهري على زر Test في جهاز كشف الدخان." />؛ ويُحظر تماماً ترك أجهزة السلامة المخفية لتعمل بنهج التشغيل حتى العطل (`RTF`).
+
+<RcmHiddenSafetyTestVisual client:visible lang="ar" />
+
+### اشتقاق معادلة فترة اكتشاف العطل (`FFI`) والخط الزمني للحماية
+
+لا تُختار فترة اختبار الأمان بالتخمين، بل تُحسب رياضياً للأجهزة التي تتعرض لأعطال عشوائية ذات معدل ثابت (`β ≈ 1`). إذا كان متوسط عمر العطل المخفي هو `MTBF` وتُجرى اختبارات التحقق كل فترة `FFI`، فإن العطل العشوائي يقع في المتوسط عند منتصف الفترة (`FFI / 2`)؛ فيبقى الجهاز معطلاً وغير مرئي طوال النصف المتبقي. لذلك يساوي متوسط **عدم الجاهزية (`U` — Unavailability)** تقريباً:
+
+`U = 1 − A ≈ FFI ÷ (2 × MTBF)`
+
+وبإعادة الترتيب لتحديد أقصى فترة اختبار تحقق متطلب سلامة ألا يتجاوز عدم الجاهزية القيمة القصوى `U_max` (أي ألا تقل الجاهزية عن `A_req`):
+
+`FFI = 2 × U_max × MTBF = 2 × (1 − A_req) × MTBF`
+
+*(أما الصيغة الأسية الدقيقة لأي نسبة `x = FFI / MTBF` فهي `U_exact = 1 − (1 − e^(−x)) / x`. وعندما تكون `FFI` صغيرة مقارنةً بـ `MTBF` — وهو الشائع في أنظمة الحماية — تتطابق الصيغتان بدقة عالية.)*
+
+<Callout type="example">
+**مثال محلول — صمام الأمان `PRV-401`:**
+إذا كان متوسط عمر تجمد مقعد الصمام `MTBF = 10 سنوات = 120 شهراً`، واشترطت السلامة جاهزية لا تقل عن `99%` (`U_max = 0.01`):
+1. نحسب الفترة النظرية: `FFI = 2 × 0.01 × 120 = 2.4 شهر`.
+2. **نقرّب دائماً للأسفل** (لا للأعلى) فنعتمد الاختبار كل **شهرين**.
+3. التحقق العكسي: `U ≈ 2 ÷ (2 × 120) = 0.83%`، أي جاهزية فعلية **`99.17%`** (أعلى من الحد الأدنى `99%`).
+أما لو اختُبر الصمام مرة واحدة سنوياً (`12 شهراً`) فتقفز عدم الجاهزية إلى `5%` وتهبط الجاهزية إلى `95%` فقط.
 </Callout>
 
-## 5. شجرة قرارات RCM خطوة بخطوة
+<RcmFfiCalculatorVisual client:visible lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="صمام أمان PRV متوسط عمر عطله المخفي MTBF = 120 شهراً، ويُلزم شرط السلامة جاهزية 99% على الأقل (U = 0.01). أعطت المعادلة FFI = 2.4 شهر. أي دورية نعتمد؟"
+  hint="تذكّر أثر التقريب للأعلى على الجاهزية الفعلية."
+  options={[
+    {
+      label: 'كل 3 أشهر لأنها دورة ربع سنوية مريحة.',
+      isCorrect: false,
+      feedback: 'عند 3 أشهر ترتفع عدم الجاهزية إلى 1.25% وتهبط الجاهزية إلى 98.75%، وهو دون عتبة السلامة.',
+    },
+    {
+      label: 'كل شهرين (التقريب للأسفل) لضمان جاهزية 99.17% ≥ 99%.',
+      isCorrect: true,
+      feedback: 'ممتاز! التقريب للأسفل في أنظمة السلامة يحافظ دوماً على هامش حماية فوق الحد الأدنى المطلوب.',
+    },
+  ]}
+/>
+
+---
+
+## 5. المهام الاستباقية الثلاث مقابل الإجراءات الافتراضية الثلاثة
+
+بعد تحديد ما إذا كان العطل مخفياً أو ظاهراً وتصنيف عاقبته، تفصل شجرة قرارات RCM بدقة بين مجموعتين من الإجراءات:
+
+### أ) المهام الاستباقية (`Proactive Tasks`)
+تهدف لمنع العطل أو رصده قبل بلوغ الفشل الوظيفي:
+1. **المراقبة المشروطة بالحالة (`On-Condition / CBM`):** الخيار الأول متى توفرت نافذة تدهور `P-F` واضحة وقابلة للقياس، وتصلح للأعطال العشوائية (`β ≈ 1`) والمتآكلة (`β > 1`) على حد سواء شرط أن تقل دورية الفحص عن نصف `P-F`.
+2. **الإصلاح / العمرة المجدولة (`Scheduled Restoration`):** إعادة الوحدة إلى حالتها التشغيلية الأصلية عند عمر محدد؛ ولا تنجح إلا إذا أثبتت بيانات التشغيل نمط تآكل عمر واضحاً (`β > 1`).
+3. **الاستبدال المجدول (`Scheduled Discard`):** استبدال المكوّن بالكامل (فلتر، حشوة مطاطية، بطانة فرامل) قبل عمر `B10` عند ثبوت `β > 1`.
+
+### ب) الإجراءات الافتراضية (`Default Actions`)
+تُطبّق عندما لا تتوفر أي مهمة استباقية فعالة تقنياً ومجدية:
+1. **مهمة اكتشاف العطل (`FFT`):** إلزامية للأعطال المخفية في أجهزة الحماية والاحتياط الساكنة.
+2. **<TermDecoder client:load lang="ar" term="إعادة التصميم الإلزامية" fullName="Mandatory Redesign" plain="تعديل التصميم الهندسي أو إضافة حاجز حماية جديد فوراً عندما يمس العطل السلامة أو البيئة ولا توجد مهمة صيانة مجدية تمنعه." analogy="تعديل نظام فرامل معيب بدلاً من الاكتفاء بتحذير السائق." />:** حتمية بلا مساومة في أعطال السلامة والبيئة (`S/E`) التي لا تخفضها المهام الاستباقية. *(أما في الأعطال التشغيلية والاقتصادية `O/N` فإعادة التصميم اختيارية ومرتبطة بالعائد المالي).*
+3. **عدم جدولة صيانة (`No Scheduled Maintenance / RTF`):** قرار اقتصادي واعٍ للأعطال غير الحرجة (`Class C`) عندما تفوق تكلفة الوقاية تكلفة الإصلاح المباشر.
+
+### لماذا ترفض RCM العمرات الزمنية العمياء؟ (ارتباط الأنماط الستة)
+
+في دراسة الطيران الكلاسيكية التي أسست علم الاعتمادية (نولان وهيب، `1978`)، كشف تحليل آلاف الأعطال أن نحو **89%** من أنماط الفشل في المعدات المعقدة تقع ضمن أنماط عشوائية أو متأثرة بوفيات الرضع بعد التدخل البشري (`Patterns D, E, F`)، بينما **11%** فقط تتبع أنماط تآكل واضحة مرتبطة بالعمر الزمني (`Patterns A, B, C`). ولهذا السبب تُعد قاعدة «كل معدة تُفكك وتُعمَّر كل ستة أشهر» خطأً هندسياً مكلفاً؛ فالتدخل غير المبرر يقطع التشغيل المستقر ويُدخل أخطاء تركيب ومحاذات جديدة (`Infant Mortality`).
+
+لذلك تشترط `RCM` قبل اعتماد أي مهمة **استبدال أو عمرة مجدولة بالزمن** تحقق ثلاثة شروط مجتمعة: أولاً، وجود عمر تآكل قابل للتعريف (`β > 1`) يزيد فيه احتمال العطل بوضوح بعد نقطة محددة؛ ثانياً، بقاء معظم الوحدات سليمة حتى ذلك العمر؛ وثالثاً، أن تكون تكلفة المهمة أقل من تكلفة العطل الذي تمنعه. ومتى غاب أحد هذه الشروط، يتحول الاختيار تلقائياً إلى المراقبة المشروطة (`CBM`) إن وُجدت نافذة `P-F`، أو إلى الإجراء الافتراضي المناسب لعاقبة العطل.
+
+<RcmProactiveVsDefaultVisual client:visible lang="ar" />
 
 <FlowChart
-  title="منطق شجرة قرار RCM"
+  title="منطق شجرة قرار RCM (SAE JA1011)"
   steps={[
-    { title: 'هل العطل ظاهر أم مخفي؟', detail: 'تحديد مسار السلامة المزدوج.', icon: '👁', type: 'start' },
-    { title: 'هل يمس السلامة أو البيئة؟', detail: 'إن نعم وجب المنع حتماً إلزامياً.', icon: '🛡', type: 'decision' },
-    { title: 'إعادة التصميم الإلزامية', detail: 'عند تعذر مهمة وقائية مجدية — لا مساومة.', icon: '✏️' },
-    { title: 'مراقبة مشروطة CBM أو مهمة دورية', detail: 'منع العطل قبل تصاعد عواقبه.', icon: '📡' },
-    { title: 'هل يسبب خسائر إنتاجية؟', detail: 'تطبيق استباقي فقط عندما يتفوق اقتصادياً.', icon: '🏭', type: 'decision' },
-    { title: 'تشغيل حتى العطل (RTF)', detail: 'قرار هندسي اقتصادي واعٍ عند قلّة الأثر.', icon: '🖖', type: 'end' },
+    { title: 'هل العطل ظاهر أم مخفي؟', detail: 'توجيه أجهزة الحماية الساكنة إلى مسار FFT أولاً.', icon: '👁', type: 'start' },
+    { title: 'هل يمس السلامة أو البيئة؟', detail: 'عند الإيجاب يُحظر RTF ويجب خفض الخطر حتماً.', icon: '🛡', type: 'decision' },
+    { title: 'إعادة التصميم الإلزامية', detail: 'عند تعذّر وجود مهمة استباقية مجدية لخطر سلامة أو بيئة.', icon: '✏️' },
+    { title: 'CBM أو استبدال مجدول (β > 1)', detail: 'التدخل قبل تصاعد العطل إلى خسارة تشغيلية أو أمنية.', icon: '📡' },
+    { title: 'هل يسبب خسائر إنتاجية؟', detail: 'تطبيق المهام الاستباقية فقط عندما تكون مجدية اقتصادياً.', icon: '🏭', type: 'decision' },
+    { title: 'تشغيل مدروس حتى العطل (RTF)', detail: 'قرار اقتصادي واعٍ للأصول غير الحرجة فقط.', icon: '🖖', type: 'end' },
   ]}
-  caption="القائد الحقيقي لا يشتري صيانة أكثر — بل الصيانة الصحيحة الوحيدة لكل نمط عطل."
+  caption="القائد المحترف لا يزيد عدد مهام الصيانة، بل يختار المهمة الصحيحة الوحيدة لكل نمط فشل."
 />
 
 <QuickCheck
   client:load
   lang="ar"
-  question="عندك نمط عطل يمس السلامة وحياة العمال، ودورت كتير ولقيت مفيش أي مهمة وقائية أو مراقبة فعالة تمنعه! قرار شجرة RCM إيه؟"
-  hint="في الأرواح والسلامة: مفيش «تشغيل حتى العطل» ولا مساومة!"
+  question="نمط عطل ظاهر يمس السلامة وحياة العاملين، ولا توجد أي مهمة مراقبة أو صيانة دورية فعالة تمنعه. ما القرار الإلزامي في شجرة RCM؟"
+  hint="لا مساومة إطلاقاً عندما يتعلق الأمر بالسلامة البشرية."
   options={[
     {
-      label: 'تشغيل حتى العطل (RTF) ونعوّض العمال لو حصل حاجة.',
+      label: 'تشغيل حتى العطل (RTF) مع الاكتفاء بتحذير شفهي للفنيين.',
       isCorrect: false,
-      feedback: 'مرفوض تماماً هندسياً وأخلاقياً! الأرواح مش رقم في ميزانية.',
+      feedback: 'مرفوض هندسياً ومهنياً؛ التحذير الشفهي لا يزيل الخطر الكارثي.',
     },
     {
       label: 'إعادة التصميم الهندسي الإلزامية (Mandatory Redesign).',
       isCorrect: true,
-      feedback: 'إجابة صحيحة 100%! لما العطل يمس السلامة ومفيش مهمة صيانة مجدية تمنعه، لازم نغير تصميم المعدة أو نضيف حماية هندسية فوراً.',
+      feedback: 'صحيح 100%. عند غياب مهمة استباقية مجدية لخطر يمس السلامة أو البيئة، تصبح إعادة التصميم إلزامية.',
     },
   ]}
 />
 
-<Callout type="tip">
-**للاختبار:** سلامة بلا مهمة مجدية = إعادة تصميم إلزامية. مولد طوارئ ساكن = وظيفة مخفية = مهمة اكتشاف دورية (FFT). مضختين نفس الموديل بخطتين مختلفتين = اختلاف سياق التشغيل.
+---
+
+## 6. لماذا تفشل برامج RCM ميدانياً؟ وفخاخ امتحان CMRP الأربعة
+
+المنهجية نفسها مثبتة في الطيران والنفط والبتروكيماويات، لكن نسبة كبيرة من محاولات التطبيق الصناعي تتعثر بسبب أربعة أخطاء تشغيلية متكررة:
+
+1. **شلل التحليل (`Analysis Paralysis`):** إهدار أشهر في دراسة 100% من أصول المصنع بما فيها الإنارة والمعدات الثانوية. الصواب هو **فرز الحرجية أولاً (الدرس 2.1)** وحصر دراسة RCM الكاملة في الأصول `Class A`.
+2. **عزل المشغلين والفنيين:** عقد ورش العمل بين مهندسين فقط دون **المشغّل** الذي يرصد سلوك المعدة يومياً و**الفني** الذي ينفذ الصيانة بيده.
+3. **نسخ جداول المصنّع حرفياً:** نقل قوائم `OEM` دون تعديلها وفق سياق التشغيل الحقيقي وسجل أعطال `CMMS`.
+4. **تحوّل الدراسة إلى ملفات راكدة (`Shelfware`):** إنهاء جداول ضخمة دون تحويلها إلى **أوامر عمل وجداول تفتيش حية داخل `CMMS`** تُراجع دورياً.
+
+### من ورشة العمل إلى التنفيذ اليومي داخل نظام CMMS
+
+لا تكتمل قيمة دراسة `RCM` على الورق؛ بل تبدأ عند ترجمة مخرجاتها إلى خطة تشغيلية قابلة للقياس والتدقيق. أول خطوة هي **مراجعة خطط الصيانة القائمة (`PM Optimization`)**: فتُلغى المهام المتكررة غير المبررة، وتُستبدل العمرات العشوائية بمسارات فحص مشروطة بالحالة (`CBM`)، وتُضاف مهام اكتشاف العطل (`FFT`) لكل صمام أمان ومولد طوارئ ومفتاح حماية مخفي. بعد ذلك تُجمّع المهام حسب التخصص (ميكانيكا، كهرباء، أجهزة دقيقة) وحسب حالة المعدة (أثناء التشغيل أم أثناء التوقف)، ثم تُحمَّل داخل `CMMS` كأوامر عمل مجدولة مرتبطة بقطع الغيار الحرجة وإجراءات السلامة (`LOTO`).
+
+أخيراً، تُدار الخطة بوصفها **وثيقة حية (`Living Program`)** تخضع لمراجعة سنوية أو عقب أي حادث جسيم. فعندما يظهر نمط عطل جديد لم يُرصد في الدراسة الأولى، أو يتغير سياق التشغيل بسبب رفع الطاقة الإنتاجية أو إضافة خط موازٍ، يُعاد فتح السؤال الخامس والسادس لذلك الأصل تحديداً دون الحاجة لإعادة بناء دراسة المصنع بأكملها. بهذا التحول تصبح `RCM` أداة قيادة مستمرة تحمي الإتاحة وتخفض التكلفة الإجمالية لدورة حياة الأصل.
+
+<Callout type="warn">
+**الفخ 1 — اختصار الأسئلة السبعة:**
+أي سؤال يصف دراسة بدأت مباشرةً بقوائم التزييت أو تغيير القطع دون البدء بتعريف **الوظائف ومعايير الأداء** → الإجابة فوراً: **ليست RCM** وفق `SAE JA1011`.
 </Callout>
 
-<RcmContextAndHiddenVisual client:visible lang="ar" />
+<Callout type="warn">
+**الفخ 2 — الخلط بين `RTF` وإعادة التصميم في السلامة:**
+«لا توجد مهمة وقائية مجدية» **لا تعني تلقائياً `RTF`**. إذا مس العطل **السلامة أو البيئة (`S/E`)** فالحكم الوحيد هو **إعادة التصميم الإلزامية**.
+</Callout>
+
+<Callout type="tip">
+**الفخ 3 — الأجهزة الاحتياطية وأنظمة الطوارئ:**
+مولد الطوارئ وصمام `PRV` ومضخة الحريق الساكنة كلها **وظائف مخفية (`Hidden`)** يُحظر تركها `RTF`؛ وتُحمى عبر **مهمة اكتشاف العطل الدورية (`FFT`)**.
+</Callout>
+
+<Callout type="tip">
+**الفخ 4 — العمرات الزمنية للأعطال العشوائية:**
+عندما يذكر السؤال أن العطل عشوائي (`β ≈ 1`) وله نافذة `P-F` واضحة، فالتكتيك الصحيح هو **`CBM`** وليس الاستبدال أو العمرة المجدولة بالزمن.
+</Callout>
+
+## أداة اليوم: شجرة قرار RCM التفاعلية
+
+أجب عن أربعة أسئلة (نعم / لا) لأي نمط عطل — الظهور، والسلامة، والإنتاج، وقابلية المراقبة — للتحقق من التكتيك المعتمد وفق `SAE JA1011`.
+
+<RCMDecisionTree client:visible lang="ar" />
+
+## قاموس المصطلحات
 
 </LangSection>
 
@@ -147,112 +321,265 @@ import { quizCmrp23 } from '../../../data/quiz/cmrp/quiz-cmrp-2-3';
   variant="start"
   lang="en"
   stepLabel="STEP 5 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Continuing from 2.2"
-  headline="Now that we know the failure modes — what formal method turns them into the right plan?"
-  body="Three threads now meet: Failure Patterns (1.1), the P-F Curve (1.2), and FMEA (2.2). Lesson 2.3 crowns them with Reliability-Centered Maintenance (RCM)!"
-  question="Your smoke detector sits silently all year — if its battery dies, does it warn you? What plant asset works just like that?"
+  eyebrow="Where We Are in the Story — Continuing from 2.2 (FMEA)"
+  headline="We mapped failure modes and risk priorities — what formal method converts them into a disciplined plan?"
+  body="Four engineering pillars now lock together: the six failure patterns and why blind overhauls hurt (1.1), the P-F interval for setting inspection frequency (1.2), asset criticality ranking (2.1), and component-level FMEA (2.2). Lesson 2.3 unites all four inside one global standard: Reliability-Centered Maintenance (RCM)."
+  question="If your home smoke detector battery dies today, does it warn you? Which industrial assets fail inside that exact same dangerous silence?"
 />
 
-## 1. Before the factory: smoke alarms & backup generators
+## 1. Before the factory: smoke alarms and silent safety valves
 
-A ceiling fan tells you instantly when it fails — it stops. A **smoke detector** stays quiet 364 days a year; if it dies silently, nobody knows until a fire hits! That is why it has a monthly **Test** button.
+In everyday life, when a ceiling fan stops you feel the rising heat within seconds. A **smoke detector**, by contrast, sits quietly on the ceiling all year long. If its battery drains or its sensor degrades, it emits zero warning, and nobody learns it is dead until an actual fire starts. That is exactly why every smoke detector carries a periodic **Test** button.
 
-<TermDecoder client:load lang="en" term="RCM" fullName="Reliability-Centered Maintenance" plain="The master reliability framework: instead of asking 'what parts should we replace?', it asks 'what function must this asset preserve in this context?'" analogy="Like a doctor taking history and diagnosis before writing a prescription." /> builds every maintenance plan from that logic.
+Inside an industrial plant, that difference defines the first dividing line of reliability engineering: **evident functions** versus **hidden functions**. Maintaining a transfer fan or active production pump is straightforward because loss of duty immediately announces itself to operators. By contrast, a boiler pressure relief valve (`PRV`), standby diesel generator, or high-pressure trip switch can fail silently while the process unit appears completely healthy.
 
-## 2. The seven mandatory questions (<TermDecoder client:load lang="en" term="SAE JA1011" fullName="SAE JA1011 Standard" plain="The strict international rulebook defining what qualifies as true RCM." analogy="The certification stamp separating genuine RCM from generic PM checklists." />)
+To replace personal guesswork and blind vendor checklists, commercial aviation pioneered a structured framework in the 1960s (Nowlan and Heap’s landmark `Boeing 747` study), later codified for industry by **John Moubray** in *RCM II*: <TermDecoder client:load lang="en" term="RCM" fullName="Reliability-Centered Maintenance" plain="A structured engineering process that builds a maintenance strategy from the functions an asset must fulfill in its operating context and the consequences of losing them — never from a generic parts list." analogy="Like a specialist physician who studies organ function, patient history, and environment before prescribing treatment." />. It answers one governing question: how do we ensure physical assets continue doing what users require of them at the lowest total risk and cost?
 
-1. **Functions** • 2. **Functional Failures** • 3. **Failure Modes** • 4. **Failure Effects** • 5. **Failure Consequences** • 6. **Proactive Tasks** • 7. **Default Actions**.
+---
 
-## 3. Operating context
+## 2. The seven mandatory questions under SAE JA1011
+
+Many generic lubrication and inspection lists are sold as “RCM studies” even though they contain zero functional analysis. To prevent that confusion, the international standard <TermDecoder client:load lang="en" term="SAE JA1011" fullName="SAE JA1011 Evaluation Criteria for RCM" plain="The strict international rulebook defining the minimum criteria for a process to qualify as genuine RCM; it requires answering all seven questions sequentially starting with asset functions." analogy="The official hallmark separating certified engineering analysis from generic commercial checklists." /> draws an uncompromising line: **skip any question or reorder the sequence, and the study is not RCM.**
+
+Below are the seven mandatory questions in their required order:
+
+1. **Functions & Performance Standards:** What are the functions and desired standards of performance in the present operating context? Document **quantified targets** — never write merely “pump water,” write “deliver 150 m³/h at 12 bar discharge pressure.”
+2. **Functional Failures:** In what ways can the asset fail to fulfill its functions? Here we formally define a <TermDecoder client:load lang="en" term="Functional Failure" fullName="Functional Failure" plain="The inability of an asset to fulfill a required function to the specified standard of performance — whether a total stoppage or a partial drop below target." analogy="A pump whose shaft still rotates while delivering only 130 m³/h instead of the required 150 m³/h." />; always capture both **total loss** (zero flow) and **partial loss** (flow dropping below 142 m³/h or pressure below 11.4 bar).
+3. **Failure Modes:** What specific root cause produces each functional failure? These entries come directly from **FMEA (Lesson 2.2)** and must identify the component plus physical mechanism (for example, “bearing 6312 seizure due to contaminated grease”), never vague phrases like “mechanical failure.”
+4. **Failure Effects:** What physically happens when each failure mode occurs? Record visible evidence or control-room alarms, whether production stops, any safety exposure, required spares, and expected repair duration (`MTTR`).
+5. **Failure Consequences:** In what way does each failure matter? Classify strictly into four prioritized categories: **Hidden (`H`)**, **Safety/Environmental (`S/E`)**, **Operational (`O`)**, or **Non-Operational (`N`)**.
+6. **Proactive Tasks:** What technically feasible and worthwhile task prevents or detects the failure before functional loss? Only three proactive tasks exist: **On-Condition (`CBM`)**, **Scheduled Restoration**, and **Scheduled Discard**.
+7. **Default Actions:** What must be done if no suitable proactive task can be found? Exactly three default actions exist: **Failure-Finding Task (`FFT`)** for hidden failures, **Mandatory Redesign** for safety/environmental risk, or **Run-to-Failure (`RTF`)** for non-critical economic cases.
+
+### Worked industrial example: boiler feed pump `P-201`
+
+Apply all seven questions quantitatively to a critical centrifugal boiler feed pump rated at `150 m³/h`, `12 bar`, and `105°C` running continuously `24/7`:
+
+- **Question 1 (Function):** Deliver boiler feedwater at `150 m³/h (±5%)` and `12 bar (±0.6 bar)` continuously with zero external leakage.
+- **Question 2 (Functional Failures):** Total loss at `0 m³/h`; partial loss when flow falls below `142 m³/h`, pressure drops below `11.4 bar`, or seal leakage exceeds `5 drops/min`.
+- **Question 3 (Failure Modes):** Front bearing `6312` wear from dirt-contaminated grease; `SiC/SiC` mechanical seal face damage from cavitation; and high-pressure trip switch `PSH-201` seized by mineral scale.
+- **Question 4 (Effects):** Bearing vibration climbs from `1.8` to `7.1 mm/s` and temperature reaches `92°C`, causing a `6 hr` outage and `$1,400` in parts. The seal sprays `105°C` hot vapor beside a walkway. Dormant `PSH-201` gives zero control-room indication.
+- **Question 5 (Consequences):** Bearing loss is **Operational (`O`)** at `$4,000/hr` (`$24,000` per event); hot seal spray is **Safety (`S`)** due to burn hazard; `PSH-201` is **Hidden (`H`)** because it exposes the unit to multiple failure.
+- **Question 6 (Proactive Tasks):** Bearing `6312` receives vibration `CBM` every `2 weeks` because `P-F = 6 weeks` (interval shorter than half of `P-F`). The seal receives weekly visual/temperature inspection plus `NPSH` control. Dormant `PSH-201` has no reliable `P-F` warning.
+- **Question 7 (Default Actions):** `PSH-201` receives a periodic **`FFT`** calibration and stroke test every `3 months`. For the seal hot-spray hazard, an engineered **splash guard** (redesign) removes human burn exposure.
+
+<RcmSevenQuestionsMatrixVisual client:visible lang="en" />
+
+> **Integration with prior lessons:** **Criticality analysis (`2.1`)** decides which assets deserve full RCM investment, **FMEA (`2.2`)** supplies component-level failure modes and effects, and the **P-F curve (`1.2`)** sets the inspection interval inside Question 6.
 
 <QuickCheck
   client:load
   lang="en"
-  question="Why does a nuclear cooling pump get a radically different plan than the exact same pump model watering a garden?"
-  hint="RCM protects the function in its operating environment — not the steel!"
+  question="An engineer delivers 40 lubrication and inspection tasks for production motors and titles the file 'RCM Plan.' What is the SAE JA1011 verdict?"
+  hint="Check where SAE JA1011 forces every study to begin."
   options={[
     {
-      label: 'Different manufacturer or purchase age.',
+      label: 'Valid, because the deliverable is an actionable checklist.',
       isCorrect: false,
-      feedback: 'Same exact model! Context and consequences change everything.',
+      feedback: 'That is traditional preventive maintenance (PM), not function-based RCM.',
+    },
+    {
+      label: 'Rejected as RCM — it skipped functions, performance standards, functional failures, and consequence logic.',
+      isCorrect: true,
+      feedback: 'Correct. Skipping any of the seven questions or starting directly from task lists disqualifies the study under SAE JA1011.',
+    },
+  ]}
+/>
+
+---
+
+## 3. Operating context: identical steel, opposite plans
+
+One of the deepest principles of reliability engineering is that **maintenance never protects the iron — it protects the function required in its environment.** That environment is called the <TermDecoder client:load lang="en" term="Operating Context" fullName="Operating Context" plain="The real-world conditions surrounding an asset: load, temperature, continuous duty, redundancy, and safety or financial consequences of stopping." analogy="A Formula 1 tire and a city sedan tire share the same basic shape, yet their operating contexts demand completely different specifications and care." />.
+
+Compare two mechanically identical `KSB-150-315` centrifugal pumps sharing the same impeller, bearings, and mechanical seal:
+
+| Comparison Criteria | Pump `P-101A` — Critical Cooling Loop | Pump `P-101B` — Plant Garden Irrigation |
+| :--- | :--- | :--- |
+| **Function** | Continuous critical heat removal `24/7` | Watering landscaped lawns `4 hr/day` |
+| **Redundancy** | Mandatory `1+1` standby pump | None required |
+| **Safety Impact** | Severe safety / environmental hazard | Zero safety or environmental impact |
+| **Downtime Cost** | Over `$50,000 / hr` | Zero production loss |
+| **Adopted RCM Plan** | Continuous `CBM` + standby `FFT` | Deliberate Run-to-Failure (`RTF`) |
+
+This stark contrast explains why blind OEM copy-pasting fails. The vendor prints one manual for both pumps, yet the operating context flips the optimal strategy completely. Spending `$4,500/yr` on vibration sensors for a garden irrigation pump can rival the replacement cost of the entire pump, whereas the exact same `$4,500/yr` is negligible insurance on a critical loop losing `$50,000` every hour it stops.
+
+<RcmContextAndHiddenVisual client:visible lang="en" />
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Why does a critical cooling-loop pump receive a radically different maintenance plan than the exact same model watering a plant garden?"
+  hint="RCM protects the function inside its environment."
+  options={[
+    {
+      label: 'Different supplier name or exterior paint color.',
+      isCorrect: false,
+      feedback: 'The hardware model is identical; function and consequence drive the difference.',
     },
     {
       label: 'Different Operating Context and failure consequences.',
       isCorrect: true,
-      feedback: 'Exactly right! Same pump, opposite consequences = completely different tactics.',
+      feedback: 'Spot on. Changing the operating context flips failure consequence severity and drives opposite maintenance tactics.',
     },
   ]}
 />
 
-## 4. Hidden failures & Failure-Finding Tasks
+---
 
-<Callout type="warn">
-**Mandatory rule for hidden functions** (relief valves, smoke detectors, backup generators): schedule a <TermDecoder client:load lang="en" term="FFT" fullName="Failure-Finding Task" plain="A periodic functional test proving a dormant safety or backup device still works on demand." analogy="Pressing the Test button on your home smoke alarm." />. Leaving a backup generator to run-to-failure is unacceptable.
+## 4. Hidden failures and the FFT interval equation
+
+Every failure mode in RCM is either **evident** (noticed by operators during normal duty) or **hidden** (protective and standby assets sitting dormant), including:
+
+- Boiler pressure relief and safety valves (`PRV / PSV`).
+- Emergency standby diesel generators (`Standby Generators`).
+- Dedicated firewater and jockey pumps (`Fire Pumps`).
+- Gas/smoke detectors and high-pressure trips (`Trips / Interlocks`).
+
+Hidden failures are uniquely dangerous because they enable a <TermDecoder client:load lang="en" term="Multiple Failure" fullName="Multiple Failure" plain="Two simultaneous events: the protected system fails or overpressures while its dormant protective device was already dead unnoticed." analogy="An electrical fire breaking out on the very night your smoke alarm battery is flat." />. The sole mandatory defense is a <TermDecoder client:load lang="en" term="FFT" fullName="Failure-Finding Task" plain="A scheduled functional proof test confirming that a dormant protective or backup device still works on demand." analogy="Pressing the monthly Test button on a home smoke detector." />. Safety-related dormant devices must **never** be left to Run-to-Failure (`RTF`).
+
+<RcmHiddenSafetyTestVisual client:visible lang="en" />
+
+### Deriving the Failure-Finding Interval (`FFI`) and protection timeline
+
+Proof-test intervals are calculated mathematically rather than guessed. For a dormant device experiencing random failures (`β ≈ 1`) with mean time between hidden failures **`MTBF`** and tested every **`FFI`**, a random fault occurs on average halfway through the interval (`FFI / 2`), leaving protection blind for the remaining half. Expected average **unavailability (`U`)** is therefore:
+
+`U = 1 − A ≈ FFI ÷ (2 × MTBF)`
+
+Solving for the maximum allowed interval given a target unavailability cap **`U_max = 1 − A_req`**:
+
+`FFI = 2 × U_max × MTBF = 2 × (1 − A_req) × MTBF`
+
+*(For any ratio `x = FFI / MTBF`, the exact exponential average unavailability is `U_exact = 1 − (1 − e^(−x)) / x`. When `FFI` is small relative to `MTBF` — the typical safety case — linear and exact curves align closely.)*
+
+<Callout type="example">
+**Worked example — relief valve `PRV-401`:**
+Suppose `PRV-401` exhibits a hidden seat-seizure failure with `MTBF = 10 years = 120 months`, and process safety mandates at least `99%` availability (`U_max = 0.01`):
+1. Compute the theoretical interval: `FFI = 2 × 0.01 × 120 = 2.4 months`.
+2. **Always round down** (never up): test every **2 months**.
+3. Reverse check: `U ≈ 2 ÷ (2 × 120) = 0.83%`, yielding **`99.17%`** actual availability (safely above `99%`).
+Testing only once per year (`12 months`) raises unavailability to `5%` (`95%` availability), falling far short of the safety mandate.
 </Callout>
 
-## 5. The RCM decision tree
+<RcmFfiCalculatorVisual client:visible lang="en" />
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A PRV with hidden-failure MTBF = 120 months requires at least 99% availability (U = 0.01). The formula returns FFI = 2.4 months. Which schedule do you adopt?"
+  hint="Check what rounding up does to actual availability."
+  options={[
+    {
+      label: 'Every 3 months to align neatly with calendar quarters.',
+      isCorrect: false,
+      feedback: 'At 3 months, U climbs to 1.25% and availability drops to 98.75% — violating the 99% safety threshold.',
+    },
+    {
+      label: 'Every 2 months (round down) to guarantee 99.17% ≥ 99% availability.',
+      isCorrect: true,
+      feedback: 'Correct. Rounding down on safety-critical protective gear always preserves an availability margin above target.',
+    },
+  ]}
+/>
+
+---
+
+## 5. Proactive tasks vs. default actions
+
+Once hidden status and consequences are known, RCM decision logic separates two distinct tactic families:
+
+### A) Proactive Tasks (Prevent / Predict)
+1. **On-Condition (`CBM`):** The primary choice whenever a measurable `P-F` interval exists. It works for both random (`β ≈ 1`) and wear-out (`β > 1`) failures provided inspection occurs at less than half of `P-F`.
+2. **Scheduled Restoration:** Reconditioning an assembly at a fixed age; effective only when failure data confirms clear age-related wear-out (`β > 1`).
+3. **Scheduled Discard:** Replacing a consumable item outright (filters, elastomeric seals, brake pads) before `B10` when `β > 1` is proven.
+
+### B) Default Actions (No Feasible Proactive Task)
+1. **Failure-Finding Task (`FFT`):** Mandatory proof testing for dormant hidden protective functions.
+2. **<TermDecoder client:load lang="en" term="Mandatory Redesign" fullName="Mandatory Engineering Redesign" plain="Modifying hardware design or adding engineered safeguards immediately when a safety or environmental failure has no feasible proactive task." analogy="Redesigning defective brakes instead of warning drivers to slow down." />:** Strictly non-negotiable for unmitigated safety and environmental (`S/E`) hazards. *(For operational or non-operational losses, redesign is optional and governed by ROI.)*
+3. **No Scheduled Maintenance (`RTF`):** A deliberate economic choice for non-critical (`Class C`) failures when prevention costs more than direct corrective repair.
+
+### Why RCM rejects blind calendar overhauls (the six failure patterns)
+
+In the landmark aviation reliability study that gave birth to RCM (Nowlan and Heap, `1978`), roughly **89%** of failure modes in complex equipment exhibited random or infant-mortality behavior (`Patterns D, E, F`), while only **11%** followed clear age-related wear-out curves (`Patterns A, B, C`). That empirical evidence dismantles the common habit of tearing down healthy machines every six months; unnecessary intrusion breaks stable running fits and introduces assembly, alignment, and contamination errors (`Infant Mortality`).
+
+Consequently, `RCM` approves a **scheduled restoration or discard** task only when three conditions hold simultaneously: first, an identifiable wear-out age exists (`β > 1`) where failure probability climbs sharply; second, most units survive reliably to that age; and third, the task costs less than the failure consequence it avoids. Whenever any condition fails, decision logic routes immediately to condition-based monitoring (`CBM`) if a `P-F` window exists, or to the appropriate default action.
+
+<RcmProactiveVsDefaultVisual client:visible lang="en" />
 
 <FlowChart
-  title="The RCM decision tree logic"
+  title="The RCM decision tree logic (SAE JA1011)"
   steps={[
-    { title: 'Is the failure evident or hidden?', detail: 'Setting the dual safety path.', icon: '👁', type: 'start' },
-    { title: 'Does it affect safety or the environment?', detail: 'If yes, prevention is mandatory.', icon: '🛡', type: 'decision' },
-    { title: 'Mandatory redesign', detail: 'When no feasible preventive task exists — no compromise.', icon: '✏️' },
-    { title: 'CBM or a scheduled task', detail: 'Preventing the failure before its consequences escalate.', icon: '📡' },
-    { title: 'Does it cause production losses?', detail: 'Proactive application only when it wins economically.', icon: '🏭', type: 'decision' },
-    { title: 'Run to failure (RTF)', detail: 'A conscious economic engineering decision for low impact.', icon: '🖖', type: 'end' },
+    { title: 'Evident or hidden failure?', detail: 'Route dormant protective devices to FFT first.', icon: '👁', type: 'start' },
+    { title: 'Safety or environmental impact?', detail: 'If yes, RTF is forbidden and risk must drop.', icon: '🛡', type: 'decision' },
+    { title: 'Mandatory redesign', detail: 'Required when no feasible proactive task mitigates S/E risk.', icon: '✏️' },
+    { title: 'CBM or scheduled PM (β > 1)', detail: 'Intervene before failure escalates operationally.', icon: '📡' },
+    { title: 'Direct operational loss?', detail: 'Apply proactive tasks only when cost-effective.', icon: '🏭', type: 'decision' },
+    { title: 'Deliberate run to failure (RTF)', detail: 'Conscious economic decision for non-critical assets only.', icon: '🖖', type: 'end' },
   ]}
-  caption="A true leader does not buy more maintenance — but the one right maintenance for each failure pattern."
+  caption="Reliability leaders do not buy more maintenance — they buy the single right tactic per failure mode."
 />
 
 <QuickCheck
   client:load
   lang="en"
-  question="A failure mode threatens human safety, and NO feasible preventive or monitoring task exists. What does RCM mandate?"
-  hint="Zero compromise on human safety!"
+  question="An evident failure mode threatens human safety, and NO feasible preventive or monitoring task exists. What does RCM require?"
+  hint="Human safety permits zero compromise."
   options={[
     {
-      label: 'Run-to-failure (RTF).',
+      label: 'Run-to-Failure (RTF) paired with verbal operator warnings.',
       isCorrect: false,
-      feedback: 'Never acceptable when human lives are at stake!',
+      feedback: 'Unacceptable in reliability engineering; verbal warnings do not eliminate fatal hazards.',
     },
     {
-      label: 'Mandatory Redesign.',
+      label: 'Mandatory Engineering Redesign.',
       isCorrect: true,
-      feedback: 'Correct! Redesign the asset or add engineered protection immediately.',
+      feedback: 'Correct. When no proactive task can mitigate an S/E hazard, redesign is mandatory.',
     },
   ]}
 />
 
-<RcmContextAndHiddenVisual client:visible lang="en" />
+---
 
-</LangSection>
+## 6. Why plant RCM programs fail & the four classic CMRP exam traps
 
-<LangSection lang="ar">
+Although RCM is proven across aviation, oil and gas, and petrochemicals, many industrial rollouts stumble due to four recurring mistakes:
 
-## أداة اليوم: شجرة قرار RCM
+1. **Analysis paralysis:** Spending months studying 100% of plant assets including hallway lights and minor utilities. Screen criticality first (Lesson 2.1) and focus full RCM on `Class A` assets.
+2. **Isolating operators and technicians:** Running conference-room studies without the **operator** who hears anomalies daily and the **craftsperson** who turns the wrench.
+3. **Copy-pasting OEM manuals:** Adopting generic vendor PM tables while ignoring real operating context and `CMMS` failure history.
+4. **Shelfware without CMMS execution:** Leaving completed spreadsheets unlinked to active work orders and living feedback reviews.
 
-أجب عن أربعة أسئلة (نعم / لا) لأي نمط عطل — الظهور، والسلامة، والإنتاج، وجدوى المراقبة — وشاهد التكتيك المعتمد: CBM أو PM مجدولة أو مهمة اكتشاف أو إعادة تصميم أو تشغيل حتى العطل.
+### From workshop worksheet to living CMMS execution
 
-</LangSection>
+An `RCM` study produces zero reliability gain while sitting inside a spreadsheet; value starts only when its decisions govern daily maintenance execution. The first step is **PM Optimization**: delete redundant legacy tasks, replace unjustified calendar teardowns with measurable `CBM` routes, and add explicit `FFT` proof tests for every safety relief valve, standby generator, and high-pressure trip switch. Tasks are then bundled by craft (mechanical, electrical, instrumentation) and operating state (online vs. shutdown) before being loaded into the `CMMS` as active work orders linked to critical spares and lockout/tagout (`LOTO`) procedures.
 
-<LangSection lang="en">
+Finally, mature plants treat the study as a **living program** reviewed annually and after every significant incident. Whenever an unmodeled failure mode appears or the operating context shifts due to higher throughput or added redundancy, engineers reopen Questions 5 and 6 for that specific asset rather than redoing the entire plant. In that way, `RCM` becomes a durable management discipline that protects availability while lowering total lifecycle cost.
 
-## Today's tool: RCM Decision Tree
+<Callout type="warn">
+**Trap 1 — Skipping the seven questions:**
+Any exam scenario describing a study that jumps straight to lubrication or part-swap lists without defining **functions and performance standards** → Answer immediately: **Not RCM** under `SAE JA1011`.
+</Callout>
 
-Answer four yes/no questions for any failure pattern — evidentness, safety, production, and monitoring feasibility — and see the adopted tactic: CBM, scheduled PM, a failure-finding task, redesign, or run-to-failure.
+<Callout type="warn">
+**Trap 2 — Confusing `RTF` with safety redesign:**
+“No feasible proactive task exists” **never automatically means `RTF`**. When **safety or environmental (`S/E`)** consequences apply, the mandatory rule is **Redesign**.
+</Callout>
 
-</LangSection>
+<Callout type="tip">
+**Trap 3 — Dormant standby protection:**
+Emergency generators, `PRV`s, and firewater pumps all perform **hidden functions** where `RTF` is forbidden; protect them via periodic **Failure-Finding Tasks (`FFT`)**.
+</Callout>
 
-<RCMDecisionTree client:load />
+<Callout type="tip">
+**Trap 4 — Calendar overhauls on random failures:**
+When a question specifies random failures (`β ≈ 1`) alongside a measurable `P-F` interval, select **`CBM`** — never scheduled time-based replacement.
+</Callout>
 
-<LangSection lang="ar">
+## Today's tool: Interactive RCM Decision Tree
 
-## قاموس المصطلحات
+Answer four yes/no questions for any failure mode — evidentness, safety, operational impact, and P-F detectability — to verify the `SAE JA1011`-compliant tactic.
 
-</LangSection>
-
-<LangSection lang="en">
+<RCMDecisionTree client:visible lang="en" />
 
 ## Glossary
 
@@ -264,7 +591,7 @@ Answer four yes/no questions for any failure pattern — evidentness, safety, pr
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على شرط الأسئلة السبعة، والوظائف المخفية ومهمة الاكتشاف، وسياق التشغيل، وإعادة التصميم الإلزامية، والهدف الأسمى للمنهجية.
+ستة سيناريوهات عملية على غرار امتحان CMRP تغطي الأسئلة السبعة، والأعطال المخفية، وحساب `FFI`، وسياق التشغيل، وإعادة التصميم الإلزامية، واختيار التكتيك للأعطال العشوائية.
 
 </LangSection>
 
@@ -272,7 +599,7 @@ Answer four yes/no questions for any failure pattern — evidentness, safety, pr
 
 ## Review what you learned
 
-Scenario questions on the seven-question requirement, hidden functions and the failure-finding task, operating context, mandatory redesign, and the methodology's ultimate goal.
+Six CMRP-style scenario questions covering the seven mandatory questions, hidden failures, `FFI` calculation, operating context, mandatory redesign, and random-failure tactic selection.
 
 </LangSection>
 
@@ -282,19 +609,19 @@ Scenario questions on the seven-question requirement, hidden functions and the f
 
 ## خلاصة
 
-- **لا RCM دون الأسئلة السبعة** بالترتيب بدءاً بالوظائف — هذا شرط SAE JA1011.
-- **سياق التشغيل** يفسر اختلاف خطط المعدات المتطابقة ميكانيكياً.
-- **المخفي** (صمام أمان، مولد طوارئ) يُعالج بمهمة اكتشاف دورية (FFT).
+- **لا RCM دون الأسئلة السبعة** بالترتيب بدءاً بالوظائف ومعايير الأداء — شرط `SAE JA1011`.
+- **سياق التشغيل** يفسّر اختلاف الخطط جذرياً لمعدات متطابقة ميكانيكياً.
+- **المخفي** (صمام أمان، مولد طوارئ) يُعالج بمهمة اكتشاف دورية (`FFT`) محسوبة بالمعادلة `FFI = 2 × U_max × MTBF` مع التقريب للأسفل دوماً.
 - **سلامة بلا مهمة مجدية = إعادة تصميم إلزامية** لا تقبل المساومة.
-- **الهدف**: المهام الصحيحة المجدية فقط بأقل تكلفة دورة حياة مع حماية الأرواح والبيئة.
+- **نجاح RCM الميداني** يبدأ بحصرها في الأصول الحرجة (`Class A`) وإشراك المشغلين والفنيين وتحميل نتائجها كبرنامج حي في `CMMS`.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 2.4"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="طيب، إزاي نثبت بالأرقام إن معدة فعلاً بتعمر وتتآكل (مش عشوائية)؟"
-  body="لحد دلوقتي كنا بنبص على أشكال المنحنيات بالعين. في الدرس الجاي (2.4 — تحليل ويبول ومقاييس الجاهزية) هنشوف رقم واحد سحري اسمه بيتا (β) ومختبر 10 طلمبات تفاعلي يخليك تفهم رياضيات الموثوقية بعينك في ثوانٍ!"
+  eyebrow="الخطوة التالية في المسار"
+  headline="كيف نثبت بالأرقام أن معدة ما تتآكل فعلياً مع العمر وليست عشوائية؟"
+  body="في الدرس القادم (2.4 — تحليل ويبول ومقاييس الجاهزية) سنتعرف على معامل بيتا (β) ومختبر 10 مضخات تفاعلي يوضح رياضيات الموثوقية والتوافر عملياً وبوضوح."
 />
 
 </LangSection>
@@ -303,19 +630,19 @@ Scenario questions on the seven-question requirement, hidden functions and the f
 
 ## Summary
 
-- **No RCM without the seven questions** in order, starting with functions — the SAE JA1011 requirement.
-- **Operating context** explains why mechanically identical assets need different plans.
-- **The hidden failure** (safety valve, emergency generator) is treated with a periodic failure-finding task (FFT).
-- **A safety-relevant failure with no worthwhile task = mandatory redesign** that accepts no compromise.
-- **The goal**: only the right, worthwhile tasks at the lowest lifecycle cost while protecting lives and the environment.
+- **No RCM without the seven questions** in sequence starting with functions and performance standards — the `SAE JA1011` rule.
+- **Operating context** explains why mechanically identical assets receive opposite maintenance plans.
+- **Hidden failures** (PRVs, standby generators) require periodic **`FFT`** proof tests sized with `FFI = 2 × U_max × MTBF` (always rounded down).
+- **Safety with no feasible task = mandatory redesign**, with zero compromise.
+- **Field success** depends on targeting `Class A` assets first, involving operators and technicians, and executing tasks as a living program inside the `CMMS`.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 2.4"
   eyebrow="Next Step in the Story"
-  headline="How do we prove with real data that an asset actually wears out instead of failing randomly?"
-  body="Next up is Lesson 2.4 (Weibull Analysis & Availability): one magic number called beta (β) plus a live 10-pump lab that makes reliability math intuitive in seconds!"
+  headline="How do we prove with real data that an asset wears out with age rather than failing randomly?"
+  body="Next up is Lesson 2.4 (Weibull Analysis & Availability): the shape parameter beta (β) plus an interactive 10-pump lab that makes reliability math intuitive."
 />
 
 </LangSection>

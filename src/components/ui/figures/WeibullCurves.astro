@@ -13,6 +13,7 @@ interface Props {
   caption?: string;
   hazardLabel?: string;
   timeLabel?: string;
+  lang?: 'ar' | 'en';
 }
 
 const {
@@ -21,70 +22,182 @@ const {
   caption,
   hazardLabel = 'hazard rate',
   timeLabel = 'time',
+  lang,
 } = Astro.props;
 
-const styles: Record<CurveKey, Record<string, string>> = {
+const arabicPattern = /[\u0600-\u06FF]/;
+const isAr =
+  lang !== undefined
+    ? lang === 'ar'
+    : arabicPattern.test(
+        [title ?? '', hazardLabel, timeLabel, curves[0]?.label ?? ''].join(' ')
+      );
+
+// Deterministic per-instance SVG ID prefix so AR and EN renders never collide
+function hashPrefix(seed: string): string {
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `wb-${(h >>> 0).toString(36)}`;
+}
+
+const uid = hashPrefix(
+  `${isAr ? 'ar' : 'en'}|${title ?? ''}|${hazardLabel}|${timeLabel}|${curves.map((c) => `${c.key}:${c.label}`).join('|')}`
+);
+
+const styles: Record<
+  CurveKey,
+  {
+    card: string;
+    chip: string;
+    pill: string;
+    dot: string;
+    color: string;
+    areaStop: string;
+  }
+> = {
   infant: {
     card: 'border-teal-300/80 bg-teal-50/50 dark:border-teal-800/50 dark:bg-teal-950/25 shadow-xs',
     chip: 'bg-teal-100 text-teal-800 dark:bg-teal-950/80 dark:text-teal-300 ring-1 ring-inset ring-teal-200/50 dark:ring-teal-800/50',
+    pill: 'bg-teal-600/10 text-teal-800 ring-1 ring-inset ring-teal-600/25 dark:bg-teal-400/10 dark:text-teal-300 dark:ring-teal-400/25',
+    dot: 'bg-teal-600 dark:bg-teal-400',
     color: '#0d9488',
+    areaStop: '#14b8a6',
   },
   random: {
     card: 'border-amber-300/80 bg-amber-50/50 dark:border-amber-800/50 dark:bg-amber-950/25 shadow-xs',
     chip: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 ring-1 ring-inset ring-amber-200/50 dark:ring-amber-800/50',
+    pill: 'bg-amber-600/10 text-amber-800 ring-1 ring-inset ring-amber-600/25 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/25',
+    dot: 'bg-amber-600 dark:bg-amber-400',
     color: '#d97706',
+    areaStop: '#f59e0b',
   },
   wearout: {
     card: 'border-rose-300/80 bg-rose-50/50 dark:border-rose-800/50 dark:bg-rose-950/25 shadow-xs',
     chip: 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 ring-1 ring-inset ring-rose-200/50 dark:ring-rose-800/50',
+    pill: 'bg-rose-600/10 text-rose-800 ring-1 ring-inset ring-rose-600/25 dark:bg-rose-400/10 dark:text-rose-300 dark:ring-rose-400/25',
+    dot: 'bg-rose-600 dark:bg-rose-400',
     color: '#e11d48',
+    areaStop: '#f43f5e',
   },
 };
 
-const labels: Record<CurveKey, string> = {
+const betaLabels: Record<CurveKey, string> = {
   infant: 'β < 1',
   random: 'β = 1',
   wearout: 'β > 1',
 };
 
-// hazard-rate functions sampled over t in [0.5, 10], normalized to fill the plot
+const tactics: Record<CurveKey, string> = isAr
+  ? {
+      infant: 'ضبط جودة التركيب',
+      random: 'مراقبة CBM أو RTF',
+      wearout: 'استبدال قبل الجرف',
+    }
+  : {
+      infant: 'Precision Install',
+      random: 'CBM or RTF',
+      wearout: 'Scheduled Replace',
+    };
+
+const miniLabels = isAr
+  ? {
+      infant1: 'يوم 1',
+      infant2: 'تطبيع',
+      infant3: 'استقرار',
+      randomCaption: 'صدمات مفاجئة في أي وقت',
+      wear1: 'جديدة',
+      wear2: 'منتصف العمر',
+      wear3: 'قرب الجرف',
+      replace: 'استبدال',
+    }
+  : {
+      infant1: 'Day 1',
+      infant2: 'Run-in',
+      infant3: 'Steady',
+      randomCaption: 'Random shocks at any age',
+      wear1: 'New',
+      wear2: 'Mid-life',
+      wear3: 'Near cliff',
+      replace: 'Replace',
+    };
+
+const ariaDescriptions: Record<CurveKey, string> = isAr
+  ? {
+      infant: 'مراحل بدء التشغيل: عيب تركيب مائل، ثم تطبيع، ثم تشغيل مستقر',
+      random: 'وحدة تحكم صناعية تتعرض لصدمات عشوائية غير مرتبطة بالعمر',
+      wearout: 'تآكل تدريجي لبطانة الفرامل حتى خط الاستبدال قبل الجرف',
+    }
+  : {
+      infant: 'Run-in stages: tilted Day 1 fault, settling phase, steady unit',
+      random: 'Industrial PLC module hit by unpredictable shocks at any age',
+      wearout: 'Progressive brake-lining wear reaching scheduled replace line',
+    };
+
+// Hazard-rate functions sampled over t in [0.5, 10], normalized to [0, 1]
 function hazard(key: CurveKey, t: number): number {
   switch (key) {
     case 'infant':
-      return Math.pow(t / 0.5, -1.6);
+      return Math.pow(t / 0.5, -1.55);
     case 'random':
       return 0.5;
     case 'wearout':
-      return Math.pow(t / 10, 2.8);
+      return Math.pow(t / 10, 2.75);
   }
 }
 
-const PLOT_LEFT = 10;
-const PLOT_RIGHT = 112;
-const PLOT_TOP = 6;
-const PLOT_BOTTOM = 62;
-const w = PLOT_RIGHT - PLOT_LEFT;
+const PLOT_LEFT = 22;
+const PLOT_RIGHT = 200;
+const PLOT_TOP = 36;
+const PLOT_BOTTOM = 104;
+const PLOT_W = PLOT_RIGHT - PLOT_LEFT;
+const PLOT_H = PLOT_BOTTOM - PLOT_TOP;
 
-function curvePath(key: CurveKey): string {
-  const px = (t: number) => PLOT_LEFT + (t / 10) * w;
-  const py = (h: number) => PLOT_BOTTOM - (h / 1) * (PLOT_BOTTOM - PLOT_TOP);
+function curvePoints(key: CurveKey): Array<{ x: number; y: number }> {
+  const px = (t: number) => PLOT_LEFT + (t / 10) * PLOT_W;
+  const py = (h: number) => PLOT_BOTTOM - h * PLOT_H;
   const pts: Array<{ x: number; y: number }> = [];
-  for (let i = 0; i <= 120; i++) {
-    const t = 0.5 + (i / 120) * 9.5;
+  for (let i = 0; i <= 96; i++) {
+    const t = 0.5 + (i / 96) * 9.5;
     pts.push({ x: px(t), y: py(hazard(key, t)) });
   }
-  const d = [`M${pts[0].x},${pts[0].y}`];
+  return pts;
+}
+
+function smoothPath(pts: Array<{ x: number; y: number }>): string {
+  const d = [`M${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`];
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i - 1] ?? pts[i];
     const p1 = pts[i];
     const p2 = pts[i + 1];
     const p3 = pts[i + 2] ?? p2;
-    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
-    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
-    d.push(`C${c1.x},${c1.y} ${c2.x},${c2.y} ${p2.x},${p2.y}`);
+    const c1x = p1.x + (p2.x - p0.x) / 6;
+    const c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6;
+    const c2y = p2.y - (p3.y - p1.y) / 6;
+    d.push(
+      `C${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`
+    );
   }
   return d.join(' ');
 }
+
+function areaPath(pts: Array<{ x: number; y: number }>): string {
+  const line = smoothPath(pts);
+  const last = pts[pts.length - 1];
+  const first = pts[0];
+  return `${line} L${last.x.toFixed(2)},${PLOT_BOTTOM} L${first.x.toFixed(2)},${PLOT_BOTTOM} Z`;
+}
+
+const textBidiStyle = isAr
+  ? 'direction: rtl; unicode-bidi: plaintext;'
+  : 'direction: ltr;';
+
+const gridLinesY = [0.25, 0.5, 0.75].map(
+  (ratio) => PLOT_BOTTOM - ratio * PLOT_H
+);
 ---
 
 <div class="my-6">
@@ -95,88 +208,952 @@ function curvePath(key: CurveKey): string {
     </div>
   )}
   <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-    {curves.map((c) => (
-      <div
-        class={`rounded-xl border p-3.5 transition-all ${styles[c.key].card}`}
-      >
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-ink-900 dark:text-slate-100">
-            {c.label}
-          </span>
-          <span
-            class={`rounded-full px-2 py-0.5 text-[11px] font-bold ${styles[c.key].chip}`}
-            dir="ltr"
-          >
-            {labels[c.key]}
-          </span>
-        </div>
-        <svg
-          viewBox="0 0 120 80"
-          class="mt-2 w-full"
-          role="img"
-          aria-label={`${c.label} ${labels[c.key]}`}
+    {curves.map((c) => {
+      const pts = curvePoints(c.key);
+      const areaId = `${uid}-area-${c.key}`;
+      const steelId = `${uid}-steel-${c.key}`;
+      const steelDarkId = `${uid}-steeld-${c.key}`;
+      const plcBodyId = `${uid}-plc-${c.key}`;
+      const padNewId = `${uid}-pad-new-${c.key}`;
+      const padMidId = `${uid}-pad-mid-${c.key}`;
+      const padEndId = `${uid}-pad-end-${c.key}`;
+      const haloId = `${uid}-halo-${c.key}`;
+
+      return (
+        <div
+          class={`flex flex-col rounded-xl border p-3.5 transition-all ${styles[c.key].card}`}
         >
-          <style>
-            .wb-axis {
-              stroke: #94a3b8;
-            }
-            .wb-text {
-              fill: #64748b;
-            }
-            :global(.dark) .wb-axis {
-              stroke: #475569;
-            }
-            :global(.dark) .wb-text {
-              fill: #94a3b8;
-            }
-          </style>
-          <line
-            x1={PLOT_LEFT}
-            y1={PLOT_BOTTOM}
-            x2={PLOT_RIGHT}
-            y2={PLOT_BOTTOM}
-            class="wb-axis"
-            stroke-width="1"
-          />
-          <line
-            x1={PLOT_LEFT}
-            y1={PLOT_BOTTOM}
-            x2={PLOT_LEFT}
-            y2={PLOT_TOP}
-            class="wb-axis"
-            stroke-width="1"
-          />
-          <path
-            d={curvePath(c.key)}
-            fill="none"
-            stroke={styles[c.key].color}
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <text
-            x={PLOT_RIGHT}
-            y="78"
-            font-size="7"
-            class="wb-text"
-            text-anchor="end"
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-ink-900 dark:text-slate-100">
+              {c.label}
+            </span>
+            <span
+              class={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${styles[c.key].chip}`}
+              dir="ltr"
+            >
+              {betaLabels[c.key]}
+            </span>
+          </div>
+
+          <svg
+            viewBox="0 0 220 138"
+            style="direction: ltr"
+            class="mt-2 w-full"
+            role="img"
+            aria-label={`${c.label} ${betaLabels[c.key]}`}
           >
-            {timeLabel}
-          </text>
-          <text
-            x={PLOT_LEFT + 2}
-            y={PLOT_TOP + 7}
-            font-size="6.5"
-            class="wb-text"
-          >
-            {hazardLabel}
-          </text>
-        </svg>
-        <p class="mt-1.5 text-[11px] leading-relaxed text-ink-600 dark:text-slate-300">
-          {c.note}
-        </p>
-      </div>
-    ))}
+            <defs>
+              <linearGradient id={areaId} x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="0%"
+                  stop-color={styles[c.key].areaStop}
+                  stop-opacity="0.24"
+                />
+                <stop
+                  offset="100%"
+                  stop-color={styles[c.key].areaStop}
+                  stop-opacity="0.02"
+                />
+              </linearGradient>
+            </defs>
+
+            <style>
+              .wb-axis {
+                stroke: #64748b;
+              }
+              .wb-grid {
+                stroke: #cbd5e1;
+              }
+              .wb-text {
+                fill: #475569;
+              }
+              .wb-arrow {
+                fill: #64748b;
+              }
+              :global(.dark) .wb-axis {
+                stroke: #94a3b8;
+              }
+              :global(.dark) .wb-grid {
+                stroke: #334155;
+              }
+              :global(.dark) .wb-text {
+                fill: #cbd5e1;
+              }
+              :global(.dark) .wb-arrow {
+                fill: #94a3b8;
+              }
+            </style>
+
+            {gridLinesY.map((gy) => (
+              <line
+                x1={PLOT_LEFT}
+                y1={gy.toFixed(1)}
+                x2={PLOT_RIGHT}
+                y2={gy.toFixed(1)}
+                class="wb-grid"
+                stroke-width="0.7"
+                stroke-dasharray="3 3"
+              />
+            ))}
+
+            <path d={areaPath(pts)} fill={`url(#${areaId})`} />
+
+            <line
+              x1={PLOT_LEFT}
+              y1={PLOT_BOTTOM}
+              x2={PLOT_RIGHT}
+              y2={PLOT_BOTTOM}
+              class="wb-axis"
+              stroke-width="1.3"
+            />
+            <polygon
+              points={`${PLOT_RIGHT},${PLOT_BOTTOM - 2.6} ${PLOT_RIGHT + 5.5},${PLOT_BOTTOM} ${PLOT_RIGHT},${PLOT_BOTTOM + 2.6}`}
+              class="wb-arrow"
+            />
+
+            <line
+              x1={PLOT_LEFT}
+              y1={PLOT_BOTTOM}
+              x2={PLOT_LEFT}
+              y2={PLOT_TOP - 2}
+              class="wb-axis"
+              stroke-width="1.3"
+            />
+            <polygon
+              points={`${PLOT_LEFT - 2.6},${PLOT_TOP - 1} ${PLOT_LEFT},${PLOT_TOP - 6.5} ${PLOT_LEFT + 2.6},${PLOT_TOP - 1}`}
+              class="wb-arrow"
+            />
+
+            <path
+              d={smoothPath(pts)}
+              fill="none"
+              stroke={styles[c.key].color}
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <text
+              x={PLOT_LEFT}
+              y="22"
+              font-size="10.5"
+              font-weight="600"
+              class="wb-text"
+              text-anchor="start"
+              style={textBidiStyle}
+            >
+              {hazardLabel}
+            </text>
+
+            <text
+              x={PLOT_RIGHT}
+              y="123"
+              font-size="10.5"
+              font-weight="600"
+              class="wb-text"
+              text-anchor="end"
+              style={textBidiStyle}
+            >
+              {timeLabel}
+            </text>
+          </svg>
+
+          <p class="mt-1 text-[11px] leading-relaxed text-ink-600 dark:text-slate-300">
+            {c.note}
+          </p>
+
+          <div class="mt-auto pt-3">
+            <div class="rounded-lg border border-black/5 bg-white/75 px-1.5 py-2 dark:border-white/10 dark:bg-slate-900/55">
+              {c.key === 'infant' && (
+                <svg
+                  viewBox="0 0 240 82"
+                  style="direction: ltr"
+                  class="w-full"
+                  role="img"
+                  aria-label={ariaDescriptions.infant}
+                >
+                  <defs>
+                    <linearGradient id={steelId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f1f5f9" />
+                      <stop offset="45%" stop-color="#cbd5e1" />
+                      <stop offset="100%" stop-color="#64748b" />
+                    </linearGradient>
+                    <linearGradient
+                      id={steelDarkId}
+                      x1="0"
+                      y1="0"
+                      x2="1"
+                      y2="1"
+                    >
+                      <stop offset="0%" stop-color="#94a3b8" />
+                      <stop offset="100%" stop-color="#475569" />
+                    </linearGradient>
+                    <radialGradient id={haloId} cx="50%" cy="50%" r="50%">
+                      <stop
+                        offset="0%"
+                        stop-color="#14b8a6"
+                        stop-opacity="0.32"
+                      />
+                      <stop
+                        offset="100%"
+                        stop-color="#14b8a6"
+                        stop-opacity="0"
+                      />
+                    </radialGradient>
+                  </defs>
+                  <style>
+                    .wb-lbl-rose {
+                      fill: #be123c;
+                    }
+                    .wb-lbl-amber {
+                      fill: #b45309;
+                    }
+                    .wb-lbl-teal {
+                      fill: #0f766e;
+                    }
+                    .wb-mini-arrow {
+                      stroke: #64748b;
+                      fill: #64748b;
+                    }
+                    :global(.dark) .wb-lbl-rose {
+                      fill: #fda4af;
+                    }
+                    :global(.dark) .wb-lbl-amber {
+                      fill: #fcd34d;
+                    }
+                    :global(.dark) .wb-lbl-teal {
+                      fill: #5eead4;
+                    }
+                    :global(.dark) .wb-mini-arrow {
+                      stroke: #94a3b8;
+                      fill: #94a3b8;
+                    }
+                  </style>
+
+                  {/* Stage 1: Tilted bearing housing with crimson spark & wrench */}
+                  <g transform="rotate(-8 40 38)">
+                    <rect
+                      x="22"
+                      y="45"
+                      width="36"
+                      height="6"
+                      rx="1.5"
+                      fill={`url(#${steelDarkId})`}
+                      stroke="#334155"
+                      stroke-width="0.9"
+                    />
+                    <path
+                      d="M27,45 L29,28 C30,22 50,22 51,28 L53,45 Z"
+                      fill={`url(#${steelId})`}
+                      stroke="#334155"
+                      stroke-width="0.9"
+                    />
+                    <circle
+                      cx="40"
+                      cy="34"
+                      r="9.5"
+                      fill="#334155"
+                      stroke="#e11d48"
+                      stroke-width="1.3"
+                    />
+                    <circle cx="40" cy="34" r="6.8" fill="#cbd5e1" />
+                    <circle cx="40" cy="27.5" r="1.4" fill="#475569" />
+                    <circle cx="45.6" cy="30.8" r="1.4" fill="#475569" />
+                    <circle cx="45.6" cy="37.2" r="1.4" fill="#475569" />
+                    <circle cx="40" cy="40.5" r="1.4" fill="#475569" />
+                    <circle cx="34.4" cy="37.2" r="1.4" fill="#475569" />
+                    <circle cx="34.4" cy="30.8" r="1.4" fill="#475569" />
+                    <circle
+                      cx="40"
+                      cy="34"
+                      r="3.4"
+                      fill={`url(#${steelDarkId})`}
+                    />
+                  </g>
+                  {/* Wrench glyph */}
+                  <g transform="translate(13, 14) rotate(-32)">
+                    <rect
+                      x="4"
+                      y="2.5"
+                      width="11"
+                      height="3"
+                      rx="1"
+                      fill="#64748b"
+                      stroke="#334155"
+                      stroke-width="0.6"
+                    />
+                    <path
+                      d="M0,1 A4,4 0 1,1 0,7 L2.5,5.5 L2.5,2.5 Z"
+                      fill="#94a3b8"
+                      stroke="#334155"
+                      stroke-width="0.6"
+                    />
+                  </g>
+                  {/* Warning spark */}
+                  <g
+                    stroke="#e11d48"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    fill="none"
+                  >
+                    <line x1="56" y1="15" x2="61" y2="11" />
+                    <line x1="59" y1="21" x2="65" y2="19" />
+                    <line x1="52" y1="12" x2="52" y2="7" />
+                  </g>
+
+                  {/* Arrow 1 -> 2 */}
+                  <line
+                    x1="69"
+                    y1="38"
+                    x2="89"
+                    y2="38"
+                    class="wb-mini-arrow"
+                    stroke-width="1.4"
+                  />
+                  <polygon points="89,35 95,38 89,41" class="wb-mini-arrow" />
+
+                  {/* Stage 2: Settled level bearing unit (amber calming) */}
+                  <rect
+                    x="102"
+                    y="45"
+                    width="36"
+                    height="6"
+                    rx="1.5"
+                    fill={`url(#${steelDarkId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <path
+                    d="M107,45 L109,28 C110,22 130,22 131,28 L133,45 Z"
+                    fill={`url(#${steelId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <circle
+                    cx="120"
+                    cy="34"
+                    r="9.5"
+                    fill="#334155"
+                    stroke="#d97706"
+                    stroke-width="1.3"
+                  />
+                  <circle cx="120" cy="34" r="6.8" fill="#cbd5e1" />
+                  <circle cx="120" cy="27.5" r="1.4" fill="#475569" />
+                  <circle cx="125.6" cy="30.8" r="1.4" fill="#475569" />
+                  <circle cx="125.6" cy="37.2" r="1.4" fill="#475569" />
+                  <circle cx="120" cy="40.5" r="1.4" fill="#475569" />
+                  <circle cx="114.4" cy="37.2" r="1.4" fill="#475569" />
+                  <circle cx="114.4" cy="30.8" r="1.4" fill="#475569" />
+                  <circle
+                    cx="120"
+                    cy="34"
+                    r="3.4"
+                    fill={`url(#${steelDarkId})`}
+                  />
+                  <line
+                    x1="104"
+                    y1="17"
+                    x2="136"
+                    y2="17"
+                    stroke="#d97706"
+                    stroke-width="1"
+                    stroke-dasharray="2.5 2"
+                  />
+
+                  {/* Arrow 2 -> 3 */}
+                  <line
+                    x1="147"
+                    y1="38"
+                    x2="167"
+                    y2="38"
+                    class="wb-mini-arrow"
+                    stroke-width="1.4"
+                  />
+                  <polygon
+                    points="167,35 173,38 167,41"
+                    class="wb-mini-arrow"
+                  />
+
+                  {/* Stage 3: Smooth healthy unit (emerald/teal steady glow) */}
+                  <circle cx="200" cy="34" r="21" fill={`url(#${haloId})`} />
+                  <rect
+                    x="182"
+                    y="45"
+                    width="36"
+                    height="6"
+                    rx="1.5"
+                    fill={`url(#${steelDarkId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <path
+                    d="M187,45 L189,28 C190,22 210,22 211,28 L213,45 Z"
+                    fill={`url(#${steelId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <circle
+                    cx="200"
+                    cy="34"
+                    r="9.5"
+                    fill="#0f766e"
+                    stroke="#10b981"
+                    stroke-width="1.4"
+                  />
+                  <circle cx="200" cy="34" r="6.8" fill="#ccfbf1" />
+                  <circle cx="200" cy="27.5" r="1.4" fill="#0f766e" />
+                  <circle cx="205.6" cy="30.8" r="1.4" fill="#0f766e" />
+                  <circle cx="205.6" cy="37.2" r="1.4" fill="#0f766e" />
+                  <circle cx="200" cy="40.5" r="1.4" fill="#0f766e" />
+                  <circle cx="194.4" cy="37.2" r="1.4" fill="#0f766e" />
+                  <circle cx="194.4" cy="30.8" r="1.4" fill="#0f766e" />
+                  <circle cx="200" cy="34" r="3.4" fill="#0d9488" />
+                  <path
+                    d="M189,19 A14,14 0 0,1 211,19"
+                    fill="none"
+                    stroke="#10b981"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+
+                  <text
+                    x="40"
+                    y="68"
+                    font-size="9.5"
+                    font-weight="700"
+                    class="wb-lbl-rose"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.infant1}
+                  </text>
+                  <text
+                    x="120"
+                    y="68"
+                    font-size="9.5"
+                    font-weight="700"
+                    class="wb-lbl-amber"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.infant2}
+                  </text>
+                  <text
+                    x="200"
+                    y="68"
+                    font-size="9.5"
+                    font-weight="700"
+                    class="wb-lbl-teal"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.infant3}
+                  </text>
+                </svg>
+              )}
+
+              {c.key === 'random' && (
+                <svg
+                  viewBox="0 0 240 82"
+                  style="direction: ltr"
+                  class="w-full"
+                  role="img"
+                  aria-label={ariaDescriptions.random}
+                >
+                  <defs>
+                    <linearGradient id={plcBodyId} x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#475569" />
+                      <stop offset="55%" stop-color="#334155" />
+                      <stop offset="100%" stop-color="#1e293b" />
+                    </linearGradient>
+                    <linearGradient id={steelId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e2e8f0" />
+                      <stop offset="50%" stop-color="#94a3b8" />
+                      <stop offset="100%" stop-color="#64748b" />
+                    </linearGradient>
+                  </defs>
+                  <style>
+                    .wb-rand-lbl {
+                      fill: #b45309;
+                    }
+                    .wb-q-mark {
+                      fill: #92400e;
+                    }
+                    :global(.dark) .wb-rand-lbl {
+                      fill: #fcd34d;
+                    }
+                    :global(.dark) .wb-q-mark {
+                      fill: #fde68a;
+                    }
+                  </style>
+
+                  {/* Steady timeline rail */}
+                  <rect
+                    x="52"
+                    y="42"
+                    width="166"
+                    height="7"
+                    rx="2"
+                    fill={`url(#${steelId})`}
+                    stroke="#475569"
+                    stroke-width="0.8"
+                  />
+                  <polygon points="216,39.5 224,45.5 216,51.5" fill="#64748b" />
+                  {[72, 102, 132, 162, 192].map((tx) => (
+                    <line
+                      x1={tx}
+                      y1="49"
+                      x2={tx}
+                      y2="52.5"
+                      stroke="#64748b"
+                      stroke-width="0.9"
+                    />
+                  ))}
+
+                  {/* 3D-shaded PLC control module */}
+                  <polygon
+                    points="16,32 22,26 54,26 54,52 48,58 16,58"
+                    fill="#0f172a"
+                  />
+                  <rect
+                    x="16"
+                    y="32"
+                    width="32"
+                    height="26"
+                    rx="2"
+                    fill={`url(#${plcBodyId})`}
+                    stroke="#1e293b"
+                    stroke-width="0.9"
+                  />
+                  <polygon
+                    points="16,32 22,26 54,26 48,32"
+                    fill="#64748b"
+                    stroke="#334155"
+                    stroke-width="0.6"
+                  />
+                  <polygon
+                    points="48,32 54,26 54,52 48,58"
+                    fill="#1e293b"
+                    stroke="#0f172a"
+                    stroke-width="0.6"
+                  />
+                  <rect
+                    x="20"
+                    y="36"
+                    width="24"
+                    height="6"
+                    rx="1"
+                    fill="#0f172a"
+                  />
+                  <circle cx="24" cy="39" r="1.6" fill="#22c55e" />
+                  <circle cx="29" cy="39" r="1.6" fill="#f59e0b" />
+                  <circle cx="34" cy="39" r="1.6" fill="#38bdf8" />
+                  <rect
+                    x="20"
+                    y="45"
+                    width="24"
+                    height="9"
+                    rx="1"
+                    fill="#1e293b"
+                  />
+                  {[23, 28, 33, 38, 42].map((sx) => (
+                    <circle cx={sx} cy="49.5" r="1.3" fill="#cbd5e1" />
+                  ))}
+
+                  {/* Shock 1: Voltage lightning bolt at x=84 */}
+                  <text
+                    x="84"
+                    y="14"
+                    font-size="9.5"
+                    font-weight="800"
+                    class="wb-q-mark"
+                    text-anchor="middle"
+                  >
+                    ?
+                  </text>
+                  <polygon
+                    points="86,18 79,30 84.5,30 82,41 90,27 84.5,27"
+                    fill="#f59e0b"
+                    stroke="#b45309"
+                    stroke-width="0.8"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="77"
+                    y1="42"
+                    x2="73"
+                    y2="37"
+                    stroke="#f59e0b"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="91"
+                    y1="42"
+                    x2="95"
+                    y2="37"
+                    stroke="#f59e0b"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+
+                  {/* Shock 2: Pressure spike downward arrow at x=130 */}
+                  <text
+                    x="130"
+                    y="14"
+                    font-size="9.5"
+                    font-weight="800"
+                    class="wb-q-mark"
+                    text-anchor="middle"
+                  >
+                    ?
+                  </text>
+                  <path
+                    d="M127,18 L133,18 L133,31 L137.5,31 L130,41 L122.5,31 L127,31 Z"
+                    fill="#e11d48"
+                    stroke="#9f1239"
+                    stroke-width="0.8"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="120"
+                    y1="42"
+                    x2="117"
+                    y2="38"
+                    stroke="#e11d48"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="140"
+                    y1="42"
+                    x2="143"
+                    y2="38"
+                    stroke="#e11d48"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
+
+                  {/* Shock 3: Foreign-object angular hit at x=192 */}
+                  <text
+                    x="192"
+                    y="14"
+                    font-size="9.5"
+                    font-weight="800"
+                    class="wb-q-mark"
+                    text-anchor="middle"
+                  >
+                    ?
+                  </text>
+                  <polygon
+                    points="186,21 196,19 200,29 193,36 184,30"
+                    fill="#64748b"
+                    stroke="#1e293b"
+                    stroke-width="0.9"
+                  />
+                  <polygon points="186,21 196,19 192,27" fill="#cbd5e1" />
+                  <line
+                    x1="184"
+                    y1="39"
+                    x2="179"
+                    y2="35"
+                    stroke="#d97706"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="200"
+                    y1="39"
+                    x2="205"
+                    y2="35"
+                    stroke="#d97706"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                  />
+                  <line
+                    x1="192"
+                    y1="37"
+                    x2="192"
+                    y2="41.5"
+                    stroke="#d97706"
+                    stroke-width="1.3"
+                    stroke-linecap="round"
+                  />
+
+                  <text
+                    x="120"
+                    y="69"
+                    font-size="9.5"
+                    font-weight="700"
+                    class="wb-rand-lbl"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.randomCaption}
+                  </text>
+                </svg>
+              )}
+
+              {c.key === 'wearout' && (
+                <svg
+                  viewBox="0 0 240 82"
+                  style="direction: ltr"
+                  class="w-full"
+                  role="img"
+                  aria-label={ariaDescriptions.wearout}
+                >
+                  <defs>
+                    <linearGradient
+                      id={steelDarkId}
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop offset="0%" stop-color="#cbd5e1" />
+                      <stop offset="50%" stop-color="#94a3b8" />
+                      <stop offset="100%" stop-color="#475569" />
+                    </linearGradient>
+                    <linearGradient id={padNewId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#34d399" />
+                      <stop offset="100%" stop-color="#059669" />
+                    </linearGradient>
+                    <linearGradient id={padMidId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fbbf24" />
+                      <stop offset="100%" stop-color="#d97706" />
+                    </linearGradient>
+                    <linearGradient id={padEndId} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fb7185" />
+                      <stop offset="100%" stop-color="#e11d48" />
+                    </linearGradient>
+                  </defs>
+                  <style>
+                    .wb-w-new {
+                      fill: #047857;
+                    }
+                    .wb-w-mid {
+                      fill: #b45309;
+                    }
+                    .wb-w-end {
+                      fill: #be123c;
+                    }
+                    .wb-mini-arrow {
+                      stroke: #64748b;
+                      fill: #64748b;
+                    }
+                    :global(.dark) .wb-w-new {
+                      fill: #6ee7b7;
+                    }
+                    :global(.dark) .wb-w-mid {
+                      fill: #fcd34d;
+                    }
+                    :global(.dark) .wb-w-end {
+                      fill: #fda4af;
+                    }
+                    :global(.dark) .wb-mini-arrow {
+                      stroke: #94a3b8;
+                      fill: #94a3b8;
+                    }
+                  </style>
+
+                  {/* Stage 1: New thick emerald brake-pad lining */}
+                  <path
+                    d="M21,18 L53,18 L56,21 L56,42 L18,42 L18,21 Z"
+                    fill={`url(#${padNewId})`}
+                    stroke="#047857"
+                    stroke-width="0.9"
+                  />
+                  <line
+                    x1="24"
+                    y1="26"
+                    x2="50"
+                    y2="26"
+                    stroke="#a7f3d0"
+                    stroke-width="0.8"
+                    stroke-opacity="0.55"
+                  />
+                  <line
+                    x1="24"
+                    y1="33"
+                    x2="50"
+                    y2="33"
+                    stroke="#a7f3d0"
+                    stroke-width="0.8"
+                    stroke-opacity="0.55"
+                  />
+                  <rect
+                    x="16"
+                    y="42"
+                    width="42"
+                    height="8"
+                    rx="1.5"
+                    fill={`url(#${steelDarkId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <circle cx="24" cy="46" r="1.4" fill="#334155" />
+                  <circle cx="50" cy="46" r="1.4" fill="#334155" />
+
+                  {/* Arrow 1 -> 2 */}
+                  <line
+                    x1="63"
+                    y1="40"
+                    x2="76"
+                    y2="40"
+                    class="wb-mini-arrow"
+                    stroke-width="1.3"
+                  />
+                  <polygon points="76,37 82,40 76,43" class="wb-mini-arrow" />
+
+                  {/* Stage 2: Mid-life half-worn amber lining + dust ticks */}
+                  <path
+                    d="M89,29 L122,30.5 L124,33 L124,42 L86,42 L86,32 Z"
+                    fill={`url(#${padMidId})`}
+                    stroke="#b45309"
+                    stroke-width="0.9"
+                  />
+                  <line
+                    x1="92"
+                    y1="36"
+                    x2="118"
+                    y2="36"
+                    stroke="#fef3c7"
+                    stroke-width="0.8"
+                    stroke-opacity="0.55"
+                  />
+                  <circle cx="116" cy="24" r="1.1" fill="#d97706" />
+                  <circle cx="122" cy="21" r="0.9" fill="#d97706" />
+                  <circle cx="126" cy="26" r="1.2" fill="#b45309" />
+                  <circle cx="106" cy="22" r="0.9" fill="#f59e0b" />
+                  <rect
+                    x="84"
+                    y="42"
+                    width="42"
+                    height="8"
+                    rx="1.5"
+                    fill={`url(#${steelDarkId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <circle cx="92" cy="46" r="1.4" fill="#334155" />
+                  <circle cx="118" cy="46" r="1.4" fill="#334155" />
+
+                  {/* Arrow 2 -> 3 */}
+                  <line
+                    x1="131"
+                    y1="40"
+                    x2="144"
+                    y2="40"
+                    class="wb-mini-arrow"
+                    stroke-width="1.3"
+                  />
+                  <polygon
+                    points="144,37 150,40 144,43"
+                    class="wb-mini-arrow"
+                  />
+
+                  {/* Stage 3: Thin cracked crimson lining near cliff */}
+                  <rect
+                    x="154"
+                    y="36.5"
+                    width="38"
+                    height="5.5"
+                    rx="0.8"
+                    fill={`url(#${padEndId})`}
+                    stroke="#9f1239"
+                    stroke-width="0.9"
+                  />
+                  <path
+                    d="M164,36.5 L167,40 L165,42 M177,36.5 L175,39.5 L178.5,42 M186,36.5 L184,42"
+                    fill="none"
+                    stroke="#4c0519"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                  />
+                  <rect
+                    x="152"
+                    y="42"
+                    width="42"
+                    height="8"
+                    rx="1.5"
+                    fill={`url(#${steelDarkId})`}
+                    stroke="#334155"
+                    stroke-width="0.9"
+                  />
+                  <circle cx="160" cy="46" r="1.4" fill="#334155" />
+                  <circle cx="186" cy="46" r="1.4" fill="#334155" />
+
+                  {/* Vertical dashed replacement cutoff line */}
+                  <line
+                    x1="201"
+                    y1="17"
+                    x2="201"
+                    y2="54"
+                    stroke="#e11d48"
+                    stroke-width="1.5"
+                    stroke-dasharray="3.2 2.2"
+                  />
+                  <text
+                    x="201"
+                    y="12.5"
+                    font-size="8.5"
+                    font-weight="700"
+                    class="wb-w-end"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.replace}
+                  </text>
+
+                  <text
+                    x="37"
+                    y="68"
+                    font-size="9"
+                    font-weight="700"
+                    class="wb-w-new"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.wear1}
+                  </text>
+                  <text
+                    x="105"
+                    y="68"
+                    font-size="9"
+                    font-weight="700"
+                    class="wb-w-mid"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.wear2}
+                  </text>
+                  <text
+                    x="173"
+                    y="68"
+                    font-size="9"
+                    font-weight="700"
+                    class="wb-w-end"
+                    text-anchor="middle"
+                    style={textBidiStyle}
+                  >
+                    {miniLabels.wear3}
+                  </text>
+                </svg>
+              )}
+            </div>
+
+            <div class="pt-2.5">
+              <span
+                class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold ${styles[c.key].pill}`}
+              >
+                <span class={`h-1.5 w-1.5 rounded-full ${styles[c.key].dot}`} />
+                {tactics[c.key]}
+              </span>
+            </div>
+          </div>
+        </div>
+      );
+    })}
   </div>
   {caption && (
     <p class="mt-2 text-center text-xs text-ink-400 dark:text-slate-400">

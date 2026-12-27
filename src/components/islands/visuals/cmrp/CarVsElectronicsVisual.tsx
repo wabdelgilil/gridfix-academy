@@ -381,7 +381,10 @@ export default function CarVsElectronicsVisual({
                 {/* 3D Machined Steel Rotor */}
                 <g
                   className="gf-spin-fast"
-                  style={{ transformOrigin: '152px 94px' }}
+                  style={{
+                    transformBox: 'view-box',
+                    transformOrigin: '152px 94px',
+                  }}
                 >
                   <circle
                     cx="152"
@@ -943,7 +946,10 @@ export default function CarVsElectronicsVisual({
                 />
                 <g
                   className="gf-spin"
-                  style={{ transformOrigin: '276px 92px' }}
+                  style={{
+                    transformBox: 'view-box',
+                    transformOrigin: '276px 92px',
+                  }}
                 >
                   {[0, 60, 120, 180, 240, 300].map((deg) => (
                     <path

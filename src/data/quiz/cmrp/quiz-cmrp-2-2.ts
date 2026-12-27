@@ -262,5 +262,58 @@ export const quizCmrp22: QuizBank = {
         },
       ],
     },
+    {
+      scenario:
+        'في مراجعة حديثة لدراسة FMEA بمصنع بتروكيماويات وفق معيار AIAG-VDA (2019)، اقترح مهندس الجودة استبدال قرار الفرز المبني على رقم RPN الإجمالي بتصنيف أولوية الإجراء AP (Action Priority: H / M / L). وُجد عطل في نظام حقن النيتروجين بتقييم (S=9، O=3، D=4)، فحصل على RPN = 108 فقط، بينما حصل عطل آخر في غطاء لوحة خارجي على (S=3، O=9، D=5) فكان RPN = 135.',
+      scenarioEn:
+        'In a recent FMEA review at a petrochemical plant aligned with AIAG-VDA (2019), the quality engineer proposed replacing raw RPN sorting with Action Priority AP (H / M / L). A nitrogen-purge failure scored (S=9, O=3, D=4) giving RPN = 108, while an exterior cover latch failure scored (S=3, O=9, D=5) giving RPN = 135.',
+      question:
+        'لماذا انتقل معيار AIAG-VDA الحديث إلى تصنيف AP، وكيف يجب تصنيف العطلين؟',
+      questionEn:
+        'Why did the modern AIAG-VDA standard shift to AP, and how should these two modes be classified?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'لأن RPN يعطي وزناً متساوياً لـ S وO وD ويخلط الأرقام (عطل خطير وعطل بسيط قد يتساويان)، بينما AP يعطي الأولوية الأولى للشدة ثم الحدوث ثم الكشف؛ لذا يُصنَّف حقن النيتروجين AP = H رغم RPN = 108، وغطاء اللوحة AP = L/M رغم RPN = 135.',
+          textEn:
+            'Because RPN weights S, O, and D equally and produces non-unique scores, while AP prioritizes Severity first, then Occurrence, then Detection; hence the nitrogen purge is AP = H despite RPN = 108, while the cover latch is AP = L/M despite RPN = 135.',
+          isCorrect: true,
+          explanation:
+            'التحول من RPN إلى AP في معيار AIAG-VDA (2019) جاء لمعالجة ثلاثة عيوب رياضية في RPN: تساوي الأوزان، وعدم تفرد القيم، واستخدام حدود قطع اعتباطية. عطل بشدة 9 مع حدوث 3 وكشف 4 يستلزم أولوية عالية (AP = H) فوراً.',
+          explanationEn:
+            'AIAG-VDA (2019) moved from RPN to AP to eliminate three mathematical flaws: equal factor weighting, non-unique products, and arbitrary cutoffs. Severity 9 with O=3 and D=4 demands High Action Priority (AP = H) immediately.',
+        },
+        {
+          text: 'لأن AP يسمح بإلغاء تقييم الشدة والاعتماد على صعوبة الكشف فقط.',
+          textEn:
+            'Because AP eliminates Severity scoring and relies solely on Detection.',
+          isCorrect: false,
+          explanation:
+            'العكس تماماً: AP يجعل الشدة (Severity) العامل الأول والحاسم في تحديد الأولوية.',
+          explanationEn:
+            'The exact opposite: AP makes Severity the primary, decisive driver of priority.',
+        },
+        {
+          text: 'لأن RPN لا يمكن حسابه للأرقام الأقل من 100، وغطاء اللوحة هو الأخطر لأن 135 أكبر من 108.',
+          textEn:
+            'Because RPN cannot handle values below 100, and the cover latch is riskier since 135 > 108.',
+          isCorrect: false,
+          explanation:
+            'هذا تكرار لفخ RPN نفسه؛ تغليب عطل شدته 3 على عطل شدته 9 يهدد السلامة المهنية.',
+          explanationEn:
+            'This repeats the RPN fallacy; ranking S=3 above S=9 endangers plant safety.',
+        },
+        {
+          text: 'لأن AP مخصص لتحليل DFMEA فقط ولا يُستخدم في مصانع الصيانة أو العمليات.',
+          textEn:
+            'Because AP applies only to DFMEA and cannot be used in plant maintenance or process FMEAs.',
+          isCorrect: false,
+          explanation:
+            'معيار AIAG-VDA يطبّق AP على DFMEA وPFMEA وFMEA للعمليات والمعدات على حد سواء.',
+          explanationEn:
+            'AIAG-VDA applies AP across DFMEA, PFMEA, and equipment/process FMEAs alike.',
+        },
+      ],
+    },
   ],
 };

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import RibbedMotorUnitSvg from './RibbedMotorUnitSvg';
 
 interface WeibullTenPumpsVisualProps {
   lang?: 'ar' | 'en';
@@ -211,129 +212,42 @@ export default function WeibullTenPumpsVisual({
 
         <div
           dir="ltr"
-          className="grid grid-cols-5 gap-2.5 rounded-md border border-slate-300 bg-[#F8F6F1] p-3.5 shadow-inner dark:border-slate-700 dark:bg-[#11151d]"
+          className="grid grid-cols-2 gap-3 rounded-md border border-slate-300 bg-[#F8F6F1] p-3.5 shadow-inner sm:grid-cols-5 dark:border-slate-700 dark:bg-[#11151d]"
         >
           {times.map((failH, idx) => {
             const dead = failH <= hours;
             return (
               <div
                 key={idx}
-                className={`flex flex-col items-center rounded-md border p-2 transition-all duration-300 ${
+                className={`flex flex-col items-center rounded-md border p-2.5 transition-all duration-300 sm:p-3 ${
                   dead
-                    ? 'border-rose-400 bg-rose-50 dark:border-rose-800 dark:bg-rose-950/40'
-                    : 'border-emerald-400 bg-white dark:border-emerald-800 dark:bg-slate-800/80'
+                    ? 'border-rose-400 bg-rose-50/90 shadow-sm dark:border-rose-800 dark:bg-rose-950/40'
+                    : 'border-emerald-400/90 bg-white shadow-sm dark:border-emerald-800 dark:bg-slate-800/85'
                 }`}
               >
-                <svg
-                  width="64"
-                  height="46"
-                  viewBox="0 0 64 46"
-                  style={{ direction: 'ltr' }}
-                  aria-label={`Pump ${idx + 1}`}
-                >
-                  <defs>
-                    <linearGradient
-                      id={`wtp-ok-${idx}`}
-                      x1="0%"
-                      y1="0%"
-                      x2="0%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stopColor="#4ade80" />
-                      <stop offset="55%" stopColor="#16a34a" />
-                      <stop offset="100%" stopColor="#052e16" />
-                    </linearGradient>
-                    <linearGradient
-                      id={`wtp-dead-${idx}`}
-                      x1="0%"
-                      y1="0%"
-                      x2="0%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stopColor="#fca5a5" />
-                      <stop offset="55%" stopColor="#dc2626" />
-                      <stop offset="100%" stopColor="#450a0a" />
-                    </linearGradient>
-                  </defs>
-                  <rect
-                    x="6"
-                    y="34"
-                    width="52"
-                    height="5"
-                    rx="1"
-                    fill="#475569"
+                <RibbedMotorUnitSvg
+                  failed={dead}
+                  label={`Pump P-${idx + 1}`}
+                  className="h-auto w-full max-w-[160px]"
+                />
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      dead ? 'bg-rose-500 gf-pulse-heat' : 'bg-emerald-500'
+                    }`}
                   />
-                  <rect
-                    x="10"
-                    y="15"
-                    width="24"
-                    height="19"
-                    rx="3"
-                    fill={
-                      dead ? `url(#wtp-dead-${idx})` : `url(#wtp-ok-${idx})`
-                    }
-                    stroke="#0f172a"
-                    strokeWidth="1.2"
-                  />
-                  <rect
-                    x="34"
-                    y="21"
-                    width="9"
-                    height="7"
-                    fill="#cbd5e1"
-                    stroke="#0f172a"
-                    strokeWidth="1"
-                  />
-                  <circle
-                    cx="46"
-                    cy="24"
-                    r="10"
-                    fill={dead ? '#7f1d1d' : '#334155'}
-                    stroke="#0f172a"
-                    strokeWidth="1.2"
-                  />
-                  {dead ? (
-                    <path
-                      d="M 41 19 L 51 29 M 51 19 L 41 29"
-                      stroke="#fef08a"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                  ) : (
-                    <g
-                      className="gf-spin-fast"
-                      style={{ transformOrigin: '46px 24px' }}
-                    >
-                      <line
-                        x1="46"
-                        y1="17"
-                        x2="46"
-                        y2="31"
-                        stroke="#e2e8f0"
-                        strokeWidth="2"
-                      />
-                      <line
-                        x1="39"
-                        y1="24"
-                        x2="53"
-                        y2="24"
-                        stroke="#e2e8f0"
-                        strokeWidth="2"
-                      />
-                    </g>
-                  )}
-                </svg>
-                <span className="mt-1 font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
-                  P-{idx + 1}
-                </span>
+                  <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-200">
+                    P-{idx + 1}
+                  </span>
+                </div>
                 <span
-                  className={`font-mono text-[9px] font-bold ${
+                  className={`mt-0.5 font-mono text-[10px] font-bold ${
                     dead
                       ? 'text-rose-600 dark:text-rose-400'
                       : 'text-emerald-700 dark:text-emerald-400'
                   }`}
                 >
-                  {dead ? `FAIL ${failH}h` : 'RUN'}
+                  {dead ? `FAIL ${failH.toLocaleString()}h` : 'RUN'}
                 </span>
               </div>
             );

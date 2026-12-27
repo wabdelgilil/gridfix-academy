@@ -30,9 +30,9 @@ export const quizCmrp11: QuizBank = {
             'The bearings follow the bathtub curve (pattern A), and the replacement interval should be reduced from 6 months to 3 months to avoid entering the wear-out zone.',
           isCorrect: false,
           explanation:
-            'النمط A لا يمثل سوى 4% من المعدات. تقليل الفترة لـ 3 أشهر سيزيد من وتيرة تفكيك الماكينة وبالتالي يضاعف من معدل أعطال وفيات الرضع!',
+            'النمط A لا يمثل سوى 4% من المعدات. تقليل الفترة لـ 3 أشهر سيزيد من وتيرة تفكيك الماكينة وبالتالي يضاعف من معدل أعطال وفيات الرضع.',
           explanationEn:
-            'Pattern A represents only 4% of equipment. Reducing the interval to 3 months will increase the frequency of machine disassembly and thus double the infant-mortality failure rate!',
+            'Pattern A represents only 4% of equipment. Reducing the interval to 3 months will increase the frequency of machine disassembly and thus double the infant-mortality failure rate.',
         },
         {
           text: 'المشكلة تكمن في انخفاض جودة المحامل المشتراة، ويجب تغيير المورّد مع الاستمرار في نفس جدول الاستبدال الوقائي كل 6 أشهر.',
@@ -82,9 +82,9 @@ export const quizCmrp11: QuizBank = {
             'About 50%, split evenly between age-related and random failures.',
           isCorrect: false,
           explanation:
-            'هذا افتراض غير صحيح تاريخياً؛ الاعتقاد القديم كان يظن أن 100% من المعدات تبلى بالزمن، لكن الدراسات أثبتت أن 11% فقط مرتبطة بالعمر.',
+            'هذا افتراض غير صحيح تاريخياً؛ الاعتقاد القديم كان يظن أن معظم المعدات تبلى بالزمن، لكن الدراسات أثبتت أن 11% فقط مرتبطة بالعمر.',
           explanationEn:
-            'This is historically incorrect; the old belief assumed 100% of equipment wears out with age, but studies proved only 11% is age-related.',
+            'This is historically incorrect; the old belief assumed most equipment wears out with age, but studies proved only 11% is age-related.',
         },
         {
           text: 'حوالي 11% فقط، بينما 89% ترتبط بالعمر الزمني وساعات التشغيل.',
@@ -102,9 +102,9 @@ export const quizCmrp11: QuizBank = {
             'It differs completely between aviation and general industry, and aviation study results cannot be applied to factories.',
           isCorrect: false,
           explanation:
-            'كررت البحرية الأمريكية (US Navy) ومصانع الورق والصلب نفس الدراسات ووجدت نتائج متطابقة تقريباً (ما بين 89% إلى 92% عشوائية).',
+            'كررت البحرية الأمريكية (US Navy / MSRS) ودراسة Broberg نفس المنهجية ووجدت نتائج متطابقة تقريباً تؤكد هيمنة الأعطال غير المرتبطة بالعمر.',
           explanationEn:
-            'The US Navy and paper and steel plants repeated the same studies and found almost identical results (between 89% and 92% random).',
+            'The US Navy / MSRS and Broberg studies repeated the same methodology and found nearly identical results confirming the dominance of non-age-related failures.',
         },
       ],
     },
@@ -262,6 +262,59 @@ export const quizCmrp11: QuizBank = {
             'كتالوجات الصانع غالباً ما تبالغ في طلب الاستبدال الزمني لحماية نفسها وبيع قطع الغيار، وهو ما يصححه منهج RCM.',
           explanationEn:
             'Manufacturer catalogs often exaggerate the requirement for time-based replacement to protect themselves and sell spare parts, which the RCM methodology corrects.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'اعترض أحد مديري الإنتاج في اجتماع المراجعة السنوية للميزانية قائلاً: "بما أن 89% من أعطال مضخات المصنع عشوائية، فلا فائدة من الإنفاق على برامج الصيانة الاستباقية؛ دعونا نلغي فريق تحليل الاهتزازات وننتظر الأعطال ثم نصلحها".',
+      scenarioEn:
+        'During the annual budget review, a production manager objects: "Since 89% of our pump failures are random, there is no point paying for proactive maintenance; let us cut the vibration team and just fix pumps when they break."',
+      question:
+        'بصفتك مهندس موثوقية معتمد (CMRP)، ما هو الرد الهندسي الدقيق على هذا الاعتراض؟',
+      questionEn:
+        'As a Certified Maintenance and Reliability Professional (CMRP), what is the accurate engineering response to this objection?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'كلمة "عشوائي" تعني أن العطل غير مرتبط بعمر تقويمي ثابت، لكن معظم الأعطال العشوائية تُصدر إنذارات مبكرة يمكن التقاطها بتقنيات CBM/PdM لمنع التوقف المفاجئ؛ أما التشغيل حتى العطل (RTF) فيناسب فقط الأصول غير الحرجة.',
+          textEn:
+            '"Random" means the failure is not tied to a fixed calendar age, yet most random failures still emit early physical warnings detectable via CBM/PdM to prevent sudden breakdown; run-to-failure (RTF) suits only non-critical assets.',
+          isCorrect: true,
+          explanation:
+            'هذا أحد أشهر فخاخ امتحان CMRP: عشوائية العطل زمنياً لا تعني استحالة رصده. برامج تحليل الاهتزازات والحرارة والزيت مصممة خصيصاً لاكتشاف بداية تدهور الأصول العشوائية الحرجة قبل الانهيار الكامل.',
+          explanationEn:
+            'This is a classic CMRP exam trap: being random in time does not mean undetectable. Vibration, thermography, and oil analysis programs are specifically designed to catch early degradation on critical random assets before full failure.',
+        },
+        {
+          text: 'المدير على حق؛ فالأعطال العشوائية لا يمكن التنبؤ بها أو رصدها بأي أداة قياس هندسية.',
+          textEn:
+            'The manager is right; random failures cannot be detected or predicted by any engineering measurement tool.',
+          isCorrect: false,
+          explanation:
+            'غير صحيح. تقنيات CBM/PdM ترصد العيوب المتكونة (نقطة P) قبل الفشل الوظيفي (نقطة F) حتى لو لم يكن هناك عمر تقادم زمني ثابت.',
+          explanationEn:
+            'Incorrect. CBM/PdM techniques detect developing defects (Point P) before functional failure (Point F) even without a fixed chronological wear-out age.',
+        },
+        {
+          text: 'يجب إلغاء فريق الاهتزازات فعلاً واستبداله ببرنامج عمرات شاملة لكل المضخات كل سنة.',
+          textEn:
+            'Actually cancel the vibration team and replace it with an annual full overhaul schedule for all pumps.',
+          isCorrect: false,
+          explanation:
+            'هذا ينقل المضخات مباشرة إلى أسوأ سيناريو: تكلفة عمرات باهظة مع ارتفاع أعطال وفيات الرضع (النمط F).',
+          explanationEn:
+            'That pushes the pumps into the worst possible scenario: expensive overhauls paired with a spike in infant-mortality failures (Pattern F).',
+        },
+        {
+          text: 'يجب تطبيق الاستراتيجية نفسها (RTF) على جميع المضخات بما فيها مضخات تغذية الغلاية الحرجة.',
+          textEn:
+            'Apply the same run-to-failure (RTF) strategy to all pumps, including critical boiler feed pumps.',
+          isCorrect: false,
+          explanation:
+            'تطبيق RTF على أصول حرجة يهدد السلامة ويؤدي إلى توقفات إنتاج كارثية وخسائر تفوق تكلفة CBM بأضعاف.',
+          explanationEn:
+            'Applying RTF to critical assets threatens safety and causes catastrophic production losses far exceeding the cost of CBM.',
         },
       ],
     },

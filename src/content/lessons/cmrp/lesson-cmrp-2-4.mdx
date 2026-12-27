@@ -8,15 +8,15 @@ titleEn: "Maintenance Mix & Weibull Analysis"
 minutes: 35
 order: 4
 objectives:
-  - "أن يفسر المتعلم معامل الشكل بيتا ويربط كل قيمة بالتكتيك الصحيح."
-  - "أن يشرح معامل المقياس إيتا والعمر المميز عند 63.2%."
-  - "أن يحسب MTBF وMTTR والإتاحة الذاتية من بيانات تشغيل حقيقية."
-  - "أن يوازن بين زيادة الموثوقية وتقليل زمن الإصلاح لرفع الإتاحة."
+  - "أن يفسر المتعلم معامل الشكل بيتا (β) ويشرح كيفية استخراجه من سجل الأعطال وربط كل قيمة بالتكتيك الصحيح."
+  - "أن يشرح معامل المقياس إيتا (η) وسبب ثبات العمر المميز عند 63.2% وعلاقته بعمر الاستبدال B10."
+  - "أن يحسب MTBF وMTTF وMTTR ومعدل الأعطال λ والإتاحة الذاتية Ai والتشغيلية Ao من بيانات تشغيل حقيقية."
+  - "أن يبني المزيج المثالي لتكتيكات الصيانة (Optimal Maintenance Mix) ويوازن بين رفع الموثوقية وخفض زمن الإصلاح."
 objectivesEn:
-  - "Interpret the Weibull shape parameter beta and map each value to the right tactic."
-  - "Explain the scale parameter eta and the 63.2% characteristic life."
-  - "Compute MTBF, MTTR, and inherent availability from real operating data."
-  - "Balance reliability growth against repair-time reduction to raise availability."
+  - "Interpret the Weibull shape parameter beta (β), explain how it is extracted from failure logs, and map each zone to the right tactic."
+  - "Explain the scale parameter eta (η), why characteristic life is fixed at 63.2%, and how B10 life guides replacement."
+  - "Compute MTBF, MTTF, MTTR, failure rate λ, inherent availability Ai, and operational availability Ao from plant data."
+  - "Design an Optimal Maintenance Mix per SMRP benchmarks and balance reliability growth against repair-time reduction."
 hasTool: true
 toolName: "مستكشف ويبول"
 toolNameEn: "Weibull Explorer"
@@ -31,13 +31,17 @@ import Callout from '../../../components/ui/Callout.astro';
 import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import StoryBridge from '../../../components/ui/StoryBridge.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
+import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import WeibullCurves from '../../../components/ui/figures/WeibullCurves.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import WeibullExplorer from '../../../components/islands/tools/cmrp/WeibullExplorer.tsx';
 import WeibullTenPumpsVisual from '../../../components/islands/visuals/cmrp/WeibullTenPumpsVisual.tsx';
+import WeibullEtaSurvivalVisual from '../../../components/islands/visuals/cmrp/WeibullEtaSurvivalVisual.tsx';
+import AvailabilityLeverVisual from '../../../components/islands/visuals/cmrp/AvailabilityLeverVisual.tsx';
 import TurbineAvailabilityVisual from '../../../components/islands/visuals/cmrp/TurbineAvailabilityVisual.tsx';
+import MaintenanceMixVisual from '../../../components/islands/visuals/cmrp/MaintenanceMixVisual.tsx';
 import { quizCmrp24 } from '../../../data/quiz/cmrp/quiz-cmrp-2-4';
 
 <LangSection lang="ar">
@@ -47,23 +51,63 @@ import { quizCmrp24 } from '../../../data/quiz/cmrp/quiz-cmrp-2-4';
   lang="ar"
   stepLabel="STEP 6 / 21 • CMRP"
   eyebrow="فين إحنا من القصة؟ — ختام المحطة التانية"
-  headline="بدل ما تخمّن المعدة دي بتعجز ولا عشوائية... سيب 10 طلمبات والأرقام تحكيلك الحقيقة!"
-  body="أخيراً هنفهم رقم ويبول (β) اللي ناس كتير بتخاف منه في الامتحان! المعلومة الحلوة إن الرقم ده مش مكتوب على المعدة — إحنا بنطلعه من بيانات أعطال حقيقية عشان يجاوب لنا سؤال واحد: نغيّرها بالزمن ولا لأ؟ وكمان هنحسب أهم 3 معادلات في CMRP: الـ MTBF و MTTR والإتاحة."
-  question="لو شغّلت 10 طلمبات جداد مع بعض، تقدر تعرف من شكل وقوعهم هل المشكلة تركيب ولا صدفة ولا تآكل طبيعي؟"
+  headline="بدل ما تخمّن المعدة دي بتعجز ولا عشوائية... سيب بيانات الأعطال والأرقام تحكيلك الحقيقة!"
+  body="في الدروس اللي فاتت من المحطة التانية عرفنا إزاي نصنّف حرجية المعدات (2.1)، ونفكك أنماط أعطالها بـ FMEA (2.2)، ونمشي على أسئلة RCM السبعة (2.3). النهارده بنقفل الحلقة بسؤال عملي خطير: لو معاك سجل أعطال حقيقي من نظام CMMS، إزاي تثبت بالأرقام — مش بالرأي الشخصي — هل المعدة دي فعلاً بتتآكل مع الزمن ولا بتفشل عشوائياً؟ وإزاي تقيس جاهزية مصنعك وتبني المزيج المثالي لتكتيكات الصيانة؟"
+  question="لو شغّلت 10 طلمبات متطابقة مع بعض في نفس الخط، تقدر تعرف من توقيت أعطالها هل المشكلة أخطاء تركيب ولا صدفة ولا تآكل طبيعي — وهل تقدر تقنع المدير المالي بقرارك بالأرقام؟"
 />
 
-## 1. قبل المعادلات: جرّب مختبر الـ 10 طلمبات!
+## 1. قبل المعادلات: لماذا اخترع والودي ويبول هذه الأداة؟
 
-<TermDecoder client:load lang="ar" term="توزيع ويبول" fullName="Weibull Distribution" plain="أداة إحصائية ذكية بتاخد تواريخ أعطال معداتك القديمة وتطلع لك رقمين بس (β و η) يلخّصوا لك طبع العطل كله!" analogy="زي الرسم البياني اللي بيعملوه شركات التأمين عشان يعرفوا الحوادث بتزيد إمتى بالظبط." /> مش معادلات معقدة تحفظها — جرّب الأزرار التلاتة تحت واضغط **"شغّل الساعات"** وشوف بنفسك!
+سنة 1951، وقف المهندس والرياضي السويدي **والودي ويبول (Waloddi Weibull)** أمام الجمعية الأمريكية للمهندسين الميكانيكيين (ASME) بورقة بحثية شهيرة عن توزيع إحصائي مرن للغاية. وقتها سخر منه بعض الإحصائيين الكلاسيكيين لأنه قال إن **معادلة واحدة مرنة** تقدر تصف سلوك فشل المحامل الحديدية، وإجهاد المعادن، وبطانات الفرامل، وحتى الدوائر الإلكترونية — فقط بتغيير رقم واحد!
+
+لكن شركات الطيران والمحركات التوربينية التقطت الفكرة فوراً، والنهارده أصبح <TermDecoder client:load lang="ar" term="تحليل ويبول" fullName="Weibull Analysis" plain="طريقة إحصائية عملية بتاخد ساعات الأعطال المسجلة في نظام CMMS وتطلعلك رقمين فقط (بيتا β وإيتا η) يكشفوا لك طبع العطل وتوقيته المتوقع." analogy="زي تحليل الأشعة اللي بيكشف للطبيب هل الألم ناتج عن كسر جديد ولا تآكل مزمن في المفصل — بدل ما يوصف الدواء بالتخمين." /> هو الأداة رقم 1 عالمياً في هندسة الموثوقية.
+
+قبل ما نلمس أي معادلة، جرّب **مختبر الـ 10 طلمبات** بالأسفل. بدّل بين الأزرار التلاتة واضغط **"شغّل الساعات"** وشوف بعينك إزاي توقيت انهيار الطلمبات بيتغير تماماً مع تغيّر رقم واحد فقط اسمه **بيتا (`β`)**:
 
 <WeibullTenPumpsVisual client:visible lang="ar" />
 
-شفت الفرق الواضح؟
-- **β أقل من 1 (وفيات الرضع):** أغلب الطلمبات ضربت بدري في البداية! *الحل:* تدشين وجودة تركيب، وممنوع الصيانة بالزمن لأنها بترجعك للبداية الخطرة.
-- **β تساوي 1 (فشل عشوائي):** بتقع بشكل متوزع عشوائياً بلا نمط عمر. *الحل:* CBM أو تشغيل حتى العطل لغير الحرجة.
-- **β أكبر من 1 (تآكل مع العمر):** كلهم عاشوا حلوين لحد ما وصلوا لنقطة الجرف ووقعوا ورا بعض! *الحل:* **هنا فقط** ينجح الاستبدال المجدول بالزمن قبل الجرف.
+شفت المشهد بعينك؟ نفس الـ 10 طلمبات، نفس العمر المميز (`η ≈ 4,500` ساعة)، لكن بمجرد تغيّر شكل التوزيع (`β`)، القصة كلها انقلبت رأساً على عقب:
+- في الحالة الأولى (**`β = 0.6`**)، معظم الطلمبات ضربت بدري جداً في أول 1,500 ساعة، واللي نجا منها كمّل بهدوء.
+- في الحالة الثانية (**`β = 1.0`**)، الطلمبات وقعت على مسافات متفرقة بلا أي جرف واضح — الجديدة بتقع زي القديمة!
+- في الحالة الثالثة (**`β = 3.5`**)، العشرة كلهم عاشوا زي الفل فوق 3,000 ساعة، وفجأة بين 4,000 و4,900 ساعة وقعوا ورا بعض زي أحجار الدومينو!
 
-أما **إيتا (η — العمر المميز)** فليه اخترنا **63.2%** بالذات مش 50%؟ لأن ده ناتج ثابت طبيعي من معادلة الدالة الأسية $(1 - 1/e ≈ 0.632)$ — معناها ببساطة النقطة الزمنية اللي يتوقع إن حوالي ثلثين المعدات (63.2%) يكونوا اتعطلوا عندها.
+## 2. كيف نستخرج `β` و `η` من سجل المصنع؟ (سر ورقة رسم ويبول)
+
+سؤال مهم بيسأله أي مهندس لأول مرة: **"الرقمين `β` و `η` دول مش مكتوبين على لوحة الموتور — بنجيبهم منين في مصنع حقيقي؟"**
+
+الإجابة أبسط مما تتخيل، واسمها <TermDecoder client:load lang="ar" term="ورقة رسم ويبول" fullName="Weibull Probability Plot" plain="رسم بياني خاص محاوره لوغاريتمية، لما تحط عليه ساعات الأعطال الحقيقية من CMMS تتحول المنحنيات المعقدة إلى خط مستقيم سهل القراءة!" analogy="زي المسطرة السحرية اللي بتفرد الخيط الملتوي وتخليه خط مستقيم تقدر تقيس ميله بسهولة." />. لو معاك 5 إلى 10 أعطال سابقة لنفس المكون (مثلاً محمل طلمبة أو بطانة فرامل)، بتمشي على 4 خطوات قياسية (بتتعمل في دقيقة ببرنامج ويبول أو Excel):
+
+1. **جمع وترتيب ساعات التشغيل حتى العطل:** بتسحب من نظام CMMS ساعات تشغيل كل قطعة لحظة عطلها وترتّبها تصاعدياً من الأصغر للأكبر (مثلاً: `3,250` ثم `3,620` ثم `3,910`... وهكذا). وإذا كان فيه قطع ما زالت شغالة سليمة حتى اليوم، بتُدخلها في الحساب كـ **بيانات معلّقة (Right-Censored / Suspensions)** عشان ما تظلمش المعدات السليمة.
+2. **حساب الرتبة التراكمية للفشل (Median Rank):** لكل عطل بنحسب نسبة الفشل التراكمي التقريبية بمعادلة برنارد البسيطة: `F(i) = (i − 0.3) / (N + 0.4)` حيث `i` ترتيب العطل و`N` إجمالي العينة.
+3. **الرسم على المقياس اللوغاريتمي المزدوج:** بنرسم الزمن `t` على المحور الأفقي (مقياس لوغاريتمي) ونسبة الفشل `F(t)` على المحور الرأسي (مقياس لوغاريتمي مزدوج). المعجزة الرياضية هنا إن معادلة ويبول المعقدة بتتحول على الورقة دي إلى **خط مستقيم تماماً**!
+4. **قراءة الرقمين مباشرة من الخط:**
+   - **ميل الخط المستقيم (Slope)** هو بالضبط **معامل الشكل بيتا (`β`)**. خط نايم مفلطح = `β < 1`، خط بزاوية متوسطة = `β = 1`، خط واقف حاد = `β > 1`!
+   - **نقطة تقاطع الخط مع خط الـ `63.2%` الأفقي** بتنزّل منها عمود على محور الزمن فتقرأ فوراً **العمر المميز إيتا (`η`)**.
+
+> **نصيحة ميدانية مهمة:** في تحليل ويبول، لا تخلط أبداً أنماط عطل مختلفة في نفس الرسمة! يعني ما تحطش أعطال «حرق ملفات بسبب ارتفاع جهد» مع أعطال «تآكل محمل بسبب جفاف الشحم» في خط واحد — كل **نمط عطل (Failure Mode)** ليه خط ويبول مستقل و`β` مستقلة. لو ظهر الخط في الرسم «مكسور» بزاويتين مختلفتين، فدي إشارة فورية إن عندك نمطين مختلفين من الأعطال متداخلين في البيانات!
+
+## 3. خريطة المناطق الثلاث لمعامل الشكل بيتا (`β`) وقرار الصيانة
+
+معامل الشكل `β` هو البوصلة اللي بتحسم قرار الصيانة بدون أي جدال شخصي داخل اجتماع المصنع. تأمّل المناطق الثلاث الرئيسية بالتفصيل:
+
+### المنطقة الأولى: `β < 1` — وفيات الرضع (Infant Mortality)
+- **سلوك معدل الفشل:** مرتفع جداً في البداية ثم **يتناقص** مع مرور ساعات التشغيل. كلما عاشت المعدة أكثر دون عطل، أصبحت أكثر أماناً!
+- **أمثلة صناعية حقيقية:** المضخات الهيدروليكية بعد العمرة (`β = 0.65`)، المحركات الكهربائية بعد لف الملفات أو استبدال المحامل، الأختام الميكانيكية (Mechanical Seals) التي رُكّبت دون ضبط محاذاة ليزرية، وبطاقات التحكم الإلكترونية قبل اختبار الحرق الأولي (Burn-in).
+- **الأسباب الجذرية:** أخطاء التركيب والمحاذاة، شد المسامير بعزم عشوائي، تلوث مبيت المحمل بالأتربة أثناء التجميع، عيوب تصنيع في الدفعة المورّدة، أو غياب إجراءات التدشين (Commissioning).
+- **قرار الصيانة الحاسم:** **ممنوع تماماً** تطبيق الصيانة الوقائية بالزمن (Time-Based PM)؛ لأن كل عملية فك واستبدال مجدول بتعيد المعدة إلى قمة الخطر الأولى وتضاعف الأعطال! الحل هو **الصيانة الدقيقة (Precision Maintenance)**، فحص جودة الاستلام، اختبار التشغيل التجريبي، والمراقبة غير التطفلية (CBM).
+
+### المنطقة الثانية: `β = 1` — الفشل العشوائي الثابت (Random / Exponential Failure)
+- **سلوك معدل الفشل:** **ثابت تماماً** مع الزمن (يتطابق ويبول هنا رياضياً مع التوزيع الأسي `Exponential Distribution`). احتمال أن يتعطل صمام تحكم إلكتروني عمره 3 سنوات غداً يساوي تماماً احتمال أن يتعطل صمام جديد رُكّب صباح اليوم!
+- **أمثلة صناعية حقيقية:** صمامات التحكم الإلكترونية (`β = 1.05`)، الحساسات، لوحات PLC، الصمامات الكروية، السيور المعرضة لصدمات أجسام غريبة، وأعطال انقطاع الجهد أو الصدمات الهيدروليكية.
+- **قرار الصيانة الحاسم:** الاستبدال المجدول بالزمن **هدر كامل للميزانية** ولا يضيف ذرة موثوقية واحدة (بل قد يخلق وفيات رضع بسبب الفك!). القرار الصحيح يتوقف على الحرجية (الدرس 2.1):
+  - إذا كان الأصل **حرجاً (Class A / B):** طبّق **المراقبة المشروطة بالحالة (CBM)** لرصد النقطة `P` قبل `F`، أو أضف **احتياطياً (Redundancy)**.
+  - إذا كان الأصل **غير حرج (Class C):** طبّق **التشغيل المدروس حتى العطل (Deliberate RTF)**.
+
+### المنطقة الثالثة: `β > 1` — التآكل والتقادم المرتبط بالعمر (Wear-Out Zone)
+هنا معدل الفشل **يتزايد** مع العمر التشغيلي، وينقسم عملياً إلى مستويين مهمين لمهندس الموثوقية:
+- **تآكل وإجهاد تدريجي (`1 < β < 2.5`):** مثل محامل مضخات الطرد المركزي (`β ≈ 1.5–2.0`) والتروس الخاضعة لإجهاد دوري (Low-Cycle Fatigue). هنا العطل يزيد مع العمر لكن التشتت واسع، لذا **المراقبة المشروطة بالحالة (CBM)** بالاهتزاز وتحليل الزيت تظل أذكى وأرخص لأنها تلتقط التدهور الحقيقي دون التخلص من محمل ما زال فيه 40% من عمره.
+- **تآكل ميكانيكي حاد ومنضبط (`β ≥ 2.5` ويقارب التوزيع الطبيعي عند `β ≈ 3.5`):** مثل بطانات فرامل سيور الفحم (`β = 3.8`)، فلاتر الهواء والوقود، بطانات الكسارات، شفرات التقطيع، وإطارات الشاحنات. هنا كل القطع تنهار تقريباً حول عمر محدد وضيق.
+- **قرار الصيانة الحاسم:** **في هذه المنطقة فقط (`β > 1` بوضوح، خصوصاً `β ≥ 2.5`)** تنجح **الصيانة الوقائية المجدولة بالزمن (Time-Based PM / Hard-Time Replacement)** باستبدال القطعة قبل بلوغ جرف الانهيار!
 
 <WeibullCurves
   title="ثلاث مناطق سلوك معدل الفشل وفق معامل الشكل بيتا (β)"
@@ -80,63 +124,228 @@ import { quizCmrp24 } from '../../../data/quiz/cmrp/quiz-cmrp-2-4';
 <QuickCheck
   client:load
   lang="ar"
-  question="حلّلت بيانات مضخات هيدروليكية وطلع معاك معامل الشكل β = 0.65. تقرر إيه؟"
-  hint="0.65 أقل من 1 — يعني إحنا في منطقة وفيات الرضع!"
+  question="حلّلت بيانات أعطال 12 مضخة هيدروليكية في مصنعك على ورقة ويبول، وطلع معاك معامل الشكل β = 0.65. اقترح مشرف الورشة تقليص فترة العمرة الوقائية من 12 شهراً إلى 6 أشهر. ما قرارك؟"
+  hint="تذكّر: 0.65 أقل من 1 — يعني إحنا في قلب منطقة وفيات الرضع!"
   options={[
     {
-      label: 'نستبدل المضخات دورياً كل 6 أشهر عشان نحميها.',
+      label: 'أوافق المشرف ونستبدل أجزاء المضخات كل 6 أشهر لحمايتها.',
       isCorrect: false,
-      feedback: 'غلط قاتل! عند β = 0.65 الاستبدال الدوري بيرجع المضخة لنقطة الخطر الأولى ويزود الأعطال!',
+      feedback: 'غلط قاتل! عند β = 0.65 كل عملية فك وعمرة مجدولة بترجع المضخة لنقطة الخطر الأولى وتضاعف الأعطال المبكرة!',
     },
     {
-      label: 'نوقف الاستبدال الزمني ونحسّن جودة التركيب والتشغيل التجريبي.',
+      label: 'أوقف الاستبدال الزمني فوراً، وأراجع جودة التركيب والمحاذاة الليزرية وفحص قطع الغيار المورّدة.',
       isCorrect: true,
-      feedback: 'ممتاز! طالما β < 1 يبقى المشكلة عيوب تركيب أو تجميع أو جودة قطع.',
+      feedback: 'ممتاز! طالما β < 1 فالمشكلة ليست تقادم عمر بل عيوب تركيب أو تجميع أو جودة تدشين. الحل هو الصيانة الدقيقة (Precision Maintenance) وليس زيادة العمرات.',
+    },
+    {
+      label: 'أرفع فترة العمرة إلى 24 شهراً مع الإبقاء على نفس طريقة التجميع في الورشة.',
+      isCorrect: false,
+      feedback: 'تقليل عدد العمرات يساعد قليلاً، لكنه لا يعالج السبب الجذري لأخطاء التركيب التي سببت β = 0.65 من الأساس.',
     },
   ]}
 />
 
+## 4. سر العمر المميز إيتا (`η`) ولماذا `63.2%` بالذات؟ (ومفهوم عمر `B10`)
+
+الآن نأتي للرقم الثاني في ويبول: **معامل المقياس إيتا (`η`)** ويُسمى **العمر المميز (Characteristic Life)**. كثيراً ما يتساءل المتدربون: **"لماذا نعرّف إيتا بأنها الزمن الذي يفشل عنده `63.2%` من المعدات، وليس `50%` (الوسيط)؟"**
+
+السر يظهر في سطر واحد من معادلة الموثوقية (احتمال البقاء) لتوزيع ويبول:
+
+`R(t) = e^(-(t / η)^β)`
+
+جرّب تعوّض بالزمن `t = η` (أي عندما يصل عمر المعدة بالضبط إلى العمر المميز إيتا):
+1. النسبة `t / η` تصبح `η / η = 1`.
+2. الرقم `1` مرفوع لأي أس `β` (سواء `0.6` أو `1.0` أو `3.8`!) يساوي دائماً **`1`**!
+3. إذن احتمال النجاة عند `t = η` يساوي دائماً: `R(η) = e^(-1) = 1 / 2.71828 = 0.3679` أي **`36.8%`** نجاة!
+4. وبما أن احتمال الفشل التراكمي هو المكمل (`F(t) = 1 − R(t)`):
+   **`F(η) = 1 − 0.3679 = 0.6321` أي `63.2%` فشل بالضبط — مهما كانت قيمة `β`!**
+
+هذه هي العبقرية الرياضية لإيتا: إنها **نقطة ارتكاز ثابتة** تمر بها كل منحنيات ويبول عند `36.8%` بقاء (`63.2%` فشل).
+
+لكن انتبه! هل ينتظر مهندس الموثوقية بلوغ `η` لاستبدال بطانات الفرامل (`η = 5,000` ساعة، `β = 3.8`)؟ **بالطبع لا!** لأن الانتظار حتى `5,000` ساعة يعني أن **63.2% من البطانات ستكون قد انهارت فعلياً أثناء التشغيل!** بدلاً من ذلك، يحسب المهندس ما يُعرف بـ <TermDecoder client:load lang="ar" term="عمر B10" fullName="B10 Life (10% Cumulative Failure Life)" plain="ساعات التشغيل التي يُتوقع أن يفشل عندها 10% فقط من القطع (بينما 90% ما زالت سليمة تماماً). هذا هو المؤشر العملي لضبط موعد الاستبدال الوقائي في منطقة التآكل." analogy="لو عارف إن أغلب الإطارات بتنتهي عند 60 ألف كم، ما تستناش لحد ما تنفجر على الطريق السريع — بتغيّرها بأمان عند 45 ألف كم." />:
+
+- لبطانات الفرامل (`β = 3.8`, `η = 5,000h`):
+  `B10 = 5,000 × (-ln 0.9)^(1 / 3.8) ≈ 2,766` ساعة تشغيل.
+  يعني عند حوالي **2,750–2,800 ساعة**، نضمن أن 90% من البطانات ما زالت سليمة، فنجدول الاستبدال الوقائي بأمان قبل دخول جرف الانهيار!
+
+جرّب المختبر التفاعلي بالأسفل: بدّل بين بطانات الفرامل والمحامل وصمام التحكم، وحرّك شريط بيتا (`β`)، وراقب بعينك كيف تبقى **النقطة الحمراء (`63.2%`) ثابتة تماماً** بينما يتحرك عمر `B10` بوضوح!
+
+<WeibullEtaSurvivalVisual client:visible lang="ar" />
+
 <Callout type="myth">
-**أسطورة:** "الاستبدال الدوري المبكر يرفع الموثوقية دائماً في كل المعدات."
-**الحقيقة:** في وفيات الرضع يزيد الأعطال، وفي العشوائي لا يغير شيئاً — مجدٍ فقط في التآكل المرتبط بالعمر (β > 1).
+**أسطورة شائعة:** "العمر المميز `η` يعني متوسط عمر المعدة، أو النقطة التي يفشل عندها 50% من المعدات."
+**الحقيقة الهندسية:** `η` هي دائماً النقطة التي يفشل عندها **63.2%** من المجتمع (`1 − 1/e`). فقط عند `β = 1` (التوزيع الأسي) يتساوى `η` مع المتوسط `MTBF`؛ أما في التآكل (`β > 1`) فلا تنتظر أبداً بلوغ `η` لاستبدال قطعة حرجة، بل استبدلها قرب `B10` أو `B5` حسب الحرجية!
 </Callout>
-
-## 2. أهم 3 معادلات في CMRP (بالعربي البسيط)
-
-- **<TermDecoder client:load lang="ar" term="MTBF" fullName="Mean Time Between Failures" plain="المتوسط الزمني اللي المعدة بتشتغل فيه بسلام بين كل عطل والتاني — كل ما الرقم كبر، المعدة أعتمد!" analogy="لو عربيتك بتعطل مرة كل سنتين، فالـ MTBF بتاعها سنتين." /> = إجمالي ساعات التشغيل ÷ عدد الأعطال** (مقياس الموثوقية).
-- **<TermDecoder client:load lang="ar" term="MTTR" fullName="Mean Time To Repair" plain="متوسط الوقت اللي بنقضيه في تصليح العطل — كل ما الرقم صغر، فريقنا أسرع وأشطر!" analogy="متوسط الوقت اللي العربية بتقعده جوه الورشة." /> = إجمالي ساعات الإصلاح ÷ عدد الأعطال** (مقياس قابلية الصيانة).
-- **الإتاحة الذاتية (<TermDecoder client:load lang="ar" term="Ai" fullName="Inherent Availability" plain="نسبة الوقت اللي المعدة جاهزة فيه للشغل فعلاً — ودي النسبة اللي الإدارة العليا بتفهمها فوراً." analogy="لو عربيتك جاهزة 99 يوم من كل 100، إتاحتها 99%." />) = MTBF ÷ (MTBF + MTTR) × 100%**
-
-*مسألة توربينة غازية خطوة بخطوة:*
-اشتغلت **6,000 ساعة**، وحصل **3 أعطال**، واستغرق تصليحهم **30 ساعة** إجمالاً:
-1. `MTBF = 6000 ÷ 3 = 2000` ساعة.
-2. `MTTR = 30 ÷ 3 = 10` ساعات.
-3. `Ai = 2000 ÷ (2000 + 10) = 99.5%` (مستوى عالمي فوق 98%!).
 
 <QuickCheck
   client:load
   lang="ar"
-  question="عايز ترفع إتاحة خط الإنتاج بسرعة وأقل تكلفة: تركز على تكبير الـ MTBF بس ولا تصغير الـ MTTR بس ولا الاتنين؟"
-  hint="بص على المعادلة: MTBF ÷ (MTBF + MTTR) — الاتنين في المقام!"
+  question="بطانات فرامل سيور الفحم لها معامل شكل β = 3.8 وعمر مميز η = 5,000 ساعة. اقترح زميلك جدولة استبدالها الوقائي عند 5,000 ساعة بالضبط بحجة أن «نصفها فقط سيكون قد استُهلك». أين الخطأ؟"
+  hint="تذكّر نسبة الفشل الحقيقية عند t = η!"
   options={[
     {
-      label: 'أركز على MTBF بس وأنسى زمن الإصلاح.',
+      label: 'اقتراحه سليم لأن 5,000 ساعة هي بالضبط منتصف عمر البطانة.',
       isCorrect: false,
-      feedback: 'لو المعدة بتتعطل نادراً لكن كل عطل بيقعد أسبوعين تدور على قطعة غيار، الإتاحة هتنهار برضه!',
+      feedback: 'هذا أشهر فخ امتحان في ويبول! إيتا ليست 50% بل 63.2% — الانتظار حتى 5,000 ساعة يترك ثلثي البطانات تنهار أثناء التشغيل!',
     },
     {
-      label: 'أشتغل على الشقين معاً: منع الأعطال (MTBF) وتجهيز القطع وحزم العمل لتسريع الإصلاح (MTTR).',
+      label: 'عند η = 5,000 ساعة يكون 63.2% من البطانات قد فشلت فعلياً؛ يجب جدولة الاستبدال مبكراً قرب عمر B10 (حوالي 2,750 ساعة) قبل جرف الانهيار.',
       isCorrect: true,
-      feedback: 'صح! رفع البسط بالموثوقية وتقليل المقام بالتخطيط والتجهيز المسبق (Kitting) هما سر الوصول للمستوى العالمي.',
+      feedback: 'إجابة مهندس CMRP محترف! عند 5,000 ساعة نكون تجاوزنا الجرف ووقعنا في أعطال طارئة؛ الاستبدال الذكي يكون عند B10 قبل الانهيار.',
+    },
+    {
+      label: 'نتركها تعمل حتى العطل (RTF) لأن β = 3.8 تعني فشلاً عشوائياً.',
+      isCorrect: false,
+      feedback: 'العكس تماماً: β = 3.8 تعني تآكلاً ميكانيكياً شديد الانضباط يماثل التوزيع الطبيعي، وفرامل السيور أصل حرج للسلامة والإنتاج.',
     },
   ]}
 />
 
-<Callout type="tip">
-**لرفع الإتاحة اعمل على الشقين معاً:** ارفع MTBF بالموثوقية، وخفّض MTTR بالتخطيط وتجهيز حزم العمل وقطع الغيار وتدريب الفنيين.
-</Callout>
+## 5. معادلات الجاهزية والموثوقية خطوة بخطوة (`MTBF`, `MTTF`, `MTTR`, `λ`, `Ai`, `Ao`)
+
+بعد ما فهمنا *كيف* تفشل المعدات، لازم نقيس أداءها بلغة يفهمها مدير المصنع والمدير المالي وممتحن CMRP. هذه هي المعادلات الست الذهبية — افهم الفرق الدقيق بينها ولن يغلبك أي سؤال حسابي في الامتحان:
+
+1. **<TermDecoder client:load lang="ar" term="MTBF" fullName="Mean Time Between Failures" plain="متوسط زمن التشغيل السليم بين كل عطل والتاني — يُستخدم حصراً للمعدات القابلة للإصلاح (مثل المضخات والمحركات والضواغط)." analogy="لو عربيتك بتعطل مرة كل 20,000 كم وبتصلّحها وترجع تمشي، فالمسافة دي هي MTBF." />**
+   `MTBF = إجمالي ساعات التشغيل الفعلية ÷ عدد الأعطال`
+   *(مقياس الموثوقية — كلما كبر، كانت المعدة أكثر اعتمادية).*
+
+2. **<TermDecoder client:load lang="ar" term="MTTF" fullName="Mean Time To Failure" plain="متوسط الزمن حتى الفشل الأول والأخير — يُستخدم حصراً للمكونات غير القابلة للإصلاح التي تُرمى وتُستبدل عند عطلها (مثل المصباح، الفيوز، رولمان البلي، الشريحة الإلكترونية)." analogy="لمبة الإضاءة ما بتتصلّحش؛ بتشتغل لحد ما تتحرق وتترمي، فمقياسها MTTF مش MTBF." />**
+   *(فخ امتحان شهير: لا تستخدم MTBF لمصباح أو فيوز غير قابل للإصلاح — الصح هو MTTF!).*
+
+3. **معدل الأعطال (`λ` — Failure Rate):**
+   في منطقة الفشل العشوائي (`β = 1`)، معدل الأعطال هو ببساطة مقلوب `MTBF`:
+   `λ = 1 ÷ MTBF` (وحدته: عطل لكل ساعة، أو عطل لكل 1,000 ساعة).
+
+4. **<TermDecoder client:load lang="ar" term="MTTR" fullName="Mean Time To Repair" plain="متوسط زمن الإصلاح الفعلي النشط (الأيدي على المعدة) من لحظة بدء الإصلاح حتى عودة المعدة جاهزة للتشغيل — دون احتساب وقت انتظار المخازن أو التصاريح." analogy="الوقت الفعلي اللي الميكانيكي اشتغل فيه بالمفاتيح جوه الورشة، مش الأيام اللي العربية ركنت فيها مستنية قطعة غيار!" />**
+   `MTTR = إجمالي ساعات الإصلاح الفعلي ÷ عدد الأعطال`
+   *(مقياس قابلية الصيانة Maintainability — كلما صغر، كان فريقنا وتصميم المعدة أكفأ).*
+
+5. **الإتاحة الذاتية (<TermDecoder client:load lang="ar" term="Ai" fullName="Inherent Availability" plain="نسبة الجاهزية النظرية للمعدة بناءً على تصميمها وسرعة الإصلاح الفعلي فقط، بافتراض أن قطع الغيار والأدوات جاهزة فوراً بدون أي تأخير إداري." analogy="سرعة العربية القصوى على مضمار سباق فاضي بدون إشارات مرور أو زحمة." />):**
+   `Ai = MTBF ÷ (MTBF + MTTR) × 100%`
+
+6. **الإتاحة التشغيلية (<TermDecoder client:load lang="ar" term="Ao" fullName="Operational Availability" plain="نسبة الجاهزية الحقيقية التي يعيشها المصنع على أرض الواقع — لأنها تشمل الإصلاح الفعلي + انتظار قطع الغيار والتصاريح (ALDT) + الصيانة الوقائية المجدولة!" analogy="متوسط سرعتك الحقيقية في طريق شغلك وسط الزحمة والإشارات ومحطات البنزين." />):**
+   `Ao = MTBM ÷ (MTBM + MDT) × 100%`
+   حيث `MTBM` هو متوسط الزمن بين جميع أنشطة الصيانة (وقائية وتصحيحية)، و`MDT` هو متوسط إجمالي زمن التوقف الحقيقي (`MDT = MTTR + ALDT + زمن الصيانة المجدولة`). ولذلك **دائماً وأبداً: `Ao ≤ Ai`**.
+
+### المثال المحلول الأول: التوربينة الغازية (GT-01) — الفارق الصادم بين `Ai` و `Ao`
+
+توربينة غازية في محطة توليد عملت **6,000 ساعة تشغيل** خلال العام، وتعرضت لـ **3 أعطال مفاجئة** استغرق إصلاحها الفعلي **30 ساعة إجمالاً**:
+1. **`MTBF`** = `6,000 ÷ 3` = **`2,000` ساعة**.
+2. **معدل الأعطال `λ`** = `1 ÷ 2,000` = **`0.0005` عطل/ساعة** (أي `0.5` عطل لكل 1,000 ساعة).
+3. **`MTTR`** = `30 ÷ 3` = **`10` ساعات** للإصلاح الفعلي.
+4. **الإتاحة الذاتية `Ai`** = `2,000 ÷ (2,000 + 10) × 100%` = `2,000 ÷ 2,010 × 100%` = **`99.50%`** (مستوى عالمي ممتاز فوق عتبة `98%`!).
+
+الآن تخيّل أن نفس التوربينة في مصنع بلا تخطيط ولا تجهيز حزم عمل (Kitting): في كل عطل كان الفني ينتظر **35 ساعة إضافية** لشراء قطعة غيار واستخراج تصاريح العمل (`ALDT = 35` ساعة)، فيقفز إجمالي التوقف `MDT` إلى `10 + 35 = 45` ساعة!
+- **الإتاحة التشغيلية الحقيقية `Ao`** = `2,000 ÷ (2,000 + 45) × 100%` = **`97.80%`** — سقطت التوربينة تحت عتبة المستوى العالمي (`98%`) رغم أن تصميمها ممتاز! جرّب ذلك بنفسك في شاشة التوربينة التفاعلية بالأسفل:
 
 <TurbineAvailabilityVisual client:visible lang="ar" />
+
+### المثال المحلول الثاني: أيهما يرفع الإتاحة أسرع — زيادة `MTBF` أم خفض `MTTR`؟
+
+لدينا ضاغط هواء حرج في خط تعبئة أرقامه الحالية: **`MTBF = 500` ساعة** و **`MTTR = 25` ساعة** (مع انتظار قطع وتصاريح `ALDT = 15` ساعة):
+- **الوضع الحالي (Baseline):**
+  `Ai = 500 ÷ (500 + 25) = 500 ÷ 525 = 95.24%`
+  `Ao = 500 ÷ (500 + 40) = 500 ÷ 540 = 92.59%`
+
+أمام الإدارة خياران لتحسين الإتاحة — قارن بينهما بالأرقام الدقيقة 100%:
+- **الخيار A — رفع الموثوقية `MTBF` بنسبة 50% (من 500 إلى 750 ساعة)** عبر مشروع تعديل هندسي مكلف:
+  `Ai = 750 ÷ (750 + 25) = 750 ÷ 775 = 96.77%` *(زيادة `+1.53%` فقط!)*.
+- **الخيار B — خفض زمن الإصلاح `MTTR` بنسبة 50% (من 25 إلى 12.5 ساعة)** عبر تجهيز حزم العمل (`Kitting`) وقطع الغيار والإجراءات القياسية (`SOPs`):
+  `Ai = 500 ÷ (500 + 12.5) = 500 ÷ 512.5 = 97.56%` *(زيادة `+2.32%` — أكبر وأسرع وبربع التكلفة! كما ينخفض `ALDT` من 15 إلى 4 ساعات فتقفز `Ao` من `92.59%` إلى `96.81%`!)*.
+- **الخيار C — الجمع بين الشقين معاً (`MTBF = 750h` و `MTTR = 12.5h`):**
+  `Ai = 750 ÷ (750 + 12.5) = 750 ÷ 762.5 = 98.36%` *(اختراق عتبة المستوى العالمي `> 98%`!)*.
+
+جرّب المقارنة التفاعلية بين الخيارات الأربعة في **ميزان الإتاحة** بالأسفل وشاهد الفارق البصري بين `Ai` و `Ao`:
+
+<AvailabilityLeverVisual client:visible lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مراجعة الأداء، أظهر تقرير الهندسة أن الإتاحة الذاتية (Ai) لخط التعبئة 98.0%، بينما يشكو الإنتاج أن الإتاحة التشغيلية الفعلية (Ao) هي 92.6% فقط! ما التفسير الأدق؟"
+  hint="تذكّر ماذا تضيف معادلة Ao فوق معادلة Ai!"
+  options={[
+    {
+      label: 'الإنتاج أخطأ في الحساب لأن Ao يجب أن تكون دائماً أعلى من Ai.',
+      isCorrect: false,
+      feedback: 'العكس تماماً! لأن MDT يشمل MTTR بالإضافة إلى تأخيرات اللوجستيات والانتظار، فإن Ao أقل من أو تساوي Ai دائماً.',
+    },
+    {
+      label: 'المعدة موثوقة هندسياً، لكن توجد فجوة كبيرة في تأخيرات انتظار قطع الغيار وتصاريح العمل (ALDT) والتنظيم الإداري يجب علاجها بالتخطيط وKitting.',
+      isCorrect: true,
+      feedback: 'تحليل دقيق 100%! الفجوة بين Ai و Ao هي بصمة المشاكل التنظيمية والمخزنية وليست مشكلة تصميم معدة.',
+    },
+    {
+      label: 'يجب استبدال خط التعبئة بخط جديد تماماً.',
+      isCorrect: false,
+      feedback: 'شراء خط جديد مع نفس المخزن غير المنظم سيبقي نفس فجوة الانتظار ALDT ويهدر الميزانية!',
+    },
+  ]}
+/>
+
+## 6. بناء «المزيج المثالي لتكتيكات الصيانة» (Optimal Maintenance Mix)
+
+الآن نجمع كل ما تعلمناه في المحطتين الأولى والثانية (منحنيات نولان وهيب، الحرجية، `RCM`، وتحليل ويبول) في صورة واحدة عملية: **كيف يوزّع مصنع عالمي ساعات وجهود صيانته بين التكتيكات الأربعة؟**
+
+المصانع التقليدية تقع في فخ **المزيج المقلوب**: أكثر من 55% من وقت الفنيين يضيع في إطفاء الحرائق (أعطال طارئة)، و30% في عمرات تقويم عمياء على معدات عشوائية (`β ≤ 1`)، ولا يتبقى للمراقبة المشروطة (`CBM`) سوى 10% فقط!
+
+أما المصانع ذات الأداء العالمي وفق ممارسات **SMRP** الموثّقة فتُدير أصولها وفق **مزيج مثالي منضبط** يعتمد على قيمة `β` وحرجية الأصل:
+
+<MaintenanceMixVisual client:visible lang="ar" />
+
+<StatGrid
+  title="نسب المزيج المثالي لتكتيكات الصيانة في مصنع عالمي (SMRP Best Practices)"
+  stats={[
+    { value: '45–55%', label: 'مراقبة مشروطة (CBM/PdM)', note: 'للأصول الحرجة ذات الأعطال العشوائية (β ≤ 1)', color: 'brand' },
+    { value: '25–30%', label: 'وقائية بالزمن (Time-Based PM)', note: 'فقط حيث β > 1 بوضوح + التزييت واختبارات FFT', color: 'teal' },
+    { value: '10–15%', label: 'استباقية ودقيقة (Proactive)', note: 'محاذاة ليزرية، اتزان، RCA لاقتلاع β < 1', color: 'amber' },
+    { value: '≤ 10%', label: 'تشغيل مدروس حتى العطل (RTF)', note: 'للأصول غير الحرجة (Class C) بلا خطر سلامة', color: 'rose' },
+  ]}
+  caption="المصنع العالمي يوجّه قرابة 90% من عمله للتكتيكات الاستباقية والمخططة، ويبقي التشغيل حتى العطل قراراً اقتصادياً واعياً في حدود ≤ 10% للأصول غير الحرجة فقط."
+/>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مصنع عالمي يطبق معايير SMRP، هل الهدف هو خفض نسبة التشغيل حتى العطل (RTF) إلى 0% تماماً؟"
+  hint="فكر في لمبة ممر أو مروحة تهوية رخيصة غير حرجة (Class C)!"
+  options={[
+    {
+      label: 'نعم، أي تشغيل حتى العطل يعني فشلاً في إدارة الصيانة.',
+      isCorrect: false,
+      feedback: 'فخ شائع! تركيب حساسات اهتزاز غالية على مروحة رخيصة غير حرجة هو إهدار اقتصادي؛ RTF المدروس لـ Class C قرار ذكي!',
+    },
+    {
+      label: 'لا؛ النسبة المستهدفة هي ≤ 10% كقرار اقتصادي مدروس (Deliberate RTF) للأصول غير الحرجة (Class C) فقط، لتوجيه جهد الفنيين للأصول الحرجة.',
+      isCorrect: true,
+      feedback: 'ممتاز! الفرق الجوهري هو بين «إطفاء الحرائق العشوائي» (كارثة) وبين «التشغيل المدروس حتى العطل للأصول غير الحرجة» (حكمة اقتصادية).',
+    },
+  ]}
+/>
+
+## 7. أشهر فخاخ امتحان CMRP في ويبول والإتاحة
+
+قبل أن تنتقل للأداة التفاعلية والاختبار، احفظ هذه الفخاخ الأربعة التي تتكرر باستمرار في أسئلة شهادة CMRP:
+
+<Callout type="warn">
+**الفخ 1 — الخلط بين `MTBF` و `MTTF`:**
+إذا سألك الامتحان عن مكون **لا يُصلَّح** (لمبة، فيوز، شريحة إلكترونية، محمل يُرمى ويُستبدل)، فالمؤشر الصحيح هو **`MTTF`** وليس `MTBF`. أما المضخة والمحرك والضاغط (معدات قابلة للإصلاح) فمؤشرها **`MTBF`**.
+</Callout>
+
+<Callout type="tip">
+**الفخ 2 — الخلط بين `η` والوسيط `50%`:**
+إذا أعطاك السؤال `η = 5,000` ساعة وسألك: "كم نسبة الفشل عند 5,000 ساعة؟" — الإجابة دائماً **`63.2%`** (ونسبة البقاء **`36.8%`**)، وليست 50% أبداً، مهما كانت قيمة `β`!
+</Callout>
+
+<Callout type="tip">
+**الفخ 3 — الصيانة الوقائية بالزمن عند `β = 1.05` أو `β = 0.65`:**
+لا تنخدع بكلمة "معدة غالية" أو "زيادة عدد العمرات للاحتياط". عند `β < 1` الصيانة بالزمن **ضارة** وتزيد الأعطال؛ وعند `β ≈ 1` هي **هدر مالي** لا يغير شيئاً. لا تختار استبدالاً زمنياً إلا عندما تكون **`β > 1`** بوضوح (تآكل مع العمر).
+</Callout>
+
+<Callout type="warn">
+**الفخ 4 — الفجوة بين `Ai` و `Ao`:**
+`Ai` تحسب زمن الإصلاح الفعلي (`MTTR`) فقط. أما إذا ذكر السؤال «انتظار قطع غيار في المخزن» أو «تأخير تصاريح عمل» أو «توقفات صيانة وقائية مجدولة»، فهذه تدخل في **`MDT`** وتحسب بها الإتاحة التشغيلية **`Ao`**، وهي دائماً أقل من أو تساوي `Ai`.
+</Callout>
 
 </LangSection>
 
@@ -147,18 +356,63 @@ import { quizCmrp24 } from '../../../data/quiz/cmrp/quiz-cmrp-2-4';
   lang="en"
   stepLabel="STEP 6 / 21 • CMRP"
   eyebrow="Where We Are in the Story — End of Station 2"
-  headline="Instead of guessing whether a machine wears out — watch 10 pumps show you!"
-  body="Weibull analysis sounds intimidating until you see it happen. Beta (β) is not printed on the nameplate — engineers extract it from failure history to answer one question: does time-based replacement pay off or backfire? We also master MTBF, MTTR, and Availability."
-  question="If 10 brand-new pumps run side by side, can their failure timing tell you whether it is poor installation, pure chance, or true wear-out?"
+  headline="Instead of guessing whether a machine wears out — let failure data and numbers prove it!"
+  body="Across Station 2 we ranked asset criticality (2.1), unpacked failure modes with FMEA (2.2), and walked the 7 RCM questions (2.3). Today we close the loop with the toughest practical question in reliability: given real CMMS failure logs, how do you prove mathematically — not by gut feeling — whether an asset truly wears out with age or fails randomly? And how do you quantify availability and build the Optimal Maintenance Mix?"
+  question="If 10 identical pumps start running side by side, can their failure timing tell you whether the problem is poor installation, pure chance, or true wear-out — and convince Finance with hard numbers?"
 />
 
-## 1. Before formulas: try the 10-pump lab!
+## 1. Before the math: why Waloddi Weibull invented this tool
 
-<TermDecoder client:load lang="en" term="Weibull Analysis" fullName="Weibull Distribution" plain="A reliability tool that reads past failure dates and outputs two numbers (β and η) revealing the failure behavior." analogy="Like insurance mortality curves showing when failures cluster." />
+In 1951, Swedish engineer and mathematician **Waloddi Weibull** presented a landmark paper to the American Society of Mechanical Engineers (ASME) introducing a remarkably flexible statistical distribution. Classical statisticians were skeptical at first — how could **one single equation** model steel bearing fatigue, brake-lining wear, and electronic failures simply by tuning one shape parameter?
+
+Aerospace and turbine engineers immediately recognized its power. Today, <TermDecoder client:load lang="en" term="Weibull Analysis" fullName="Weibull Distribution" plain="A practical reliability tool that reads real failure hours from your CMMS and distills them into two numbers — Beta (β) and Eta (η) — exposing how and when assets fail." analogy="Like a diagnostic X-ray that shows a doctor whether pain comes from a fresh fracture or chronic joint wear, replacing guesswork with evidence." /> is the #1 statistical workhorse in industrial reliability engineering.
+
+Before touching a single formula, run the **10-Pump Lab** below. Switch between the three modes, click **Play Hours**, and watch how failure timing transforms completely when only **Beta (`β`)** changes:
 
 <WeibullTenPumpsVisual client:visible lang="en" />
 
-Why does **eta (η)** mark **63.2%** instead of 50%? It comes directly from the natural exponential constant $(1 - 1/e ≈ 0.632)$ — roughly two-thirds failed by that operating life.
+Notice the dramatic contrast across the exact same 10 pumps and characteristic life (`η ≈ 4,500h`):
+- At **`β = 0.6`**, most pumps fail very early within the first 1,500 hours, while survivors settle down and run calmly.
+- At **`β = 1.0`**, failures scatter evenly across the timeline with no cliff — a brand-new pump fails just as easily as an older one.
+- At **`β = 3.5`**, all 10 pumps run smoothly past 3,000 hours — then suddenly collapse like dominoes between 4,000 and 4,900 hours!
+
+## 2. How do engineers extract `β` and `η` from plant logs? (The Weibull Probability Plot)
+
+Every beginner asks the same practical question: **"Beta and Eta aren't stamped on the motor nameplate — where do they come from in a real plant?"**
+
+The answer is the <TermDecoder client:load lang="en" term="Weibull Probability Plot" fullName="Weibull Probability Plot" plain="A specialized double-logarithmic chart where real CMMS failure hours straighten out into a clean straight line whose slope is β and whose 63.2% intercept is η." analogy="Like a straightening lens that turns a bent wire into a straight ruler so you can read its angle immediately." />. With just 5 to 10 failure records for a specific component (such as a pump bearing or brake lining), reliability engineers follow four straightforward steps (automated in Excel or Weibull software):
+
+1. **Collect and rank time-to-failure hours:** Pull exact run-hours at failure from the CMMS and sort them from lowest to highest (e.g., `3,250h`, `3,620h`, `3,910h`...). Units that are still running cleanly today are included as **Right-Censored Data (Suspensions)** so healthy survivors are not ignored.
+2. **Assign cumulative failure percentages (Median Ranks):** For each failure rank `i` out of `N` units, estimate cumulative failure via Benard's approximation: `F(i) = (i − 0.3) / (N + 0.4)`.
+3. **Plot on log-log Weibull paper:** Plot operating hours `t` on the horizontal log axis and cumulative failure `F(t)` on the vertical double-log axis. Mathematically, the curved Weibull equation transforms into a **straight line**.
+4. **Read both parameters right off the line:**
+   - The **slope of the line** is literally **Beta (`β`)**. A shallow slope means `β < 1`; a moderate slope means `β = 1`; a steep slope means `β > 1`.
+   - Where the line crosses the **63.2% horizontal axis**, drop straight down to read **Eta (`η`)**.
+
+> **Field Rule of Thumb:** Never mix two different failure modes on the same Weibull plot! Do not lump "voltage-surge stator burnouts" together with "lubrication-starved bearing seizures." Every **failure mode** has its own line and its own `β`. If your plotted points form a sharp "dogleg" (two distinct slopes), that is an immediate diagnostic clue that two separate failure mechanisms are mixed in your dataset.
+
+## 3. Mapping the three Beta (`β`) zones to real maintenance decisions
+
+Beta (`β`) settles maintenance debates with objective physics rather than workshop opinion:
+
+### Zone 1: `β < 1` — Infant Mortality (Decreasing Failure Rate)
+- **Behavior:** Failure rate is highest right after installation or overhaul and **declines** over time. The longer the machine survives, the safer it becomes.
+- **Real industrial examples:** Hydraulic pumps right after overhaul (`β = 0.65`), rewound motors, mechanical seals installed without laser alignment, and electronic control boards prior to burn-in testing.
+- **Root causes:** Misalignment, improper bolt torque, bearing contamination during assembly, poor spare-part quality, or rushed commissioning.
+- **Maintenance decision:** **Never apply Time-Based PM** — every scheduled teardown resets the machine back into the early danger zone and multiplies failures! Apply **Precision Maintenance** (laser alignment, dynamic balancing, torque control), incoming QA, burn-in commissioning, and non-intrusive CBM.
+
+### Zone 2: `β = 1` — Constant Random Failure (Exponential Distribution)
+- **Behavior:** Failure rate is **strictly constant** regardless of operating age (Weibull reduces mathematically to the Exponential distribution). A 3-year-old control valve has the exact same chance of failing tomorrow as a brand-new valve installed this morning.
+- **Real industrial examples:** Electronic control valves (`β = 1.05`), PLC cards, sensors, ball valves, shock-loaded belts, and power-surge trips.
+- **Maintenance decision:** Calendar replacement is **pure financial waste** and adds zero reliability. Route the asset by criticality (Lesson 2.1):
+  - **Critical (Class A / B):** Apply **Condition-Based Monitoring (CBM)** to catch Point `P` before `F`, or install **Redundancy**.
+  - **Non-Critical (Class C):** Apply **Deliberate Run-to-Failure (RTF)**.
+
+### Zone 3: `β > 1` — Age-Related Wear-Out (Increasing Failure Rate)
+Failure rate climbs with cumulative age, splitting into two practical sub-zones:
+- **Gradual fatigue / early wear (`1 < β < 2.5`):** Rolling-element bearings (`β ≈ 1.5–2.0`), mechanical seals, and cyclic-fatigue gears. Because failures spread across a wide window, **vibration and oil CBM** still outperforms blanket replacement by capturing actual degradation without discarding 40% remaining life.
+- **Sharp wear-out (`β ≥ 2.5`, approximating the Normal distribution at `β ≈ 3.5`):** Coal conveyor brake linings (`β = 3.8`), air/fuel filters, crusher liners, shredder blades, and truck tires. Almost all units fail tightly around a predictable age cliff.
+- **Maintenance decision:** **Only here (`β > 1` clearly, especially `β ≥ 2.5`)** does **Time-Based Preventive Replacement (Hard-Time PM)** succeed — replacing the part cleanly before the cliff!
 
 <WeibullCurves
   title="Three failure-rate behavior zones by the shape parameter beta (β)"
@@ -175,66 +429,240 @@ Why does **eta (η)** mark **63.2%** instead of 50%? It comes directly from the 
 <QuickCheck
   client:load
   lang="en"
-  question="Hydraulic pump records give β = 0.65. What is your decision?"
-  hint="0.65 is below 1 — infant mortality zone!"
+  question="Weibull analysis of 12 hydraulic pumps yields β = 0.65. Your workshop supervisor proposes cutting the preventive overhaul interval from 12 months down to 6 months. What is your decision?"
+  hint="Remember: 0.65 is below 1 — deep inside the infant mortality zone!"
   options={[
     {
-      label: 'Replace pumps every 6 months to stay safe.',
+      label: 'Agree and overhaul the pumps every 6 months for extra protection.',
       isCorrect: false,
-      feedback: 'Wrong! Time-based swaps reset infant mortality and cause MORE failures.',
+      feedback: 'Fatal mistake! At β = 0.65, scheduled disassembly resets pumps into the high-risk startup zone and causes MORE failures.',
     },
     {
-      label: 'Stop time-based swaps and fix installation & quality.',
+      label: 'Stop time-based swaps immediately and fix installation quality, laser alignment, and incoming parts QA.',
       isCorrect: true,
-      feedback: 'Spot on! β < 1 signals assembly, quality, or commissioning issues.',
+      feedback: 'Spot on! β < 1 points to assembly, commissioning, or quality defects. Precision maintenance fixes it — calendar overhauls worsen it.',
+    },
+    {
+      label: 'Stretch the overhaul to 24 months while keeping the exact same workshop assembly practices.',
+      isCorrect: false,
+      feedback: 'Fewer overhauls reduce exposure slightly, but leaving poor assembly practices untouched fails to eliminate the root cause.',
     },
   ]}
 />
 
-## 2. Three essential CMRP equations
+## 4. The secret of Eta (`η`): why `63.2%` — and how `B10` guides PM
 
-- **<TermDecoder client:load lang="en" term="MTBF" fullName="Mean Time Between Failures" plain="Average running time between failures — higher means more reliable." analogy="If your car breaks down once every 2 years, MTBF = 2 years." /> = Operating Hours ÷ Failures**
-- **<TermDecoder client:load lang="en" term="MTTR" fullName="Mean Time To Repair" plain="Average repair downtime — lower means faster maintenance." analogy="Average time your car spends in the garage." /> = Repair Hours ÷ Failures**
-- **<TermDecoder client:load lang="en" term="Ai" fullName="Inherent Availability" plain="Percentage of time the machine is ready to run." analogy="Ready 99 days out of 100 = 99% availability." /> = MTBF ÷ (MTBF + MTTR) × 100%**
+Now meet the second Weibull parameter: the **Scale Parameter Eta (`η`)**, known as **Characteristic Life**. Learners always ask: **"Why is Eta defined at `63.2%` failed instead of `50%` (the median)?"**
 
-*Gas turbine example:* 6,000h run, 3 failures, 30h repair → `MTBF = 2000h`, `MTTR = 10h`, `Ai = 2000 ÷ 2010 = 99.5%`.
+One line of the Weibull reliability (survival) equation reveals the whole secret:
+
+`R(t) = e^(-(t / η)^β)`
+
+Substitute `t = η` (when operating hours exactly equal Characteristic Life):
+1. The ratio `t / η` becomes `η / η = 1`.
+2. `1` raised to *any* power `β` (whether `0.6`, `1.0`, or `3.8`!) always equals **`1`**.
+3. Therefore, survival at `t = η` is always: `R(η) = e^(-1) = 1 / 2.71828 = 0.3679` — exactly **`36.8%` surviving**.
+4. Since cumulative failure is `F(t) = 1 − R(t)`:
+   **`F(η) = 1 − 0.3679 = 0.6321` — always `63.2%` failed, regardless of `β`!**
+
+Eta is the universal mathematical pivot point for every Weibull curve.
+
+Crucially, **never wait until `t = η` to replace a wear-out component!** Waiting until `η = 5,000h` on coal conveyor brake linings (`β = 3.8`) means letting **63.2% of linings fail in active service**. Instead, engineers compute the <TermDecoder client:load lang="en" term="B10 Life" fullName="B10 Life (10% Cumulative Failure Life)" plain="The operating hours at which only 10% of identical components are expected to fail (90% survive). It is the standard engineering benchmark for scheduling wear-out replacement." analogy="If tires typically wear out around 60,000 km, you do not wait for a blowout — you swap them safely around 45,000 km." />:
+
+- For our brake linings (`β = 3.8`, `η = 5,000h`):
+  `B10 = 5,000 × (-ln 0.9)^(1 / 3.8) ≈ 2,766` operating hours.
+  Scheduling replacement around **2,750–2,800 hours** keeps 90% survival and avoids the wear-out cliff cleanly.
+
+Explore the interactive lab below: switch between brake linings, pump bearings, and control valves, drag the `β` slider, and watch the **red 63.2% pivot stay locked** while `B10` shifts dramatically:
+
+<WeibullEtaSurvivalVisual client:visible lang="en" />
+
+<Callout type="myth">
+**Common Myth:** "Characteristic Life `η` is the average life, or the point where 50% of assets have failed."
+**Engineering Fact:** `η` is always the **63.2%** failure mark (`1 − 1/e`). Only when `β = 1` (exponential) does `η` equal `MTBF`. For wear-out parts (`β > 1`), schedule replacement near `B10` or `B5` — never wait for `η`!
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="To reach world-class availability, should you raise MTBF alone, cut MTTR alone, or both?"
-  hint="Both sit in the denominator of MTBF ÷ (MTBF + MTTR)."
+  question="Conveyor brake linings have β = 3.8 and η = 5,000 hours. A colleague proposes replacing them at exactly 5,000 hours, claiming 'only half will be worn out by then.' What is wrong?"
+  hint="Recall the exact cumulative failure percentage at t = η!"
   options={[
     {
-      label: 'Focus only on MTBF.',
+      label: 'His proposal is solid because 5,000 hours is the exact median life.',
       isCorrect: false,
-      feedback: 'Rare breakdowns that take weeks to repair still tank availability.',
+      feedback: 'Classic CMRP trap! Eta is NOT 50% — it is 63.2%. Waiting until 5,000h lets nearly two-thirds fail in service!',
     },
     {
-      label: 'Improve both: reliability (MTBF) and kitted fast repair (MTTR).',
+      label: 'By η = 5,000h, 63.2% of linings will have failed; replacement must be scheduled earlier near B10 (~2,750h) before the wear-out cliff.',
       isCorrect: true,
-      feedback: 'Exactly right! World-class availability needs both sides.',
+      feedback: 'Textbook CMRP thinking! Replace near B10 to stay safely ahead of the wear-out cliff.',
+    },
+    {
+      label: 'Run them to failure (RTF) because β = 3.8 indicates random failure.',
+      isCorrect: false,
+      feedback: 'The exact opposite: β = 3.8 is disciplined mechanical wear-out near a normal distribution, and conveyor brakes are safety-critical.',
     },
   ]}
 />
 
+## 5. Reliability & Availability math step-by-step (`MTBF`, `MTTF`, `MTTR`, `λ`, `Ai`, `Ao`)
+
+Once we know *how* assets fail, we must measure performance in the exact language executives and the CMRP exam demand. Master these six core formulas and distinctions:
+
+1. **<TermDecoder client:load lang="en" term="MTBF" fullName="Mean Time Between Failures" plain="Average healthy operating time between failures — used strictly for repairable assets (pumps, motors, turbines, compressors)." analogy="If your car breaks down once every 20,000 km and gets repaired to drive again, that distance is its MTBF." />**
+   `MTBF = Total Operating Hours ÷ Number of Failures` *(measures Reliability — higher is better).*
+
+2. **<TermDecoder client:load lang="en" term="MTTF" fullName="Mean Time To Failure" plain="Average operating time until the first and final failure — used strictly for non-repairable items discarded upon failure (light bulbs, fuses, bearings, electronic chips)." analogy="You do not repair a blown light bulb; you replace it, so its metric is MTTF rather than MTBF." />**
+   *(Exam trap: never pick MTBF for a non-repairable fuse or bulb — always pick MTTF!)*
+
+3. **Failure Rate (`λ`):**
+   In the constant random-failure region (`β = 1`), failure rate is simply the reciprocal of `MTBF`:
+   `λ = 1 ÷ MTBF` (expressed in failures per hour, or failures per 1,000 hours).
+
+4. **<TermDecoder client:load lang="en" term="MTTR" fullName="Mean Time To Repair" plain="Average active hands-on repair duration from wrench-on to restoration — excluding storeroom wait times, permits, or logistics delays." analogy="The actual hours the mechanic spent turning wrenches, not the days the car sat waiting for a shipped part." />**
+   `MTTR = Total Active Repair Hours ÷ Number of Failures` *(measures Maintainability — lower is better).*
+
+5. **Inherent Availability (<TermDecoder client:load lang="en" term="Ai" fullName="Inherent Availability" plain="Theoretical readiness based strictly on asset design (MTBF) and active repair speed (MTTR), assuming zero logistics or permit delays." analogy="A car's top speed on an empty test track with no traffic lights." />):**
+   `Ai = MTBF ÷ (MTBF + MTTR) × 100%`
+
+6. **Operational Availability (<TermDecoder client:load lang="en" term="Ao" fullName="Operational Availability" plain="Real-world plant readiness experienced by Operations — because it includes active repair PLUS spares/permit delays (ALDT) PLUS scheduled PM downtime." analogy="Your actual commute speed including traffic, red lights, and fuel stops." />):**
+   `Ao = MTBM ÷ (MTBM + MDT) × 100%`
+   where `MTBM` is Mean Time Between Maintenance (corrective + preventive) and `MDT` is Mean Downtime (`MDT = MTTR + ALDT + planned PM time`). Therefore, **always: `Ao ≤ Ai`**.
+
+### Worked Example 1: Gas Turbine (GT-01) — Why `Ai` hides storeroom delays
+
+A gas turbine runs **6,000 operating hours** in a year with **3 unplanned failures** requiring **30 total active repair hours**:
+1. **`MTBF`** = `6,000 ÷ 3` = **`2,000` hours**.
+2. **Failure Rate `λ`** = `1 ÷ 2,000` = **`0.0005` failures/hr** (`0.5` failures per 1,000h).
+3. **`MTTR`** = `30 ÷ 3` = **`10` hours** active repair.
+4. **Inherent Availability `Ai`** = `2,000 ÷ (2,000 + 10) × 100%` = `2,000 ÷ 2,010 × 100%` = **`99.50%`** (World-Class, above `98%`!).
+
+Now suppose the plant lacks work kitting: on every failure, technicians wait an extra **35 hours** for parts and permits (`ALDT = 35h`), pushing total downtime `MDT` to `10 + 35 = 45h`:
+- **Operational Availability `Ao`** = `2,000 ÷ (2,000 + 45) × 100%` = **`97.80%`** — dropping below the `98%` World-Class mark despite an inherently reliable turbine! Test this live in the telemetry console below:
+
 <TurbineAvailabilityVisual client:visible lang="en" />
+
+### Worked Example 2: Raising `MTBF` vs. cutting `MTTR` — exact math comparison
+
+Consider a critical bottling-line air compressor at baseline **`MTBF = 500h`**, **`MTTR = 25h`**, and **`ALDT = 15h`**:
+- **Baseline:**
+  `Ai = 500 ÷ (500 + 25) = 95.24%`
+  `Ao = 500 ÷ (500 + 40) = 92.59%`
+
+Compare two improvement proposals with 100% exact arithmetic:
+- **Option A — Raise `MTBF` by 50% (to `750h`)** via expensive capital redesign:
+  `Ai = 750 ÷ (750 + 25) = 750 ÷ 775 = 96.77%` *(only `+1.53%` gain)*.
+- **Option B — Cut `MTTR` by 50% (to `12.5h`)** via pre-kitted work packages, staged spares, and clear SOPs:
+  `Ai = 500 ÷ (500 + 12.5) = 500 ÷ 512.5 = 97.56%` *(`+2.32%` gain — bigger, faster, and far cheaper! Plus `ALDT` drops from `15h` to `4h`, lifting `Ao` from `92.59%` to `96.81%`!)*.
+- **Option C — Combine Both Levers (`MTBF = 750h` + `MTTR = 12.5h`):**
+  `Ai = 750 ÷ (750 + 12.5) = 750 ÷ 762.5 = 98.36%` *(breaks the `> 98%` World-Class threshold!)*.
+
+Compare all four options interactively in the **Availability Lever** lab below:
+
+<AvailabilityLeverVisual client:visible lang="en" />
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Engineering reports Inherent Availability (Ai) of 98.0% on the packaging line, while Production complains actual Operational Availability (Ao) is only 92.6%. What is the sharpest diagnosis?"
+  hint="Think about what sits inside Ao's denominator (MDT) that Ai ignores!"
+  options={[
+    {
+      label: 'Production made an arithmetic mistake because Ao must always exceed Ai.',
+      isCorrect: false,
+      feedback: 'The opposite is mathematically true: MDT ≥ MTTR, so Ao is always less than or equal to Ai.',
+    },
+    {
+      label: 'The machine is inherently reliable, but heavy spares/permit delays (ALDT) are crushing Ao — fix planning, storeroom readiness, and work kitting.',
+      isCorrect: true,
+      feedback: 'Exact diagnosis! A wide Ai-to-Ao gap is the classic signature of administrative and storeroom bottlenecks.',
+    },
+    {
+      label: 'Scrap the packaging line and buy a brand-new one.',
+      isCorrect: false,
+      feedback: 'A brand-new line running inside the same unorganized storeroom will suffer the exact same ALDT gap!',
+    },
+  ]}
+/>
+
+## 6. Building the Optimal Maintenance Mix (SMRP Best Practices)
+
+Everything across Stations 1 and 2 — Nowlan & Heap, Criticality, RCM, and Weibull — converges into one plant-level blueprint: **the Optimal Maintenance Mix**.
+
+Reactive plants suffer from an inverted mix: 55%+ firefighting emergencies, 30% blind calendar PM on random assets (`β ≤ 1`), and barely 10% condition monitoring. World-Class plants aligned with **SMRP** best practices allocate their maintenance tactics strictly by failure physics (`β`) and criticality:
+
+<MaintenanceMixVisual client:visible lang="en" />
+
+<StatGrid
+  title="Optimal Maintenance Mix in a World-Class Plant (SMRP Benchmark)"
+  stats={[
+    { value: '45–55%', label: 'Condition-Based (CBM/PdM)', note: 'Critical assets with random failures (β ≤ 1)', color: 'brand' },
+    { value: '25–30%', label: 'Time-Based PM', note: 'Strictly where β > 1 + lubrication & FFT tests', color: 'teal' },
+    { value: '10–15%', label: 'Proactive / Precision', note: 'Laser alignment, balancing, RCA to kill β < 1', color: 'amber' },
+    { value: '≤ 10%', label: 'Deliberate RTF', note: 'Non-critical Class C assets with zero safety impact', color: 'rose' },
+  ]}
+  caption="World-Class plants direct ~90% of effort into proactive, planned tactics and keep Run-to-Failure as a deliberate ≤ 10% economic choice for Class C assets only."
+/>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="In a World-Class SMRP plant, is the target for Run-to-Failure (RTF) strictly 0%?"
+  hint="Think about a cheap hallway light bulb or a non-critical exhaust fan (Class C)!"
+  options={[
+    {
+      label: 'Yes — any Run-to-Failure asset proves poor maintenance management.',
+      isCorrect: false,
+      feedback: 'Common trap! Putting expensive vibration sensors on a cheap non-critical fan wastes money; deliberate RTF for Class C is smart economics.',
+    },
+    {
+      label: 'No — the benchmark is ≤ 10% Deliberate RTF strictly on low-cost, non-critical Class C assets, freeing craft hours for critical equipment.',
+      isCorrect: true,
+      feedback: 'Spot on! Unplanned firefighting is a crisis, whereas Deliberate RTF on Class C assets is disciplined asset management.',
+    },
+  ]}
+/>
+
+## 7. Famous CMRP exam traps in Weibull & Availability
+
+Before launching the explorer and quiz, lock down these four high-frequency CMRP exam traps:
+
+<Callout type="warn">
+**Trap 1 — Confusing `MTBF` with `MTTF`:**
+If the question describes a **non-repairable** item (bulb, fuse, bearing, chip discarded on failure), the correct metric is **`MTTF`**, not `MTBF`. Repairable assets (pumps, motors, turbines) use **`MTBF`**.
+</Callout>
+
+<Callout type="tip">
+**Trap 2 — Confusing `η` with the 50% median:**
+If a question gives `η = 5,000h` and asks what share fails by 5,000 hours, the answer is always **`63.2%`** (with **`36.8%`** surviving) — never 50%, regardless of `β`.
+</Callout>
+
+<Callout type="tip">
+**Trap 3 — Recommending Time-Based PM at `β = 1.05` or `β = 0.65`:**
+Never let "expensive asset" lure you into calendar replacement. At `β < 1` it is **harmful**; at `β ≈ 1` it is **wasteful**. Pick time-based replacement only when **`β > 1`** clearly (wear-out).
+</Callout>
+
+<Callout type="warn">
+**Trap 4 — Ignoring `ALDT` between `Ai` and `Ao`:**
+`Ai` counts active repair (`MTTR`) only. Whenever a scenario mentions storeroom delays, permit waits, or scheduled PM downtime, those belong in **`MDT`** to compute **`Ao`**, and `Ao ≤ Ai` always.
+</Callout>
 
 </LangSection>
 
 <LangSection lang="ar">
 
-## أداة اليوم: مستكشف ويبول
+## أداة اليوم: مستكشف ويبول وحاسبة الإتاحة
 
-حرّك مؤشر بيتا من 0.4 إلى 4.5 وشاهد منطقة السلوك (رضع / عشوائي / تآكل) مع التكتيك الموصى به، ثم جرّب حاسبة الإتاحة الذاتية بإدخال MTBF وMTTR حقيقيين.
+حرّك معامل الشكل `β` وأدخل العمر المميز `η` وزمن التشغيل المستهدف `t` لتحسب فوراً الموثوقية `R(t)` واحتمال الفشل `F(t)` وعمر `B10` والخطر اللحظي `h(t)`، ثم اختبر حاسبة معدل الأعطال `λ` والإتاحة الذاتية `Ai` والتشغيلية `Ao`.
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Today's tool: Weibull Explorer
+## Today's tool: Weibull Explorer & Availability Calculator
 
-Move the beta slider from 0.4 to 4.5 and see the behavior zone (infant / random / wear-out) with the recommended tactic, then try the inherent availability calculator by entering real MTBF and MTTR values.
+Adjust shape parameter `β`, characteristic life `η`, and target mission time `t` to compute exact Reliability `R(t)`, Unreliability `F(t)`, `B10` life, and hazard rate `h(t)` — then test failure rate `λ`, Inherent Availability `Ai`, and Operational Availability `Ao`.
 
 </LangSection>
 
@@ -258,7 +686,7 @@ Move the beta slider from 0.4 to 4.5 and see the behavior zone (infant / random 
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على تفسير بيتا 0.65 و1.05 و3.8، وحساب MTBF وMTTR والإتاحة، والموازنة بين الشقين.
+أسئلة سيناريو بمستوى امتحان CMRP على تفسير `β` (`0.65` و`1.05` و`3.8`)، ومعنى `η` عند `63.2%`، وحساب `MTBF` و`MTTR` والفرق بين `Ai` و`Ao`، والموازنة بين الشقين.
 
 </LangSection>
 
@@ -266,7 +694,7 @@ Move the beta slider from 0.4 to 4.5 and see the behavior zone (infant / random 
 
 ## Review what you learned
 
-Scenario questions on interpreting beta 0.65, 1.05, and 3.8, computing MTBF, MTTR, and availability, and balancing the two sides.
+CMRP-level scenario questions covering `β` (`0.65`, `1.05`, `3.8`), `η` at `63.2%`, calculating `MTBF`, `MTTR`, `Ai` vs. `Ao`, and balancing both availability levers.
 
 </LangSection>
 
@@ -276,18 +704,18 @@ Scenario questions on interpreting beta 0.65, 1.05, and 3.8, computing MTBF, MTT
 
 ## خلاصة
 
-- **β أقل من 1** وفيات رضع: جودة وتدشين وتجربة تشغيل، لا صيانة بالزمن.
-- **β تساوي 1** فشل عشوائي ثابت: CBM أو تشغيل حتى العطل، والاستبدال المجدول هدر.
-- **β أكبر من 1** تآكل متزايد (≈ 3.5 توزيع طبيعي): استبدال مجدول قبل الجرف — وهنا فقط ينجح.
-- **إيتا (η)** العمر المميز الذي يفشل عنده 63.2% من المجتمع.
-- **Ai = MTBF ÷ (MTBF + MTTR)**: ارفع البسط بالموثوقية واخفض المقام بسرعة الإصلاح المجهزة.
+- **معامل الشكل `β`** يُستخرج من ميل خط الأعطال على ورقة رسم ويبول: `β < 1` وفيات رضع (جودة تركيب وصيانة دقيقة، ممنوع الصيانة بالزمن)، `β = 1` فشل عشوائي أسي (`CBM` للحرجة أو `RTF` لغير الحرجة)، و`β > 1` تآكل مرتبط بالعمر (`β ≈ 3.5` يقارب التوزيع الطبيعي — وهنا فقط ينجح الاستبدال المجدول قبل الجرف).
+- **العمر المميز `η`** هو النقطة الزمنية التي يفشل عندها دائماً **`63.2%`** (`1 − 1/e`) وينجو `36.8%` بغض النظر عن `β`؛ ولضبط موعد الاستبدال في التآكل نستخدم **عمر `B10`** (فشل 10%) وليس `η`.
+- **`MTBF`** للأصول القابلة للإصلاح و**`MTTF`** لغير القابلة للإصلاح، و**`λ = 1/MTBF`**.
+- **`Ai = MTBF ÷ (MTBF + MTTR)`** تقيس الجاهزية الذاتية، بينما **`Ao = MTBM ÷ (MTBM + MDT)`** تشمل تأخيرات اللوجستيات والمخازن (`ALDT`) ولذلك `Ao ≤ Ai` دائماً.
+- **المزيج المثالي للمصنع العالمي (SMRP):** قرابة `45–55%` مراقبة مشروطة (`CBM`)، `25–30%` وقائية بالزمن المبرر (`β > 1`)، `10–15%` استباقية ودقيقة، و`≤ 10%` تشغيل مدروس حتى العطل للأصول غير الحرجة (`Class C`).
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 3.1"
   eyebrow="الخطوة الجاية في القصة — بداية المحطة التالتة"
-  headline="ظبّطنا استراتيجية كل معدة لوحدها... دلوقتي إزاي نضمن إن خط الإنتاج كله يمشي بسلاسة؟"
+  headline="ظبّطنا استراتيجية كل معدة لوحدها وبنينا المزيج المثالي... دلوقتي إزاي نضمن إن خط الإنتاج كله يمشي بسلاسة؟"
   body="المعدة مش جزيرة معزولة — هي حلقة في خط إنتاج كامل! في المحطة التالتة هنبص على الصورة الأكبر: لو فيه ماكينة واحدة بطيئة بتخنق الخط كله، ليه تحسين باقي المكن تضييع وقت؟ ده بالظبط موضوع الدرس الجاي (3.1 — نظرية القيود ونقاط الاختناق)!"
 />
 
@@ -297,18 +725,18 @@ Scenario questions on interpreting beta 0.65, 1.05, and 3.8, computing MTBF, MTT
 
 ## Summary
 
-- **β less than 1** is infant mortality: quality, commissioning, and trial runs, not time-based maintenance.
-- **β equal to 1** is constant random failure: CBM or run-to-failure, and scheduled replacement is waste.
-- **β greater than 1** is increasing wear-out (≈ 3.5 normal distribution): scheduled replacement before the cliff — and only here it succeeds.
-- **Eta (η)** is the characteristic life at which 63.2% of the population fails.
-- **Ai = MTBF ÷ (MTBF + MTTR)**: raise the numerator with reliability and lower the denominator with prepared repair speed.
+- **Shape Parameter `β`** is read from the slope on a Weibull Probability Plot: `β < 1` infant mortality (precision installation & QA — never time-based PM), `β = 1` constant exponential random failure (CBM for critical, RTF for Class C), and `β > 1` age-related wear-out (`β ≈ 3.5` approximates Normal — only here does scheduled replacement succeed).
+- **Characteristic Life `η`** always marks **`63.2%`** failed (`1 − 1/e`) and `36.8%` surviving regardless of `β`; for wear-out PM scheduling, target **`B10` life** (10% failed) rather than waiting for `η`.
+- **`MTBF`** applies to repairable assets, **`MTTF`** to non-repairable items, and **`λ = 1/MTBF`**.
+- **`Ai = MTBF ÷ (MTBF + MTTR)`** measures inherent readiness, while **`Ao = MTBM ÷ (MTBM + MDT)`** includes logistics/storeroom delays (`ALDT`), so `Ao ≤ Ai` always.
+- **World-Class Optimal Maintenance Mix (SMRP):** roughly `45–55%` CBM/PdM, `25–30%` justified Time-Based PM (`β > 1`), `10–15%` Proactive/Precision maintenance, and `≤ 10%` Deliberate RTF on Class C assets.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 3.1"
   eyebrow="Next Step in the Story — Start of Station 3"
-  headline="We tuned each asset individually — now how do we keep the entire production line flowing?"
+  headline="We tuned each asset and built the Optimal Mix — now how do we keep the entire production line flowing?"
   body="Machines never run in isolation. In Lesson 3.1 (Theory of Constraints & Bottlenecks), you will see why improving non-bottleneck machines wastes effort until you widen the single narrowest gate!"
 />
 

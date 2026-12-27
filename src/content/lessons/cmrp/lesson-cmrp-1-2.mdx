@@ -5,18 +5,18 @@ station: station-cmrp-1
 number: "1.2"
 title: "منحنى P-F والفاصل الزمني وتقنيات CBM/PdM"
 titleEn: "The P-F Curve & Condition-Based Maintenance"
-minutes: 40
+minutes: 45
 order: 2
 objectives:
-  - "أن يعرف المتعلم بدقة نقطة الخلل المحتمل (P) ونقطة الفشل الوظيفي (F)."
-  - "أن يشرح الفاصل الزمني P-F وكيف يمنح مهلة التخطيط والجدولة الآمنة."
-  - "أن يطبق قاعدة نصف الفاصل في حساب تردد التفتيش الأمثل."
-  - "أن يرتب تقنيات الكشف من المبكر إلى المتأخر ويشرح تصاعد التكلفة مع التأخر."
+  - "أن يعرف المتعلم بدقة نقطة الخلل المحتمل (P) ونقطة الفشل الوظيفي (F) والفرق بين الفشل الجزئي والتوقف الكامل."
+  - "أن يشرح الفاصل الزمني P-F والفاصل الصافي وكيف يمنحان مهلة التخطيط والجدولة الآمنة."
+  - "أن يطبق قاعدة نصف الفاصل (Interval ≤ P-F / 2) في حساب تردد التفتيش الأمثل وتجنّب فخاخ الامتحان."
+  - "أن يرتّب تقنيات CBM/PdM من المبكر إلى المتأخر ويفسّر تصاعد التكلفة مع تأخر الرصد."
 objectivesEn:
-  - "Define Potential Failure (Point P) and Functional Failure (Point F) precisely."
-  - "Explain the P-F interval as a safe planning and scheduling window."
-  - "Apply the half-interval rule to calculate the optimal inspection frequency."
-  - "Rank detection techniques from early to late and explain cost escalation."
+  - "Define Potential Failure (Point P), Functional Failure (Point F), and partial loss of function precisely."
+  - "Explain the P-F interval and Net P-F interval as practical planning and scheduling windows."
+  - "Apply the half-interval rule (Interval ≤ P-F / 2) to calculate optimal inspection frequency and avoid exam traps."
+  - "Rank CBM/PdM detection techniques from early to late and explain cost escalation with delayed action."
 hasTool: true
 toolName: "محاكي منحنى P-F"
 toolNameEn: "P-F Curve Simulator"
@@ -38,6 +38,9 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import PFCurveSimulator from '../../../components/islands/tools/cmrp/PFCurveSimulator.tsx';
 import PfBearingTimelineVisual from '../../../components/islands/visuals/cmrp/PfBearingTimelineVisual.tsx';
+import PfHalfIntervalVisual from '../../../components/islands/visuals/cmrp/PfHalfIntervalVisual.tsx';
+import PfCostEscalationVisual from '../../../components/islands/visuals/cmrp/PfCostEscalationVisual.tsx';
+import CbmTechMatrixVisual from '../../../components/islands/visuals/cmrp/CbmTechMatrixVisual.tsx';
 import GearboxDiagnosticVisual from '../../../components/islands/visuals/cmrp/GearboxDiagnosticVisual.tsx';
 import { quizCmrp12 } from '../../../data/quiz/cmrp/quiz-cmrp-1-2';
 
@@ -47,136 +50,238 @@ import { quizCmrp12 } from '../../../data/quiz/cmrp/quiz-cmrp-1-2';
   variant="start"
   lang="ar"
   stepLabel="STEP 2 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 1.1"
-  headline="طيب، اقتنعنا إننا ما نفكش الـ 89% بالتقويم... إزاي نلحق العطل قبل ما يوقف المصنع؟"
-  body="في الدرس اللي فات (1.1) اكتشفنا إن 89% من الأعطال عشوائية وإن التفكيك بدون دليل بيضر المعدة. السؤال الطبيعي دلوقتي: لو مش هنفكها بالجدول، إزاي نعرف إنها قربت تبوظ قبل ما تنهار فجأة؟ الإجابة إن كل عطل تقريباً بيبعت لك إشارات تحذير سرية الأول — ودي فكرة منحنى P-F!"
-  question="لو بتكشف على محمل (رولمان بلي) وعمر العطل من أول شرخ صغير لحد الكسر هو 30 يوم، تكشف عليه كل كام يوم بالظبط؟"
+  eyebrow="أين نقف في المسار — نكمل من درس 1.1"
+  headline="إذا كان نحو 89% من الأعطال عشوائياً ولا نفتح المعدات بالتقويم، فكيف نرصد الخلل قبل توقف المصنع؟"
+  body="في الدرس السابق (1.1) أثبتنا أن التفكيك الدوري غير المدروس يرفع احتمالية الأخطاء البشرية ويستنزف الأصول السليمة. الخطوة الهندسية المنطقية هي الانتقال من العمل وفق الزمن إلى العمل وفق الحالة: أي ترك المعدة السليمة مغلقة، وقراءة إشارات الإنذار الفيزيائية المبكرة التي ترسلها قبل الانهيار. هذا بالضبط ما ينظّمه منحنى P-F."
+  question="إذا استغرق محمل كروي 6312 نحو 30 يوماً لينتقل من أول شرخ مجهري إلى الانحشار الكامل، فكل كم يوماً يجب فحصه لضمان عدم تفويت العطل؟"
 />
 
-## 1. قبل المصنع: فكرة الكشف المبكر عند الدكتور
+## 1. قبل المصنع: تشبيه تحليل الدم الدوري مقابل غرفة الطوارئ
 
-تخيل شخصين: الأول بيعمل **تحليل دم دوري** بـ 200 جنيه، فيكتشف إن الكوليسترول عالي شوية ويظبط أكله ببساطة. والتاني بيتجاهل كل حاجة لحد ما يقع في الشارع بجلطة ويدخل العناية المركزة بـ 100 ألف جنيه!
+لنفترض أن شخصين يواجهان ارتفاعاً تدريجياً في الكوليسترول والشرايين. الأول يجري **تحليل دم دوري** بسيطاً بتكلفة رمزية بينما يشعر بصحة كاملة، فيرصد الطبيب المؤشر مبكراً ويصف تعديلاً غذائياً ودواءً وقائياً دون أي تعطيل لحياته. الثاني يتجاهل كل الفحوصات حتى يسقط فجأة بأزمة قلبية، فينتقل بسيارة إسعاف إلى العناية المركزة بتكلفة مالية وصحية تفوق التحليل الدوري بعشرات الأضعاف، مع خطر دائم على حياته.
 
-المعدات في المصنع نفس الفكرة بالظبط. قبل ما الطلمبة تقف أو المحمل يتكسر، بتظهر إشارات صغيرة جداً ما بتتشافش بالعين ولا بتتسمع بالودن — لكن أجهزة القياس بتلقطها بدري جداً، فتشتري لنفسك وقت تحل المشكلة بهدوء ورخص.
+الأصول الصناعية تتصرف بالمنطق الفيزيائي نفسه تقريباً. قبل أن تتوقف مضخة التغذية أو ينحشر محمل المروحة أو تتكسر أسنان صندوق التروس، تمر المعدة بسلسلة متتابعة من التحولات الفيزيائية الدقيقة: يبدأ الأمر باحتكاك مجهري وتغير في الموجات فوق الصوتية، ثم يتطور إلى نقر سطحي يظهر في طيف الاهتزازات، ثم تنفصل رقائق معدنية دقيقة داخل الزيت، بعدها ترتفع الحرارة السطحية، وأخيراً تظهر الضوضاء المسموعة والدخان والانحشار.
+
+ولتقريب الصورة داخل **محمل كروي 6312** في مروحة صناعية تعمل على مدار الساعة: في الحالة الطبيعية يفصل غشاء رقيق من الشحم أو الزيت بين الكرات الفولاذية والمسار المعدني بسمك ميكرومتري لا يُرى بالعين، فلا يحدث أي تلامس معدني مباشر. عند لحظة ضعف التزييت أو دخول ذرة غبار دقيقة أو بدء إجهاد تحت السطح (Subsurface Fatigue)، ينقطع ذلك الغشاء لجزء من الثانية فتولد نقاط الاحتكاك طاقة <TermDecoder client:load lang="ar" term="الموجات فوق الصوتية" fullName="Airborne & Structure-Borne Ultrasound" plain="ترددات صوتية عالية جداً تفوق قدرة السمع البشري (عادة فوق 20 كيلوهرتز) تُصدرها ظواهر الاحتكاك المبكر ونقص التزييت وتسرب الغازات." analogy="مثل صفارة كلاب لا تسمعها أذنك البشرية لكن جهازاً حساساً يلتقطها فوراً من بعيد." /> قبل أن تتأثر قراءة الاهتزاز أو الحرارة إطلاقاً. ومع استمرار الدوران، يتسع الشرخ المجهري حتى ينفصل جزء سطحي دقيق يُعرف بالنقر (Spalling)؛ وعند مرور كل كرة فوق هذه الحفرة، تُصدر ضربة ميكانيكية متكررة يلتقطها جهاز الاهتزازات بوضوح تام على شكل تردد محدد يُعرف بـ BPFO، ثم تتراكم الرقائق المعدنية في الشحم والزيت، فترتفع الحرارة بسبب الاحتكاك العنيف قبل أن يبدأ الصوت المسموع ثم الانحشار الكامل.
+
+مهمة مهندس الموثوقية ليست انتظار اللحظة الدرامية في غرفة الطوارئ، بل قراءة «تحليل الدم» الهندسي للأصل في أبكر لحظة ممكنة. بهذا الأسلوب تشتري المؤسسة أثمن مورد في الصناعة: **الوقت الهادئ** الذي يحوّل التدخل من أزمة طارئة إلى أمر عمل مخطط ومجدول بأقل تكلفة وأعلى درجات السلامة.
 
 <PfBearingTimelineVisual client:visible lang="ar" />
 
-## 2. النقطة P والنقطة F: بداية الإنذار ونهاية الوظيفة
+## 2. تشريح منحنى P-F: النقطة P، النقطة F، والفرق بين CBM وPdM
 
-خلينا نفك التلات مصطلحات الأساسية اللي بيقوم عليهم <TermDecoder client:load lang="ar" term="منحنى P-F" fullName="P-F Curve (Potential to Functional Failure)" plain="هو رسم بياني بيوريك إزاي صحة المعدة بتقل بالتدريج من أول ما يظهر أصغر عيب قابل للقياس (P) لحد ما تعجز عن أداء شغلها (F)." analogy="زي مقياس البطارية أو صحة المريض: من أول أول عرض صغير لحد لحظة التوقف." />:
+يقوم علم الصيانة المبنية على الحالة على ثلاثة مصطلحات مترابطة يشكّل فهمها الدقيق أساس <TermDecoder client:load lang="ar" term="منحنى P-F" fullName="P-F Curve (Potential-to-Functional Failure)" plain="منحنى يصف مسار تدهور حالة المعدة عبر الزمن من أول علامة عيب قابلة للقياس (P) حتى لحظة فقدان القدرة على أداء الوظيفة المطلوبة (F)." analogy="مثل تتبع انخفاض كفاءة بطارية أو ضغط المريض من أول عرض طفيف حتى العجز عن أداء المهمة." /> كما يوثقه جون موبراي في مرجع RCM II وراميش غولاتي في مرجع أفضل ممارسات الصيانة والموثوقية:
 
-- **نقطة العطل المحتمل (P — Potential Failure):** اللحظة الأولى اللي جهاز القياس يقدر يلقط فيها بداية خلل، لكن **المعدة لسه شغالة طبيعي تماماً** والمشغل مش حاسس بأي مشكلة. مثال: احتكاك ميكروسكوبي جوه محمل لسه بيدور بكامل طاقته.
-- **نقطة الفشل الوظيفي (F — Functional Failure):** اللحظة اللي المعدة تفقد فيها قدرتها على أداء شغلها بالمستوى المطلوب. *انتبه:* مش لازم تقف خالص! لو طلمبة مصممة تضخ 100 متر مكعب في الساعة وما بقتش تجيب غير 60 متر، فهي وصلت **للنقطة F** حتى لو لسه بتلف!
-- **الفاصل الزمني (P-F Interval):** المدة بين النقطة **P** والنقطة **F** — يعني "المهلة" اللي قدامك عشان تتصرف. قد تكون شهور في المحامل البطيئة، وأسابيع في المراوح، وساعات في المضخات السريعة الكاشطة.
+- **نقطة العطل المحتمل (P — Potential Failure):** هي اللحظة الفيزيائية الأولى التي يمكن فيها تحديد وجود خلل قيد التكوين بواسطة تقنية فحص محددة، **بينما ما تزال المعدة تؤدي وظيفتها كاملة وبالمستوى المطلوب**. لا يلاحظ المشغل أي انخفاض في الإنتاج أو صوت غريب، لكن جهاز الموجات فوق الصوتية يلتقط ارتفاعاً طفيفاً في طاقة الاحتكاك داخل المحمل.
+- **نقطة الفشل الوظيفي (F — Functional Failure):** هي اللحظة التي يعجز فيها الأصل عن أداء وظيفته المطلوبة **بالمعيار التشغيلي المحدد في سياق التشغيل**. وهنا يقع أحد أشهر فخاخ امتحان CMRP: **النقطة F لا تعني بالضرورة التوقف الكامل أو الكسر الميكانيكي!** إذا كانت مضخة مصممة لضخ 100 متر مكعب في الساعة عند ضغط 6 بار، ثم هبط تدفقها إلى 62 متراً مكعباً في الساعة بسبب تآكل الدفاعة، فهي قد وصلت بالفعل إلى النقطة F حتى لو ما زال محركها يدور دون دخان أو ضوضاء. والأدق من ذلك أن **تعريف النقطة F يتغير حسب سياق التشغيل**: فمضختان متطابقتان تماماً، إحداهما تغذي مفاعلاً حرجاً يتطلب 95 م³/ساعة والأخرى تضخ ماء تبريد احتياطي بمعدل 60 م³/ساعة، تدخل الأولى حالة الفشل الوظيفي فور هبوط تدفقها عن 95 م³/ساعة بينما تظل الثانية تؤدي وظيفتها كاملة. لذلك يميز معيار RCM II بين **الفشل الوظيفي الكلي** (توقف كامل عن الضخ) و**الفشل الوظيفي الجزئي** (انخفاض الأداء دون الحد المطلوب أو تسرب يتجاوز المسموح به أو تجاوز حدود السلامة والبيئة).
+- **الفاصل الزمني (P-F Interval):** هو المدة الزمنية الكلية بين النقطة **P** والنقطة **F** لنمط فشل محدد وتقنية كشف محددة. تختلف هذه المدة اختلافاً واسعاً حسب تصميم المعدة والسرعة والحمل وبيئة العمل: قد تمتد عدة أشهر في محمل بطيء الدوران، أو عدة أسابيع في مروحة سحب، أو ساعات معدودة في مضخة مواد كيميائية عالية الكشط. كذلك يؤثر **عامل النظافة التشغيلية وجودة التركيب والمحاذاة** على طول الفاصل؛ فمحمل تم تركيبه بضرب المطرقة أو بمحاذاة رديئة قد ينهار في أيام معدودة، بينما المحمل نفسه مع محاذاة ليزرية وتزييت نقي قد يمنح فاصل P-F أطول يتيح شهوراً من التخطيط المريح.
 
-<Callout type="tip">
-**الفائدة الحقيقية للفاصل الزمني:** الفاصل ده ما بيوقفش التآكل لوحده، لكنه **بيشتري لك الوقت**! بيدّي المخطط مهلة هادية يطلب قطع الغيار وينسّق توقف مخطط مع الإنتاج، بدل ما تصحى الساعة 3 الفجر على طوارئ غالية.
+ومن الضروري هنا التمييز المهني الدقيق بين مفهومين يكثر الخلط بينهما في المصانع والامتحانات:
+
+- <TermDecoder client:load lang="ar" term="CBM" fullName="Condition-Based Maintenance" plain="الصيانة المبنية على الحالة: استراتيجية صيانة تُطلق فيها أوامر العمل بناءً على قياس الحالة الفعلية للمعدة (مثل اهتزاز أو حرارة أو تآكل) بدلاً من جدول التقويم الثابت." analogy="تغيير زيت المحرك عندما يظهر الفحص تدهور خواصه لا لمجرد مرور عدد عشوائي من الأيام." /> هي **الاستراتيجية والمظلة الأوسع** التي تقرر متى نتدخل استناداً إلى أدلة الحالة الفعلية، وتشمل الفحوصات الحسية البسيطة والقياسات اليدوية والحساسات المستمرة.
+- <TermDecoder client:load lang="ar" term="PdM" fullName="Predictive Maintenance" plain="الصيانة التنبؤية: تطبيق تقنيات القياس والتحليل غير الإتلافي (مثل FFT والزيت والموجات فوق الصوتية والحرارة) للتنبؤ بموعد الفشل قبل وقوعه وجدولة الإصلاح مسبقاً." analogy="استخدام الأشعة وتحاليل المختبر لتقدير تطور المرض قبل ظهور الأزمة." /> هي **الأدوات والتقنيات التحليلية** التي تُمكّن استراتيجية CBM من تتبع الاتجاهات الزمنية (Trending) وتقدير العمر المتبقي حتى النقطة F.
+
+<Callout type="tip" title="القيمة الحقيقية للفاصل الزمني P-F">
+الفاصل الزمني لا يوقف التآكل من تلقاء نفسه، بل يعمل كـ **نافذة لشراء الوقت**. قيمته الاقتصادية والتشغيلية تتحقق فقط حين يستثمره المخطط لطلب قطع الغيار بالسعر التعاقدي المعتاد، وإعداد تصاريح العمل وأدوات الرفع، وتنسيق توقف مخطط مع إدارة الإنتاج قبل الوصول إلى النقطة F.
 </Callout>
 
 <PFCurve
   title="منحنى P-F: هبوط حالة المعدة من النقطة P إلى النقطة F"
-  intervalLabel="الفاصل الزمني P–F (مهلة الفشل)"
+  intervalLabel="الفاصل الزمني P–F (نافذة التخطيط)"
   conditionLabel="حالة المعدة ↑"
-  timeLabel="الوقت/العمر التشغيلي →"
+  timeLabel="العمر التشغيلي →"
   pLabel="P"
   fLabel="F"
   markers={[
-    { name: 'الموجات فوق الصوتية', cost: '1x', x: 45 },
-    { name: 'تحليل الاهتزازات', cost: '2–3x', x: 56 },
-    { name: 'تحليل الزيوت', cost: '5x', x: 64 },
-    { name: 'التصوير الحراري', cost: '10x', x: 72 },
-    { name: 'الحواس البشرية', cost: '25–40x', x: 78 },
+    { name: 'الموجات فوق الصوتية', cost: '1×', x: 45 },
+    { name: 'تحليل الاهتزازات', cost: '2–3×', x: 56 },
+    { name: 'تحليل الزيوت', cost: '5×', x: 64 },
+    { name: 'التصوير الحراري', cost: '10×', x: 72 },
+    { name: 'الحواس البشرية', cost: '25–40×', x: 78 },
   ]}
-  caption="كلما تأخر الكشف تحركت النقطة يميناً نحو F، وقصر الوقت المتبقي وتضاعفت التكلفة."
+  caption="كلما تأخر الرصد تحركت النقطة يميناً نحو F، فتقلصت المهلة الصافية وتضاعفت تكلفة التدخل."
 />
-
-## 3. قاعدة نصف الفاصل: ليه بنقسم على 2؟
-
-دي أشهر قاعدة حسابية في الدرس كله: **تردد الفحص ≤ نصف الفاصل الزمني (P-F ÷ 2)**.
-
-ليه نقسم على 2 مش نكشف مرة واحدة كل فاصل كامل؟ تعالى نحسبها بـ **مروحة سحب** الفاصل بتاعها **30 يوم**:
-- لو كشفت كل **30 يوم** (أو 45 يوم): تخيل إن العطل بدأ في اليوم 2 بعد ما مشيت! هيكبر ويدمر المروحة في اليوم 32 قبل جولتك الجاية، ومش هتشوفه أصلاً!
-- لو كشفت كل **15 يوم (النصف)**: حتى لو بدأ العطل في اليوم التالي لأول جولة، الجولة التانية هتلقطه حتماً — ويفضل معاك **15 يوم صافي** تطلب القطع وتصلّح بهدوء!
-- لو كشفت كل **5 أيام**: نظرياً هيلقطه بدري، لكن عملياً إنت بتضيّع وقت المهندسين والفنيين من غير داعي.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="عندك مروحة صناعية الفاصل الزمني P-F لمحاملها 40 يوم. الفريق المتاح بيكشف عليها مرة كل 60 يوم فقط! إيه الحل الهندسي السليم؟"
-  hint="تردد الفحص لازم يكون أقل من أو يساوي 40 ÷ 2 = 20 يوم."
+  question="مضخة تغذية مصممة لتدفق 100 م³/ساعة عند ضغط 6 بار، لكنها تعمل حالياً وتضخ 65 م³/ساعة فقط دون توقف أو صوت مرتفع. أين تقع المضخة على منحنى P-F؟"
+  hint="تذكّر تعريف RCM II: الفشل الوظيفي يعني العجز عن تحقيق الأداء المطلوب، وليس الانحشار التام."
   options={[
     {
-      label: 'نستمر كل 60 يوم بس نشتري جهاز قياس أغلى.',
+      label: 'لا تزال قبل النقطة P لأن المحرك لم يفصل عن العمل.',
       isCorrect: false,
-      feedback: 'أغلى جهاز في العالم لو بتشغّله كل 60 يوم، العطل هيبدأ وينهار بالكامل في الـ 40 يوم اللي بين الجولتين من غير ما الجهاز يشوفه!',
+      feedback: 'خطأ شائع في الامتحان: استمرار الدوران لا يعني سلامة الوظيفة ما دام التدفق هبط بنسبة 35%.',
     },
     {
-      label: 'نقلل الفاصل بين الجولات لـ 20 يوم أو أقل، أو نركب حساس مراقبة مستمر.',
+      label: 'وصلت بالفعل إلى نقطة الفشل الوظيفي (Point F) لأنها فقدت معيار الأداء المطلوب.',
       isCorrect: true,
-      feedback: 'إجابة 100%! القاعدة: التردد ≤ P-F ÷ 2 = 20 يوماً. لو عدد الفنيين لا يسمح بزيارات كل 20 يوماً، فالحل هو حساس متصل لحظياً (Online Sensor).',
+      feedback: 'إجابة دقيقة! هبوط السعة دون الحد التصميمي يُعد فشلاً وظيفياً جزئياً ويضع الأصل عند النقطة F فعلياً.',
     },
     {
-      label: 'نستنى لما نسمع صوت طقطقة وبعدين نكشف عليها.',
+      label: 'تقع في منتصف نافذة الموجات فوق الصوتية ويمكن الانتظار عاماً كاملاً.',
       isCorrect: false,
-      feedback: 'لما تسمع الصوت بودانك، إنت خلاص قربت جداً من النقطة F وبقى فاضلك ساعات بس — كده دفعت تكلفة 25x لـ 40x!',
+      feedback: 'الموجات فوق الصوتية ترصد بداية الاحتكاك قبل أي فقدان في الأداء، لا بعد خسارة 35% من التدفق.',
     },
   ]}
 />
 
-## 4. سُلّم تقنيات الكشف (من الرخيص المبكر إلى الغالي المتأخر)
+## 3. قاعدة نصف الفاصل الزمني: الإثبات الرياضي والهندسي
 
-في <TermDecoder client:load lang="ar" term="PdM" fullName="Predictive Maintenance" plain="الصيانة التنبؤية: استخدام أجهزة قياس ذكية (صوت، اهتزاز، زيت، حرارة) عشان نتوقع العطل قبل ما يحصل ونجهز علاجه في الوقت الصح." analogy="زي السونار والتحاليل الطبية اللي بتكشف التعب قبل ما يظهر على وشك." />، التقنيات بتترتب حسب "هتلقط العطل إمتى؟":
+تُعد معادلة جدولة الفحص الشرط الرياضي الأهم في هذا الدرس: `Inspection Interval ≤ P-F / 2`.
 
-- **الموجات فوق الصوتية (Ultrasound):** أسرع وأول إنذار للاحتكاك ونقص التزييت. التكلفة: **1x** (مجرد تزييت مضبوط).
-- **تحليل الاهتزازات (Vibration Analysis):** البطل في المعدات الدوّارة (يكشف عدم المحاذاة وعدم الاتزان وعيوب المحامل). التكلفة: **2x إلى 3x**.
-- **تحليل الزيوت والبرادة (Oil Analysis):** يفحص الجسيمات المعدنية والتلوث في الزيت — بيلقط تآكل التروس بدري جداً. التكلفة: **5x**.
-- **التصوير الحراري (Thermography):** يرصد النقاط الساخنة بارتفاع 15 إلى 30 درجة. التكلفة: **10x**.
-- **الحواس البشرية والضجيج:** صوت مسموع، سخونة ملموسة، أو دخان! ساعات أو دقائق قبل الكارثة. التكلفة: **25x إلى 40x**.
-- **النقطة F (الانهيار الكامل):** توقف الخط وغرامات وإصلاح طارئ — **40x إلى 100x**.
+لماذا نقسم الفاصل على **2** تحديداً ولا نكتفي بالفحص مرة واحدة كل فاصل P-F كامل؟ لتوضيح البرهان، لنفترض مروحة سحب صناعية تبيّن من الخبرة الميدانية أن الفاصل الزمني لمحاملها هو **40 يوماً**:
 
-<Hierarchy
-  title="التسلسل الهرمي لتقنيات الكشف ومضاعف التكلفة"
-  direction="bottom-up"
-  levels={[
-    { label: 'النقطة F — التوقف الكامل', detail: 'خسارة 40x إلى 100x مع الغرامات والإصلاح الطارئ.', icon: '💥' },
-    { label: 'الحواس البشرية والضجيج', detail: 'آخر إنذار قبل الانهيار بساعات أو دقائق، بتكلفة 25x إلى 40x وخطر سلامة وشيك.', icon: '👂' },
-    { label: 'التصوير الحراري (Thermography)', detail: 'رصد النقاط الساخنة قبل أيام إلى ساعات، بتكلفة 10x وتلف محتمل في العمود.', icon: '🌡' },
-    { label: 'تحليل الزيوت وبرادة التآكل (Oil Analysis)', detail: 'فحص اللزوجة والتلوث والجسيمات قبل أسابيع إلى أيام، بتكلفة 5x.', icon: '🛢' },
-    { label: 'تحليل الاهتزازات (Vibration Analysis)', detail: 'كشف عدم المحاذاة والاتزان وعيوب المحامل قبل أسابيع، بتكلفة 2x إلى 3x.', icon: '📳' },
-    { label: 'الموجات فوق الصوتية (Ultrasound)', detail: 'أول رصد للاحتكاك وعيوب التزييت قبل شهور، بتكلفة 1x — القاعدة.', icon: '🦻' },
-  ]}
-  caption="تتدرج التقنيات من الإنذار المبكر الرخيص (1x) إلى الكشف المتأخر الباهظ (40x – 100x عند النقطة F)."
-/>
+- **السيناريو الخاطئ (الفحص كل 40 يوماً = P-F الكامل):** أجرى الفني القياس في اليوم 0 وكانت القراءة سليمة تماماً. في اليوم 1 — أي بعد مغادرة الفني بساعات — بدأ عيب ميكروسكوبي عند النقطة P. سيتطور العيب 40 يوماً كاملة ويبلغ النقطة F في اليوم 41 قبل وصول الجولة التالية، أو في اللحظة نفسها التي تبدأ فيها الجولة! بهذه الطريقة يفقد الفحص التنبؤي هدفه بالكامل.
+- **السيناريو الأساسي الآمن (الفحص كل 20 يوماً = P-F / 2):** في أسوأ حالة ممكنة (بدء العيب في اليوم 1)، ستصل الجولة الثانية حتماً في اليوم 20 لتلتقط الخلل وهو في منتصف عمره التدهوري، وتبقي للمخطط **20 يوماً صافية** للتحضير والتصرف.
+- **السيناريو المريح للأصول الحرجة (الفحص كل 13 يوماً ≈ P-F / 3):** يمنح مهلة صافية أطول تصل إلى 27 يوماً تقريباً إذا كان زمن توريد قطع الغيار الخاصة يتجاوز أسبوعين، لكنه يرفع جهد الفريق، لذلك يُخصص للأصول الأعلى حرجية فقط.
+- **الفحص المفرط (Over-Inspection، مثل كل 3 أو 4 أيام):** صحيح أنه يلتقط العطل مبكراً، لكنه يستهلك ساعات عمل الفنيين دون قيمة موثوقية مضافة تبرر التكلفة، وقد يحول الموارد عن أصول أخرى أشد خطورة.
 
-<Callout type="warn">
-**مفهوم خاطئ:** "شراء أجهزة القياس لوحده يحمي المصنع."
-**الحقيقة:** الأجهزة من غير جولات منتظمة بتردد أقصر من نصف الفاصل مجرد زينة في المخزن! القيمة كلها في الجمع بين **التقنية المبكرة** و**تردد الفحص الصح**.
+ومن الناحية العملية في إدارة الأصول، تظهر ثلاث حالات خاصة لا يجوز إغفالها عند تطبيق قاعدة نصف الفاصل:
+1. **عندما يكون زمن توريد قطع الغيار أطول من نصف الفاصل (`Lead Time > P-F / 2`):** حتى لو طبّقت الفحص كل نصف فاصل بدقة، لن تصل القطعة من المورد قبل انهيار المعدة! الحل الهندسي هنا ليس تجاهل القاعدة، بل أحد ثلاثة خيارات: الاحتفاظ بقطعة غيار تأمينية في المستودع، أو الانتقال إلى تقنية كشف أبكر تطيل الفاصل P-F، أو تقليص تردد التفتيش نحو `P-F / 3` أو أقل.
+2. **عندما يكون الفاصل P-F قصيراً جداً (أقل من وردية عمل واحدة أو بضع ساعات):** في هذه الحالة تصبح الجولات اليدوية غير مجدية اقتصادياً وتقنياً، ويُلجأ إلى **<TermDecoder client:load lang="ar" term="المراقبة المستمرة" fullName="Online Continuous Monitoring" plain="تثبيت حساسات اهتزاز أو حرارة أو ضغط متصلة مباشرة بنظام SCADA أو DCS لتسجيل الحالة لحظة بلحظة وإصدار إنذار فوري عند تجاوز الحدود الآمنة." analogy="مثل جهاز قياس نبض المريض في العناية المركزة بدلاً من زيارة الطبيب مرة كل أسبوع." />** المرتبطة بغرفة التحكم.
+3. **التحقق من ثبات الفاصل عبر البيانات التاريخية:** لا تُعتمد أرقام الكتالوجات وحدها كحقائق مطلقة؛ بل يجب مراجعة سجلات أوامر العمل السابقة (CMMS) لضبط الفاصل P-F الواقعي وفق ظروف المصنع الحرارية ومعدلات التحميل الفعلي.
+
+<PfHalfIntervalVisual client:visible lang="ar" />
+
+<Callout type="myth" title="فخ شائع في المصانع: الفحص الشهري لجميع المعدات بالتساوي">
+توحيد دورية القياس شهرياً (كل 30 يوماً) لكل معدات المصنع خطأ منهجي؛ فمعدة فاصلها P-F يبلغ 21 يوماً تحتاج فحصاً كل 10 أيام على الأكثر أو حساساً متصلاً لحظياً، بينما معدة بطيئة فاصلها 180 يوماً لا تحتاج فحصاً كل أسبوعين.
 </Callout>
 
-## 5. الفاصل الصافي: ليه بنثق في تحليل الزيت حتى لو الاهتزاز سليم؟
-
-<TermDecoder client:load lang="ar" term="الفاصل الصافي" fullName="Net P-F Interval" plain="المدة الباقية فعلياً من لحظة ما تلقط العطل بجهازك لحد لحظة التوقف — ودي المدة الحقيقية اللي المخطط يشتغل فيها." analogy="لو القطار هيتحرك بعد 30 دقيقة وإنت شفت ده بدري بـ 20 دقيقة، الـ 20 دقيقة هما الفاصل الصافي بتاعك!" />.
-
 <QuickCheck
   client:load
   lang="ar"
-  question="في صندوق تروس كبير، تقرير تحليل الزيت طلع برادة حديد عالية، لكن قياس الاهتزازات لسه طبيعي تماماً! تتصرف إزاي؟"
-  hint="افتكر: في صناديق التروس، البرادة المجهرية بتظهر قبل ما سطح السن يتشوه ويهز الجهاز!"
+  question="مروحة سحب صناعية فاصلها الزمني P-F هو 40 يوماً، لكن جدول الفنيين الحالي لا يسمح بزيارتها إلا مرة كل 60 يوماً. ما الحل الهندسي الصحيح؟"
+  hint="طبّق قاعدة نصف الفاصل أولاً: 40 ÷ 2 = 20 يوماً."
   options={[
     {
-      label: 'تجاهل تقرير الزيت لأن جهاز الاهتزازات لم يسجل أي خطر.',
+      label: 'الإبقاء على زيارة كل 60 يوماً مع شراء جهاز قياس أحدث وأغلى سعراً.',
       isCorrect: false,
-      feedback: 'غلط كبير! عدم وجود اهتزاز دلوقتي مش معناه إن الترس سليم — معناه إنك لحقته بدري جداً في مرحلة البرادة المجهرية.',
+      feedback: 'أغلى جهاز في العالم لا يستطيع رصد عطل يبدأ وينهار بالكامل داخل فجوة الـ 60 يوماً بين جولتين.',
     },
     {
-      label: 'تعتبر تقرير الزيت إنذاراً مبكراً عند P، وتبدأ تحجز القطع وتخطط لتوقف آمن.',
+      label: 'تقليص الفاصل بين الجولات إلى 20 يوماً أو أقل، أو تركيب حساس مراقبة مستمر (Online Sensor).',
       isCorrect: true,
-      feedback: 'ممتاز! في التروس الكبيرة تحليل الزيت يسبق الاهتزاز، لأن الجسيمات الدقيقة تنفصل قبل ما يتغير الطيف الاهتزازي. كده إنت كسبت أطول فاصل صافي وأقل تكلفة!',
+      feedback: 'إجابة صحيحة تماماً! الحد الأقصى الآمن هو P-F ÷ 2 = 20 يوماً. وإذا لم تتوافر العمالة الكافية، تصبح المراقبة اللحظية عبر الإنترنت هي الحل الهندسي المعتمد.',
+    },
+    {
+      label: 'انتظار سماع صوت طقطقة من المحمل ثم جدولة قياس الاهتزاز.',
+      isCorrect: false,
+      feedback: 'الصوت المسموع يقع قرب النقطة F مباشرة حيث لا تتبقى سوى ساعات وتقفز التكلفة إلى 25×–40×.',
     },
   ]}
 />
 
+## 4. سُلّم تقنيات CBM/PdM وتصاعد التكلفة عبر الزمن
+
+لا تكتشف كل تقنيات الصيانة التنبؤية الأعطال في اللحظة نفسها، ولا تتساوى تكلفتها أو طبيعة العيب الذي ترصده. الفارق الجوهري يكمن في الظاهرة الفيزيائية التي تقيسها كل أداة:
+
+| التقنية | الظاهرة الفيزيائية المرصودة | المهلة التقريبية | التكلفة النسبية |
+| :--- | :--- | :--- | :--- |
+| الموجات فوق الصوتية (UT) | احتكاك مجهري ونقص تزييت | شهور إلى أسابيع | 1× (الأدنى) |
+| تحليل الاهتزازات والزيت (VA/OA) | نقر محامل وترددات تعشيق وبرادة معدنية | أسابيع إلى شهور | 2×–5× |
+| التصوير الحراري (IR) | نقاط ساخنة وارتفاع حرارة الاحتكاك أو التوصيلات | أيام إلى ساعات | 10× |
+| الحواس البشرية والضجيج (HS) | صوت طحن، سخونة ملموسة، رائحة احتراق، دخان | ساعات إلى دقائق | 25×–40× |
+
+في مرجع غولاتي وأدبيات SMRP، تُستخدم مضاعفات التكلفة كإرشاد نسبي لتوضيح أثر التأخر: فكلما تحرك الاكتشاف يميناً نحو النقطة F، لا تقتصر الزيادة على ثمن قطعة الغيار وحدها، بل تتضخم بفعل **أربع قوى متراكمة**:
+
+1. **الشحن الطارئ واللوجستيات:** الانتقال من الشراء التعاقدي القياسي إلى الشحن السريع أو الجوي.
+2. **العمل الإضافي والاستجابة الليلية:** استدعاء فرق الصيانة خارج الدوام أو التعاقد مع مقاول خارجي عاجل.
+3. **التلف الثانوي للأجزاء المجاورة:** انحشار محمل تالف قيمته محدودة قد يدمّر عمود الدوران وبيت المحمل والقارنة والمحرك الكهربائي.
+4. **خسائر الإنتاج وغرامات التوقف:** تكلفة ساعة توقف خط الإنتاج في المصانع الكبرى قد تتجاوز قيمة المحمل بعشرات المرات.
+
+وحتى تتحول نتائج الفحص التنبؤي إلى وفورات حقيقية على الأرض، لا بد من ربطها **بدورة عمل مغلقة (Closed-Loop CBM Workflow)** وفق ممارسات SMRP: تبدأ الدورة بجمع البيانات القياسية من نقاط مرجعية ثابتة ومعلّمة على جسم المعدة، ثم تحليل الاتجاه الزمني مقارنة بخط الأساس (Baseline) لا مجرد قراءة منفردة، ثم تصنيف درجة الخطورة وإصدار **بلاغ عمل (Notification)** في نظام CMMS، يتبعه تخطيط كامل لقطع الغيار والأدوات والتصاريح، فجدولة التنفيذ في نافذة توقف متفق عليها مع الإنتاج، وتنتهي الدورة بمرحلة حاسمة كثيراً ما تُهمل: **التحقق من السبب الجذري (Root Cause Verification)** والتأكد بعد التشغيل أن القراءة عادت إلى المستوى الطبيعي الآمن. إذا غابت حلقة التخطيط أو أُغلقت البلاغات دون تحليل سبب تكرر العطل، يتحول برنامج PdM إلى مجرد أرشيف تقارير لا يرفع اعتمادية المصنع.
+
+<PfCostEscalationVisual client:visible lang="ar" />
+
+<CbmTechMatrixVisual client:visible lang="ar" />
+
+<Hierarchy
+  title="التسلسل الهرمي لتقنيات الكشف ومضاعف التكلفة النسبي"
+  direction="bottom-up"
+  levels={[
+    { label: 'النقطة F — التوقف الوظيفي الكامل', detail: 'خسارة نسبية 40× إلى 100× نتيجة التلف الثانوي وتوقف خط الإنتاج.', icon: 'F' },
+    { label: 'الحواس البشرية والضجيج', detail: 'آخر إنذار قبل الانهيار بساعات أو دقائق بتكلفة 25× إلى 40× وخطر سلامة مرتفع.', icon: 'HS' },
+    { label: 'التصوير الحراري (Thermography)', detail: 'رصد النقاط الساخنة قبل أيام إلى ساعات بتكلفة 10× مع احتمال تلف العمود.', icon: 'IR' },
+    { label: 'تحليل الزيوت وبرادة التآكل (Oil Analysis)', detail: 'فحص اللزوجة والتلوث والجسيمات المعدنية قبل أسابيع إلى أيام بتكلفة 2×–5×.', icon: 'OA' },
+    { label: 'تحليل الاهتزازات (Vibration Analysis)', detail: 'كشف عدم المحاذاة وعدم الاتزان وعيوب المحامل قبل أسابيع بتكلفة 2×–3×.', icon: 'VA' },
+    { label: 'الموجات فوق الصوتية (Ultrasound)', detail: 'أبكر رصد للاحتكاك ونقص التزييت قبل شهور بتكلفة 1× (القاعدة المرجعية).', icon: 'UT' },
+  ]}
+  caption="تتدرج التقنيات من الإنذار المبكر الاقتصادي (1×) إلى الكشف المتأخر الباهظ (40×–100× عند النقطة F)."
+/>
+
+<Callout type="warn" title="شراء الأجهزة وحده لا يحمي المصنع">
+امتلاك كاميرا تصوير حراري أو محلل اهتزازات من دون جدول جولات منضبط يحقق قاعدة نصف الفاصل، ومن دون ربط القراءات بأوامر عمل مخططة في نظام CMMS، لا يقلل الأعطال المفاجئة قيد أنملة. القيمة كلها في **الانضباط التشغيلي والفاصل الصافي**.
+</Callout>
+
+## 5. الفاصل الصافي ودراسة حالة عملية: محمل 6312 وصندوق التروس GBX-201
+
+يخلط كثيرون بين الفاصل الكلي P-F وبين المهلة الفعلية المتبقية للعمل. <TermDecoder client:load lang="ar" term="الفاصل الصافي" fullName="Net P-F Interval" plain="المدة الزمنية الحقيقية المتبقية من لحظة اكتشاف العيب فعلياً بالجهاز وحتى وقوع الفشل الوظيفي F." analogy="إذا كانت صلاحية إنذار الخزان 30 دقيقة ولم تلاحظه إلا بعد مرور 12 دقيقة، فالفاصل الصافي المتبقي للتصرف هو 18 دقيقة فقط." /> هو الزمن الوحيد الذي يملكه المخطط فعلياً: `Net P-F = P-F Interval - Time Elapsed Since Onset`.
+
+<Callout type="example" title="مثال ميداني 1 — محمل كروي 6312 لمروحة سحب رئيسية">
+لنفرض أن محمل 6312 في مروحة سحب له فاصل زمني `P-F = 30` يوماً عند المراقبة بالاهتزازات. إذا ضُبط التردد على **15 يوماً**، وفي أسوأ سيناريو بدأ الخلل في اليوم 1 بعد الجولة الأولى، فستكتشفه الجولة الثانية في اليوم 15 ويبقى لديك **فاصل صافي 15 يوماً**. إذا كان زمن توريد المحمل 3 أيام (موجود بالمخزن) وتنسيق التوقف مع الإنتاج يستغرق 5 أيام، فالمعادلة ناجحة تماماً وتُنفذ الصيانة بأمان. أما إذا كان التوريد يحتاج **20 يوماً** من خارج البلاد، فإن الفاصل الصافي (15 يوماً) لن يكفي حتى مع تطبيق قاعدة النصف؛ والحل حينها إما الترقية لتقنية أبكر (مثل الموجات فوق الصوتية التي تطيل P-F) أو زيادة تردد الفحص إلى `P-F / 3` أو الاحتفاظ بقطعة غيار تأمينية في المخزن.
+</Callout>
+
+ومثال **صندوق التروس الصناعي GBX-201** يوضح قاعدة ذهبية أخرى تتكرر في اختبارات CMRP: لا يوجد ترتيب واحد ثابت لكل التقنيات على كل المعدات! ففي صناديق التروس الكبيرة والأحمال الثقيلة، يسبق <TermDecoder client:load lang="ar" term="تحليل برادة الزيت" fullName="Wear Debris Analysis / Ferrography" plain="فحص مخبري مجهري للجسيمات المعدنية الدقيقة العالقة في زيت التزييت لتحديد مصدر التآكل (تروس أم محامل) وشدته." analogy="فحص شظايا التآكل في الزيت يشبه تحليل عينات الدم الدقيقة لمعرفة العضو المجهد قبل ظهور الألم." /> ظهور الارتفاع الواضح في طيف الاهتزازات، لأن رقائق الحديد المجهرية تنفصل عن أسطح الأسنان قبل أن يتشوه شكل السن بالقدر الكافي لتوليد اهتزاز ديناميكي مرتفع. وفي المقابل، لو كان الخلل الأساسي هو عدم اتزان مروحة أو عدم محاذاة قارنة بين المحرك والصندوق، فإن تحليل الاهتزازات (FFT) سيكون الأداة الأسرع والأدق لتشخيص الحالة، بينما قد لا يظهر في عينة الزيت أي ارتفاع في المعادن إلا بعد أشهر طويلة حين يدمر الاهتزاز المحامل. لهذا السبب تدمج المصانع الناجحة بين تقنيات متكاملة (Multi-Technology PdM) بدلاً من المراهنة على جهاز واحد: تستخدم الموجات فوق الصوتية لحماية التزييت والمحامل، وتحليل الزيت لحماية التروس والأنظمة الهيدروليكية، وتحليل الاهتزازات لتشخيص الأخطاء الميكانيكية الدوّارة، والتصوير الحراري لتأمين اللوحات الكهربائية والمحولات ونقاط الاحتكاك الحرجة.
+
 <GearboxDiagnosticVisual client:visible lang="ar" />
+
+ولإتمام الصورة الميدانية، يجدر بفريق الصيانة مراعاة **دقة أخذ القراءات والعينات**: ففي تحليل الزيت يجب سحب العينة من خط سريان نشط أثناء تشغيل المعدة في درجة حرارتها الطبيعية لا من قاع حوض الزيت الراكد المليء بالرواسب القديمة؛ وفي قياس الاهتزازات والموجات فوق الصوتية يجب تثبيت نقاط قياس دائمة ومحددة بالعلامة أو القاعدة المعدنية لضمان قابلية المقارنة عبر الأشهر؛ وفي التصوير الحراري يجب أخذ الحمل الكهربائي ونسبة الانبعاثية (Emissivity) بعين الاعتبار حتى لا تظهر قراءة باردة مضللة على سطح معدني لامع. هذه التفاصيل الميدانية الصغيرة هي الفارق الحقيقي بين بيانات هندسية موثوقة وتقارير عشوائية تضيّع وقت المهندسين.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في صندوق تروس حرج، أظهر تحليل الزيت ارتفاعاً مفاجئاً في برادة الحديد الدقيقة (Fe 18 ppm)، بينما ما زال قياس الاهتزازات طبيعياً تماماً. ما التصرف الهندسي السليم؟"
+  hint="تذكّر: في صناديق التروس الثقيلة، تنفصل البرادة المجهرية قبل أن يتشوه سطح السن ويهتز الهيكل."
+  options={[
+    {
+      label: 'تجاهل تقرير الزيت لأن جهاز الاهتزازات لم يسجل أي إنذار.',
+      isCorrect: false,
+      feedback: 'خطأ خطير! طبيعية الاهتزازات هنا تعني فقط أنك التقطت التآكل في مرحلته المبكرة جداً داخل الزيت.',
+    },
+    {
+      label: 'اعتبار تقرير الزيت إنذاراً مبكراً عند النقطة P، وزيادة وتيرة أخذ العينات والتخطيط لفحص وتدخل مجدول.',
+      isCorrect: true,
+      feedback: 'ممتاز! هذا يفسر سبب تكامل تقنيات CBM/PdM: تحليل الزيت منحك أطول فاصل صافي قبل تفاقم تآكل الأسنان.',
+    },
+    {
+      label: 'إيقاف الخط فوراً في منتصف الوردية وتغيير صندوق التروس بالكامل دون فحص.',
+      isCorrect: false,
+      feedback: 'المبالغة في رد الفعل تلغي فائدة الصيانة التنبؤية؛ المطلوب استجابة مخططة وتأكيد التشخيص قبل التوقف.',
+    },
+  ]}
+/>
+
+<Callout type="tip" title="أربع قواعد ذهبية لتجنب فخاخ امتحان CMRP في منحنى P-F">
+1. **النقطة F لا تعني التوقف الكامل:** هبوط أداء مضخة أو مروحة دون المعيار المطلوب يُعد فشلاً وظيفياً حتى لو استمر الدوران.
+2. **القسمة على 2 حد أقصى لا مقترح اختياري:** أي اختيار يساوي P-F الكامل أو يتجاوزه يفشل في منع العطل المفاجئ.
+3. **التمييز بين الاستراتيجية والأداة:** CBM هي الاستراتيجية المبنية على الحالة، وPdM هي أدوات القياس والتحليل المستخدمة للتنبؤ.
+4. **تقنية الكشف تحدد طول P-F:** لنفس المعدة، يختلف الفاصل الزمني باختلاف التقنية (الموجات فوق الصوتية أطول كثيراً من الحرارة أو الصوت المسموع).
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ما الفرق الأدق بين المراقبة بالحالة (CBM) والصيانة التنبؤية (PdM)؟"
+  hint="فكّر في العلاقة بين الاستراتيجية الشاملة وأدوات القياس التحليلية."
+  options={[
+    {
+      label: 'CBM استراتيجية شاملة تُطلق العمل وفق حالة الأصل الفعلية، وPdM مجموعة تقنيات قياس وتحليل للتنبؤ بتطور العيب قبل F.',
+      isCorrect: true,
+      feedback: 'تعريف دقيق ومطابق لأدبيات SMRP وGulati.',
+    },
+    {
+      label: 'PdM تُستخدم فقط بعد تعطل المعدة، بينما CBM تُستخدم في الصيانة التصحيحية.',
+      isCorrect: false,
+      feedback: 'كلاهما يهدفان لرصد الخلل قبل الوصول إلى النقطة F وليس بعد الانهيار.',
+    },
+    {
+      label: 'هما اسمان لجدولة الصيانة الزمنية الثابتة كل 6 أشهر.',
+      isCorrect: false,
+      feedback: 'الجدولة الزمنية الثابتة هي الصيانة الوقائية الدورية (TBM/PM) وليس CBM أو PdM.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -186,136 +291,238 @@ import { quizCmrp12 } from '../../../data/quiz/cmrp/quiz-cmrp-1-2';
   variant="start"
   lang="en"
   stepLabel="STEP 2 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Continuing from 1.1"
-  headline="We will not open the 89% by the calendar... so how do we catch failure before it stops the plant?"
-  body="In Lesson 1.1 we discovered that 89% of failures are random and unnecessary overhauls cause harm. The natural question follows: if we leave healthy assets closed, how do we know when one is starting to degrade? Almost every failure sends quiet early warnings first — that is the P-F Curve!"
-  question="If a bearing takes 30 days to go from its first tiny defect to total seizure, how often should you inspect it?"
+  eyebrow="Where We Are in the Story — Continuing from Lesson 1.1"
+  headline="If roughly 89% of failures are random and we stop opening machines by the calendar, how do we catch faults before the plant stops?"
+  body="In Lesson 1.1 we established that blind calendar-based overhauls induce human error and harm healthy equipment. The logical engineering pivot is moving from time-based work to condition-based work: leaving healthy assets closed while reading the quiet physical warnings they emit before failure. That discipline is governed by the P-F Curve."
+  question="If a 6312 rolling-element bearing takes 30 days to travel from its first microscopic flaw to total seizure, how often must you inspect it to guarantee no defect is missed?"
 />
 
-## 1. Before the factory: the medical checkup analogy
+## 1. Before the factory: the routine blood test vs the emergency room
 
-Picture two people: the first takes a simple blood test, catches elevated cholesterol early, and adjusts diet easily. The second ignores everything until an emergency lands them in intensive care at 100× the cost!
+Consider two people experiencing rising cholesterol. The first takes a simple routine blood test while feeling completely healthy; the doctor spots the trend early and prescribes minor lifestyle adjustments at negligible cost. The second ignores every checkup until a sudden heart attack forces an ambulance trip to intensive care—tens of times more expensive, disruptive, and life-threatening.
 
-Industrial machines work the same way. Long before a pump stops or a bearing seizes, tiny signals appear that human ears and eyes miss — yet instruments catch them early, buying calm, cheap time to fix them.
+Industrial assets behave according to the same physical logic. Long before a process pump trips, a fan bearing seizes, or a gearbox fractures a tooth, the machine progresses through observable physical stages: inaudible ultrasonic friction appears first, followed by micro-spalling in vibration spectra, fine metallic wear debris in the lubricant, rising surface temperature, and finally audible grinding, smoke, and seizure.
+
+Zoom inside a **6312 rolling-element bearing** running continuously on an industrial fan: in healthy operation, a microscopic lubricating film fully separates the steel balls from the inner and outer raceways, preventing metal-to-metal contact. The moment lubrication thins, a dust particle contaminates the grease, or subsurface fatigue begins, that protective film breaks for fractions of a second. High-frequency friction bursts emit <TermDecoder client:load lang="en" term="Ultrasound" fullName="Airborne & Structure-Borne Ultrasound" plain="Very high-frequency acoustic energy above human hearing (typically above 20 kHz) generated by early friction, lubrication starvation, arcing, and gas leaks." analogy="Like a dog whistle human ears cannot hear, yet a tuned receiver picks it up instantly from a distance." /> well before vibration RMS or casing temperature budges. As rotation continues, microscopic cracks propagate to the surface as fatigue micro-spalling. Every ball striking that tiny pit generates repetitive impacts detected in FFT vibration spectra (such as the BPFO outer-race frequency). Metal flakes shed into the lubricant, sliding friction drives housing temperature upward, audible grinding follows, and total seizure concludes the sequence.
+
+The reliability engineer's mission is never to wait for the emergency room drama. It is to run the engineering "blood test" early enough to buy the most valuable resource in industry: **calm planning time** that converts crises into scheduled, low-cost, safe work orders.
 
 <PfBearingTimelineVisual client:visible lang="en" />
 
-## 2. Point P and Point F: early warning vs loss of function
+## 2. Anatomy of the P-F Curve: Point P, Point F, and CBM vs PdM
 
-Let us decode the core tool of this lesson, the <TermDecoder client:load lang="en" term="P-F Curve" fullName="Potential-to-Functional Failure Curve" plain="A simple curve showing how machine health declines over time from the first detectable symptom (P) to functional failure (F)." analogy="Like tracking a phone battery or a patient's lab trends from the first minor sign to total shutdown." />:
+Condition-based reliability rests on three tightly linked concepts captured in the <TermDecoder client:load lang="en" term="P-F Curve" fullName="Potential-to-Functional Failure Curve" plain="A curve tracking how asset condition degrades over time from the first detectable symptom (P) to loss of required function (F)." analogy="Like monitoring a battery health drop or blood-trend drift from the first minor clue until the system cannot perform." /> documented by John Moubray (RCM II) and Ramesh Gulati (*Maintenance & Reliability Best Practices*):
 
-- **Potential Failure (Point P):** the very first moment an instrument detects a symptom while **the asset still runs normally** and operators notice nothing. Example: microscopic bearing friction caught by ultrasound at full load.
-- **Functional Failure (Point F):** the moment the asset can no longer perform at its required standard. *Watch out:* it does not need to stop completely! A pump rated at 100 m³/h that can only deliver 60 m³/h has already reached Point F even while still spinning.
-- **P-F Interval:** the time window between **P** and **F** — your reaction lead time. It can be months for slow bearings, weeks for fans, or hours for abrasive pumps.
+- **Potential Failure (Point P):** the first physical moment an identifiable condition can be detected by a chosen monitoring technique **while the asset still delivers full required function**. Operators feel nothing wrong and throughput stays at 100%, yet an ultrasound sensor detects rising microscopic friction inside the bearing.
+- **Functional Failure (Point F):** the moment the asset can no longer fulfill its required function **at the specified performance standard in its operating context**. Here lies one of the most frequent CMRP exam traps: **Point F does not always mean total seizure or catastrophic stoppage!** If a feed pump rated for 100 m³/h at 6 bar drops to 62 m³/h because of impeller wear, it has already reached Point F even while spinning quietly without smoke or tripped breakers. Crucially, **Point F depends on operating context**: two identical pumps—one feeding a critical reactor requiring 95 m³/h and another supplying backup cooling water at 60 m³/h—behave differently; the first reaches functional failure the moment flow falls below 95 m³/h while the second remains fully acceptable. That is why RCM II distinguishes **total functional failure** (complete loss of output) from **partial functional failure** (degraded flow, pressure, efficiency, or containment outside acceptable limits).
+- **P-F Interval:** the total elapsed time between **Point P** and **Point F** for a specific failure mode and a specific detection technique. It varies dramatically with speed, load, design, and operating environment: months on a slow journal bearing, weeks on an induced-draft fan, or hours on an abrasive chemical slurry pump. **Workmanship and cleanliness** also shift P-F length: a bearing installed with hammer blows or poor alignment may collapse within days, whereas the same bearing laser-aligned with clean grease provides a wide, forgiving P-F interval.
 
-<Callout type="tip">
-**The real value of the interval:** it does not stop wear by itself — it **buys time** so planners can order spares and schedule a calm planned outage instead of waking up to an expensive emergency.
+It is equally important to separate two terms that practitioners frequently blur together:
+
+- <TermDecoder client:load lang="en" term="CBM" fullName="Condition-Based Maintenance" plain="A maintenance strategy that triggers work orders based on the asset's measured physical condition rather than a fixed calendar interval." analogy="Changing engine oil when lab readings show degradation instead of throwing out clean oil on an arbitrary date." /> is the **umbrella strategy** governing *when* to act based on actual condition evidence—spanning simple operator rounds, manual handheld meters, and continuous online sensors.
+- <TermDecoder client:load lang="en" term="PdM" fullName="Predictive Maintenance" plain="The suite of non-destructive diagnostic and trending technologies—ultrasound, vibration, oil analysis, thermography, MCSA—used to forecast failure progression before Point F." analogy="Using medical imaging and lab panels to project how a condition develops before an emergency occurs." /> represents the **diagnostic technologies and analytics** that empower CBM to trend degradation and estimate remaining time to Point F.
+
+<Callout type="tip" title="The real value of the P-F interval">
+The P-F interval does not stop wear on its own—it **buys time**. Its financial and operational payoff only materializes when planners use that window to order spares at contract pricing, stage tools and permits, and coordinate a planned outage with Operations before Point F arrives.
 </Callout>
 
 <PFCurve
   title="The P-F curve: condition decline from Point P to Point F"
-  intervalLabel="P-F interval (failure development time)"
-  conditionLabel="Condition ↑"
+  intervalLabel="P-F interval (planning window)"
+  conditionLabel="Asset Condition ↑"
   timeLabel="Operating age →"
   pLabel="P"
   fLabel="F"
   markers={[
-    { name: 'Ultrasound', cost: '1x', x: 45 },
-    { name: 'Vibration', cost: '2–3x', x: 56 },
-    { name: 'Oil analysis', cost: '5x', x: 64 },
-    { name: 'Thermography', cost: '10x', x: 72 },
-    { name: 'Human senses', cost: '25–40x', x: 78 },
+    { name: 'Ultrasound', cost: '1×', x: 45 },
+    { name: 'Vibration', cost: '2–3×', x: 56 },
+    { name: 'Oil analysis', cost: '5×', x: 64 },
+    { name: 'Thermography', cost: '10×', x: 72 },
+    { name: 'Human senses', cost: '25–40×', x: 78 },
   ]}
-  caption="The later the detection, the shorter the net interval and the higher the cost multiplier."
+  caption="The later the detection, the shorter the net planning window and the higher the relative cost multiplier."
 />
-
-## 3. The half-interval rule: why divide by 2?
-
-The golden math rule here is simple: **Inspection Frequency ≤ P-F Interval ÷ 2**.
-
-For an exhaust fan bearing with a **30-day** P-F interval:
-- Inspecting every **30 or 45 days** lets a defect start on day 2 and destroy the fan before the next round!
-- Inspecting every **15 days (half)** guarantees catching it with roughly **15 net days** left for planned repair.
-- Inspecting every **5 days** catches it early but wastes technician hours unnecessarily.
 
 <QuickCheck
   client:load
   lang="en"
-  question="A fan bearing has a 40-day P-F interval, yet your crew only inspects it every 60 days. What is the right engineering fix?"
-  hint="Inspection frequency must be less than or equal to 40 ÷ 2 = 20 days."
+  question="A process feed pump is rated at 100 m³/h and 6 bar, yet it currently delivers only 65 m³/h while still spinning smoothly without loud noise. Where is this pump on the P-F curve?"
+  hint="Remember the RCM II definition: functional failure is the inability to meet required performance, not total mechanical stoppage."
   options={[
     {
-      label: 'Keep the 60-day schedule, just buy a more expensive meter.',
+      label: 'Still before Point P because the electric motor has not tripped.',
       isCorrect: false,
-      feedback: 'Even the best meter cannot see a failure that starts and finishes entirely inside the 60-day gap between visits!',
+      feedback: 'Classic exam trap: spinning does not mean healthy when 35% of required capacity is already lost.',
     },
     {
-      label: 'Shorten rounds to 20 days or less, or install continuous online sensors.',
+      label: 'Already at Functional Failure (Point F) because it no longer meets its required performance standard.',
       isCorrect: true,
-      feedback: 'Spot on! Frequency ≤ P-F ÷ 2 = 20 days. If staffing cannot cover 20-day rounds, deploy online sensors.',
+      feedback: 'Exactly right! Dropping below rated throughput is a partial functional failure and places the asset at Point F.',
     },
     {
-      label: 'Wait until you hear knocking noise, then inspect it.',
+      label: 'Inside the early ultrasound window, safe to leave alone for a full year.',
       isCorrect: false,
-      feedback: 'Audible noise sits right next to Point F — you only have hours left and costs jump to 25x–40x!',
+      feedback: 'Ultrasound catches early friction while output is still 100%, not after losing 35% capacity.',
     },
   ]}
 />
 
-## 4. The detection technique hierarchy (cheap early → expensive late)
+## 3. The Half-Interval Rule: mathematical and engineering proof
 
-In <TermDecoder client:load lang="en" term="PdM" fullName="Predictive Maintenance" plain="Using real condition measurements (sound, vibration, oil, heat) to predict failure early and fix it calmly before breakdown." analogy="Like medical scans catching a problem long before symptoms become an emergency." />, tools rank from earliest to latest:
+The governing scheduling formula for this lesson is: `Inspection Interval ≤ P-F / 2`.
 
-- **Ultrasound:** catches microscopic friction and lubrication issues first (**1x** cost).
-- **Vibration Analysis:** gold standard for rotating machines (**2x–3x** cost).
-- **Oil Analysis:** spots metal wear debris and contamination early (**5x** cost).
-- **Thermography:** detects hot spots 15–30°C above normal (**10x** cost).
-- **Human senses & noise:** audible grinding, heat, smoke — hours from failure (**25x–40x**).
-- **Point F (Total failure):** emergency downtime and penalties (**40x–100x**).
+Why divide by **2** instead of inspecting once every full P-F interval? Test it on an industrial exhaust fan whose bearing degradation has a confirmed **40-day** P-F interval:
 
-<Hierarchy
-  title="Detection technique hierarchy and the cost multiplier"
-  direction="bottom-up"
-  levels={[
-    { label: 'Point F — complete stoppage', detail: '40x to 100x loss with penalties and emergency repair.', icon: '💥' },
-    { label: 'Human senses and noise', detail: 'Last warning before collapse, hours or minutes away, at 25x to 40x with an imminent safety risk.', icon: '👂' },
-    { label: 'Thermography', detail: 'Detects hot spots days to hours ahead, at 10x with possible shaft damage.', icon: '🌡' },
-    { label: 'Oil Analysis', detail: 'Checks viscosity, contamination, and particles weeks to days ahead, at 5x.', icon: '🛢' },
-    { label: 'Vibration Analysis', detail: 'Detects misalignment, unbalance, and bearing defects weeks ahead, at 2x to 3x.', icon: '📳' },
-    { label: 'Ultrasound', detail: 'First detection of friction and lubrication defects months ahead, at 1x — the baseline.', icon: '🦻' },
-  ]}
-  caption="Techniques progress from cheap early warning (1x) to expensive late detection (40x – 100x at Point F)."
-/>
+- **The failing schedule (every 40 days = full P-F):** The technician inspects on Day 0 and finds the bearing healthy. On Day 1—hours after the visit—a defect crosses Point P. It degrades for the entire 40-day window and reaches Point F on Day 41 before or right as the next round arrives. The predictive program delivers zero protection.
+- **The safe baseline (every 20 days = P-F / 2):** Even in the worst possible case where onset occurs on Day 1, the Day 20 round is mathematically guaranteed to catch it halfway down the curve, leaving **20 net days** for calm planning and repair.
+- **Extra lead time for critical assets (every 13 days ≈ P-F / 3):** Expands the net planning window to roughly 27 days when specialty spares require longer delivery, though at higher technician effort—reserve it for top-criticality assets.
+- **Over-inspection (every 3–4 days):** Catches defects early yet burns crew capacity with diminishing reliability returns, starving other critical routes.
 
-<Callout type="warn">
-**Misconception:** "Buying instruments alone protects the plant."
-**Fact:** Instruments without rounds shorter than half the P-F interval are just shelf decoration. Value comes from combining **early detection** with the **right frequency**.
+Three practical field edge cases govern how reliability teams actually deploy the Half-Interval Rule:
+1. **When spare-parts lead time exceeds half the interval (`Lead Time > P-F / 2`):** Even a perfectly timed P-F / 2 route will catch the flaw too late for parts to arrive before Point F. The engineering fix is one of three options: stock an insurance spare on site, upgrade to an earlier detection technology that extends P-F, or tighten rounds toward `P-F / 3`.
+2. **When the P-F interval is very short (hours or a single shift):** Manual handheld routes are neither economical nor practical; transition the asset to **<TermDecoder client:load lang="en" term="Online Continuous Monitoring" fullName="Online Continuous Condition Monitoring" plain="Permanently mounted vibration, temperature, or pressure sensors streaming live telemetry to SCADA/DCS with automated threshold alarms." analogy="Like a continuous heart-rate monitor in intensive care instead of a doctor checking pulse once a week." />** tied directly to control-room alarms.
+3. **Validating P-F intervals with plant history:** Vendor catalogs offer starting points only; review actual CMMS failure histories and past condition trends to calibrate realistic intervals under your plant's real heat, load, and contamination conditions.
+
+<PfHalfIntervalVisual client:visible lang="en" />
+
+<Callout type="myth" title="Common plant misconception: inspecting every asset monthly">
+Standardizing every machine on a 30-day route is methodologically flawed. An asset with a 21-day P-F interval requires rounds every 10 days or less (or continuous online sensors), whereas a slow machine with a 180-day P-F interval does not need bi-weekly visits.
 </Callout>
 
-## 5. Net interval: why oil analysis beats vibration in gearboxes
-
-The <TermDecoder client:load lang="en" term="Net P-F Interval" fullName="Net P-F Interval" plain="The remaining time from the exact moment you detect the defect until functional failure." analogy="If a train leaves in 30 minutes and you notice 20 minutes early, those 20 minutes are your net window!" /> is your real planning cushion.
-
 <QuickCheck
   client:load
   lang="en"
-  question="In a large gearbox, oil analysis shows high iron debris while vibration is still normal. What should you do?"
-  hint="In large gearboxes, microscopic wear flakes separate before tooth damage shakes the casing!"
+  question="An exhaust fan bearing has a 40-day P-F interval, yet current staffing only allows inspection rounds every 60 days. What is the sound engineering fix?"
+  hint="Apply the half-interval rule first: 40 ÷ 2 = 20 days."
   options={[
     {
-      label: 'Ignore the oil report because vibration is still normal.',
+      label: 'Keep the 60-day schedule and buy a more expensive analyzer.',
       isCorrect: false,
-      feedback: 'Dangerous mistake! Normal vibration just means you caught the wear very early during the debris phase.',
+      feedback: 'No analyzer can detect a fault that initiates and fails completely inside the 60-day gap between visits.',
     },
     {
-      label: 'Treat oil debris as an early Point P warning, order spares, and plan a safe outage.',
+      label: 'Shorten rounds to 20 days or less, or deploy continuous online monitoring sensors.',
       isCorrect: true,
-      feedback: 'Exactly right! Acting on early oil debris gives you the longest net interval and lowest repair cost.',
+      feedback: 'Correct! Safe maximum frequency is P-F ÷ 2 = 20 days. When crew capacity cannot sustain 20-day visits, continuous online sensing is the proper engineering alternative.',
+    },
+    {
+      label: 'Wait until operators hear knocking noise, then take a vibration reading.',
+      isCorrect: false,
+      feedback: 'Audible noise sits right next to Point F, leaving hours of lead time and multiplying cost to 25×–40×.',
     },
   ]}
 />
 
+## 4. The CBM/PdM detection hierarchy and cost escalation
+
+Condition-monitoring technologies do not detect degradation simultaneously, nor do they cost the same or target the same failure mechanisms. The difference lies in the physical signal each instrument observes:
+
+| Technique | Physical Symptom Detected | Typical Lead Time | Relative Cost |
+| :--- | :--- | :--- | :--- |
+| Ultrasound (UT) | Microscopic friction & lube starvation | Months to weeks | 1× (baseline) |
+| Vibration / Oil (VA/OA) | Spalling, gear mesh & wear debris | Weeks to months | 2×–5× |
+| IR Thermography (IR) | Hot spots from severe friction or loose lugs | Days to hours | 10× |
+| Human Senses (HS) | Audible grinding, burnt odor, heat, smoke | Hours to minutes | 25×–40× |
+
+In Gulati's text and SMRP guidelines, cost multipliers illustrate the compounding penalty of waiting: moving rightward toward Point F does not merely replace a bearing—it triggers **four stacked cost drivers**:
+
+1. **Expedited freight & procurement:** Shifting from contract-priced stock orders to overnight or air-freight emergency shipping.
+2. **Overtime & call-out labor:** Pulling crews onto night shifts or hiring urgent external contractors.
+3. **Secondary collateral damage:** A seized low-cost bearing can destroy the shaft, housing, coupling, and motor stator.
+4. **Downtime & production penalties:** In continuous plants, a single hour of lost line output dwarfs the bearing purchase price many times over.
+
+To translate predictive measurements into genuine bottom-line savings, SMRP best practices mandate a **closed-loop CBM workflow**: collect repeatable data from permanently marked reference pads, trend changes against a validated baseline instead of reacting to isolated snapshots, assign severity and issue a **CMMS notification**, execute full planning and kitting (spares, tooling, permits), schedule the repair inside an agreed Operations window, and finish with **post-repair verification and root cause elimination**. Whenever the planning handoff is broken—or work orders close without verifying that readings returned to normal—a PdM program deteriorates into a shelf of unused reports.
+
+<PfCostEscalationVisual client:visible lang="en" />
+
+<CbmTechMatrixVisual client:visible lang="en" />
+
+<Hierarchy
+  title="Detection technique hierarchy and relative cost multiplier"
+  direction="bottom-up"
+  levels={[
+    { label: 'Point F — Functional Failure', detail: '40× to 100× relative loss from collateral damage and unplanned line stoppage.', icon: 'F' },
+    { label: 'Human Senses & Noise', detail: 'Last warning hours or minutes ahead, at 25× to 40× cost with elevated safety exposure.', icon: 'HS' },
+    { label: 'Infrared Thermography', detail: 'Flags hot spots days to hours ahead at 10× cost with possible shaft risk.', icon: 'IR' },
+    { label: 'Oil & Wear Debris Analysis', detail: 'Tracks viscosity, contamination, and metal particles weeks to days ahead at 2×–5×.', icon: 'OA' },
+    { label: 'Vibration Analysis', detail: 'Identifies misalignment, unbalance, and bearing defects weeks ahead at 2×–3×.', icon: 'VA' },
+    { label: 'Ultrasound', detail: 'Earliest detection of friction and lubrication defects months ahead at 1× baseline.', icon: 'UT' },
+  ]}
+  caption="Techniques escalate from economical early warning (1×) to costly late reaction (40×–100× at Point F)."
+/>
+
+<Callout type="warn" title="Buying instruments alone never protects the plant">
+Purchasing thermal cameras or vibration analyzers without disciplined routes meeting the half-interval rule—and without connecting alarms to planned CMMS work orders—will not reduce unplanned downtime. Real value lives in **route discipline and net planning time**.
+</Callout>
+
+## 5. Net P-F Interval and worked cases: bearing 6312 & gearbox GBX-201
+
+Many practitioners confuse total P-F interval with the time actually left to execute a repair. The <TermDecoder client:load lang="en" term="Net P-F Interval" fullName="Net P-F Interval" plain="The real remaining window between the exact moment a defect is detected by an instrument and functional failure (Point F)." analogy="If a tank alarm gives 30 minutes of warning and you notice it 12 minutes late, only 18 net minutes remain to act." /> is the sole window your planner truly owns: `Net P-F = P-F Interval - Time Elapsed Since Onset`.
+
+<Callout type="example" title="Worked Example 1 — Ball Bearing 6312 on an Exhaust Fan">
+Suppose bearing 6312 has a vibration P-F interval of `30` days. Setting routes at **15 days** guarantees that even if a fault starts on Day 1, the Day 15 visit catches it with a **15-day Net P-F window**. If the bearing sits in stock (3 days to stage) and coordinating an outage takes 5 days, the schedule succeeds safely. However, if specialty spares require **20 days** of foreign shipping, a 15-day net window is insufficient even at P-F / 2! The engineering remedy is to adopt an earlier technique (ultrasound to extend P-F), tighten rounds toward `P-F / 3`, or hold an insurance spare on site.
+</Callout>
+
+Industrial gearbox **GBX-201** illustrates another staple CMRP exam insight: there is **no single universal sequence** of techniques across all assets! Inside large heavy-duty gearboxes, <TermDecoder client:load lang="en" term="Wear Debris Analysis" fullName="Wear Debris Analysis / Ferrography" plain="Microscopic laboratory analysis of metallic particles suspended in lubricating oil to identify the wearing component and severity." analogy="Checking trace metal flakes in oil is like a targeted lab biopsy identifying stress long before the casing vibrates." /> frequently detects failure **before** vibration spectra change significantly, because fine iron flakes detach from tooth flanks well before geometric tooth deformation excites broad dynamic vibration. Conversely, if the primary defect is fan unbalance or coupling misalignment between motor and gearbox, FFT vibration analysis provides the fastest, clearest diagnosis while oil samples stay clean for months until vibration damages the bearings. That is why high-performing plants combine **multi-technology PdM**: ultrasound guards lubrication and early bearing friction, oil analysis protects gearboxes and hydraulics, vibration diagnoses rotating mechanical faults, and thermography secures switchgear, transformers, and hot spots.
+
 <GearboxDiagnosticVisual client:visible lang="en" />
+
+Field execution discipline determines whether diagnostic data is trustworthy or misleading. In **oil analysis**, pull samples from an active, turbulent flow line at normal operating temperature rather than stagnant sludge at the bottom of the sump. In **vibration and ultrasound**, collect readings from permanently marked pads using consistent load and speed conditions so trend lines remain comparable across months. In **infrared thermography**, account for target emissivity and electrical load percentage so shiny metal surfaces do not disguise dangerous hot spots under falsely low temperature readings. These small execution habits separate world-class reliability programs from noisy, unreliable data.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="On a critical gearbox, oil analysis flags a sudden jump in fine iron debris (Fe 18 ppm) while vibration spectra remain normal. What is the correct engineering response?"
+  hint="In heavy gearboxes, microscopic flakes detach before tooth damage alters casing vibration."
+  options={[
+    {
+      label: 'Ignore the oil report because vibration shows no alarm.',
+      isCorrect: false,
+      feedback: 'Dangerous error! Normal vibration simply confirms you caught the wear extremely early in the oil-debris phase.',
+    },
+    {
+      label: 'Treat the oil report as an early Point P warning, increase sampling frequency, and plan an inspection/repair window.',
+      isCorrect: true,
+      feedback: 'Spot on! Complementary CBM/PdM tools shine together—oil analysis just handed you the longest net lead time.',
+    },
+    {
+      label: 'Shut the line down mid-shift and scrap the entire gearbox immediately.',
+      isCorrect: false,
+      feedback: 'Over-reacting defeats predictive maintenance; verify severity and schedule a calm planned outage.',
+    },
+  ]}
+/>
+
+<Callout type="tip" title="Four golden rules to avoid CMRP exam traps on P-F">
+1. **Point F ≠ total seizure:** Any drop below required operating output (e.g., 100 down to 62 m³/h) is already Functional Failure.
+2. **Divide by 2 is a ceiling, not a suggestion:** Inspecting at the full P-F interval fails whenever a defect begins right after a round.
+3. **Separate strategy from tool:** CBM is the condition-based strategy; PdM is the analytical toolkit enabling prediction.
+4. **Technique defines P-F length:** On the exact same bearing, ultrasound yields a much longer P-F interval than thermography or audible noise.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Which statement best distinguishes Condition-Based Maintenance (CBM) from Predictive Maintenance (PdM)?"
+  hint="Think about the relationship between the overarching strategy and the analytical instruments."
+  options={[
+    {
+      label: 'CBM is the broader strategy triggering work from asset condition; PdM is the suite of diagnostic/trending tools used to forecast failure before Point F.',
+      isCorrect: true,
+      feedback: 'Accurate and aligned with SMRP and Gulati terminology.',
+    },
+    {
+      label: 'PdM is performed only after breakdown, while CBM is purely corrective.',
+      isCorrect: false,
+      feedback: 'Both aim to intercept degradation well before Functional Failure (Point F).',
+    },
+    {
+      label: 'Both are synonyms for fixed 6-month calendar overhauls.',
+      isCorrect: false,
+      feedback: 'Fixed calendar overhauls describe time-based PM (TBM), not CBM or PdM.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -323,7 +530,7 @@ The <TermDecoder client:load lang="en" term="Net P-F Interval" fullName="Net P-F
 
 ## أداة اليوم: محاكي منحنى P-F
 
-حرك مؤشر الفاصل الزمني وشاهد تردد التفتيش المطلوب والفاصل الصافي، وتنقل بين تقنيات الكشف الخمس وراقب تصاعد التكلفة كلما تأخر الكشف.
+حرّك مؤشر الفاصل الزمني لمشاهدة أقصى تردد تفتيش آمن والفاصل الصافي المتبقي، وتنقّل بين تقنيات الكشف الخمس لمتابعة تصاعد التكلفة مع تأخر الرصد.
 
 </LangSection>
 
@@ -331,7 +538,7 @@ The <TermDecoder client:load lang="en" term="Net P-F Interval" fullName="Net P-F
 
 ## Today's tool: P-F Curve Simulator
 
-Move the interval slider and see the required inspection frequency and the net interval; browse the five detection techniques and watch the cost escalate as detection gets later.
+Adjust the P-F interval slider to view the maximum safe inspection frequency and remaining net window, and step through the five detection techniques to observe cost escalation.
 
 </LangSection>
 
@@ -355,7 +562,7 @@ Move the interval slider and see the required inspection frequency and the net i
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على قاعدة نصف الفاصل وترتيب تقنيات الكشف وموقع الحواس البشرية على المنحنى.
+ستة سيناريوهات عملية على قاعدة نصف الفاصل، وترتيب تقنيات الكشف، والفاصل الصافي، وتعريف النقطة F في امتحان CMRP.
 
 </LangSection>
 
@@ -363,7 +570,7 @@ Move the interval slider and see the required inspection frequency and the net i
 
 ## Review what you learned
 
-Scenario questions on the half-interval rule, the ranking of detection techniques, and the position of human senses on the curve.
+Six scenario questions covering the half-interval rule, detection technique ranking, net P-F window, and the CMRP definition of Point F.
 
 </LangSection>
 
@@ -373,18 +580,18 @@ Scenario questions on the half-interval rule, the ranking of detection technique
 
 ## خلاصة
 
-- **النقطة P أول عرض قابل للرصد** والمعدة ما تزال تعمل طبيعياً، والنقطة F فقدان الوظيفة بالمستوى المعياري المطلوب ولو دون توقف تام.
-- **قاعدة التفتيش: التردد يساوي نصف الفاصل أو أقل**، فيستحيل رياضياً أن يبدأ العطل وينهار بين جولتين متتاليتين.
-- **التقنيات تتدرج زمنياً**: الموجات فوق الصوتية ثم الاهتزازات ثم الزيوت ثم الحرارة ثم الحواس البشرية، وتتضاعف التكلفة من 1x إلى عشرات الأضعاف مع التأخر.
-- **الفاصل الزمني نافذة شراء وقت** للتخطيط والجدولة، والفاصل الصافي هو المهلة العملية من الاكتشاف الفعلي حتى الانهيار.
+- **النقطة P** هي أول خلل قابل للقياس والمعدة ما تزال تعمل طبيعياً، و**النقطة F** هي فقدان الوظيفة بالمستوى المعياري المطلوب ولو دون توقف تام.
+- **قاعدة نصف الفاصل (`Interval ≤ P-F / 2`)** تضمن رياضياً عدم نشوء العطل وانهياره داخل الفجوة بين جولتي فحص متتاليتين.
+- **تتدرج تقنيات الكشف زمنياً** من الموجات فوق الصوتية ثم الاهتزازات والزيت إلى الحرارة فالحواس البشرية، وتقفز التكلفة من 1× إلى 40×–100× عند النقطة F.
+- **الفاصل الصافي** هو المهلة العملية الحقيقية للتخطيط والجدولة بعد لحظة الاكتشاف الفعلي، وتتغير الأسبقية حسب طبيعة المعدة كما في تفوق تحليل الزيت على الاهتزاز في التروس الثقيلة.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 2.1"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="جميل! بس لو مصنعك فيه 3000 معدة... هتركّب حساسات وتعمل جولات على الـ 3000 كلهم؟"
-  body="أكيد لأ! الميزانية والفنيين محدودين. فقبل ما نحط خطة مراقبة أو نشتري قطع غيار، لازم نرتّب المعدات حسب خطورتها وأهميتها: أنهي معدة لو وقفت المصنع يقف؟ وده بالظبط درس المحطة التانية الأول (2.1 — تحليل الحرجية)."
+  eyebrow="الخطوة التالية في المسار"
+  headline="إذا كان مصنعك يضم 3,000 معدة، فهل ستطبّق مسارات CBM وحساسات المراقبة عليها كلها؟"
+  body="بالتأكيد لا؛ الميزانية والفنيون محدودون. قبل توزيع المسارات أو حجز قطع الغيار، لا بد من ترتيب الأصول علمياً حسب أثر فشلها على السلامة والإنتاج والتكلفة. هذا هو موضوع الدرس الأول في المحطة الثانية: 2.1 — تحليل حرجية الأصول (Asset Criticality Analysis)."
 />
 
 </LangSection>
@@ -393,18 +600,18 @@ Scenario questions on the half-interval rule, the ranking of detection technique
 
 ## Summary
 
-- **Point P is the first detectable condition** while the equipment still works normally, and Point F is the loss of function at the required standard level even without a total stop.
-- **The inspection rule: frequency equals half the interval or less**, making it mathematically impossible for a failure to start and collapse between two consecutive rounds.
-- **Techniques progress in time**: ultrasound, then vibration, then oils, then heat, then human senses — and the cost multiplies from 1x to tens of times with delay.
-- **The P-F interval is a time-buying window** for planning and scheduling, and the net interval is the practical window from actual detection to collapse.
+- **Point P** is the earliest measurable flaw while the asset still performs normally; **Point F** is the loss of required function even without total seizure.
+- **The Half-Interval Rule (`Interval ≤ P-F / 2`)** mathematically prevents a fault from initiating and collapsing undetected between two consecutive rounds.
+- **Detection techniques progress over time** from ultrasound through vibration and oil analysis to thermography and human senses, escalating cost from 1× to 40×–100× at Point F.
+- **The Net P-F Interval** is your planner's true execution window after detection, and technique ranking shifts with asset physics—such as oil debris leading vibration in heavy gearboxes.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 2.1"
   eyebrow="Next Step in the Story"
-  headline="Great! But if your plant has 3,000 machines... will you put sensors on all 3,000?"
-  body="Of course not! Budget and technicians are limited. Before building monitoring routes or buying spares, we must rank which machines matter most: that is Asset Criticality Analysis in Lesson 2.1!"
+  headline="If your plant operates 3,000 assets, will you deploy CBM routes and online sensors on every single one?"
+  body="Certainly not—budget and crew hours are finite. Before designing monitoring routes or stocking insurance spares, we must rank assets objectively by EHS, production, and cost consequences. That is Lesson 2.1: Asset Criticality Analysis."
 />
 
 </LangSection>

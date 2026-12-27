@@ -5,18 +5,20 @@ station: station-cmrp-2
 number: "2.1"
 title: "تحليل الحرجية وتصنيف الأصول"
 titleEn: "Asset Criticality & Risk Matrix"
-minutes: 25
+minutes: 35
 order: 1
 objectives:
-  - "أن يطبق المتعلم معادلة الخطر (الاحتمالية × العواقب) لتقييم أي أصل صناعي."
-  - "أن يرتب عواقب الفشل الأربعة مع أولوية السلامة والبيئة غير القابلة للتفاوض."
-  - "أن يصنف الأصول إلى فئات (A / B / C) ويربط كل فئة بتكتيك الصيانة وسياسة قطع الغيار."
-  - "أن يفرق بين حرجية الأصل الثابتة وأولوية أمر الشغل الديناميكية."
+  - "أن يبني المتعلم دراسة حرجية متكاملة (ACA) من الصفر بفريق متعدد التخصصات وسجل أصول منضبط."
+  - "أن يطبق معادلة الخطر (الاحتمالية × العواقب) عبر المحاور الأربعة مع أولوية السلامة غير القابلة للتفاوض (EHS = 5)."
+  - "أن يصنف الأصول إلى فئات (A / B / C) وفق قاعدة باريتو ويربط كل فئة بتكتيك الصيانة وسياسة قطع الغيار."
+  - "أن يحسب أثر الازدواجية (1+1 و N+1) بالأرقام على إتاحة المنظومة وحرجية الأصل."
+  - "أن يفرق بدقة بين حرجية الأصل الثابتة وأولوية أمر الشغل الديناميكية (RIME) ويكشف فخاخ امتحان CMRP."
 objectivesEn:
-  - "Apply the risk equation (probability × consequence) to rank any industrial asset."
-  - "Order the four failure consequence dimensions with non-negotiable EHS priority."
-  - "Classify assets into tiers (A / B / C) and link each tier to tactics and spares policy."
-  - "Distinguish static asset criticality from dynamic work order priority."
+  - "Build a plant Asset Criticality Analysis (ACA) from scratch with a cross-functional team and clean asset register."
+  - "Apply the risk equation (probability × consequence) across four dimensions with non-negotiable EHS level-5 override."
+  - "Classify assets into tiers (A / B / C) under Pareto 80/20 and align maintenance tactics and spares policies."
+  - "Calculate redundancy impact (1+1 and N+1) on system availability and asset criticality tier."
+  - "Distinguish static asset criticality from dynamic work order priority (RIME) and avoid CMRP exam traps."
 hasTool: true
 toolName: "مصفوفة الحرجية"
 toolNameEn: "Criticality Matrix"
@@ -32,11 +34,17 @@ import GlossaryCard from '../../../components/ui/GlossaryCard.astro';
 import StoryBridge from '../../../components/ui/StoryBridge.astro';
 import LangSection from '../../../components/ui/LangSection.astro';
 import Infographic from '../../../components/ui/figures/Infographic.astro';
+import StatGrid from '../../../components/ui/figures/StatGrid.astro';
 import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import CriticalityMatrix from '../../../components/islands/tools/cmrp/CriticalityMatrix.tsx';
 import CriticalityPlantVisual from '../../../components/islands/visuals/cmrp/CriticalityPlantVisual.tsx';
+import CriticalityRedundancyVisual from '../../../components/islands/visuals/cmrp/CriticalityRedundancyVisual.tsx';
+import CriticalitySparesPolicyVisual from '../../../components/islands/visuals/cmrp/CriticalitySparesPolicyVisual.tsx';
+import CriticalitySafetyOverrideVisual from '../../../components/islands/visuals/cmrp/CriticalitySafetyOverrideVisual.tsx';
+import CriticalityVsPriorityVisual from '../../../components/islands/visuals/cmrp/CriticalityVsPriorityVisual.tsx';
+import ConsequenceRubricMatrixVisual from '../../../components/islands/visuals/cmrp/ConsequenceRubricMatrixVisual.tsx';
 import { quizCmrp21 } from '../../../data/quiz/cmrp/quiz-cmrp-2-1';
 
 <LangSection lang="ar">
@@ -47,101 +55,240 @@ import { quizCmrp21 } from '../../../data/quiz/cmrp/quiz-cmrp-2-1';
   stepLabel="STEP 3 / 21 • CMRP"
   eyebrow="فين إحنا من القصة؟ — بداية المحطة التانية"
   headline="من المعدة الواحدة لخريطة المصنع كله: مين يستاهل اهتمامك الأول؟"
-  body="في المحطة الأولى فهمنا إزاي المعدة بتتعطل وإزاي نلقط العطل بدري. بس في مصنع حقيقي فيه آلاف المعدات، والميزانية والفنيين محدودين. لو حاولت تهتم بكل لمبة وطلمبة بنفس الدرجة هتنهار! درس النهارده هو بوصلة ترتيب الأولويات قبل ما نكتب أي خطة صيانة."
+  body="في المحطة الأولى فهمنا إزاي المعدة بتتعطل وإزاي نلقط علامات العطل بدري قبل ما تقف. بس لما تدخل مصنع حقيقي فيه 3,000 معدة وميزانية وفنيين محدودين، لو حاولت تصون كل لمبة ومروحة وطلمبة بنفس الدرجة هتنهار فوراً! درس النهارده هو البوصلة اللي بنرتّب بيها أولويات المصنع كله قبل ما نكتب أي خطة صيانة أو نشتري قطعة غيار واحدة."
   question="عندك مضختين بنفس الموديل والسعر بالظبط: واحدة شغالة لوحدها على خط حيوي، والتانية جنبها بديل احتياطي جاهز. هل الاتنين بنفس الأهمية؟"
 />
 
 ## 1. قبل المصنع: فكرة فرز الطوارئ في المستشفى
 
-تخيل دكتور في **قسم الطوارئ** ودخله 3 مرضى في نفس اللحظة: واحد قلبه واقف، وواحد رجله مكسورة، وواحد عنده رشح خفيف. هل العدل إنه يعالجهم بنفس الترتيب أو بنفس التكلفة؟
+تخيل دكتور في **قسم الطوارئ** دخل عليه 3 مرضى في نفس اللحظة: مريض قلبه واقف، ومريض رجله مكسورة، ومريض عنده رشح خفيف. هل العدل إنه يعالجهم بنفس الترتيب ويصرف عليهم نفس الأجهزة والتحاليل؟
 
-طبعاً لأ! هو بيفرز الحالات الأول عشان ينقذ الأخطر. **تحليل الحرجية** (<TermDecoder client:load lang="ar" term="ACA" fullName="Asset Criticality Analysis" plain="طريقة منظمة بنفرز بيها كل معدات المصنع عشان نعرف مين الأخطر والأهم، فنوجّه لها أغلى حساسات وقطع غيار وأكبر اهتمام." analogy="زي نظام الفرز في طوارئ المستشفى: الحالات الحرجة تدخل العناية فوراً، والخفيفة تاخد علاج بسيط." />) هو نفس الفرز ده، بس للمعدات!
+طبعاً لأ! هو بيفرز الحالات الأول عشان ينقذ الأخطر فوراً. **تحليل الحرجية** (<TermDecoder client:load lang="ar" term="ACA" fullName="Asset Criticality Analysis" plain="طريقة منظمة بنفرز بيها كل معدات المصنع عشان نعرف مين الأخطر والأهم، فنوجّه لها أغلى حساسات وقطع غيار وأكبر اهتمام." analogy="زي نظام الفرز في طوارئ المستشفى: الحالات الحرجة تدخل العناية فوراً، والخفيفة تاخد علاج بسيط." />) هو نفس الفرز ده بالظبط، بس للمعدات!
 
-## 2. معادلة الخطر: مش بس "هيتعطل كام مرة؟"
+السبب العملي بسيط: في أي مصنع في العالم، الموارد دايماً محدودة — عدد الفنيين محدود، ساعات الإيقاف المخطط محدودة، ورأس المال المتاح في المخازن محدود. لما تطبق صيانة وقائية أسبوعية على مروحة تهوية في مخزن الكراتين وتهمل حساسات الاهتزاز على ضاغط الغاز الرئيسي، إنت مش بتحقق "المساواة" — إنت بتعرض المصنع للتوقف والخسائر وبتستنزف فريقك في شغل عائدُه صفر.
 
-درجة الخطر بتحسب حاجتين مضروبين في بعض: **الخطر = الاحتمالية × العواقب** (من 1 إلى 25 على مصفوفة 5 × 5):
+<StatGrid
+  title="كيف توزّع قاعدة باريتو (80/20) المخاطر داخل مصنع حقيقي؟"
+  stats={[
+    { value: '10–15%', label: 'أصول الفئة A (الحرجة)', detail: 'تمثل قرابة 75%–80% من مخاطر السلامة وتوقف الإنتاج.', tone: 'rose' },
+    { value: '30–40%', label: 'أصول الفئة B (الأساسية)', detail: 'تؤثر على سرعة الخط أو تملك بديلاً يمتص الصدمة.', tone: 'amber' },
+    { value: '~50%', label: 'أصول الفئة C (غير الحرجة)', detail: 'أثر ضئيل وتكلفة إصلاح بسيطة وتوفر محلي فوري.', tone: 'teal' },
+  ]}
+/>
 
-- **احتمالية الفشل (1 إلى 5):** من 1 (نادر جداً — أقل من مرة كل 5 إلى 10 سنوات) لحد 5 (مستمر — كل أسبوع أو شهر).
-- **شدة العواقب (1 إلى 5):** لو عطل فعلاً، الخسارة قد إيه؟ من 1 (تأثير بسيط) لحد 5 (كارثة بشرية أو حريق أو توقف كامل).
+## 2. كيف نبني دراسة حرجية (ACA) من الصفر في مصنع حقيقي؟
 
-لما نقيّم **عواقب الفشل** بنبص على 4 محاور بالترتيب ده:
-1. **السلامة والصحة والبيئة (<TermDecoder client:load lang="ar" term="EHS" fullName="Environment, Health, and Safety" plain="كل ما يخص حياة البشر وسلامتهم ومنع الحرائق والتسريبات البيئية — وده دائماً رقم 1 بلا نقاش." analogy="زي فرامل الأمان في العربية؛ ما ينفعش تتهاون فيها عشان توفر فلوس." />):** أي معدة عطلها يهدد الأرواح تبقى حرجة فوراً.
-2. **الإنتاج والعمليات:** هل المصنع يقف كله؟ وهل في معدة احتياطي (<TermDecoder client:load lang="ar" term="Redundancy" fullName="Installed Standby / Redundancy" plain="وجود معدة تانية بديلة راكبة وجاهزة تشتغل فوراً لو الأولى وقفت، فتمتص الصدمة." analogy="زي الإطار الاحتياطي في العربية — وجوده بيقلل خطر البنشر." />)？
-3. **تكلفة الإصلاح المباشرة:** قطع الغيار والعمالة.
-4. **العملاء والسمعة:** هل العطل يأخر التسليم أو يبوظ الجودة؟
+كتير من المهندسين لما يقرأوا كتب الصيانة بيفتكروا إن تحليل الحرجية مجرد جدول أرقام بيتعمل في ساعة على Excel. في الواقع الميداني، **جودة الدراسة بتتحدد قبل ما تقيّم أول معدة**. لو دخلت الاجتماع ببيانات ناقصة أو فريق غلط، النتيجة هتبقى مجرد ملف جميل محدش بيستخدمه في الشغل اليومي.
 
-<Callout type="tip">
-**قاعدة ذهبية:** لو شدة العواقب وصلت **5** (كارثة سلامة أو بيئة)، المعدة بتتصنّف **فئة A تلقائياً** — حتى لو احتمال عطلها نادر جداً! الأرواح مش رقم في متوسط حسابي.
+دي الخطوات الأربع العملية اللي بتطبقها المصانع المنضبطة وفق ممارسات **SMRP** و**ISO 31000**:
+
+### الخطوة الأولى: تنظيف سجل الأصول وبناء الهيكل الهرمي
+قبل أي ورشة عمل، اسحب قائمة المعدات من نظام **CMMS** ورتبها في شجرة واضحة وفق معيار <TermDecoder client:load lang="ar" term="ISO 14224" fullName="ISO 14224 Petroleum & Petrochemical Reliability Data Standard" plain="المعيار الدولي اللي بيحدد إزاي نرتب معدات المصنع في شجرة موحدة (مصنع ← وحدة ← خط ← نظام ← أصل ← مكون) عشان البيانات والأعطال تفضل منظمة ومقروءة." analogy="زي نظام الترقيم الموحد للكتب في المكتبة الكبرى: من غيره هتدور ساعة على كتاب واحد ومش هتلاقيه." />. الأهم إنك تحدد **حدود كل أصل (Boundary)**: هل "المضخة P-101" تشمل المحرك الكهربائي والوصلة (Coupling) والقاعدة أم المحرك له رقم أصل مستقل؟ الخلط هنا يخلي معدتين ياخدوا تقييمين متضاربين.
+
+### الخطوة الثانية: تشكيل الفريق متعدد التخصصات
+أسوأ غلطة ممكن يرتكبها مدير صيانة هي إنه يقفل على نفسه مكتبه ويقيّم 1,000 معدة لوحده! ليه؟ لأن الصيانة وحدها مش شايفة الصورة الكاملة. الفريق الصح في ورشة الـ ACA لازم يضم:
+- **التشغيل (Operations):** أدرى الناس بنقاط الاختناق الفعلية وماذا يحدث لحظة توقف الخط.
+- **الصيانة والموثوقية (Maintenance & Reliability):** يقدمون سجل الأعطال الحقيقي، متوسط زمن الإصلاح، وفرص الرصد المبكر.
+- **السلامة والصحة والبيئة (<TermDecoder client:load lang="ar" term="EHS" fullName="Environment, Health & Safety" plain="إدارة السلامة والصحة المهنية والبيئة المسؤولة عن منع الإصابات والانفجارات والتسريبات البيئية داخل المصنع." analogy="زي فريق الإطفاء والإنقاذ جوه المنشأة — كلمته بتمشي قبل أي حساب إنتاج أو أرباح." />):** يملكون حق الفيتو في أي معدة تمس الأرواح أو الانبعاثات أو الحرائق.
+- **سلاسل الإمداد والمشتريات (Supply Chain):** يعرفون مهل التوريد الحقيقية (`Lead Time`) — قطعة سعرها 500 دولار لكن استيرادها يأخذ 14 أسبوعاً تغيّر الحسبة تماماً!
+- **هندسة العمليات (Process Engineering):** توضّح وجود الخزانات الاحتياطية (Buffers) وسعة الخطوط المتوازية.
+
+### الخطوة الثالثة: اعتماد معايير رقمية مكتوبة قبل بدء التقييم
+لو سألت خمسة مهندسين: "العطل ده خطير؟" هتسمع خمس إجابات مختلفة حسب مزاج كل واحد. عشان كده، قبل الورشة بنكتب **قاموس أرقام متفق عليه** يترجم الكلام الإنشائي إلى أرقام واضحة: مثلاً "خسارة إنتاج أقل من 5,000 دولار = مستوى 2"، "من 5,000 إلى 50,000 دولار = مستوى 3"، "أكثر من 250,000 دولار أو توقف أكثر من 24 ساعة = مستوى 4". القاموس ده بيقضي تماماً على **تحيّز أعلى صوت في الاجتماع (`Loudest Voice Bias`)**.
+
+### الخطوة الرابعة: ربط النتيجة فوراً بنظام CMMS
+مخرج الورشة ما يفضلش PDF مركون في الإيميل. كل تصنيف (`A / B / C`) بيتسجل مباشرة في بطاقة الأصل داخل **CMMS**، وبيُربط تلقائياً بخطة الصيانة، وتقارير الإدارة، ونظام أولويات أوامر الشغل، وسياسة قطع الغيار في المخزن.
+
+<Callout type="warn">
+**تحذير من تقييم المكتب المغلق:** لو قيّم مهندس الصيانة وحده 1,400 معدة بدون إشراك التشغيل والسلامة والمشتريات، فالدراسة ستغفل غرامات العقود ومخاطر التسريب ومهل التوريد الطويلة، ولن يثق بها فريق المصنع عند الجدولة.
 </Callout>
 
-## 3. تصنيف المصنع لـ 3 فئات (A / B / C)
+## 3. معادلة الخطر والأبعاد الأربعة وقاعدة تجاوز السلامة
 
-معظم المصانع بتقسم معداتها بقاعدة **80/20** إلى 3 مستويات واضحة:
+درجة الخطر على مصفوفة **5 × 5** تُحسب بضرب متغيرين أساسيين: **الخطر = الاحتمالية × العواقب** (`Risk = P × C`، من 1 إلى 25):
 
-- **فئة A — الحرجة (10%–15%):** نقاط فشل مفردة بلا بديل. **التكتيك:** مراقبة مستمرة بالحالة (CBM) وقطع غيار تأمينية جاهزة في المخزن.
-- **فئة B — الأساسية (30%–40%):** بتبطّأ الإنتاج أو ليها بديل. **التكتيك:** صيانة وقائية دورية (PM) وفحص شهري ومخزون قياسي (Min/Max).
-- **فئة C — غير الحرجة (~50%):** أثر ضئيل وتوفر سهل في السوق. **التكتيك:** التشغيل حتى العطل (RTF) كقرار ذكي يوفر تجميد الفلوس!
+- **احتمالية الفشل (`P`, 1 إلى 5):**
+  1. **نادر جداً:** أقل من مرة كل 5 إلى 10 سنوات.
+  2. **غير محتمل:** مرة كل 2 إلى 5 سنوات.
+  3. **محتمل:** مرة سنوياً تقريباً.
+  4. **مرتفع:** مرة كل بضعة أشهر.
+  5. **مستمر ومتكرر:** شهرياً أو أسبوعياً.
+
+- **شدة العواقب (`C`, 1 إلى 5):** لما المعدة تتعطل فعلاً، إيه أسوأ أثر محتمل؟ بنقيسها عبر **4 أبعاد مرتبة بالصرامة**:
+
+<ConsequenceRubricMatrixVisual client:visible lang="ar" />
+
+<Callout type="tip">
+**القاعدة الذهبية غير القابلة للتفاوض (Safety Override):** لو شدة العواقب على محور **السلامة والبيئة (EHS)** وصلت إلى **5**، فإن الأصل يُصنّف **فئة A تلقائياً** — حتى لو كانت احتماليته **1** (نادر جداً — مرة كل 10 سنوات)! الأرواح ليست رقماً في متوسط حسابي.
+</Callout>
+
+أقرب مثال عملي هو **صمام الأمان (PSV)** على وعاء غاز مضغوط: ممكن يعيش سنين طويلة من غير ما يحتاج يفتح (`P = 1`)، لكن لو جاءت لحظة زيادة الضغط وفشل في الفتح، النتيجة انفجار (`EHS = 5`). الضرب الأعمى (`1 × 5 = 5`) يرميه بالخطأ في الفئة C، بينما قاعدة تجاوز السلامة بتقفله فوراً على **فئة A**:
+
+<CriticalitySafetyOverrideVisual client:visible lang="ar" />
+
+### ليه المنهجية المبنية على العواقب أقوى من التكرار أو السعر؟
+بعض المصانع المبتدئة بتصنف الأصول بناءً على **تكرار الأعطال فقط (`Probability-Driven`)** أو بناءً على **ثمن شراء المعدة (`Cost-Driven`)**. الطريقتين دول فخ خطير:
+- معدة رخيصة جداً زي **حساس حرارة أو صمام أمان** ممكن سعرها ما يعدّيش 300 دولار وما بتعطلش كتير، لكن لو فشلت توقف خط بـ 50 مليون دولار أو تسبب حريق.
+- وفي المقابل، **سيور ناقلة مساعدة** بتتعطل كتير (`P = 5`) لكن إصلاحها رخيص وبياخد 20 دقيقة وما فيش أي خطر سلامة (`C = 1`) — لو ركّزت كل ميزانيتك عليها هتهمل الأصول الكارثية اللي بتهدد المصنع.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="صمام أمان (PSV) على خزان غاز طبيعي، احتمالية فشله نادرة جداً (1 من 5)، لكن فشله لحظة الخطر يؤدي لانفجار كارثي (عواقب EHS = 5). كيف يصنّف؟"
+  hint="قاعدة السلامة غير القابلة للتفاوض!"
+  options={[
+    {
+      label: 'فئة C لأن حاصل الضرب (1 × 5 = 5) منخفض حسابياً.',
+      isCorrect: false,
+      feedback: 'ده أشهر فخ في امتحان CMRP! حاصل الضرب الأعمى لا يطبق على مخاطر السلامة الكارثية.',
+    },
+    {
+      label: 'فئة A تلقائياً بسبب قاعدة تجاوز السلامة (EHS = 5).',
+      isCorrect: true,
+      feedback: 'صح 100%! أي أصل عواقبه 5 في السلامة والبيئة يُصنّف فئة A فوراً مهما كانت ندرة احتماليته.',
+    },
+  ]}
+/>
+
+## 4. التصنيف الثلاثي (`A / B / C`) وسياسة الصيانة وقطع الغيار
+
+بعد ما تطلع درجة كل أصل، بنقسم المصنع إلى 3 فئات عملية مرتبطة مباشرةً بالقرار الهندسي والمالي في الورشة والمخزن:
+
+- **فئة A — الأصول الحرجة (10%–15%):** أي <TermDecoder client:load lang="ar" term="SPOF" fullName="Single Point of Failure" plain="معدة أو مكون واحد لو تعطل يوقف خط الإنتاج أو المصنع كله فوراً لأنه مالوش أي بديل احتياطي يغطي مكانه." analogy="زي السلسلة اللي شايلة حمل تقيل: لو حلقة واحدة فيها اتكسرت، الحمل كله يقع." /> أو أصل يمس السلامة والبيئة (`EHS = 5`). **التكتيك:** مراقبة مشروطة مستمرة بالحالة (**CBM**) باهتزازات وحرارة وتحليل زيوت + دراسة إضافة بديل احتياطي. **المخزون:** <TermDecoder client:load lang="ar" term="Insurance Spares" fullName="Insurance Spare Parts" plain="قطع غيار حرجة وغالية ومهلة توريدها طويلة، بنحفظها في المخزن مخصوص لحماية أصل فئة A من التوقف الكارثي حتى لو مرت سنين من غير ما نستخدمها." analogy="زي بوليصة التأمين ضد الحريق في البيت: ما بتدفعش قسطها عشان بيتك يتحرق، بتدفعها عشان ما تفلسش لو حصل حريق!" /> حتى لو معدل سحبها صفر!
+- **فئة B — الأصول الأساسية (30%–40%):** تؤثر على سرعة الإنتاج أو تملك بديلاً يمتص الصدمة. **التكتيك:** صيانة وقائية دورية (**PM**) مع مسارات قياس محمولة شهرية. **المخزون:** مخزون قياسي بنظام الحد الأدنى والأعلى (**Min/Max**).
+- **فئة C — الأصول غير الحرجة (~50%):** أثر ضئيل وتكلفة إصلاح بسيطة وتوفر فوري في السوق المحلي. **التكتيك:** <TermDecoder client:load lang="ar" term="RTF" fullName="Deliberate Run-to-Failure" plain="قرار هندسي ومالي واعٍ إننا نسيب المعدة غير الحرجة تشتغل لحد ما تعطل وبعدين نصلحها أو نبدلها، بدل ما نضيع وقت الفنيين والميزانية على صيانتها الوقائية." analogy="زي لمبة الإضاءة في ممر عادي: ما بتعملش عليها فحص أسبوعي — لما تتحرق بتبدلها بلمبة تانية في دقيقتين." />. **المخزون:** عدم تجميد رأس المال — الشراء عند الطلب (**Free Stock / JIT**).
 
 <Infographic
-  title="التصنيف الثلاثي للأصول (A / B / C) وقاعدة باريتو"
+  title="التصنيف الثلاثي للأصول (A / B / C) وربطه بالتكتيك والمخزون"
   items={[
-    { title: 'فئة A — الأصول الحرجة', detail: 'نحو 10% إلى 15% من المعدات — نقاط فشل مفردة بلا بديل وفشلها كارثة. التكتيك: مراقبة مشروطة (CBM) بمجسات اهتزاز مستمرة، وقطع غيار تأمينية مخصصة.', icon: '🔴', color: 'rose' },
-    { title: 'فئة B — الأصول الأساسية', detail: 'نحو 30% إلى 40% — تؤثر على سرعة الإنتاج أو تملك بديلاً يخفف الصدمة. التكتيك: صيانة وقائية دورية (PM) ومخزون قياسي بنظام الحدين (Min/Max).', icon: '🟡', color: 'amber' },
-    { title: 'فئة C — الأصول غير الحرجة', detail: 'نحو 50% من المعدات — أثر ضئيل وتكلفة إصلاح بسيطة وتوفر فوري. التكتيك: التشغيل حتى العطل (Run to Failure) دون تجميد الأموال في التخزين.', icon: '🟢', color: 'teal' },
+    { title: 'فئة A — الأصول الحرجة (10%–15%)', detail: 'نقاط فشل مفردة بلا بديل أو عواقب سلامة (EHS = 5). التكتيك: مراقبة مشروطة مستمرة (CBM). المخزون: قطع تأمينية محجوزة (Insurance Spares) لحماية المنشأة.', icon: '🔴', color: 'rose' },
+    { title: 'فئة B — الأصول الأساسية (30%–40%)', detail: 'تؤثر على سرعة الإنتاج أو تملك بديلاً يخفف الصدمة. التكتيك: صيانة وقائية دورية (PM) ومسارات فحص شهرية. المخزون: مخزون قياسي بنظام الحدين (Min/Max).', icon: '🟡', color: 'amber' },
+    { title: 'فئة C — الأصول غير الحرجة (~50%)', detail: 'أثر ضئيل وتوفر محلي فوري. التكتيك: تشغيل مدروس حتى العطل (RTF) كقرار مالي ذكي. المخزون: شراء عند الطلب (Free Stock / JIT) دون تجميد السيولة.', icon: '🟢', color: 'teal' },
   ]}
-  caption="يرتبط بكل فئة قرار هندسي ومخزني مختلف — الموارد المحدودة تُوجَّه للأعلى أثراً بدل المساواة في الصيانة."
-/>
-
-<QuickCheck
-  client:load
-  lang="ar"
-  question="مضختان من نفس الموديل والسعر بالظبط: الأولى شغالة لوحدها على خط حيوي بلا بديل، والتانية راكب جنبها مضخة احتياطي جاهزة. هل تصنيف الحرجية بتاعهم واحد؟"
-  hint="افتكر: الحرجية صفة الوظيفة وسياق التشغيل، مش صفة الحديد والسعر!"
-  options={[
-    {
-      label: 'آه، لأن الاتنين نفس الموديل ونفس السعر.',
-      isCorrect: false,
-      feedback: 'ده فخ مشهور! المعدة ما بتتقيّمش بسعرها، بتتقيّم باللي هيحصل لو وقفت. وجود بديل جاهز بيغير النتيجة تماماً.',
-    },
-    {
-      label: 'لأ، اللي بدون بديل فئة A، واللي جنبها بديل بتنزل لفئة أقل.',
-      isCorrect: true,
-      feedback: 'ممتاز! الازدواجية (Redundancy) تمتص صدمة العطل وتمنع توقف الخط، فالحرجية تتغير حسب السياق.',
-    },
-  ]}
-/>
-
-## 4. فخ الامتحان: الحرجية الثابتة مقابل الأولوية المتغيرة
-
-ناس كتير بتخلط بين المصطلحين دول:
-- **حرجية الأصل (Asset Criticality):** **ثابتة** — بتعبر عن أهمية المعدة في التصميم (زي ما إن عمود المبنى مهم دائماً).
-- **أولوية <TermDecoder client:load lang="ar" term="أمر الشغل" fullName="Work Order" plain="التذكرة الرسمية المعتمدة في المصنع اللي بتكلف فريق الصيانة بمهمة محددة وبتسجل وقتها وتكلفتها." analogy="زي تذكرة الطلب في المطعم أو أمر العلاج في المستشفى — ما ينفعش الشغل يتم عشوائي بدونها." /> (Work Order Priority):** **ديناميكية ومتغيرة** = الحرجية × درجة إلحاح الموقف دلوقتي!
-
-<QuickCheck
-  client:load
-  lang="ar"
-  question="معدة بسيطة من الفئة C (غير حرجة)، لكن انسكب منها زيت على الممر الرئيسي وممكن يزحلق الفنيين فوراً! إيه أولوية أمر شغل تنظيف وإصلاح التسريب ده؟"
-  hint="السلامة البشرية اللحظية بترفع الإلحاح للسقف!"
-  options={[
-    {
-      label: 'أولوية منخفضة لأن المعدة فئة C.',
-      isCorrect: false,
-      feedback: 'انتبه للفرق بين الحرجية والأولوية! حرجية المعدة ثابتة (C)، لكن خطر الانزلاق الحالي حول أمر الشغل إلى طوارئ سلامة فورية.',
-    },
-    {
-      label: 'أولوية عاجلة جداً بسبب خطر السلامة اللحظي.',
-      isCorrect: true,
-      feedback: 'تفكير سليم! الأولوية = الحرجية × الإلحاح اللحظي. أي خطر على سلامة الأشخاص يأخذ أقصى أولوية فوراً.',
-    },
-  ]}
+  caption="كل فئة تحمل قرار صيانة وقرار مخزون مختلفاً — الميزانية المحدودة تتجه للأعلى أثراً بدل المساواة المهدرة."
 />
 
 <Callout type="myth">
-**أسطورة:** "كل المعدات تستحق نفس الاهتمام الوقائي — والعدل يعني المساواة في الصيانة."
-**الحقيقة:** العدل الهندسي يعني التركيز على الأعلى أثراً: المساواة تهدر الميزانية على الفئة C وتترك الفئة A مكشوفة للكارثة.
+**أسطورة المخازن:** "أي قطعة غيار قعدت 4 سنين في الرف محدش سحبها هي مخزون راكد لازم نبيعه!"
+**الحقيقة الهندسية:** ده صح لمعدات الفئة C فقط. أما عمود توربينة رئيسي (80,000 دولار، مهلة توريد 16 أسبوعاً) لأصل فئة A، فوجوده على الرف هو **تأمين على استمرارية المصنع**. معادلات الاستهلاك التقليدية بتخطئ هنا لأنها لا ترى تكلفة التوقف الكارثي.
 </Callout>
 
+<CriticalitySparesPolicyVisual client:visible lang="ar" />
+
+## 5. مثال مصنع محلول خطوة بخطوة: أثر الازدواجية (`1+1` و `N+1`) بالأرقام
+
+واحدة من أهم الحقائق الهندسية في الامتحان والواقع: **الحرجية صفة الوظيفة وسياق التشغيل وليست صفة المعدن أو الفاتورة!**
+
+افترض إن عندنا مضختين متطابقتين من نفس الموديل والسعر على خط تشغيل مستمر طول السنة (`8,760` ساعة)، وساعة التوقف بتكلف المصنع **`2,500` دولار/ساعة**:
+- **المعطيات لكل مضخة:** إتاحتها الفردية **`A = 95%`**، يعني احتمالية إنها تكون واقفة للعطل في أي لحظة هي `q = 1 − 0.95 = 0.05`.
+
+### الخطوة 1: حساب الحالة الفردية (`Solo / 1×100%` — بدون بديل)
+1. **إتاحة المنظومة:** `A_sys = 0.95` أي **`95.00%`**.
+2. **ساعات التوقف السنوية المتوقعة:** `8,760 × 0.05` = **`438.0` ساعة/سنة**.
+3. **الخسارة المالية المتوقعة سنوياً:** `438.0 × 2,500` = **`1,095,000` دولار/سنة**.
+4. **القرار:** نقطة فشل مفردة (`SPOF`) ← تصنيفها **فئة A بلا نقاش** (مراقبة مستمرة **CBM** + قطع تأمينية).
+
+### الخطوة 2: حساب حالة الازدواجية (`1+1 Installed Standby`)
+ركّبنا مضخة تانية متطابقة جنبها جاهزة للإقلاع الفوري. الخط لا يقف إلا إذا فشلت المضختان **معاً في نفس اللحظة**:
+1. **إتاحة المنظومة:** `A_sys = 1 − (1 − 0.95)² = 1 − (0.05 × 0.05) = 1 − 0.0025` = **`99.75%`**.
+2. **ساعات التوقف السنوية المتوقعة:** `8,760 × 0.0025` = **`21.9` ساعة/سنة** *(انخفاض **20 ضعفاً**!)*.
+3. **الخسارة المالية المتوقعة سنوياً:** `21.9 × 2,500` = **`54,750` دولار/سنة** *(توفير متوقع **`1,040,250` دولار** سنوياً!)*.
+4. **القرار:** هبطت نفس المضخة من **فئة A** إلى **فئة B** (صيانة وقائية دورية + مخزون `Min/Max`).
+
+### الخطوة 3: حساب حالة التوازي (`N+1`, يعني `2-of-3`)
+مضختان تشغلان 100% من الحمل (50% لكل واحدة) وثالثة احتياطي تعوض أي واحدة تقع. الخط يقف فقط لو وقعت 2 أو 3 مضخات معاً:
+- `A_sys = 1 − (3q² − 2q³) = 1 − (0.0075 − 0.00025)` = **`99.275%`** (أي **`63.5` ساعة/سنة** توقف متوقع).
+
+<CriticalityRedundancyVisual client:visible lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مضختان من نفس الموديل والسعر بالظبط (إتاحة كل واحدة 95%): الأولى شغالة لوحدها على خط حيوي بلا بديل، والتانية راكب جنبها مضخة احتياطي جاهزة (1+1). ما هو أثر البديل على الإتاحة وتصنيف الحرجية؟"
+  hint="افتكر: في نظام التوازي، الخط لا يقف إلا إذا فشلت المضختان معاً في نفس اللحظة!"
+  options={[
+    {
+      label: 'الإتاحة تنخفض إلى 90.25% والحرجية تبقى واحدة لأن المعدتين متطابقتان.',
+      isCorrect: false,
+      feedback: 'انتبه! الضرب المباشر (0.95 × 0.95 = 90.25%) للأنظمة المتسلسلة (Series) فقط وليس المتوازية (Parallel). وجود البديل يرفع الإتاحة ويخفض الحرجية.',
+    },
+    {
+      label: 'الإتاحة ترتفع إلى 99.75%، والأصل الذي بلا بديل يبقى فئة A بينما ينزل المزود ببديل إلى فئة B.',
+      isCorrect: true,
+      feedback: 'ممتاز! معادلة التوازي: 1 − (0.05)² = 99.75%. الازدواجية تمتص صدمة العطل وتخفض العواقب التشغيلية فتغيّر الفئة حسب سياق التشغيل.',
+    },
+  ]}
+/>
+
+## 6. الفرق الحاسم: الحرجية الثابتة مقابل أولوية أمر الشغل (`RIME`)
+
+ده تاني أشهر فخ بيلخبط المهندسين في مصانع حقيقية وفي أسئلة امتحان **CMRP**: الخلط بين **حرجية الأصل** و**أولوية <TermDecoder client:load lang="ar" term="أمر الشغل" fullName="Work Order" plain="التذكرة الرسمية المعتمدة في نظام CMMS اللي بتكلف فريق الصيانة بمهمة محددة وبتسجل وقتها وتكلفتها وتاريخ العطل." analogy="زي تذكرة العلاج الرسمية في المستشفى — مفيش شغل بيتم عشوائي من غيرها." />**.
+
+- **حرجية الأصل (`Asset Criticality`):** صفة **ثابتة** مرتبطة بالتصميم وسياق التشغيل (مضخة تصريف صغيرة = `Tier C`). لا تتغير إلا لو عدّلنا تصميم الخط أو أضفنا بديلاً.
+- **أولوية أمر الشغل (`Work Order Priority`):** رقم **ديناميكي متغيّر** يُحسب في مصفوفة **RIME** بالمعادلة:
+  `Priority = Asset Criticality × Work Urgency`
+
+لما مضخة تصريف **فئة C** تنقّط زيت على الممر الرئيسي اللي بيمشي عليه الفنيين: لوحة حرجية المضخة في سجل `CMMS` **تظل C**، لكن خطر الانزلاق الحالي يرفع **أولوية أمر الشغل فوراً إلى P1 (طارئ اليوم!)**.
+
+<CriticalityVsPriorityVisual client:visible lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="بعد إصلاح تسرب الزيت الذي حدث على المضخة فئة C، ماذا يجب أن يكون تصنيف المضخة في سجل الأصول (CMMS)؟"
+  hint="هل الحادث اللحظي غيّر وظيفة المضخة في تصميم المصنع؟"
+  options={[
+    {
+      label: 'تظل فئة C لأن تصميمها ووظيفتها لم يتغيرا — الذي ارتفع مؤقتاً هو أولوية أمر الشغل فقط.',
+      isCorrect: true,
+      feedback: 'تفكير هندسي سليم! الخلط بين تصنيف الأصل الدائم وأولوية البلاغ المؤقت يفسد جودة بيانات CMMS.',
+    },
+    {
+      label: 'تُرقّى نهائياً إلى فئة A حتى لا ينساها الفنيون في المستقبل.',
+      isCorrect: false,
+      feedback: 'ترقية أصول فئة C بسبب بلاغ عارض تملأ الفئة A بمعدات غير حرجة وتشتت ميزانية المصنع عن المعدات الحيوية فعلاً.',
+    },
+  ]}
+/>
+
 <CriticalityPlantVisual client:visible lang="ar" />
+
+## 7. فخاخ امتحان CMRP الأربعة الشهيرة
+
+قبل ما تدخل الامتحان أو تقود ورشة عمل في مصنعك، احفظ الفخاخ الأربعة دي عن ظهر قلب:
+
+1. **فخ "المعدة الأغلى أو الأكبر = الأعلى حرجية":** محرك بقدرة 5 كيلووات على سير اختناق وحيد قد يكون **فئة A** ويوقف مصنعاً بالكامل، بينما محرك 250 كيلووات مزود باحتياطي جاهز (`1+1`) ينزل إلى **فئة B**.
+2. **فخ "المتوسط الحسابي للسلامة":** ممنوع تضرب احتمالية `1` × عواقب سلامة `5` فتقول النتيجة `5` (فئة C)، وممنوع تاخد متوسط بين السلامة والإنتاج! عواقب **EHS = 5** = **فئة A تلقائياً**.
+3. **فخ "التشغيل حتى العطل (RTF) يعني كسل وإهمال":** التشغيل حتى العطل لأصول **الفئة C** قرار هندسي ومالي واعٍ يوفر السيولة لحماية أصول **الفئة A**. الممنوع هو RTF العشوائي لأصول A و B.
+4. **فخ "تحديد الأولوية بصوت أعلى مدير (Loudest Voice)":** في المصانع الاحترافية، الأولوية يحكمها نموذج **RIME** (الحرجية × الإلحاح) وليس من يصرخ أكثر في اجتماع الصباح!
+
+<Callout type="tip">
+**الخلاصة الذهبية للامتحان:** أي سؤال يربط بين حرجية منخفضة (`Tier C`) وتأجيل تلقائي لبلاغ يمس **سلامة البشر** (تسرب زيت، سلك مكشوف، غاز) — الإجابة الصحيحة دائماً هي رفع **أولوية أمر الشغل إلى P1 فوراً** مع الإبقاء على تصنيف الأصل **Tier C**.
+</Callout>
+
+<Callout type="myth">
+**أسطورة:** "كل المعدات تستحق نفس الاهتمام الوقائي — والعدل يعني المساواة في الصيانة."
+**الحقيقة:** العدل الهندسي يعني التركيز على الأعلى أثراً: المساواة العمياء تهدر الميزانية على الفئة C وتترك الفئة A مكشوفة للكارثة.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="شركة لديها 800 محرك كهربائي، وكلها تتلقى نفس الفحص الوقائي الأسبوعي دون تمييز بين مضخة الحريق ومروحة المخزن. ما الخطوة الأولى الصحيحة وفق SMRP؟"
+  hint="قبل تغيير عدد الفنيين أو إلغاء الصيانة، لازم نعرف مين الأهم ومين الأقل أثراً."
+  options={[
+    {
+      label: 'إجراء تحليل حرجية الأصول (ACA) لتصنيف المحركات إلى A / B / C وتوجيه الموارد للأعلى أثراً.',
+      isCorrect: true,
+      feedback: 'ممتاز! تحليل الحرجية هو البوصلة الأولى قبل كتابة أي خطة صيانة أو تعديل حجم الفريق.',
+    },
+    {
+      label: 'مضاعفة عدد الفنيين لتغطية المحركات الـ 800 بنفس الدرجة من الاهتمام.',
+      isCorrect: false,
+      feedback: 'ده يضاعف التكلفة ويبقي إهدار الوقت مستمراً على مراوح غير حرجة.',
+    },
+  ]}
+/>
 
 </LangSection>
 
@@ -153,116 +300,262 @@ import { quizCmrp21 } from '../../../data/quiz/cmrp/quiz-cmrp-2-1';
   stepLabel="STEP 3 / 21 • CMRP"
   eyebrow="Where We Are in the Story — Start of Station 2"
   headline="From one machine to the whole plant: which asset deserves your attention first?"
-  body="In Station 1 we learned how a machine fails and how to catch early warnings. In a real plant with thousands of assets, budget and staff are limited — treating every bulb and pump equally guarantees chaos! Asset Criticality is our compass before writing any plan."
-  question="You have two identical pumps of the exact same model and price: one runs solo on a vital line, and the other has an installed standby next to it. Are they equally critical?"
+  body="In Station 1 we learned how a machine fails and how to spot warning signs early before it stops. Inside a real plant with 3,000 assets, finite technicians, and a tight budget, treating every light bulb, exhaust fan, and main pump identically guarantees breakdown! Today's lesson is the compass we use to rank the entire plant before writing a single maintenance plan or ordering one spare part."
+  question="You have two identical pumps of the exact same model and price: one runs solo on a vital line, and the other has an installed standby ready beside it. Are they equally critical?"
 />
 
-## 1. Before the factory: hospital ER triage
+## 1. Before the factory: emergency room triage at a hospital
 
-Picture an **ER doctor** facing three patients at once: cardiac arrest, a broken leg, and a mild cold. Would fairness mean giving all three identical care and priority?
+Picture an **ER doctor** receiving three patients at the exact same moment: cardiac arrest, a broken leg, and a mild cold. Would fairness mean treating all three in the same order and spending the exact same ICU beds, scanners, and budget on each one?
 
-Of course not — triage saves the highest-risk patient first. <TermDecoder client:load lang="en" term="ACA" fullName="Asset Criticality Analysis" plain="A structured way to rank every asset in a plant so the toughest monitoring and spare parts go to the most vital equipment." analogy="Like hospital emergency triage: critical cases go straight to ICU, minor ones wait." /> is simply triage for machines!
+Of course not! Triage sorts cases first so the highest-risk patient survives. <TermDecoder client:load lang="en" term="ACA" fullName="Asset Criticality Analysis" plain="A structured process that ranks every plant asset so the best sensors, engineering hours, and spare parts flow to the equipment with the highest failure impact." analogy="Like hospital emergency triage: life-threatening cases go straight to ICU while minor ones receive simple care." /> applies that exact discipline to industrial equipment!
 
-## 2. The risk equation: more than "how often does it fail?"
+The practical reason is simple: inside every factory on earth, resources are finite — skilled technician hours are limited, planned outage windows are tight, and warehouse working capital has a hard ceiling. Running weekly preventive checks on a cardboard-warehouse exhaust fan while neglecting vibration sensors on the main gas compressor is not "fairness" — it leaves the plant exposed to catastrophe and burns crew hours for zero return.
 
-**Risk = Probability × Consequence** (scored 1 to 25 on a 5 × 5 matrix):
+<StatGrid
+  title="How Pareto (80/20) distributes risk across a typical industrial plant"
+  stats={[
+    { value: '10–15%', label: 'Tier A (Critical)', detail: 'Drives roughly 75%–80% of safety and downtime exposure.', tone: 'rose' },
+    { value: '30–40%', label: 'Tier B (Essential)', detail: 'Slows line output or has backup that softens failure impact.', tone: 'amber' },
+    { value: '~50%', label: 'Tier C (Non-Critical)', detail: 'Minor impact, low repair cost, and immediate local availability.', tone: 'teal' },
+  ]}
+/>
 
-- **Probability (1–5):** from 1 (rare, less than once in 5–10 years) to 5 (frequent, weekly or monthly).
-- **Consequence (1–5):** if it fails, how bad is the hit? Across four ordered dimensions:
-  1. <TermDecoder client:load lang="en" term="EHS" fullName="Environment, Health, and Safety" plain="Everything affecting human lives, fires, and environmental releases — always #1 with no debate." analogy="Like car brakes — you never cut corners on safety to save money." />
-  2. **Operations:** does the line halt, and is there <TermDecoder client:load lang="en" term="Redundancy" fullName="Installed Standby / Redundancy" plain="A ready backup machine installed right next to the primary one to absorb the failure." analogy="Like carrying a spare tire in your trunk." />?
-  3. **Direct Repair Cost:** parts and labor.
-  4. **Reputation & Customers:** delivery delays or quality losses.
+## 2. Building an ACA study from scratch in a real plant
 
-<Callout type="tip">
-**Golden rule:** if consequence reaches **5** (catastrophic safety or environment), the asset becomes **Tier A automatically**, no matter how rare it is. Lives are not an average!
+Many engineers read maintenance textbooks and assume Asset Criticality Analysis is just a quick spreadsheet built in an hour on Excel. Out in the field, **study quality is decided before you score the first pump**. Walk into the workshop with messy data or the wrong team, and you end up with a pretty file nobody ever uses in daily scheduling.
+
+Here are the four practical steps disciplined plants execute under **SMRP** and **ISO 31000**:
+
+### Step 1: Clean the Asset Register and hierarchy
+Before any workshop begins, pull your equipment list from the **CMMS** and arrange it in a clean hierarchy following <TermDecoder client:load lang="en" term="ISO 14224" fullName="ISO 14224 Petroleum & Petrochemical Reliability Data Standard" plain="The international standard defining a unified plant tree (Plant → Unit → Line → System → Asset → Component) so failure logs and histories stay structured and comparable." analogy="Like a master library catalog number: without it, finding one book takes hours and duplicates pile up everywhere." />. Most importantly, lock each **system boundary**: does `Pump P-101` include its electric motor, coupling, and baseplate, or does the motor carry its own asset tag? Blurry boundaries guarantee duplicate and contradictory scores.
+
+### Step 2: Assemble a cross-functional workshop team
+The fastest way to ruin an ACA study is locking one maintenance manager in an office to score 1,000 assets alone. Why? Because Maintenance never sees the full picture by itself. An effective workshop brings together:
+- **Operations:** knows actual bottlenecks and what halts the line in real time.
+- **Maintenance & Reliability:** brings real failure logs, repair durations, and early-detection feasibility.
+- **Environment, Health & Safety (<TermDecoder client:load lang="en" term="EHS" fullName="Environment, Health & Safety" plain="The plant safety and environmental team responsible for preventing injuries, explosions, fires, and environmental releases." analogy="Like the facility's fire and rescue command — its voice overrides production targets and quarterly profits." />):** holds absolute veto authority over any asset touching human life, fire, or toxic release.
+- **Supply Chain & Procurement:** knows true global lead times — a \$500 valve with a 14-week import lead time completely changes downtime risk!
+- **Process Engineering:** clarifies intermediate storage buffers and parallel line capacity.
+
+### Step 3: Lock in written numeric scoring criteria upfront
+Ask five engineers whether a failure is "severe" and you will get five different opinions depending on who had the toughest morning shift. Before scoring begins, lock a written numeric anchor table that turns vague adjectives into concrete numbers: e.g., production loss under \$5,000 = level 2; \$5,000–\$50,000 = level 3; above \$250,000 or >24 hours downtime = level 4. Pre-agreed anchors completely eliminate **loudest-voice bias**.
+
+### Step 4: Load results straight into the CMMS
+A workshop output must never sit as a forgotten PDF inside an email thread. Every `A / B / C` classification loads directly onto the asset record inside the **CMMS** and links automatically to maintenance tactics, management reports, work order priority rules, and storeroom spares policies.
+
+<Callout type="warn">
+**Warning on Solo Office Scoring:** If one maintenance manager scores 1,400 assets alone without Operations, EHS, and Procurement, the study misses contract penalties, environmental releases, and long import lead times — and shop-floor crews will never trust it during scheduling.
 </Callout>
 
-## 3. Three-tier classification (A / B / C)
+## 3. The risk equation, four dimensions, and the safety override
 
-- **Tier A — Critical (10%–15%):** single points of failure with no backup → continuous CBM and insurance spares.
-- **Tier B — Essential (30%–40%):** slows output or has backup → periodic PM and Min/Max spares.
-- **Tier C — Non-critical (~50%):** minor impact → conscious run-to-failure (RTF).
+On a **5 × 5 risk matrix**, risk score multiplies two core variables: **Risk = Probability × Consequence** (`Risk = P × C`, ranging from 1 to 25):
+
+- **Failure Probability (`P`, 1 to 5):**
+  1. **Very rare:** less than once every 5 to 10 years.
+  2. **Unlikely:** once every 2 to 5 years.
+  3. **Possible:** roughly once per year.
+  4. **Likely:** once every few months.
+  5. **Frequent:** monthly or weekly.
+
+- **Consequence Severity (`C`, 1 to 5):** when the asset actually fails, what is the worst credible impact? Measured across **four strictly ordered dimensions**:
+
+<ConsequenceRubricMatrixVisual client:visible lang="en" />
+
+<Callout type="tip">
+**Non-Negotiable Safety Rule (Safety Override):** Whenever consequence severity on the **EHS (Safety & Environment)** dimension reaches **5**, the asset is classified **Tier A automatically** — even when probability is **1** (very rare — once every 10 years)! Human lives are never diluted inside an arithmetic average.
+</Callout>
+
+The textbook real-world case is a **pressure safety valve (PSV)** on a pressurized gas vessel: it may sit quietly for years without lifting (`P = 1`), yet if overpressure strikes and it fails to open, the result is an explosion (`EHS = 5`). Blind multiplication (`1 × 5 = 5`) wrongly drops it into Tier C, whereas the safety override locks it straight into **Tier A**:
+
+<CriticalitySafetyOverrideVisual client:visible lang="en" />
+
+### Why Consequence-Driven scoring beats Probability or Cost ranking
+Beginner plants sometimes rank assets strictly by **failure frequency (`Probability-Driven`)** or by **purchase price (`Cost-Driven`)**. Both paths are dangerous traps:
+- An inexpensive item like a **temperature sensor or safety valve** may cost under \$300 and rarely fail, yet its failure shuts down a \$50M furnace or triggers a fire.
+- Conversely, an **auxiliary conveyor belt** may fail frequently (`P = 5`) yet take 20 minutes and pocket change to repair with zero safety hazard (`C = 1`) — pouring budget there starves the catastrophic assets threatening the whole plant.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A pressure safety valve (PSV) on a natural gas vessel has very rare failure probability (1/5), yet failing on demand causes a catastrophic explosion (EHS = 5). What is its tier?"
+  hint="Apply the non-negotiable safety override!"
+  options={[
+    {
+      label: 'Tier C because arithmetic multiplication (1 × 5 = 5) is low.',
+      isCorrect: false,
+      feedback: 'Classic CMRP exam trap! Blind multiplication never overrides catastrophic EHS consequences.',
+    },
+    {
+      label: 'Tier A automatically under the EHS level-5 safety override.',
+      isCorrect: true,
+      feedback: 'Spot on! Any asset with EHS consequence 5 is automatically Tier A regardless of how rarely it fails.',
+    },
+  ]}
+/>
+
+## 4. Three-tier classification (`A / B / C`) and spares policy
+
+Once every asset receives its score, we divide the plant into three practical tiers linked straight to shop-floor tactics and storeroom capital:
+
+- **Tier A — Critical (10%–15%):** any <TermDecoder client:load lang="en" term="SPOF" fullName="Single Point of Failure" plain="A single asset or component whose failure halts the entire line or plant immediately because zero backup exists to take over." analogy="Like a chain holding a heavy load: snap one single link and the whole load drops." /> or level-5 EHS asset (`EHS = 5`). **Tactic:** continuous Condition-Based Maintenance (**CBM**) using vibration, thermography, and oil analysis plus redundancy review. **Spares:** dedicated <TermDecoder client:load lang="en" term="Insurance Spares" fullName="Insurance Spare Parts" plain="High-impact, long-lead spares stored strictly to protect Tier A assets against catastrophic outage, even if years pass with zero withdrawals." analogy="Like fire insurance on your house: you do not buy it hoping for a fire — you buy it so one fire cannot bankrupt you!" /> even when annual turnover is zero!
+- **Tier B — Essential (30%–40%):** slows output or has backup that absorbs the shock. **Tactic:** periodic **PM** with monthly portable inspection routes. **Spares:** standard **Min/Max** reorder points.
+- **Tier C — Non-Critical (~50%):** minimal impact, easy local repair, and immediate vendor stock. **Tactic:** <TermDecoder client:load lang="en" term="RTF" fullName="Deliberate Run-to-Failure" plain="A conscious engineering and financial decision to let a low-impact asset run until failure and then repair or replace it, saving technician time and budget for critical assets." analogy="Like a hallway light bulb: you never schedule weekly preventive checks — you simply swap it in two minutes when it burns out." />. **Spares:** avoid freezing cash — purchase on demand (**Free Stock / JIT**).
 
 <Infographic
-  title="The three-tier asset classification (A / B / C) and the Pareto rule"
+  title="Three-tier asset classification (A / B / C) linked to tactics and spares"
   items={[
-    { title: 'Tier A — Critical assets', detail: 'About 10% to 15% of equipment — single points of failure with no backup, and failure is a catastrophe. Tactic: CBM with continuous vibration sensors and dedicated insurance spares.', icon: '🔴', color: 'rose' },
-    { title: 'Tier B — Essential assets', detail: 'About 30% to 40% — affect production speed or have a backup that softens the shock. Tactic: periodic PM and a standard min/max inventory.', icon: '🟡', color: 'amber' },
-    { title: 'Tier C — Non-critical assets', detail: 'About 50% of equipment — minor impact, simple repair cost, immediate availability. Tactic: run-to-failure without freezing capital in storage.', icon: '🟢', color: 'teal' },
+    { title: 'Tier A — Critical (10%–15%)', detail: 'Single points of failure or EHS level 5. Tactic: continuous CBM. Spares: dedicated Insurance Spares reserved to protect the facility.', icon: '🔴', color: 'rose' },
+    { title: 'Tier B — Essential (30%–40%)', detail: 'Slows production or backed by standby. Tactic: periodic PM and monthly checks. Spares: standard Min/Max reorder thresholds.', icon: '🟡', color: 'amber' },
+    { title: 'Tier C — Non-Critical (~50%)', detail: 'Minor impact and easy local sourcing. Tactic: deliberate Run-to-Failure (RTF). Spares: Free Stock / JIT without locking cash.', icon: '🟢', color: 'teal' },
   ]}
-  caption="Each tier carries a different engineering and inventory decision — limited resources are directed to the highest impact rather than equal maintenance."
-/>
-
-<QuickCheck
-  client:load
-  lang="en"
-  question="Two identical pumps, same model and price: one runs solo on a vital line, the other has an installed standby beside it. Do they share the same criticality tier?"
-  hint="Criticality belongs to the function and context, not the metal or price tag!"
-  options={[
-    {
-      label: 'Yes — identical hardware means identical criticality.',
-      isCorrect: false,
-      feedback: 'Common trap! Criticality measures the impact of failure, not the invoice price.',
-    },
-    {
-      label: 'No — the solo pump is Tier A, while the backed-up pump drops lower.',
-      isCorrect: true,
-      feedback: 'Exactly right! Redundancy absorbs the shock, lowering operational consequences.',
-    },
-  ]}
-/>
-
-## 4. Exam trap: static criticality vs dynamic priority
-
-- **Asset Criticality:** **static** — design importance in the process.
-- **<TermDecoder client:load lang="en" term="Work Order" fullName="Work Order" plain="The official approved ticket instructing maintenance to do a specific job while recording time and cost." analogy="Like a hospital treatment order — nothing critical happens off the books." /> Priority:** **dynamic** = Criticality × momentary Urgency!
-
-<QuickCheck
-  client:load
-  lang="en"
-  question="A Tier C (non-critical) pump leaks oil right across the main walkway, creating an immediate slip hazard. What is the work order priority?"
-  hint="Immediate human safety pushes urgency straight to the top!"
-  options={[
-    {
-      label: 'Low priority because the pump is Tier C.',
-      isCorrect: false,
-      feedback: 'Static criticality stays C, yet the immediate slip hazard turns the work order into urgent safety priority.',
-    },
-    {
-      label: 'Urgent high priority due to immediate safety risk.',
-      isCorrect: true,
-      feedback: 'Spot on! Priority = Criticality × Urgency, and human safety always comes first.',
-    },
-  ]}
+  caption="Each tier drives a distinct engineering and inventory policy — scarce capital flows to highest impact rather than equal maintenance."
 />
 
 <Callout type="myth">
-**Myth:** "All equipment deserves equal preventive maintenance."
-**Fact:** Equal maintenance wastes money on Tier C while leaving Tier A exposed to catastrophe.
+**Storeroom Myth:** "Any spare part sitting untouched on the shelf for 4 years is dead stock and must be scrapped!"
+**Engineering Fact:** True only for Tier C items. For a main turbine rotor (\$80,000, 16-week import lead time) protecting a Tier A asset, sitting untouched is **continuity insurance**. Consumption-only Min/Max formulas fail completely because they ignore catastrophic downtime cost.
 </Callout>
 
+<CriticalitySparesPolicyVisual client:visible lang="en" />
+
+## 5. Worked plant example: redundancy math (`1+1` and `N+1`) step by step
+
+One of the most important engineering truths in both the exam and the plant: **criticality belongs to function and operating context — never to steel or purchase price!**
+
+Assume two identical pumps of the exact same model and price feed a continuous line operating **8,760 hours per year**, where downtime costs **\$2,500 per hour**:
+- **Given per pump:** standalone availability **`A = 95%`**, meaning unavailability (probability of being down for repair) is `q = 1 − 0.95 = 0.05`.
+
+### Step 1: Solo configuration (`1×100%` — no backup)
+1. **System availability:** `A_sys = 0.95`, i.e., **`95.00%`**.
+2. **Expected annual downtime:** `8,760 × 0.05` = **`438.0` hours/year**.
+3. **Expected annual downtime loss:** `438.0 × 2,500` = **`\$1,095,000`/year**.
+4. **Decision:** single point of failure (`SPOF`) → **Tier A** (continuous **CBM** + Insurance Spares).
+
+### Step 2: Installed standby (`1+1`)
+We add a second identical pump wired for automatic cutover. The line halts *only if both pumps fail simultaneously*:
+1. **System availability:** `A_sys = 1 − (1 − 0.95)² = 1 − (0.05 × 0.05) = 1 − 0.0025` = **`99.75%`**.
+2. **Expected annual downtime:** `8,760 × 0.0025` = **`21.9` hours/year** *(a **20× reduction**!)*.
+3. **Expected annual downtime loss:** `21.9 × 2,500` = **`\$54,750`/year** *(**\$1,040,250** avoided loss every year!)*.
+4. **Decision:** the exact same pump drops from **Tier A** to **Tier B** (periodic PM + `Min/Max` stock).
+
+### Step 3: Parallel redundancy (`N+1`, i.e., `2-of-3`)
+Two pumps share 100% load (50% each) while a third waits as hot backup. The line stops only if 2 or 3 pumps fail together:
+- `A_sys = 1 − (3q² − 2q³) = 1 − (0.0075 − 0.00025)` = **`99.275%`** (**`63.5` hours/year** expected downtime).
+
+<CriticalityRedundancyVisual client:visible lang="en" />
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Two identical pumps (95% availability each): one runs solo on a critical line, the other has an installed 1+1 standby. How do availability and tier change?"
+  hint="In parallel redundancy, the line stops only if both pumps fail at the same time."
+  options={[
+    {
+      label: 'Availability falls to 90.25% and both pumps share the same tier.',
+      isCorrect: false,
+      feedback: 'Careful! Multiplying 0.95 × 0.95 = 90.25% applies to series systems, not parallel redundancy.',
+    },
+    {
+      label: 'Availability rises to 99.75%, keeping the solo pump Tier A while dropping the backed-up pump to Tier B.',
+      isCorrect: true,
+      feedback: 'Spot on! 1 − (0.05)² = 99.75%. Operating context changes criticality even for identical hardware.',
+    },
+  ]}
+/>
+
+## 6. Critical exam distinction: static criticality vs dynamic priority (`RIME`)
+
+This is the second classic trap confusing engineers both on the plant floor and on the **CMRP** exam: mixing **asset criticality** with **<TermDecoder client:load lang="en" term="Work Order" fullName="Work Order" plain="The official approved CMMS ticket instructing maintenance to execute a job while recording labor, spare parts, and failure history." analogy="Like a formal hospital treatment order — nothing happens off the books without one." /> priority**.
+
+- **Asset Criticality:** **static** — fixed by design and operating context inside the CMMS asset register (small drainage pump = `Tier C`). It changes only when plant design or redundancy changes.
+- **Work Order Priority:** **dynamic** — calculated daily via the **RIME** matrix:
+  `Priority = Asset Criticality × Work Urgency`
+
+When a **Tier C** drainage pump leaks oil onto the main technician walkway, its bolted asset tier nameplate **remains C** inside the CMMS — yet the immediate slip hazard pushes **Work Order Priority straight to P1 (Urgent Today)**.
+
+<CriticalityVsPriorityVisual client:visible lang="en" />
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Once technicians repair the oil leak on that Tier C pump, what should its asset criticality remain inside the CMMS?"
+  hint="Did the temporary spill change the pump's design role in the plant?"
+  options={[
+    {
+      label: 'It stays Tier C — only the work order priority escalated temporarily.',
+      isCorrect: true,
+      feedback: 'Correct! Mixing transient emergencies into static asset classification corrupts your CMMS data.',
+    },
+    {
+      label: 'Promote it permanently to Tier A so teams never forget it.',
+      isCorrect: false,
+      feedback: 'Permanent promotion floods Tier A with low-impact assets and dilutes focus from genuinely critical equipment.',
+    },
+  ]}
+/>
+
 <CriticalityPlantVisual client:visible lang="en" />
+
+## 7. The four classic CMRP exam traps
+
+Before sitting for the exam or leading a plant workshop, memorize these four traps:
+
+1. **Price/kW Trap:** a \$500, 5 kW motor at a single-point bottleneck can be **Tier A**, while a 250 kW motor backed by `1+1` standby drops to **Tier B**.
+2. **Safety-in-the-Average Trap:** never multiply `1 × 5 = 5` to assign Tier C or average EHS with cost. **EHS = 5 always equals Tier A.**
+3. **RTF-Equals-Laziness Trap:** deliberate Run-to-Failure on **Tier C** assets is disciplined capital allocation — only unplanned RTF on Tier A/B is neglect.
+4. **Loudest-Voice Priority Trap:** work order priority follows **RIME** (`Criticality × Urgency`), never whoever shouts loudest at the morning meeting.
+
+<Callout type="tip">
+**Golden Exam Shortcut:** Any question combining a low-criticality asset (`Tier C`) with automatic deferral of an active **life-safety hazard** (oil spill, exposed wire, gas leak) always requires escalating **work order priority to P1 immediately** while leaving the asset register classification at **Tier C**.
+</Callout>
+
+<Callout type="myth">
+**Myth:** "All equipment deserves equal preventive maintenance — fairness means treating every asset the same."
+**Fact:** Engineering fairness means focusing on highest impact: equal maintenance wastes capital on Tier C while leaving Tier A exposed to catastrophe.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A plant runs 800 electric motors and applies the exact same weekly PM route to all of them with no distinction between a fire pump and a warehouse exhaust fan. What is the first correct step per SMRP?"
+  hint="Before adding technicians or cancelling PMs, you must know which assets matter most."
+  options={[
+    {
+      label: 'Run an Asset Criticality Analysis (ACA) to classify motors into A / B / C and align resources with impact.',
+      isCorrect: true,
+      feedback: 'Spot on! ACA is the compass before drafting maintenance plans or changing headcount.',
+    },
+    {
+      label: 'Double technician headcount so all 800 motors get identical weekly coverage.',
+      isCorrect: false,
+      feedback: 'Doubling headcount doubles cost while keeping crews trapped on low-impact warehouse fans.',
+    },
+  ]}
+/>
 
 </LangSection>
 
 <LangSection lang="ar">
 
-## أداة اليوم: مصفوفة الحرجية
+## أداة اليوم: مصفوفة الحرجية التفاعلية
 
-حدد احتمالية العطل وشدة العواقب لأي معدة، وشاهد تصنيفها الفوري (A / B / C) مع تكتيك الصيانة وسياسة قطع الغيار الموصى بهما.
+حدد محور العواقب واحتمالية العطل وشدته لأي معدة، وشاهد تصنيفها الفوري (`A / B / C`) وتأثير قاعدة السلامة القاطعة مع تكتيك الصيانة وسياسة قطع الغيار الموصى بهما.
+
+<CriticalityMatrix client:load lang="ar" />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Today's tool: Criticality Matrix
+## Today's tool: Interactive Criticality Matrix
 
-Set the failure probability and consequence severity for any asset and see its immediate classification (A / B / C) along with the recommended maintenance tactic and spares policy.
+Choose a consequence dimension, failure probability, and severity for any asset to inspect its live tier (`A / B / C`), safety override behavior, recommended tactic, and spares policy.
+
+<CriticalityMatrix client:load lang="en" />
 
 </LangSection>
-
-<CriticalityMatrix client:load />
 
 <LangSection lang="ar">
 
@@ -282,7 +575,7 @@ Set the failure probability and consequence severity for any asset and see its i
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على معادلة الخطر وأولوية السلامة وأثر الازدواجية وسياسة قطع الغيار والتمييز بين الحرجية والأولوية.
+ستة سيناريوهات عملية على نمط امتحان **CMRP** تغطي بناء دراسة الحرجية، وقاعدة السلامة القاطعة، ورياضيات الازدواجية، والقطع التأمينية، والتمييز بين الحرجية والأولوية.
 
 </LangSection>
 
@@ -290,7 +583,7 @@ Set the failure probability and consequence severity for any asset and see its i
 
 ## Review what you learned
 
-Scenario questions on the risk equation, safety priority, the effect of redundancy, spares policy, and the distinction between criticality and priority.
+Six **CMRP**-style scenario questions covering ACA workshops, the EHS safety override, redundancy math, insurance spares, and static criticality vs. dynamic work order priority.
 
 </LangSection>
 
@@ -300,11 +593,12 @@ Scenario questions on the risk equation, safety priority, the effect of redundan
 
 ## خلاصة
 
-- **الخطر = الاحتمالية × العواقب** على مصفوفة 5×5 بدرجة من 1 إلى 25.
-- **السلامة والبيئة أولاً دائماً**: عواقب من المستوى 5 تعني فئة A تلقائياً.
-- **التصنيف الثلاثي**: A نحو 10–15% بمراقبة مشروطة وقطع تأمينية، B نحو 30–40% بصيانة دورية ومخزون حدين، C نحو 50% بتشغيل حتى العطل.
-- **الازدواجية تخفض الحرجية** لأنها تمتص صدمة الفشل وتمنع التوقف.
-- **الحرجية ثابتة والأولوية ديناميكية**: أولوية أمر الشغل = الحرجية × الإلحاح اللحظي.
+- **دراسة الحرجية (ACA) الناجحة** تبدأ بسجل أصول نظيف وفق **ISO 14224** وفريق متعدد التخصصات بمعايير رقمية مكتوبة مسبقاً.
+- **الخطر = الاحتمالية × العواقب** على مصفوفة 5×5 بدرجة من 1 إلى 25 عبر أربعة محاور مرتبة.
+- **السلامة والبيئة أولاً دائماً**: عواقب من المستوى **5** تعني **فئة A تلقائياً** مهما كانت ندرة الاحتمالية.
+- **التصنيف الثلاثي وباريتو**: **A** (10%–15%) بمراقبة مشروطة **CBM** وقطع تأمينية، **B** (30%–40%) بصيانة وقائية **PM** ومخزون **Min/Max**، **C** (~50%) بتشغيل مدروس حتى العطل **RTF** وشراء عند الطلب.
+- **الازدواجية تخفض الحرجية بالأرقام**: نظام **1+1** يرفع إتاحة مضختين (95% لكل واحدة) إلى **99.75%** ويخفض التوقف 20 ضعفاً من **438** ساعة إلى **21.9** ساعة سنوياً!
+- **الحرجية ثابتة والأولوية ديناميكية**: أولوية أمر الشغل (**RIME**) = الحرجية × الإلحاح اللحظي.
 
 <StoryBridge
   variant="next"
@@ -312,7 +606,7 @@ Scenario questions on the risk equation, safety priority, the effect of redundan
   stepLabel="NEXT: LESSON 2.2"
   eyebrow="الخطوة الجاية في القصة"
   headline="عرفنا مين الأصول الحرجة (فئة A)... دلوقتي عايزين نفتح صندوقها الأسود قبل ما تقف!"
-  body="بعد ما حددنا أهم المعدات، جه وقت التشريح الدقيق: إيه كل الطرق اللي المعدة دي ممكن تتعطل بيها؟ وليه؟ وخطرها قد إيه؟ ده بالظبط اللي بتعمله أداة FMEA في الدرس الجاي (2.2) — ومعاها فخ رقم RPN الأشهر في الامتحان!"
+  body="بعد ما حددنا أهم المعدات وفرزنا المصنع كله، جه وقت التشريح الدقيق: إيه كل الطرق اللي المعدة دي ممكن تتعطل بيها؟ وليه؟ وخطرها قد إيه؟ ده بالظبط اللي بتعمله أداة FMEA في الدرس الجاي (2.2) — ومعاها فخ رقم RPN الأشهر في الامتحان!"
 />
 
 </LangSection>
@@ -321,11 +615,12 @@ Scenario questions on the risk equation, safety priority, the effect of redundan
 
 ## Summary
 
-- **Risk = probability × consequence** on a 5×5 matrix scored from 1 to 25.
-- **Safety and environment always come first**: level 5 consequences mean tier A automatically.
-- **The three-tier classification**: A is about 10–15% with condition monitoring and insurance spares, B is about 30–40% with periodic maintenance and min/max stock, C is about 50% with run-to-failure.
-- **Redundancy lowers criticality** because it absorbs the failure shock and prevents downtime.
-- **Criticality is static and priority is dynamic**: work order priority = criticality × momentary urgency.
+- **Strong ACA studies** start with a clean **ISO 14224** asset register and a cross-functional team anchored by written numeric criteria.
+- **Risk = probability × consequence** on a 5×5 matrix scored 1 to 25 across four ordered dimensions.
+- **Safety and environment always come first**: level **5** consequences force **Tier A automatically**, regardless of low probability.
+- **Three-tier Pareto model**: **A** (10%–15%) with continuous **CBM** and Insurance Spares, **B** (30%–40%) with periodic **PM** and **Min/Max**, **C** (~50%) with deliberate **RTF** and buy-on-demand.
+- **Redundancy lowers criticality mathematically**: a **1+1** standby jumps two 95%-available pumps to **99.75%** system availability (20× less downtime: **438 h** down to **21.9 h/yr**!).
+- **Criticality is static and priority is dynamic**: **RIME** work order priority = Criticality × momentary Urgency.
 
 <StoryBridge
   variant="next"

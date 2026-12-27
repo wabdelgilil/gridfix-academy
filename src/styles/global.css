@@ -72,11 +72,23 @@ body {
 .dark .prose-lesson blockquote {
   @apply border-brand-600 bg-brand-900/30 text-slate-300;
 }
+.dark .prose-lesson table {
+  @apply border-slate-700 bg-slate-900 shadow-none;
+}
 .dark .prose-lesson th {
-  @apply bg-slate-700 text-slate-100;
+  @apply border-b border-slate-600 bg-slate-800 text-slate-100;
 }
 .dark .prose-lesson td {
-  @apply border-slate-600/50 text-slate-300;
+  @apply border-slate-700/70 text-slate-300;
+}
+.dark .prose-lesson tbody tr:nth-child(even) td {
+  @apply bg-slate-800/40;
+}
+.dark .prose-lesson tbody tr:hover td {
+  @apply bg-slate-700/50;
+}
+.dark .prose-lesson tr:not(:last-child) td {
+  @apply border-b border-slate-700/70;
 }
 .dark .prose-lesson code {
   @apply bg-slate-700 text-brand-300;
@@ -289,15 +301,35 @@ html[lang='en'] {
   @apply my-6 border-r-4 border-brand-500 bg-brand-50 px-4 py-3 text-ink-600 rounded-l-lg;
 }
 .prose-lesson table {
-  @apply my-6 w-full text-sm;
-  border-collapse: collapse;
+  @apply my-7 w-full text-sm rounded-xl border border-slate-300/80 bg-[#FAF8F3] shadow-sm overflow-hidden;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 .prose-lesson th,
 .prose-lesson td {
-  @apply border border-ink-400/40 px-3 py-2 text-start;
+  @apply px-4 py-3 text-start align-top leading-relaxed;
 }
 .prose-lesson th {
-  @apply bg-brand-50 font-semibold text-ink-900;
+  @apply border-b-2 border-brand-600/30 bg-[#EFECE4] text-[13px] font-bold tracking-wide text-ink-900;
+}
+.prose-lesson td {
+  @apply text-ink-600 border-b border-slate-200/80;
+}
+.prose-lesson th:not(:last-child),
+.prose-lesson td:not(:last-child) {
+  @apply border-e border-slate-200/60;
+}
+.prose-lesson tbody tr:last-child td {
+  @apply border-b-0;
+}
+.prose-lesson tbody tr:nth-child(even) td {
+  @apply bg-slate-100/45;
+}
+.prose-lesson tbody tr {
+  @apply transition-colors duration-150;
+}
+.prose-lesson tbody tr:hover td {
+  @apply bg-brand-50/70;
 }
 .prose-lesson code {
   @apply rounded bg-slate-100 px-1.5 py-0.5 text-sm text-brand-700;
@@ -393,18 +425,9 @@ html[lang='en'] {
   @apply bg-slate-700 text-brand-400;
 }
 
-/* ===== Table improvements ===== */
-.prose-lesson table {
-  @apply rounded-xl overflow-hidden;
-}
-.prose-lesson tr {
-  @apply transition-colors;
-}
-.prose-lesson tr:not(:last-child) {
-  @apply border-b border-slate-200;
-}
-.prose-lesson tr:hover td {
-  @apply bg-brand-50/50;
+/* ===== Table print & overflow guard ===== */
+.prose-lesson table th:first-child {
+  @apply font-bold;
 }
 
 /* ===== Print & PDF Cheatsheet Mode ===== */
@@ -533,6 +556,84 @@ html[lang='en'] {
   }
 }
 
+@keyframes gf-motor-hum {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(0, -0.55px);
+  }
+  50% {
+    transform: translate(0.35px, 0.35px);
+  }
+  75% {
+    transform: translate(-0.35px, 0.25px);
+  }
+}
+
+@keyframes gf-wobble-once {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-4px, 1.5px) rotate(-1.6deg);
+  }
+  30% {
+    transform: translate(4px, -1.5px) rotate(1.5deg);
+  }
+  45% {
+    transform: translate(-3px, 1px) rotate(-1.1deg);
+  }
+  60% {
+    transform: translate(2.5px, -0.8px) rotate(0.8deg);
+  }
+  78% {
+    transform: translate(-1.2px, 0.4px) rotate(-0.35deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes gf-shaft-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+
+@keyframes gf-smoke-rise {
+  0% {
+    transform: translate(0, 4px) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(6px, -38px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes gf-beacon-ping {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.85;
+  }
+  80%,
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
 .gf-spin {
   transform-box: fill-box;
   transform-origin: center;
@@ -549,6 +650,44 @@ html[lang='en'] {
   transform-box: fill-box;
   transform-origin: center;
   animation: gf-wobble 0.28s ease-in-out infinite;
+}
+
+.gf-wobble-once {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-wobble-once 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1 both;
+}
+
+.gf-motor-hum {
+  animation: gf-motor-hum 0.18s linear infinite;
+}
+
+.gf-shaft-scroll {
+  animation: gf-shaft-scroll 0.55s linear infinite;
+}
+
+.gf-smoke-rise {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-smoke-rise 2.4s ease-out infinite;
+}
+
+.gf-smoke-rise-delay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-smoke-rise 2.4s ease-out 1.15s infinite;
+}
+
+.gf-beacon-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-beacon-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.gf-beacon-ping-alert {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gf-beacon-ping 1.05s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 .gf-pulse-heat {
@@ -569,6 +708,13 @@ html[lang='en'] {
   .gf-spin,
   .gf-spin-fast,
   .gf-wobble,
+  .gf-wobble-once,
+  .gf-motor-hum,
+  .gf-shaft-scroll,
+  .gf-smoke-rise,
+  .gf-smoke-rise-delay,
+  .gf-beacon-ping,
+  .gf-beacon-ping-alert,
   .gf-pulse-heat,
   .gf-dust,
   .gf-fade-slide {

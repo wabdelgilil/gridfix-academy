@@ -64,7 +64,7 @@ export const quizCmrp23: QuizBank = {
       question:
         'استناداً لشجرة قرارات RCM، ما هو التوصيف الهندسي لعطل هذا المولد وما هي المهمة الوقائية المناسبة له؟',
       questionEn:
-        'Based on the RCM decision tree, what is the engineering characterization of this generator\u2019s failure and what is the appropriate preventive task for it?',
+        'Based on the RCM decision tree, what is the engineering characterization of this generator’s failure and what is the appropriate preventive task for it?',
       difficulty: 'متوسط',
       options: [
         {
@@ -93,9 +93,9 @@ export const quizCmrp23: QuizBank = {
             'A candidate for run-to-failure maintenance because it rarely operates.',
           isCorrect: false,
           explanation:
-            'ترك مولد الطوارئ ليعمل حتى العطل هو جريمة سلامة مهنية تؤدي لكارثة عند انقطاع الكهرباء.',
+            'ترك مولد الطوارئ ليعمل حتى العطل يعرض المنشأة لفشل مزدوج كارثي لحظة انقطاع الكهرباء.',
           explanationEn:
-            'Leaving the emergency generator to run to failure is a professional safety crime leading to a catastrophe at a power outage.',
+            'Leaving an emergency generator to run to failure exposes the facility to a catastrophic multiple failure during a blackout.',
         },
         {
           text: 'يجب تفكيك وعمل عمرة شاملة للمولد كل 3 أشهر.',
@@ -117,13 +117,13 @@ export const quizCmrp23: QuizBank = {
       question:
         'وفقاً لفلسفة جون موبراي ومعايير RCM، ما هو التفسير العلمي الصحيح لهذا الاختلاف؟',
       questionEn:
-        'According to John Moubray\u2019s philosophy and RCM standards, what is the correct scientific explanation of this difference?',
+        'According to John Moubray’s philosophy and RCM standards, what is the correct scientific explanation of this difference?',
       difficulty: 'متوسط',
       options: [
         {
           text: 'بسبب اختلاف "سياق التشغيل (Operating Context)" وعواقب الفشل (Consequences)؛ فالأولى عطلها يمس السلامة النووية وتكلفة توقفها بالملايين، بينما الثانية عطلها غير مؤثر (فئة C) وتسمح باستراتيجية تشغيل حتى العطل.',
           textEn:
-            'Due to the different operating context and failure consequences; the first pump\u2019s failure affects nuclear safety and costs millions in downtime, while the second\u2019s failure is non-critical (tier C) and allows a run-to-failure strategy.',
+            'Due to the different operating context and failure consequences; the first pump’s failure affects nuclear safety and costs millions in downtime, while the second’s failure is non-critical (tier C) and allows a run-to-failure strategy.',
           isCorrect: true,
           explanation:
             'سياق التشغيل (Operating Context) هو جوهر الـ RCM. الصيانة لا تحمي المعدة كقطعة حديد بل تحمي "الوظيفة المطلوبة منها في بيئتها". اختلاف البيئة وعواقب الفشل يغير خطة الصيانة 180 درجة لمعدتين متطابقتين ميكانيكياً.',
@@ -204,7 +204,7 @@ export const quizCmrp23: QuizBank = {
         {
           text: 'تغيير جدول عمل الفنيين ليكون في الفترة المسائية فقط.',
           textEn:
-            'Change the technicians\u2019 work schedule to the evening shift only.',
+            'Change the technicians’ work schedule to the evening shift only.',
           isCorrect: false,
           explanation: 'تغيير ورديات العمل لا يغير من الخطر الكارثي للسلامة.',
           explanationEn:
@@ -214,54 +214,100 @@ export const quizCmrp23: QuizBank = {
     },
     {
       scenario:
-        'ما هو الهدف النهائي الأسمى لتطبيق صيانة الاعتمادية (RCM) على أصول المنشأة الصناعية؟',
+        'صمام أمان ضغط (PRV) في غلاية صناعية له عطل مخفي متوسط عمره (MTBF = 10 سنوات = 120 شهراً). اشترط فريق السلامة ألا تقل جاهزيته عند الطلب (Availability) عن 99% (أي أقصى عدم جاهزية مسموح بها U = 1% = 0.01).',
       scenarioEn:
-        'What is the ultimate goal of applying reliability-centered maintenance (RCM) to the assets of an industrial facility?',
+        'A pressure relief valve (PRV) on an industrial boiler has a hidden failure mode with MTBF = 10 years (120 months). Process safety mandates at least 99% availability on demand (maximum allowed unavailability U = 1% = 0.01).',
       question:
-        'كيف تصيغ الغاية الأساسية لـ RCM وفقاً لدليل SMRP Body of Knowledge؟',
+        'باستخدام معادلة فترة اكتشاف العطل التقريبية FFI = 2 × U × MTBF، ما هي فترة الاختبار الدوري (FFT) المناسبة لهذا الصمام؟',
       questionEn:
-        'How do you formulate the fundamental purpose of RCM according to the SMRP Body of Knowledge guide?',
+        'Using the approximate failure-finding interval formula FFI = 2 × U × MTBF, what is the appropriate proof-test (FFT) interval for this valve?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'حوالي 2.4 شهر (وتُقرّب للأسفل إلى كل شهرين لضمان جاهزية ≥ 99%).',
+          textEn:
+            'Approximately 2.4 months (rounded down to every 2 months to guarantee ≥ 99% availability).',
+          isCorrect: true,
+          explanation:
+            'بتطبيق المعادلة: FFI = 2 × 0.01 × 120 = 2.4 شهر. عند اختبار الصمام كل شهرين يصبح متوسط عدم الجاهزية U ≈ 2 / (2 × 120) = 0.83%، أي جاهزية فعلية 99.17% وهي أعلى من الحد الأدنى المطلوب (99%).',
+          explanationEn:
+            'Applying the formula: FFI = 2 × 0.01 × 120 = 2.4 months. Rounding down to 2 months gives U ≈ 2 / (2 × 120) = 0.83%, meaning actual availability of 99.17% — safely above the 99% requirement.',
+        },
+        {
+          text: 'كل 12 شهراً (مرة واحدة سنوياً أثناء العمرة).',
+          textEn: 'Every 12 months (once a year during turnaround).',
+          isCorrect: false,
+          explanation:
+            'الاختبار السنوي يعطي عدم جاهزية U ≈ 12 / 240 = 5% (جاهزية 95% فقط)، وهو أقل بكثير من متطلب السلامة (99%).',
+          explanationEn:
+            'Annual testing produces U ≈ 12 / 240 = 5% (only 95% availability), falling far short of the 99% safety target.',
+        },
+        {
+          text: 'كل 120 شهراً (عند بلوغ MTBF).',
+          textEn: 'Every 120 months (at MTBF).',
+          isCorrect: false,
+          explanation:
+            'الانتظار حتى متوسط عمر العطل يجعل احتمال عدم عمل الصمام عند الطوارئ كارثياً.',
+          explanationEn:
+            'Waiting until MTBF leaves the valve dangerously unavailable on demand.',
+        },
+        {
+          text: 'كل 6 أشهر لأنها قيمة وسطى مريحة للفريق.',
+          textEn: 'Every 6 months because it is a convenient midpoint.',
+          isCorrect: false,
+          explanation:
+            'كل 6 أشهر تعطي U ≈ 6 / 240 = 2.5% (جاهزية 97.5%) — لا تحقق شرط الـ 99%.',
+          explanationEn:
+            'A 6-month interval yields U ≈ 6 / 240 = 2.5% (97.5% availability), missing the 99% target.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'في خط إنتاج رئيسي، ظهر نمط عطل ظاهر يؤثر على الإنتاج (خسارة $6,000/ساعة) دون أن يمس السلامة. أثبتت بيانات CMMS أن العطل عشوائي (β ≈ 1.0)، وله نافذة تدهور P-F تبلغ 6 أسابيع يمكن رصدها بتحليل الاهتزاز بتكلفة منخفضة.',
+      scenarioEn:
+        'On a primary production line, an evident failure mode causes operational loss ($6,000/hr) without safety impact. CMMS data proves the failure is random (β ≈ 1.0), with a 6-week P-F interval detectable by low-cost vibration analysis.',
+      question: 'وفقاً لمنطق RCM، ما هو التكتيك الأمثل لهذا النمط من الأعطال؟',
+      questionEn:
+        'According to RCM logic, what is the optimal tactic for this failure mode?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'تحديد مهام الصيانة الفعالة والملائمة تقنياً لكل نمط عطل، وتحقيق التوازن الأمثل بين الموثوقية وتكلفة دورة الحياة دون المساس بالسلامة والبيئة.',
+          text: 'صيانة مشروطة بالحالة (On-Condition / CBM) عبر قياس الاهتزازات كل 2–3 أسابيع (أقل من نصف P-F).',
           textEn:
-            'Identify technically feasible and effective maintenance tasks for each failure pattern and achieve the optimal balance between reliability and lifecycle cost without compromising safety and the environment.',
+            'On-Condition Maintenance (CBM) using vibration monitoring every 2–3 weeks (less than half the P-F interval).',
           isCorrect: true,
           explanation:
-            'RCM ليست مصممة لزيادة الصيانة، بل لتطبيق "الصيانة الصحيحة فقط (Applicable & Effective)". الهدف هو حماية وظائف النظام وتحقيق أعلى اعتمادية بأقل تكلفة ممكنة مع الحفاظ التام على الأرواح والبيئة.',
+            'العطل العشوائي (β ≈ 1.0) لا ينفع معه الاستبدال الزمني أو العمرة الدورية، بل يعالَج بالمراقبة المشروطة (CBM) طالما توجد نافذة P-F واضحة ومجدية اقتصادياً وتُفحص على فترات أقصر من نصف P-F.',
           explanationEn:
-            'RCM is not designed to increase maintenance but to apply "only the right maintenance (applicable and effective)". The goal is protecting system functions and achieving the highest reliability at the lowest possible cost while fully preserving lives and the environment.',
+            'Random failures (β ≈ 1.0) gain zero reliability from time-based overhauls; CBM is optimal whenever a clear, cost-effective P-F window exists and is inspected at less than half of P-F.',
         },
         {
-          text: 'القضاء على 100% من جميع الأعطال الميكانيكية وجعل المصنع يعمل بلا أي توقف للأبد.',
-          textEn:
-            'Eliminate 100% of all mechanical failures and make the plant run without any stoppage forever.',
+          text: 'استبدال مجدول بالزمن (Scheduled Discard) كل 6 أشهر.',
+          textEn: 'Scheduled discard every 6 months.',
           isCorrect: false,
           explanation:
-            'القضاء على كل الأعطال مستحيل فيزيائياً ومكلف بشكل لا نهائي وغير مجدٍ اقتصادياً.',
+            'عند β ≈ 1.0، الاستبدال الزمني هدر مالي وقد يولد وفيات رضع بسبب أخطاء التركيب.',
           explanationEn:
-            'Eliminating all failures is physically impossible, infinitely costly, and economically not worthwhile.',
+            'At β ≈ 1.0, time-based replacement wastes money and can introduce infant-mortality failures.',
         },
         {
-          text: 'استبدال جميع الفنيين بنظام ذكاء اصطناعي آلي بالكامل.',
-          textEn:
-            'Replace all technicians with a fully automated artificial intelligence system.',
+          text: 'تشغيل حتى العطل (RTF) بدون أي مراقبة.',
+          textEn: 'Run-to-Failure (RTF) with no monitoring.',
           isCorrect: false,
           explanation:
-            'RCM تعتمد على كفاءة وخبرة الفنيين والمشغلين في فرق العمل المتعددة.',
+            'خسارة $6,000/ساعة تجعل المراقبة المشروطة منخفضة التكلفة أعلى عائداً بكثير من RTF.',
           explanationEn:
-            'RCM relies on the competence and expertise of technicians and operators in multifunctional teams.',
+            'At $6,000/hr downtime, low-cost CBM easily outperforms unplanned RTF economically.',
         },
         {
-          text: 'تقليل ميزانية الصيانة إلى الصفر وإلغاء عقود قطع الغيار.',
-          textEn:
-            'Reduce the maintenance budget to zero and cancel spare part contracts.',
+          text: 'إعادة تصميم إلزامية للمصنع بالكامل.',
+          textEn: 'Mandatory redesign of the entire plant.',
           isCorrect: false,
           explanation:
-            'تصفير ميزانية الصيانة يؤدي إلى انهيار الأصول وتدمير المنشأة.',
+            'إعادة التصميم تكون إلزامية فقط في أعطال السلامة/البيئة بلا مهمة مجدية، وليس في عطل تشغيلي قابل للرصد بـ CBM.',
           explanationEn:
-            'Zeroing the maintenance budget leads to asset collapse and facility destruction.',
+            'Mandatory redesign applies strictly to safety/environmental failures with no feasible proactive task.',
         },
       ],
     },

@@ -58,212 +58,266 @@ export const quizCmrp21: QuizBank = {
     },
     {
       scenario:
-        'خلال ورشة عمل لتحديد حرجية معدات محطة غاز طبيعي، دار خلاف حاد بين مدير الإنتاج ومدير السلامة حول كيفية وزن معايير عواقب الفشل (Consequences) في مصفوفة المخاطر.',
+        'خلال ورشة عمل لتحديد حرجية معدات محطة غاز طبيعي، حصل صمام الأمان الرئيسي (PSV) على احتمالية فشل 1 (نادر جداً — مرة كل 10 سنوات)، لكن شدة عواقبه على السلامة والبيئة هي 5 (كارثية — انفجار أو تسرب غاز سام). أصرّ مدير الإنتاج على منحه درجة خطر 1 × 5 = 5 وتصنيفه فئة C.',
       scenarioEn:
-        'During a workshop to determine the criticality of natural gas station equipment, a sharp disagreement arose between the production manager and the safety manager over how to weight the failure consequence criteria in the risk matrix.',
+        'During a criticality workshop for a natural gas station, the main pressure safety valve (PSV) scores probability 1 (very rare — once in 10 years), yet its EHS consequence is 5 (catastrophic — explosion or toxic gas release). The production manager insists the risk score is 1 × 5 = 5 and demands placing it in Tier C.',
       question:
-        'بصفتك مهندس موثوقية معتمد (CMRP)، ما هو المبدأ الحاكم والمعتمد في معايير الاعتمادية لتسلسل أولوية عواقب الفشل؟',
+        'بصفتك مهندس موثوقية معتمد (CMRP)، كيف تحسم هذا الخلاف وفق قواعد تحليل الحرجية المبني على العواقب؟',
       questionEn:
-        'As a certified reliability engineer (CMRP), what is the governing and adopted principle in reliability standards for ranking failure consequence priorities?',
+        'As a certified CMRP reliability engineer, how do you resolve this dispute under consequence-driven criticality rules?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'السلامة والصحة المهنية والبيئة (EHS) دائماً تأتي في المرتبة الأولى غير القابلة للتفاوض، تليها خسائر الإنتاج وتوقف العمليات، ثم تكلفة الصيانة المباشرة.',
+          text: 'تفعيل قاعدة السلامة القاطعة: أي عطل عواقبه 5 في السلامة والبيئة (EHS) يُصنّف فئة A تلقائياً مهما انخفضت احتماليته، ولا يجوز إدخاله في متوسط حسابي.',
           textEn:
-            'Environment, Health, and Safety (EHS) always comes first and is non-negotiable, followed by production losses and operations stoppage, then direct maintenance cost.',
+            'Apply the non-negotiable safety override: any failure with consequence level 5 in EHS is automatically classified as Tier A regardless of low probability, and is never averaged away.',
           isCorrect: true,
           explanation:
-            'في معايير SMRP و RCM (معيار SAE JA1011)، لا يمكن لأي عائد مالي أو إنتاجي أن يعلو على حماية الأرواح والبيئة. أي عطل له أثر سلبي على السلامة أو البيئة يصنف تلقائياً في أعلى درجات الحرجية (الفئة A) وتكون له الأولوية القصوى.',
+            'في معايير SMRP و RCM (معيار SAE JA1011)، السلامة والصحة المهنية والبيئة (EHS) لها أولوية قاطعة فوق الإنتاج والتكلفة. صمام الأمان PSV مثال كلاسيكي: قد لا يُطلب فتحه إلا نادراً جداً، لكن فشله لحظة الخطر يسبب كارثة، لذلك يبقى فئة A تلقائياً.',
           explanationEn:
-            'In SMRP and RCM standards (SAE JA1011), no financial or production return can override the protection of lives and the environment. Any failure with a negative safety or environmental impact is automatically classified at the highest criticality (tier A) and given top priority.',
+            'Under SMRP and RCM standards (SAE JA1011), Environment, Health, and Safety (EHS) overrides production and cost. A pressure safety valve (PSV) is the classic example: it rarely lifts, yet failing on demand is catastrophic, so it stays Tier A automatically.',
         },
         {
-          text: 'الخسارة المالية والإنتاجية هي الأهم دائماً لأن الشركة تهدف للربح فقط.',
+          text: 'موافقة مدير الإنتاج لأن حاصل الضرب (5) يقع حسابياً ضمن نطاق الفئة C (1–5).',
           textEn:
-            'Financial and production loss is always the most important because the company aims only for profit.',
+            'Agree with the production manager because the arithmetic product (5) falls inside the Tier C band (1–5).',
           isCorrect: false,
           explanation:
-            'إهمال السلامة من أجل الإنتاج يسبب حوادث كارثية وخسائر بشرية وقانونية تفوق أرباح المصنع بأضعاف.',
+            'هذا أحد أشهر فخاخ امتحان CMRP! تطبيق الضرب الأعمى دون قاعدة تجاوز السلامة يعرّض الأرواح والمنشأة للكارثة.',
           explanationEn:
-            'Neglecting safety for production causes catastrophic accidents and human and legal losses far exceeding the plant\u2019s profits.',
+            'This is one of the most famous CMRP exam traps! Blindly multiplying without the EHS override exposes lives and the facility to catastrophe.',
         },
         {
-          text: 'تكلفة قطعة الغيار وسهولة شراؤها هي المعيار الوحيد لتحديد الحرجية.',
+          text: 'احتساب متوسط حسابي متساوٍ بين السلامة والإنتاج وتكلفة الإصلاح لتخفيف النتيجة إلى فئة B.',
           textEn:
-            'The spare part cost and ease of purchase are the only criteria for determining criticality.',
+            'Compute an equal arithmetic average across safety, production, and repair cost to soften the result to Tier B.',
           isCorrect: false,
           explanation:
-            'تكلفة قطع الغيار جزء ثانوي جداً من عواقب الفشل ولا تعبر عن أثر توقف المعدة.',
+            'الأرواح والبيئة ليست رقماً يُخفف بمتوسط حسابي مع تكاليف الإصلاح أو الإنتاج.',
           explanationEn:
-            'Spare part cost is a very minor part of failure consequences and does not reflect the impact of asset downtime.',
+            'Human lives and environmental protection cannot be diluted in an average alongside repair costs or output.',
         },
         {
-          text: 'يتم احتساب متوسط حسابي متساوٍ بين جميع المعايير دون أي تمييز بين السلامة والإنتاج.',
+          text: 'انتظار حدوث أول تسرب غاز فعلي لرفع احتمالية العطل قبل تصنيف الصمام فئة A.',
           textEn:
-            'An equal arithmetic average is computed across all criteria with no distinction between safety and production.',
+            'Wait for the first actual gas leak to raise the probability score before moving the valve to Tier A.',
           isCorrect: false,
           explanation:
-            'السلامة ليست مجرد رقم في معادلة حسابية، بل لها أولوية قاطعة تجعل الأصل حرجاً حتى لو كان احتماله نادراً.',
+            'مبدأ إدارة المخاطر الاستباقية في ISO 31000 و SMRP يمنع انتظار وقوع الكارثة قبل حماية الأصول الحرجة للسلامة.',
           explanationEn:
-            'Safety is not merely a number in an arithmetic equation; it has an absolute priority that makes the asset critical even if its probability is rare.',
+            'Proactive risk management under ISO 31000 and SMRP forbids waiting for a real disaster before protecting safety-critical assets.',
         },
       ],
     },
     {
       scenario:
-        'يمتلك مصنع لتعبئة الأغذية مضختين متطابقتين لمياه التبريد: المضخة (1) تعمل بمفردها لتغذية خط البسترة الحرج بدون أي بديل، بينما المضخة (2) تعمل في برج التبريد العام ويوجد بجوارها مضخة بديلة جاهزة للعمل فوراً (100% Installed Standby / Redundancy).',
+        'يمتلك مصنع لتعبئة الأغذية مضختين متطابقتين من نفس الموديل والسعر (إتاحة كل مضخة منفردة 95%). المضخة (1) تعمل بمفردها لتغذية خط البسترة الحرج بدون أي بديل، بينما المضخة (2) تعمل على خط مياه تبريد عام وبجوارها مضخة بديلة جاهزة للإقلاع الفوري (1+1 Installed Standby).',
       scenarioEn:
-        'A food packaging plant has two identical cooling water pumps: pump (1) works alone feeding the critical pasteurization line with no backup, while pump (2) works on the general cooling tower with a standby pump beside it ready to run immediately (100% installed standby / redundancy).',
+        'A food packaging plant operates two identical pumps of the same model and price (each with 95% standalone availability). Pump (1) runs solo feeding the critical pasteurization line with no backup, while pump (2) runs on general cooling water with a ready installed standby beside it (1+1 Standby).',
       question:
-        'كيف يؤثر وجودُ المعدة البديلة (Redundancy) على تصنيف حرجية المضخة (2) مقارنة بالمضخة (1)؟',
+        'كيف يؤثر وجود المضخة البديلة على إتاحة المنظومة وتصنيف الحرجية للمضخة (2) مقارنة بالمضخة (1)؟',
       questionEn:
-        'How does the presence of redundant equipment affect the criticality classification of pump (2) compared with pump (1)?',
-      difficulty: 'متوسط',
+        'How does the installed standby pump affect system availability and the criticality tier of pump (2) compared with pump (1)?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'وجود المضخة البديلة يخفض عواقب الفشل التشغيلي للمضخة (2) بدرجة كبيرة، مما يجعلها فئة أقل حرجية (فئة B أو C) مقارنة بالمضخة (1) التي تمثل نقطة فشل مفردة (Single Point of Failure - فئة A).',
+          text: 'ترتفع إتاحة منظومة التبريد إلى 99.75% (بمعادلة 1 − 0.05²)، وتنخفض عواقب الفشل التشغيلي للمضخة (2) فتنزل إلى فئة أقل (B)، بينما تظل المضخة (1) نقطة فشل مفردة فئة A.',
           textEn:
-            'The standby pump greatly lowers the operational failure consequences of pump (2), making it a less critical tier (B or C) compared with pump (1), which is a single point of failure (tier A).',
+            'Cooling system availability jumps to 99.75% (via 1 − 0.05²), lowering operational failure consequences so pump (2) drops to a lower tier (B), while pump (1) stays a Tier A single point of failure.',
           isCorrect: true,
           explanation:
-            'الازدواجية والأنظمة البديلة (Redundancy) تمتص صدمة الفشل وتمنع توقف الإنتاج، وبالتالي تنخفض عواقب العطل التشغيلي بشكل حاسم، مما ينزل بحرجية المعدة في مصفوفة المخاطر.',
+            'في نظام التوازي (1+1)، لا يتوقف الخط إلا إذا فشلت المضختان معاً في نفس الوقت: 0.05 × 0.05 = 0.0025 (0.25% فقط)، فتصبح الإتاحة 99.75%! هذا يُظهر لماذا تنخفض حرجية الأصل بسبب سياق التشغيل رغم تطابق المعدات.',
           explanationEn:
-            'Redundancy and standby systems absorb the failure shock and prevent production stoppage, so the operational consequences of the failure drop decisively, lowering the asset\u2019s criticality on the risk matrix.',
+            'In a 1+1 parallel configuration, the line stops only if both pumps fail simultaneously: 0.05 × 0.05 = 0.0025 (just 0.25% downtime), yielding 99.75% availability. Operating context changes criticality even for identical hardware.',
         },
         {
-          text: 'لا يؤثر إطلاقاً، فالمضختان متطابقتان من نفس الموديل والصانع وبالتالي لهما نفس الحرجية حتماً.',
+          text: 'لا يؤثر إطلاقاً، فالمضختان متطابقتان من نفس الموديل والسعر وبالتالي لهما نفس الحرجية حتماً.',
           textEn:
-            'It has no effect at all; the two pumps are identical in model and manufacturer, so they necessarily have the same criticality.',
+            'No effect at all; identical pumps with the same model and price must share the exact same criticality tier.',
           isCorrect: false,
           explanation:
-            'الحرجية ليست صفة لصيقة بالمعدة الميكانيكية بل بوظيفتها وسياق تشغيلها (Operating Context).',
+            'الحرجية صفة الوظيفة وسياق التشغيل (Operating Context) وليست صفة الحديد أو الفاتورة.',
           explanationEn:
-            'Criticality is not a property attached to the mechanical asset but to its function and operating context.',
+            'Criticality belongs to function and operating context, never to the steel or purchase invoice.',
         },
         {
-          text: 'وجود البديل يرفع من حرجية المضخة (2) لأنها تتطلب صيانة مضختين بدلاً من واحدة.',
+          text: 'وجود البديل يضاعف حرجية المضخة (2) لأن الفريق سيصون مضختين بدلاً من واحدة.',
           textEn:
-            'Having the backup raises pump (2) criticality because it requires maintaining two pumps instead of one.',
+            'The standby doubles pump (2) criticality because the crew now maintains two pumps instead of one.',
           isCorrect: false,
           explanation:
-            'هذا يرفع عبء الصيانة قليلاً لكنه يخفض حرجية المنظومة الإنتاجية بشكل كبير.',
+            'البديل يرفع عدد أوامر الصيانة قليلاً لكنه يخفض حرجية المنظومة الإنتاجية وخطر توقف الخط بشكل جذري.',
           explanationEn:
-            'This slightly raises the maintenance burden but greatly lowers the criticality of the production system.',
+            'A standby adds minor maintenance workload yet dramatically lowers production stoppage risk and system criticality.',
         },
         {
-          text: 'يجب إلغاء المضخة البديلة لتوفير تكلفة الصيانة ورفع حرجية الخط.',
+          text: 'إتاحة منظومة التبريد تنخفض إلى 90.25% (0.95 × 0.95) عند إضافة المضخة الاحتياطية.',
           textEn:
-            'The standby pump should be removed to save maintenance cost and raise the line\u2019s criticality.',
+            'Cooling system availability drops to 90.25% (0.95 × 0.95) when adding the standby pump.',
           isCorrect: false,
-          explanation: 'اقتراح كارثي يزيل شبكة الأمان عن خط التبريد.',
+          explanation:
+            'معادلة الضرب (0.95 × 0.95) تُستخدم في الأنظمة المتسلسلة (Series) وليس المتوازية (Parallel / Redundant).',
           explanationEn:
-            'A catastrophic proposal that removes the safety net from the cooling line.',
+            'Multiplying (0.95 × 0.95) applies to series systems, not parallel redundant configurations.',
         },
       ],
     },
     {
       scenario:
-        'في مستودع قطع الغيار بمصنع صلب، يرغب مدير المشتريات في خفض المخزون، ويسأل مهندس الموثوقية عن المعيار الهندسي المعتمد لتخزين المحركات والصمامات باهظة الثمن كقطع غيار حرجة (Insurance / Critical Spares).',
+        'في مستودع قطع الغيار بمصنع صلب، يضغط مدير المشتريات لخفض رأس المال المجمّد، ويقترح إلغاء تخزين عمود توربينة رئيسي (Rotor) لأن سعره مرتفع ولم يُستخدم منذ 4 سنوات، مع العلم أن مهلة توريده 16 أسبوعاً ويوقف المصنع بالكامل.',
       scenarioEn:
-        'In the spare parts warehouse of a steel plant, the purchasing manager wants to reduce inventory and asks the reliability engineer about the adopted engineering criterion for storing expensive motors and valves as insurance / critical spares.',
+        'In a steel plant storeroom, the procurement manager pushes to cut working capital and proposes scrapping a main turbine rotor spare because it is expensive and has sat unused for 4 years, even though its lead time is 16 weeks and its failure halts the entire plant.',
       question:
-        'وفقاً لنتائج مصفوفة الحرجية، ما هي الأصول التي يُبرر تخزين قطع غيار مخصصة لها في المستودع؟',
+        'ما هو القرار الصحيح وفق سياسة قطع الغيار المبنية على الحرجية (Criticality-Based Spares)؟',
       questionEn:
-        'According to the criticality matrix results, which assets justify storing dedicated spare parts in the warehouse?',
+        'What is the correct decision under Criticality-Based Spares policy?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'أصول الفئة A (الحرجة جداً) ذات المهلة الزمنية الطويلة للتوريد (Long Lead Time) والتي يسبب غياب قطع غيارها توقفاً طويلاً أو كارثة بيئية، بغض النظر عن سعرها.',
+          text: 'الإبقاء عليه كقطعة غيار تأمينية (Insurance Spare) مع الحفاظ على شروط التخزين والتدوير الدوري، لأن غيابه يعرّض أصل فئة A لتوقف كارثي لـ 16 أسبوعاً.',
           textEn:
-            'Tier A (highly critical) assets with a long supply lead time whose missing spares would cause prolonged downtime or an environmental catastrophe, regardless of their price.',
+            'Retain it as an Insurance Spare with proper preservation and periodic shaft rotation, because its absence exposes a Tier A asset to a catastrophic 16-week outage.',
           isCorrect: true,
           explanation:
-            'سياسة قطع الغيار ترتبط مباشرة بتحليل الحرجية (Criticality-Based Spares). أصول الفئة A التي لا يمكن الحصول على بديل لها محلياً في ساعات معدودة يجب تأمين قطع غيارها كقطع تأمينية (Insurance Spares) لحماية المنشأة.',
+            'القطع التأمينية (Insurance Spares) تُقيّم بقيمة الخسارة التي تمنعها وليس بعدد مرات سحبها! توفير ثمنها يشبه إلغاء تأمين المصنع لأنه لم يحترق منذ 4 سنوات. أما خفض المخزون فيبدأ بأصول الفئة C المكدسة.',
           explanationEn:
-            'Spares policy is directly linked to criticality analysis (criticality-based spares). Tier A assets for which no replacement can be obtained locally within a few hours must have their spare parts secured as insurance spares to protect the facility.',
+            'Insurance spares are justified by avoided catastrophic downtime, not turnover rate! Dropping it is like cancelling fire insurance because no fire occurred in 4 years. Inventory cuts belong on overstocked Tier C items.',
         },
         {
-          text: 'أصول الفئة C فقط لأن قطع غيارها رخيصة وسهلة الشراء.',
+          text: 'بيعه فوراً وتبني سياسة الشراء عند الطلب (Just-in-Time) لكل أصول الفئة A لرفع السيولة.',
           textEn:
-            'Tier C assets only, because their spares are cheap and easy to buy.',
+            'Sell it immediately and adopt Just-in-Time buying for all Tier A assets to free up cash.',
           isCorrect: false,
           explanation:
-            'أصول الفئة C لا تتطلب تخزيناً مفرطاً لأن فشلها غير مؤثر ويمكن شراؤها عند الحاجة.',
+            'تطبيق JIT على قطعة مهلة توريدها 16 أسبوعاً في أصل فئة A يعرّض الشركة لخسائر توقف بملايين الدولارات.',
           explanationEn:
-            'Tier C assets do not require excessive storage because their failure is non-critical and can be purchased on demand.',
+            'Applying JIT to a 16-week lead-time Tier A component risks millions in prolonged outage losses.',
         },
         {
-          text: 'تخزين قطع غيار لجميع المعدات بلا استثناء بنسبة 100%.',
+          text: 'الاحتفاظ بقطع تأمينية مماثلة لكل مراوح التهوية الصغيرة في المصنع (فئة C) لتحقيق المساواة.',
           textEn:
-            'Store spare parts for all equipment without exception at 100%.',
+            'Keep equivalent insurance spares for every small ventilation fan (Tier C) to stay consistent.',
           isCorrect: false,
           explanation:
-            'تجميد لرأس المال وعبء مالي هائل يرفضه فكر إدارة الأعمال والاستثمار في SMRP.',
+            'هذا يجمّد رأس المال في الفئة C بدون أي مبرر تشغيلي أو مالي.',
           explanationEn:
-            'A capital freeze and a huge financial burden rejected by the business and investment thinking of SMRP.',
+            'That locks up working capital in Tier C assets with zero operational or financial justification.',
         },
         {
-          text: 'القطع التي تفشل بمعدل يومي فقط دون النظر لأثر المعدة على الإنتاج.',
+          text: 'الاعتماد فقط على الحد الأدنى والأقصى (Min/Max) المبني على الاستهلاك السنوي بدلاً من الحرجية.',
           textEn:
-            'Parts that fail on a daily basis only, regardless of the asset impact on production.',
+            'Rely strictly on consumption-driven Min/Max thresholds instead of criticality.',
           isCorrect: false,
           explanation:
-            'القطع ذات الأعطال اليومية تحتاج حلولاً جذرية RCA لمنع فشلها، وليس مجرد تكديسها في المستودع.',
+            'معدل الاستهلاك صفر لهذه القطعة على مدى 4 سنوات، لذا فإن معادلات Min/Max التقليدية ستوصي خطأً بحذفها!',
           explanationEn:
-            'Parts with daily failures need radical RCA solutions to prevent their failure, not just stockpiling them in the warehouse.',
+            'Because usage was zero over 4 years, blind consumption-based Min/Max formulas would wrongly delete it.',
         },
       ],
     },
     {
       scenario:
-        'سأل فني صيانة مهندس الموثوقية: "إذا كان أمر العمل يخص مضخة فئة C غير حرجة، فهل يعني هذا أن أولوية أمر العمل في الـ CMMS ستكون منخفضة دائماً ولن يتم إصلاحها؟"',
+        'أصدر مشرف الوردية أمر شغل لإصلاح تسرب زيت على ممر رئيسي قادم من مضخة تصريف صغيرة مصنفة كفئة C (غير حرجة). أخبره مخطط الصيانة أن النظام يؤجل كل أوامر الفئة C تلقائياً لمدة شهر.',
       scenarioEn:
-        'A maintenance technician asks the reliability engineer: "If a work order concerns a non-critical tier C pump, does that mean the work order priority in the CMMS will always be low and it will never be repaired?"',
+        'A shift supervisor raises a work order to fix an oil leak on a main walkway coming from a small drainage pump classified as Tier C (non-critical). The planner replies that the CMMS automatically defers all Tier C orders by one month.',
       question:
-        'ما هو التمييز العلمي الدقيق لـ CMRP بين "حرجية الأصل (Asset Criticality)" و "أولوية أمر العمل (Work Order Priority)"؟',
+        'ما هو الخلل المنهجي في قرار مخطط الصيانة وفق التمييز بين الحرجية والأولوية (RIME)؟',
       questionEn:
-        'What is the precise scientific distinction in CMRP between "asset criticality" and "work order priority"?',
+        'What is the methodological flaw in the planner\u2019s decision under the Criticality vs. Work Order Priority (RIME) framework?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'حرجية الأصل ثابتة تعبر عن أهمية المعدة في المصنع، بينما أولوية أمر العمل ديناميكية تتحدد بضرب حرجية الأصل في درجة إلحاح العطل اللحظي (Urgency)، وقد يصبح أمر العمل لمعدة فئة C عاجلاً إذا تسرب منها زيت يسبب خطر انزلاق فوري للفنيين.',
+          text: 'خلط بين حرجية الأصل الثابتة (C) وأولوية أمر الشغل الديناميكية (التي = الحرجية × الإلحاح اللحظي)؛ تسرب الزيت على ممر يخلق خطر انزلاق فوري يرفع الأمر إلى أولوية P1 عاجلة دون تغيير فئة المضخة.',
           textEn:
-            'Asset criticality is static and expresses the asset\u2019s importance in the plant, while work order priority is dynamic, determined by multiplying asset criticality by the momentary failure urgency; a work order on a tier C asset can become urgent if oil leaking from it poses an immediate slip hazard to technicians.',
+            'Confusing static asset criticality (C) with dynamic work order priority (= Criticality × Urgency); oil on a walkway creates an immediate slip hazard that escalates the order to urgent P1 without changing the pump\u2019s tier.',
           isCorrect: true,
           explanation:
-            'هذا تمييز جوهري في فكر SMRP (مصفوفة RIME). الحرجية تعبر عن أهمية الأصل (Asset Importance)، بينما أولوية أمر العمل تعبر عن (أهمية الأصل × درجة إلحاح المشكلة Urgency). خطر سلامة مفاجئ على معدة غير حرجة يرفع أولوية أمر العمل فورياً.',
+            'حرجية الأصل ثابتة بالتصميم، بينما أولوية أمر الشغل تتغير لحظياً حسب خطورة الموقف الحالي. خطر السلامة المباشر يرفع الإلحاح للسقف فوراً.',
           explanationEn:
-            'This is a fundamental distinction in SMRP thinking (the RIME matrix). Criticality expresses asset importance, while work order priority expresses (asset importance × problem urgency). A sudden safety hazard on a non-critical asset instantly raises the work order priority.',
+            'Asset criticality stays fixed by design, while work order priority shifts dynamically with present risk. An immediate safety hazard pushes urgency straight to the top.',
         },
         {
-          text: 'حرجية الأصل وأولوية أمر العمل هما نفس الشيء بالضبط ولا يوجد أي فارق بينهما.',
+          text: 'قرار المخطط سليم لأن أصول الفئة C لا يجوز أبداً أن تحصل على أولوية أعلى من P3.',
           textEn:
-            'Asset criticality and work order priority are exactly the same thing with no difference between them.',
+            'The planner is right because Tier C assets must never receive priority higher than P3.',
           isCorrect: false,
           explanation:
-            'خلط شائع في المصانع غير الاحترافية يسبب فوضى في جدولة الأعمال.',
+            'قاعدة جامدة خطيرة قد تسبب إصابات بشرية وحوادث سلامة في الممرات.',
           explanationEn:
-            'A common confusion in non-professional plants that causes chaos in work scheduling.',
+            'A rigid rule like this risks real injuries and walkway safety incidents.',
         },
         {
-          text: 'أوامر العمل للمعدات فئة C يتم إهمالها نهائياً ولا تنفذ أبداً.',
+          text: 'يجب رفع تصنيف المضخة في سجل الأصول إلى فئة A بشكل دائم بسبب هذا التسرب الواحد.',
           textEn:
-            'Work orders for tier C equipment are completely neglected and never executed.',
+            'The pump must be permanently promoted to Tier A in the asset register because of this single leak.',
           isCorrect: false,
           explanation:
-            'تنفذ في فترات الهدوء وتجمع في جداول الصيانة الدورية دون تعطيل الأعمال الحرجة.',
+            'لا نغيّر حرجية الأصل الثابتة بسبب حادث طارئ مؤقت؛ نرفع أولوية أمر الشغل فقط ثم تعود المعدة لوضعها الطبيعي بعد الإصلاح.',
           explanationEn:
-            'They are executed in quiet periods and grouped into periodic maintenance schedules without disrupting critical work.',
+            'We do not permanently alter static asset criticality for a transient incident; we escalate only the work order priority.',
         },
         {
-          text: 'أولوية أمر الشغل يحددها المشغل الأقوى صوتاً أو مدير الإنتاج فقط.',
+          text: 'ينبغي تجاهل التسرب وتوجيه المشغل للعمل بمفرده دون فتح أمر شغل في CMMS.',
           textEn:
-            'Work order priority is determined only by the loudest-voiced operator or the production manager.',
+            'Ignore the leak and tell the operator to handle it off the books without a CMMS work order.',
           isCorrect: false,
           explanation:
-            'ظاهرة "Loudest Voice" هي علامة على بيئة صيانة متخلفة تحاربها معايير SMRP.',
+            'العمل خارج نظام CMMS يخفي الخطر ويضيّع بيانات الأعطال التاريخية اللازمة لتحليل الموثوقية.',
           explanationEn:
-            'The "loudest voice" phenomenon is a sign of a backward maintenance environment that SMRP standards fight against.',
+            'Off-the-books fixes hide safety hazards and destroy the failure history needed for reliability analysis.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'تستعد شركة صناعية كبيرة لإجراء أول ورشة تحليل حرجية (ACA Workshop) لـ 1,400 أصل مسجل في نظام CMMS. اقترح مدير الصيانة أن يجلس وحده في مكتبه ليُقيّم كل الأصول خلال أسبوع لتوفير الوقت وعدم تعطيل الإنتاج.',
+      scenarioEn:
+        'A large manufacturing company prepares its first Asset Criticality Analysis (ACA) workshop for 1,400 assets in the CMMS. The maintenance manager suggests sitting alone in his office to score every asset in a week to save time and avoid pulling staff from production.',
+      question:
+        'لماذا يُعد هذا الاقتراح وصفة لفشل دراسة الحرجية، وما هو البديل الصحيح وفق ممارسات SMRP؟',
+      questionEn:
+        'Why is this solo approach a recipe for ACA failure, and what is the proper SMRP practice?',
+      difficulty: 'متوسط',
+      options: [
+        {
+          text: 'التقييم الفردي يغفل عواقب السلامة والتشغيل والمخزون ويكرّس التحيّز؛ البديل الصحيح هو تشكيل فريق متعدد التخصصات (التشغيل، الصيانة، الموثوقية، السلامة EHS، وسلاسل الإمداد) مع تعريف واضح لهيكل الأصول وفق ISO 14224.',
+          textEn:
+            'Solo scoring misses EHS, operations, and supply-chain consequences and bakes in bias; the right approach is a cross-functional team (Operations, Maintenance, Reliability, EHS, and Supply Chain) using a clean ISO 14224 asset hierarchy.',
+          isCorrect: true,
+          explanation:
+            'مهندس الصيانة وحده لا يعرف كامل تبعات التوقف على عقود العملاء ولا تفاصيل مخاطر البيئة ولا مهل التوريد العالمية. ورشة متعددة التخصصات بمعايير رقمية مكتوبة مسبقاً تمنع تحيّز «أعلى صوت في الاجتماع» وتضمن قبول الجميع للنتائج.',
+          explanationEn:
+            'Maintenance alone cannot quantify customer penalties, EHS hazards, or global lead times. A cross-functional workshop anchored by pre-agreed numeric criteria defeats the "loudest voice" bias and creates plant-wide buy-in.',
+        },
+        {
+          text: 'المشكلة الوحيدة هي قصر المدة؛ لو استمر مدير الصيانة وحده شهراً فستكون النتائج مثالية ومعتمدة.',
+          textEn:
+            'The only flaw is time; if the manager spends a month alone, the scoring will be accurate and accepted.',
+          isCorrect: false,
+          explanation:
+            'طول المدة لا يعالج غياب خبرات التشغيل والسلامة والمشتريات في التقييم.',
+          explanationEn:
+            'Extra time alone cannot substitute for Operations, EHS, and Supply Chain perspectives.',
+        },
+        {
+          text: 'يُفضل إسناد التصنيف بالكامل لمقاول خارجي دون إشراك أي موظف من داخل المصنع.',
+          textEn:
+            'Outsource the entire scoring to an external contractor with zero participation from plant staff.',
+          isCorrect: false,
+          explanation:
+            'المقاول الخارجي لا يملك ذاكرة التشغيل الفعلية للمصنع ولن يتبنى الفريق الداخلي مخرجات لم يشارك في بنائها.',
+          explanationEn:
+            'External contractors lack local operating context, and internal teams rarely own results they did not co-create.',
+        },
+        {
+          text: 'يجب حذف قاعدة بيانات CMMS والبدء بجدول عشوائي دون أي ترقيم قياسي للأصول.',
+          textEn:
+            'Wipe the CMMS database and start a random spreadsheet with no asset tagging hierarchy.',
+          isCorrect: false,
+          explanation:
+            'فوضى الترقيم تدمر جودة الدراسة؛ الخطوة التحضيرية الأساسية هي تنظيف سجل الأصول (Asset Register) وبناء شجرة هرمية واضحة.',
+          explanationEn:
+            'Tagging chaos invalidates the study; a clean, hierarchical Asset Register is a mandatory prerequisite.',
         },
       ],
     },

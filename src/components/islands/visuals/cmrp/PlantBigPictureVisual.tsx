@@ -272,7 +272,13 @@ export default function PlantBigPictureVisual({
                 stroke="#0f172a"
                 strokeWidth="1.6"
               />
-              <g className="gf-spin" style={{ transformOrigin: '108px 95px' }}>
+              <g
+                className="gf-spin"
+                style={{
+                  transformBox: 'view-box',
+                  transformOrigin: '108px 95px',
+                }}
+              >
                 <line
                   x1="108"
                   y1="81"

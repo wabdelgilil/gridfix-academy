@@ -267,5 +267,58 @@ export const quizCmrp12: QuizBank = {
         },
       ],
     },
+    {
+      scenario:
+        'مضخة تغذية رئيسية في خط معالجة مصممة لتوفير تدفق 100 متر مكعب في الساعة عند ضغط 6 بار، لكن قراءات المشغل أظهرت أنها ما زالت تدور وتضخ 62 متراً مكعباً في الساعة فقط بسبب تآكل الدفاعة (Impeller Wear).',
+      scenarioEn:
+        'A main process feed pump is rated to deliver 100 m³/h at 6 bar, yet operator readings show it is still spinning and delivering only 62 m³/h due to impeller wear.',
+      question:
+        'وفقاً لتعريف النقطة F في معايير RCM II وSMRP، ما هو التصنيف الدقيق لحالة هذه المضخة؟',
+      questionEn:
+        'Under RCM II and SMRP definitions of Point F, what is the accurate classification of this pump state?',
+      difficulty: 'متوسط',
+      options: [
+        {
+          text: 'وصلت بالفعل إلى نقطة الفشل الوظيفي (Point F) لأنها فقدت قدرتها على تحقيق معيار الأداء المطلوب، حتى لو لم تتوقف عن الدوران كلياً.',
+          textEn:
+            'It has already reached Functional Failure (Point F) because it can no longer meet its required performance standard, even though it has not seized or stopped completely.',
+          isCorrect: true,
+          explanation:
+            'الفشل الوظيفي (Functional Failure) لا يشترط التوقف التام أو الكسر الميكانيكي؛ بل يُعرَّف بعجز الأصل عن أداء وظيفته بالمستوى المحدد في سياق التشغيل. هبوط التدفق من 100 إلى 62 م³/ساعة يعني دخول النقطة F فعلياً.',
+          explanationEn:
+            'Functional failure does not require total stoppage or mechanical seizure; it is defined as the asset inability to fulfill a required function to a specified standard. Dropping from 100 to 62 m³/h already constitutes Point F.',
+        },
+        {
+          text: 'لا تزال قبل النقطة P لأن المحرك الكهربائي لم يفصل ولم يصدر أي دخان أو ضوضاء.',
+          textEn:
+            'It is still before Point P because the electric motor has not tripped and emits no smoke or noise.',
+          isCorrect: false,
+          explanation:
+            'هذا أحد أشهر فخاخ امتحان CMRP: الخلط بين الفشل الوظيفي (F) والتوقف الكارثي الكامل. المضخة فقدت 38% من وظيفتها بالفعل.',
+          explanationEn:
+            'This is a classic CMRP exam trap: confusing functional failure (F) with total seizure. The pump has already lost 38% of its required output.',
+        },
+        {
+          text: 'تقع في المرحلة الآمنة لتقنية الموجات فوق الصوتية، ويمكن تأجيل التدخل لمدة ستة أشهر.',
+          textEn:
+            'It sits in the safe ultrasound window, so intervention can be deferred for six months.',
+          isCorrect: false,
+          explanation:
+            'مرحلة الموجات فوق الصوتية تعني أن الأداء ما زال 100%؛ أما هبوط التدفق الحاد فيؤكد تجاوز مرحلة الإنذار المبكر بكثير.',
+          explanationEn:
+            'The ultrasound window occurs while asset performance is still 100%; a steep output drop proves early warning has already passed.',
+        },
+        {
+          text: 'يمكن اعتبارها سليمة طالما أن خط الإنتاج لم يتوقف كلياً عن العمل.',
+          textEn:
+            'It can be considered healthy as long as the production line has not completely halted.',
+          isCorrect: false,
+          explanation:
+            'هبوط السعة يمثل فشلاً وظيفياً جزئياً (Partial Functional Failure) يستنزف الطاقة ويخفض إنتاجية المصنع.',
+          explanationEn:
+            'Reduced capacity is a partial functional failure that wastes energy and lowers plant throughput.',
+        },
+      ],
+    },
   ],
 };
