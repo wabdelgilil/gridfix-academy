@@ -5,18 +5,18 @@ station: station-cmrp-3
 number: "3.1"
 title: "تدفق العمليات ونظرية القيود ونقاط الاختناق"
 titleEn: "Process Flow & Theory of Constraints (TOC)"
-minutes: 25
+minutes: 30
 order: 1
 objectives:
-  - "أن يشرح المتعلم فلسفة نظرية القيود وكيف تحكم أضعف حلقة إنتاجية الخط بأكمله."
-  - "أن يطبق خطوات التركيز الخمس لتحديد نقطة الاختناق واستغلالها ورفع طاقتها."
-  - "أن يشرح آلية الطبلة والمخزن المؤقت والحبل لضبط إيقاع الإنتاج وحماية التدفق."
-  - "أن يوجه موارد الصيانة التنبؤية وقطع الغيار نحو معدة الاختناق أولاً لأثرها المالي المباشر."
+  - "أن يشرح المتعلم فلسفة نظرية القيود وكيف تحكم أضعف حلقة إنتاجية خط الإنتاج بأكمله."
+  - "أن يطبّق خطوات التركيز الخمس لغولدرات لتحديد نقطة الاختناق واستغلالها وإخضاع الخط لإيقاعها ثم رفع طاقتها."
+  - "أن يفسّر آلية الطبلة والمخزن المؤقت والحبل (DBR) لضبط إيقاع التدفق وحماية القيد من التوقفات القصيرة."
+  - "أن يوجّه ميزانية الصيانة التنبؤية وقطع الغيار التأمينية نحو معدة الاختناق أولاً استناداً إلى أثرها المالي المباشر."
 objectivesEn:
-  - "Explain the Theory of Constraints and how the weakest link governs total line throughput."
-  - "Apply the five focusing steps to identify, exploit, and elevate the bottleneck."
-  - "Explain the Drum-Buffer-Rope mechanism for pacing production and protecting flow."
-  - "Prioritize predictive maintenance and spares toward the bottleneck asset first."
+  - "Explain the Theory of Constraints and how the single weakest link governs total line throughput."
+  - "Apply Goldratt’s Five Focusing Steps to identify, exploit, subordinate, elevate, and continuously monitor the constraint."
+  - "Explain how Drum-Buffer-Rope (DBR) paces material release and shields the bottleneck from upstream micro-stops."
+  - "Prioritize predictive maintenance and insurance spares toward the bottleneck asset first based on direct financial impact."
 hasTool: true
 toolName: "محاكي الاختناق"
 toolNameEn: "Bottleneck Simulator"
@@ -37,7 +37,11 @@ import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import BottleneckSimulator from '../../../components/islands/tools/cmrp/BottleneckSimulator.tsx';
+import TocHighwayBridgeVisual from '../../../components/islands/visuals/cmrp/TocHighwayBridgeVisual.tsx';
 import BottlingConveyorVisual from '../../../components/islands/visuals/cmrp/BottlingConveyorVisual.tsx';
+import TocFiveStepsVisual from '../../../components/islands/visuals/cmrp/TocFiveStepsVisual.tsx';
+import TocDrumBufferRopeVisual from '../../../components/islands/visuals/cmrp/TocDrumBufferRopeVisual.tsx';
+import TocMaintenanceRoiVisual from '../../../components/islands/visuals/cmrp/TocMaintenanceRoiVisual.tsx';
 import { quizCmrp31 } from '../../../data/quiz/cmrp/quiz-cmrp-3-1';
 
 <LangSection lang="ar">
@@ -46,99 +50,211 @@ import { quizCmrp31 } from '../../../data/quiz/cmrp/quiz-cmrp-3-1';
   variant="start"
   lang="ar"
   stepLabel="STEP 7 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — بداية المحطة التالتة"
-  headline="المعدة الواحدة مش كفاية — خط الإنتاج كله محكوم بأبطأ ماكينة فيه!"
-  body="بعد ما فهمنا إزاي نصون كل معدة لوحدها في المحطة الأولى والتانية، دلوقتي هنطلع خطوة لفوق ونبص على خط الإنتاج كله! ليه ساعات بنصرف ملايين على تطوير ماكينة سريعة، ومبيعات المصنع ما بتزيدش علبة واحدة؟"
-  question="لو عندك طريق سريع من 6 حارات بيوصل لكوبري من حارة واحدة بس... هل توسيع الطريق لـ 10 حارات هيحل الزحمة؟"
+  eyebrow="أين نقف في المسار — بداية المحطة الثالثة"
+  headline="المعدة المنفردة لا تعمل في جزيرة معزولة — خط الإنتاج كله محكوم بأبطأ حلقة فيه"
+  body="بعد أن أنهينا المحطة الثانية وبنينا فهماً دقيقاً لاختيار استراتيجية الصيانة المناسبة لكل معدة وتحليل ويبول والإتاحة، ننتقل الآن إلى مستوى أعلى في ركيزة موثوقية العمليات (SMRP Pillar 2). كثير من المصانع تنفق ميزانيات ضخمة على تسريع معدات سريعة بالفعل دون أن تزيد مبيعاتها وحدة واحدة، لأن الخلل الحقيقي يكمن في طريقة النظر إلى التدفق الكلي لا إلى أداء كل آلة على حدة."
+  question="إذا كان أمامك طريق سريع بست حارات ينتهي بكوبري ضيق من حارة واحدة، فهل توسيع الطريق السريع إلى عشر حارات يزيد عدد السيارات التي تعبر النهر كل ساعة؟"
 />
 
-## 1. قبل المصنع: الطريق السريع والكوبري الضيق
+## 1. قبل أن ندخل المصنع: تشبيه الطريق السريع والكوبري الضيق
 
-تخيل طريق سريع **6 حارات**، لكن في آخره **كوبري من حارة واحدة** بس! لو الحكومة صرفت مليار جنيه ووسعت الطريق قبل الكوبري لـ 10 حارات، إيه اللي هيحصل؟ العربيات هتوصل للكوبري أسرع، فتعمل زحمة أكبر!
+تخيل أنك تقود سيارتك صباحاً على طريق سريع واسع يتكون من ست حارات مرورية متوازية، وكل حارة تستطيع تمرير 1,200 سيارة في الساعة، أي إن الطاقة الاستيعابية للطريق تصل إلى 7,200 سيارة في الساعة. لكن بعد بضعة كيلومترات، يضيق هذا الطريق فجأة ليعبر نهراً فوق كوبري قديم لا يتسع إلا لحارة واحدة فقط، طاقتها القصوى 1,200 سيارة في الساعة. مهما كانت سرعة السيارات على الطريق الواسع ومهما زادت جودة الرصف أو عدد الحارات قبله، فإن عدد السيارات التي تصل فعلياً إلى الضفة الأخرى لن يتجاوز 1,200 سيارة في الساعة. وإذا أنفقت الجهة المختصة ميزانية ضخمة لتوسيع الطريق السريع إلى ثماني أو عشر حارات مع بقاء الكوبري على حاله، فإن النتيجة الوحيدة هي وصول السيارات إلى مدخل الكوبري بصورة أسرع وتضاعف طول الطابور المتوقف قبله.
 
-خط الإنتاج نفس الحكاية بالظبط — وده جوهر <TermDecoder client:load lang="ar" term="TOC" fullName="Theory of Constraints" plain="نظرية القيود: فكرة بسيطة تقول إن أي مصنع أو سلسلة محكومة بقوة أضعف حلقة فيها (أبطأ ماكينة)." analogy="زي عنق الزجاجة الضيق اللي بيحدد سرعة نزول المياه مهما كانت الزجاجة واسعة." />:
+هذا المشهد اليومي البسيط يلخص الفلسفة الهندسية والإدارية التي قدمها د. إلياهو جولدرات (*Eliyahu M. Goldratt*) في كتابه الشهير *الهدف* (*The Goal*) عام 1984 تحت اسم <TermDecoder client:load lang="ar" term="TOC" fullName="Theory of Constraints" plain="نظرية القيود: منهجية هندسية وإدارية تقرر أن أداء أي نظام مترابط ومعدل توليده للمبيعات يحكمه قيد واحد حاكم على الأقل، وهو أضعف أو أبطأ حلقة في السلسلة." analogy="تشبه السلسلة المعدنية التي تنقطع دائماً عند أضعف حلقة فيها مهما كانت بقية الحلقات سميكة وقوية." />. إن المصنع ليس مجموعة من الآلات المستقلة التي تُجمع قدراتها حسابياً، بل هو نظام تدفق مترابط يمر فيه المنتج من مرحلة إلى أخرى. ومثلما يحدد الكوبري الضيق حركة المرور، تحدد <TermDecoder client:load lang="ar" term="Bottleneck" fullName="Bottleneck / System Constraint" plain="نقطة الاختناق: المرحلة أو المعدة الأقل طاقة إنتاجية فعالة في خط الإنتاج، وهي التي تضبط سقف المخرجات النهائية للمصنع بأكمله." analogy="تشبه عنق الزجاجة الضيق الذي يحدد سرعة تفريغ الماء مهما اتسع جسم الزجاجة من الداخل." /> سقف ما يمكن للمصنع إنتاجه وبيعه.
 
-<FlowChart
-  title="خط التعبئة من أربع محطات: أين خانقة الإنتاج؟"
-  steps={[
-    { title: 'الغسيل', detail: '120 زجاجة/دقيقة', icon: '🫧', type: 'step' },
-    { title: 'التعبئة', detail: '80 زجاجة/دقيقة — نقطة الاختناق: تحكم الإنتاج النهائي', icon: '⏳', type: 'decision' },
-    { title: 'التغطية', detail: '110 زجاجات/دقيقة', icon: '🧢', type: 'step' },
-    { title: 'التغليف', detail: '130 زجاجة/دقيقة — المخرجات النهائية 80 حتماً', icon: '📦', type: 'end' },
-  ]}
-  caption="الاستثمار في الغسيل (160) لا يزيد المبيعات زجاجة واحدة ويكدس مخزوناً تحت التشغيل قبل التعبئة — الإنتاج يحكمه أضعف الحلقات."
-/>
+<TocHighwayBridgeVisual client:visible lang="ar" />
 
-<QuickCheck
-  client:load
-  lang="ar"
-  question="الإدارة عرضت ميزانية لتطوير محطة الغسيل من 120 إلى 160 زجاجة/دقيقة بينما التعبئة واقفة عند 80 فقط! تنصحهم بإيه؟"
-  hint="افتكر الكوبري الضيق: سرعة الخط كله = سرعة أبطأ محطة!"
-  options={[
-    {
-      label: 'نشتري ماكينة الغسيل الجديدة فوراً عشان الإنتاج يزيد.',
-      isCorrect: false,
-      feedback: 'المبيعات مش هتزيد زجاجة واحدة! الزيادة كلها هتتكدس كمخزون تحت التشغيل (WIP) قدام ماكينة التعبئة.',
-    },
-    {
-      label: 'نرفض ونوجّه الميزانية والصيانة لتطوير ماكينة التعبئة (80) أولاً.',
-      isCorrect: true,
-      feedback: 'ممتاز! ساعة توقف واحدة في نقطة الاختناق بتخسر المصنع كله — فهي أولى بكل جنيه وحساس!',
-    },
-  ]}
-/>
-
-<Callout type="tip">
-**القاعدة الذهبية:** ساعة ضائعة في نقطة الاختناق (<TermDecoder client:load lang="ar" term="Bottleneck" fullName="Bottleneck / Constraint" plain="أبطأ محطة في خط الإنتاج واللي بتحدد إجمالي المبيعات." analogy="زي أبطأ كاشير في السوبرماركت اللي بيكون قدامه أطول طابور." />) هي ساعة ضائعة من مبيعات المصنع كله للأبد!
-</Callout>
-
-## 2. خطوات التركيز الخمس
-
-1. **حدّد القيد (Identify):** دور على أبطأ ماكينة أو الموضع اللي البضاعة بتتكدس قدامه.
-2. **استغله لأقصى درجة (Exploit):** لا تسيبه يقف لا في بريك ولا تبديل ورديات!
-3. **أخضع الخط كله لإيقاعه (Subordinate):** ما تدخّلش خامات أسرع من قدرته.
-4. **ارفع طاقته (Elevate):** هنا بس استثمر فلوسك (ماكينة موازية أو تعديل هندسي).
-5. **كرّر واحذر الجمود (Repeat):** بمجرد ما تكسر القيد الحالي، الاختناق هينتقل لمحطة تانية! (لو التعبئة بقت 150، التغطية 110 هتبقى الخانقة الجديدة).
-
-## 3. الطبلة والمخزن المؤقت والحبل (<TermDecoder client:load lang="ar" term="DBR" fullName="Drum-Buffer-Rope" plain="طريقة لتنسيق سرعة المصنع كله حول نقطة الاختناق بدون تكدس بضاعة." analogy="الطبلة بتدق الإيقاع، والمخزن بيحميها ما تقفش، والحبل بيشد أول الخط ما يجريش زيادة." />)
-
-<Infographic
-  title="آلية الطبلة والمخزن المؤقت والحبل (Drum-Buffer-Rope)"
-  cols={3}
-  items={[
-    { title: 'الطبلة (Drum)', detail: 'إيقاع نقطة الاختناق؛ يضبط المصنع كله على دقاتها دون تجاوز.', icon: '🥁', color: 'rose' },
-    { title: 'المخزن المؤقت (Buffer)', detail: 'مخزون زمني قبل الخانقة يحميها من الجوع عند تعطل ماكينة سابقة.', icon: '🛡️', color: 'amber' },
-    { title: 'الحبل (Rope)', detail: 'قناة اتصال تمنع دخول خامات جديدة إلا بقدر استهلاك الخانقة.', icon: '🪢', color: 'teal' },
-  ]}
-  caption="ثلاثة عناصر تنظم الإيقاع: الطبلة تحدد السرعة، والمخزن يحمي الاستمرارية، والحبل يمنع تكدس المخزون تحت التشغيل."
-/>
+عندما يُفحص خط إنتاج وفق منطق نظرية القيود، تسقط فوراً فرضية قديمة تقول إن زيادة سرعة أي آلة في المصنع ترفع الأرباح تلقائياً. في التدفق المتسلسل الخالي من المسارات الموازية، تُحكم الإنتاجية الكلية بمعادلة رياضية واضحة هي `Throughput = min(R1, R2, R3, ..., Rn)`، حيث تمثل `Ri` الطاقة الفعالة لكل محطة في الخط. أي فرق إيجابي بين طاقة محطة أمامية وطاقة نقطة الاختناق لا يتحول إلى منتجات مباعة، بل يتحول إلى طابور متراكم داخل أرضية المصنع يُعرف باسم <TermDecoder client:load lang="ar" term="WIP" fullName="Work-in-Process Inventory" plain="مخزون تحت التشغيل: المواد والمنتجات نصف المصنّعة التي خرجت من محطة وما زالت تنتظر دورها أمام المحطة التالية دون أن تُباع." analogy="تشبه السيارات الواقفة بلا حراك عند مدخل الكوبري الضيق، أو الأطباق المتراكمة بجوار الحوض بانتظار غسلها." />.
 
 <Callout type="myth">
-**أسطورة:** "تشغيل كل ماكينة بأقصى سرعة فردية 100% بيزوّد أرباح المصنع."
-**الحقيقة:** ده بيكدّس <TermDecoder client:load lang="ar" term="WIP" fullName="Work-in-Process Inventory" plain="البضاعة نصف المصنعة اللي مركونة بين المكن مستنية دورها." analogy="زي أطباق متكومة جنب حوض المطبخ مستنية تتغسل." /> ويجمد الفلوس من غير أي زيادة في المبيعات.
+**خرافة شائعة:** "إذا نجحت كل محطة في العمل بأقصى سرعة ممكنة وحققت إشغالاً بنسبة 100%، فإن أرباح المصنع ستصل إلى الحد الأقصى."
+**الحقيقة الهندسية:** تشغيل المحطات السابقة لنقطة الاختناق بسرعة تفوق طاقة القيد لا يضيف وحدة واحدة إلى المبيعات؛ بل يراكم مخزوناً تحت التشغيل يجمّد رأس المال العامل، ويرفع احتمالات الكسر والتلف، ويُطيل زمن الاستجابة لطلبات العملاء، ويستهلك كهرباء وصيانة إضافية دون عائد مالي.
 </Callout>
+
+في إدارة الصيانة والموثوقية، يُعدّ هذا الإدراك الفارق الجوهري بين مهندس يتعامل مع الأعطال بردّ فعل عشوائي ومهندس محترف يطبق مبادئ الركيزة الثانية من دليل هيئة محترفي الصيانة والموثوقية (`SMRP Body of Knowledge — Pillar 2: Manufacturing Process Reliability`). فالهدف الحقيقي من الموثوقية ليس إبقاء جميع المعدات في حالة مثالية متطابقة بتكلفة واحدة، بل ضمان استمرار <TermDecoder client:load lang="ar" term="Throughput" fullName="Throughput (T)" plain="صافي التدفق المدرّ للدخل: المعدل الذي يولّد به النظام أموالاً فعلية من خلال المبيعات المكتملة، بعد خصم التكاليف المتغيرة المباشرة، لا مجرد إنتاج يُكدّس في المخازن." analogy="يشبه صافي النقود التي تدخل الصندوق فعلاً من بيع العصير، لا عدد الزجاجات الفارغة المغسولة والمخزونة في الممر." /> بأعلى استقرار ممكن وبأقل تكلفة إجمالية لدورة الحياة.
+
+## 2. تشريح خط التعبئة: كيف يتراكم الاختناق أمام أعيننا؟
+
+للانتقال من التشبيه المروري إلى أرضية المصنع، لنفحص خط تعبئة عصائر يتكون من أربع محطات متتالية: محطة الغسيل والتعقيم بطاقة 120 زجاجة في الدقيقة، تليها محطة التعبئة الدقيقة بطاقة 80 زجاجة في الدقيقة، ثم محطة كبس الأغطية بطاقة 110 زجاجات في الدقيقة، وأخيراً محطة التغليف الكرتوني بطاقة 130 زجاجة في الدقيقة. لنفترض أن هامش المساهمة للزجاجة الواحدة يبلغ 5 دولارات.
+
+<FlowChart
+  title="خط التعبئة رباعي المحطات: أين يقع سقف الإنتاج الفعلي؟"
+  steps={[
+    { title: 'الغسيل والتعقيم', detail: '120 زجاجة/دقيقة — طاقة فائضة (+40)', icon: '1', type: 'step' },
+    { title: 'التعبئة الدقيقة', detail: '80 زجاجة/دقيقة — القيد الحاكم للمصنع', icon: '2', type: 'decision' },
+    { title: 'كبس الأغطية', detail: '110 زجاجات/دقيقة — تعمل فعلياً عند 80', icon: '3', type: 'step' },
+    { title: 'التغليف الكرتوني', detail: '130 زجاجة/دقيقة — صافي المخرجات 80 فقط', icon: '4', type: 'end' },
+  ]}
+  caption="رغم أن متوسط سرعات المحطات الأربع يساوي 110 زجاجات في الدقيقة، فإن الإنتاج الفعلي للخط يبقى مقيداً عند 80 زجاجة في الدقيقة."
+/>
+
+لاحظ هنا أن المتوسط الحسابي لطاقات المحطات الأربع هو 110 زجاجات في الدقيقة، وهو رقم خادع لا يمتّ لواقع الإنتاج بصلة. الخطوط المتسلسلة لا تعمل بالمتوسطات، بل تعمل بالحد الأدنى. فإذا قررت إدارة المصنع إنفاق 200,000 دولار لشراء ماكينة غسيل حديثة ترفع طاقة المحطة الأولى من 120 إلى 160 زجاجة في الدقيقة، فما الذي سيتغير فعلياً على الميزان الهندسي والمالي؟
+
+- ستصل الزجاجات الفارغة إلى المنطقة الفاصلة بين الغسيل والتعبئة بمعدل 160 زجاجة كل دقيقة.
+- لن تستطيع فوهات ماكينة التعبئة استيعاب أكثر من 80 زجاجة كل دقيقة.
+- سيتراكم الفرق (`160 - 80 = +80` زجاجة كل دقيقة)، أي 4,800 زجاجة إضافية كل ساعة تتكدس في الممرات وصواني النقل أمام ماكينة التعبئة.
+- في المقابل، ستظل محطة كبس الأغطية ومحطة التغليف الكرتوني تعانيان من نقص الإمداد النسبي؛ فآلة التغليف المصممة لإخراج 130 زجاجة في الدقيقة لا تتلقى سوى 80 زجاجة، أي إن 38.5% من طاقتها يظل عاطلاً بسبب انتظار التعبئة (`(130 - 80) ÷ 130 = 38.5%`).
+- ستبقى مبيعات المصنع النهائية عند 80 زجاجة في الدقيقة بالضبط، مما يعني أن العائد المباشر لاستثمار الـ 200,000 دولار يساوي صفراً، مع تكلفة إضافية لتخزين الزجاجات الفائضة وإدارتها وحمايتها من الكسر.
 
 <BottlingConveyorVisual client:visible lang="ar" />
 
-## 4. الأثر المالي الحقيقي
-
-خط ينتج 80 زجاجة/دقيقة بربح 5 دولار للزجاجة ← **ساعة توقف الاختناق = 24,000 دولار خسارة!** عشان كده أغلى حساسات الـ CBM وقطع الغيار التأمينية بتروح لمعدة الاختناق أولاً.
+إن هذا التحليل يكشف سمة هندسية بالغة الأهمية: كيف يتعرف مهندس الموثوقية على نقطة الاختناق عند نزوله إلى صالة الإنتاج؟ هناك ثلاث علامات ميدانية واضحة لا تخطئها العين: وجود أكبر طابور تراكمي ثابت من المواد أو الوحدات قبل محطة محددة مقارنة ببقية الخط، واستمرار عمل تلك المحطة بأقصى جهد دون فترات انتظار متكررة للمواد الخام، ثم وجود حالة فراغ أو جوع نسبي (`Starvation`) في المحطات التي تليها مباشرة.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="كسرت الاختناق في التعبئة ورفعتها من 80 لـ 150 زجاجة/دقيقة. أصبحت الخانقة الجديدة مين في الخط السابق (غسيل 120، تغطية 110، تغليف 130)؟"
-  hint="اختار أصغر رقم متبقي في الخط!"
+  question="عرضت الإدارة ميزانية لشراء ماكينة غسيل أسرع ترفع الطاقة من 120 إلى 160 زجاجة/دقيقة بينما ما زالت محطة التعبئة تعمل عند 80 زجاجة/دقيقة فقط. ما التوصية الهندسية الصحيحة؟"
+  hint="تذكّر أن سرعة الخط المتسلسل تساوي الحد الأدنى لا المتوسط الحسابي."
   options={[
     {
-      label: 'التغليف (130).',
+      label: 'اعتماد شراء ماكينة الغسيل الجديدة فوراً لزيادة تدفق أول الخط.',
       isCorrect: false,
-      feedback: 'لأ، التغليف أسرع محطة! ابحث عن الأبطأ.',
+      feedback: 'المبيعات النهائية لن تزيد زجاجة واحدة؛ الفائض الإضافي (80 زجاجة كل دقيقة) سيتكدس كمخزون تحت التشغيل قبل ماكينة التعبئة.',
     },
     {
-      label: 'التغطية (110).',
+      label: 'توجيه الميزانية وجهود الصيانة التنبؤية إلى ماكينة التعبئة (80 زجاجة/دقيقة) أولاً.',
       isCorrect: true,
-      feedback: 'ممتاز! بمجرد ما رفعت التعبئة، انتقل القيد فوراً لأبطأ محطة تالية وهي التغطية (110).',
+      feedback: 'صحيح؛ كل وحدة إضافية تعبر نقطة الاختناق تتحول مباشرة إلى مبيعات فعلية، أما تسريع غير الخانقة فيخلق تكدساً بلا عائد.',
+    },
+  ]}
+/>
+
+## 3. خطوات التركيز الخمس لغولدرات (The 5 Focusing Steps)
+
+لا تكتفي نظرية القيود بتشخيص مكان الاختناق، بل تقدّم بروتوكولاً تنفيذياً متسلسلاً يتكون من خمس خطوات صارمة تُعرف بخطوات التركيز الخمس. تكمن قوة هذا البروتوكول في ترتيب الخطوات؛ إذ يمنع المؤسسة من القفز المتسرّع نحو الإنفاق الرأسمالي الباهظ قبل استنفاد المكاسب التشغيلية المتاحة من المعدة الحالية.
+
+1. **التحديد (`Identify`):** ابحث عن القيد الوحيد الذي يفرض السقف الأعلى على إنتاجية الخط كله. في مثالنا، القيد هو ماكينة التعبئة عند 80 زجاجة في الدقيقة. قد يكون القيد مادياً مثل ماكينة أو فرن أو مضخة رئيسية، وقد يكون أحياناً قيداً إدارياً أو سياسة تشغيل أو نقصاً في سوق المبيعات.
+2. **الاستغلال (`Exploit`):** استخلص كل دقيقة متاحة وكل وحدة طاقة ممكنة من القيد الحالي بأقل تكلفة ممكنة قبل التفكير في شراء معدات جديدة. يشمل ذلك إبقاء نقطة الاختناق عاملة خلال فترات الاستراحة وتبديل الورديات بتدوير المشغلين، وفحص جودة المواد الداخلة إليها مسبقاً كي لا تضيع دقيقة تشغيل في تعبئة منتج تالف أصلاً، وتطبيق الصيانة التنبؤية وتجهيز حزم العمل والأدوات مسبقاً لتقليص زمن التهيئة والتغيير. في كثير من المصانع، يرفع الاستغلال السليم إنتاجية التعبئة من 80 إلى 95 زجاجة في الدقيقة بمكاسب مالية فورية دون إنفاق رأسمالي كبير.
+3. **الإخضاع (`Subordinate`):** وجّه جميع المحطات غير الخانقة وإجراءات التخطيط والصيانة والمشتريات لدعم إيقاع القيد وعدم إرباكه. في هذه الخطوة يُضبط الغسيل بحيث لا يدفع أكثر من حاجة التعبئة (95 زجاجة في الدقيقة بدلاً من 120)، ويُعاد ترتيب أولويات فنيي الصيانة بحيث يكون لأمر شغل القيد أسبقية فورية على غيره من المعدات ذات الطاقة الفائضة.
+4. **الرفع (`Elevate`):** إذا استُنفدت كل سبل الاستغلال والإخضاع وما زال الطلب في السوق يتجاوز طاقة القيد، عندها فقط يصبح الإنفاق الرأسمالي مبرراً هندسياً ومالياً. يتمثل الرفع في إضافة رأس تعبئة موازٍ، أو ترقية المحرك ونظام التحكم، أو إضافة خط مساعد؛ مما يرفع طاقة التعبئة مثلاً من 95 إلى 150 زجاجة في الدقيقة.
+5. **التكرار والحذر من القصور الذاتي (`Repeat & Guard Against Inertia`):** بمجرد كسر القيد الحالي ورفع التعبئة إلى 150 زجاجة في الدقيقة، لن يرتفع إنتاج المصنع إلى 150 تلقائياً! بل ينتقل الاختناق فوراً إلى أبطأ محطة متبقية في الخط، وهي هنا محطة كبس الأغطية بطاقة 110 زجاجات في الدقيقة. وهنا يطلق جولدرات تحذيره الشهير: لا تسمح للقصور الذاتي (<TermDecoder client:load lang="ar" term="Inertia" fullName="Constraint Inertia" plain="القصور الذاتي التنظيمي: التمسك بقواعد وأولويات وميزانيات صيانة قديمة صُمّمت لقيد سابق، رغم أن القيد الحقيقي انتقل بالفعل إلى محطة أخرى." analogy="يشبه الاستمرار في توجيه جميع شرطة المرور لتوسعة كوبري قديم تم إصلاحه، بينما انتقل الزحام إلى التقاطع التالي." />) بأن يصبح هو القيد الجديد؛ عد فوراً إلى الخطوة الأولى وأعد توجيه الموارد نحو محطة كبس الأغطية.
+
+<TocFiveStepsVisual client:visible lang="ar" />
+
+<Callout type="warn">
+**أكثر أخطاء المصانع تكلفة:** القفز المباشر من الخطوة الأولى (التحديد) إلى الخطوة الرابعة (الرفع الرأسمالي)! في مصنع أغذية نموذجياً، إذا فُقدت 90 دقيقة في كل وردية من 8 ساعات (480 دقيقة) بسبب إيقاف ماكينة التعبئة أثناء تبديل الورديات والاستراحات وانتظار مستلزمات غير مجهزة، فهذه تمثل **18.75%** من وقت الوردية المتاح. استرداد هذا الوقت بالخطوة الثانية (الاستغلال) يرفع المبيعات فوراً قبل توقيع أمر شراء لماكينة جديدة بمئات الآلاف من الدولارات.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="بعد تطبيق تعديل هندسي وصيانة دقيقة، ارتفعت طاقة محطة التعبئة من 80 إلى 150 زجاجة/دقيقة. إذا بقيت سرعات بقية المحطات كما هي (الغسيل 120، التغطية 110، التغليف 130)، فأين انتقلت نقطة الاختناق الجديدة؟"
+  hint="ابحث عن أصغر طاقة إنتاجية متبقية داخل الخط المتسلسل."
+  options={[
+    {
+      label: 'محطة التغليف الكرتوني (130 زجاجة/دقيقة).',
+      isCorrect: false,
+      feedback: 'محطة التغليف ما زالت أسرع محطة في بقية الخط، وتملك طاقة فائضة قدرها 20 زجاجة/دقيقة.',
+    },
+    {
+      label: 'محطة كبس الأغطية (110 زجاجات/دقيقة).',
+      isCorrect: true,
+      feedback: 'إجابة دقيقة؛ فور كسر قيد التعبئة انتقل سقف الإنتاج إلى أبطأ حلقة تالية وهي التغطية عند 110 زجاجات/دقيقة، ويجب إعادة توجيه أولويات الصيانة إليها فوراً.',
+    },
+  ]}
+/>
+
+## 4. الطبلة والمخزن المؤقت والحبل (`Drum-Buffer-Rope`)
+
+بعد فهم الخطوات الخمس، يبرز السؤال التشغيلي اليومي: كيف نضبط إيقاع المصنع كله في الواقع الفعلي حتى لا يجوع الاختناق ولا تغرق الممرات بالمخزون؟ الإجابة التي طورتها نظرية القيود هي آلية <TermDecoder client:load lang="ar" term="DBR" fullName="Drum-Buffer-Rope" plain="الطبلة والمخزن المؤقت والحبل: منظومة جدولة وتدفق تضبط سرعة المصنع حول نقطة الاختناق، وتحميها من التوقفات الأمامية القصيرة، وتمنع تكدس المخزون." analogy="تشبه فرقة موسيقية يسير الجميع فيها على إيقاع الطبلة، مع وجود فاصل أمان يمنع اصطدام الصفوف، وحبل يربط بداية الطابور حتى لا يسبق أحد سرعته." />.
+
+<Infographic
+  title="الأركان الثلاثة لمنظومة الطبلة والمخزن المؤقت والحبل (DBR)"
+  cols={3}
+  items={[
+    { title: 'الطبلة (Drum)', detail: 'إيقاع نقطة الاختناق؛ يحدد سرعة الإنتاج المستهدفة للمصنع بأكمله دون تجاوز قدراتها الفعلية.', icon: '1', color: 'amber' },
+    { title: 'المخزن المؤقت (Buffer)', detail: 'وسادة زمنية أو مادية محسوبة تُوضع قبل الاختناق مباشرة لحمايته من الجوع عند وقوع توقفات قصيرة سابقة.', icon: '2', color: 'teal' },
+    { title: 'الحبل (Rope)', detail: 'آلية ربط واتصال تعود من الاختناق إلى بوابة إدخال الخامات، فلا يُطلق خام جديد إلا بقدر ما تستهلكه الطبلة.', icon: '3', color: 'rose' },
+  ]}
+  caption="توازن DBR يحمي مبيعات المصنع من جهتين متعاكستين: يمنع جوع القيد من جهة، ويمنع طوفان المخزون تحت التشغيل من جهة أخرى."
+/>
+
+يلتبس مفهوم <TermDecoder client:load lang="ar" term="Buffer" fullName="Protective Time Buffer" plain="المخزن المؤقت الواقي: رصيد زمني محسوب من المواد الجاهزة يُحفظ قبل نقطة الاختناق مباشرة لامتصاص التوقفات القصيرة والتذبذبات في المحطات الأمامية." analogy="يشبه خزان المياه الاحتياطي الصغير فوق سطح المبنى الذي يحافظ على تدفق الماء عند انقطاع الضخ الخارجي لعشر دقائق." /> على بعض مديري المخازن الذين يرفعون شعار تقليص المخزون إلى الصفر المطلق. لكن الفارق الهندسي دقيق وواضح: نظرية القيود تعارض المخزون العشوائي الفائض الناتج عن الدفع غير المنضبط، لكنها تشترط وجود مخزن زمني محسوب أمام نقطة الاختناق فقط. فإذا كانت محطة الغسيل الأمامية تتعرض لتوقفات قصيرة متكررة مدة كل منها 10 دقائق، فإن ضبط مخزن زمني قدره 15 دقيقة قبل ماكينة التعبئة يضمن استمرار التعبئة دون توقف طوال فترة الإصلاح القصيرة، مع بقاء هامش أمان مقداره 5 دقائق. أما إذا صُفّر المخزن تماماً، فإن أي تعطل أمامي بسيط يؤدي فوراً إلى جوع نقطة الاختناق وخسارة مبيعات المصنع بالكامل.
+
+<TocDrumBufferRopeVisual client:visible lang="ar" />
+
+ومن الناحية العملية، ينبغي ربط حجم المخزن المؤقت بموثوقية المحطات الأمامية: كلما ارتفعت موثوقية محطة الغسيل وانخفضت أعطالها وتذبذباتها، أمكن تقليص المخزن الزمني بأمان وتحرير المزيد من السيولة والمساحة الأرضية دون تعريض ماكينة التعبئة لخطر الجوع. وبالمقابل، عندما يتدخل "الحبل" لضبط بوابة إدخال الخامات عند 80 زجاجة في الدقيقة مطابقةً لإيقاع الطبلة، يتوقف تراكم الفائض في الممرات، ويظهر كل خلل في الخط بوضوح تام مما يسرّع اكتشاف الأعطال ومعالجتها من جذورها.
+
+<Callout type="example">
+**مثال مصنعي محلول بالأرقام:** خط تعبئة عصائر سرعته الحاكمة 80 زجاجة في الدقيقة عند ماكينة التعبئة. إذا كان هامش المساهمة للزجاجة 5 دولارات، فإن قيمة إنتاج ساعة واحدة على القيد تساوي `80 × 60 × 5 = 24,000 دولار/ساعة`. إذا تعرضت محطة الغسيل لتوقف قصير مدته 10 دقائق، وكان المخزن المؤقت قبل التعبئة صفراً، فإن الخسارة المباشرة تبلغ `80 × 10 × 5 = 4,000 دولار` خلال عشر دقائق فقط! أما وجود مخزن زمني محسوب يغطي 15 دقيقة (`80 × 15 = 1,200` زجاجة جاهزة أمام التعبئة) فيحمي هذا الدخل بالكامل ويمنع أي انقطاع في المبيعات.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في خط يطبق منهجية DBR، تتوقف محطة الغسيل الأمامية بشكل متقطع لمدة 8 دقائق لمعالجة انحشار بسيط في الزجاجات. ما الذي يمنع توقف مبيعات المصنع خلال تلك الدقائق الثماني؟"
+  hint="فكر في العنصر المصمم لامتصاص تذبذبات المحطات الأمامية قبل نقطة الاختناق مباشرة."
+  options={[
+    {
+      label: 'المخزن المؤقت الزمني (Buffer) الموضوع قبل نقطة الاختناق مباشرة.',
+      isCorrect: true,
+      feedback: 'أحسنت؛ يغطي المخزن الزمني تلك الدقائق الثماني فتستمر ماكينة التعبئة في العمل دون أي خسارة في المبيعات النهائية.',
+    },
+    {
+      label: 'زيادة سرعة ماكينة التغليف الكرتوني في نهاية الخط.',
+      isCorrect: false,
+      feedback: 'المحطة اللاحقة للاختناق لا تستطيع تعويض نقص الإمداد القادم من أمام الاختناق.',
+    },
+  ]}
+/>
+
+## 5. الأولوية المالية للصيانة: لماذا تتقدّم معدة الاختناق كل قائمة؟
+
+الربط بين نظرية القيود وهندسة الصيانة يخلق أحد أقوى القواعد المالية في امتحان CMRP. ينبغي ألا تتوزع ميزانية الصيانة التنبؤية (`CBM`) وحساسات الاهتزاز والحرارة المتصلة لحظياً (`Online Monitoring`) والقطع التأمينية (`Insurance Spares`) بالتساوي على جميع معدات المصنع، بل وفق الأثر المالي الفعلي لكل ساعة توقف.
+
+لننظر في مقارنة رقمية مباشرة بين محركين كهربائيين متماثلين في السعر والقدرة داخل خط التعبئة: المحرك الأول يشغّل محطة الغسيل ذات الطاقة الفائضة (120 مقابل 80 زجاجة في الدقيقة)، والمحرك الثاني يشغّل ماكينة التعبئة التي تمثل نقطة الاختناق. لو توفرت ميزانية قدرها 10,000 دولار لتركيب حساسات اهتزاز وحرارة مستمرة ومراقبة زيت متقدمة، فأين يذهب هذا الاستثمار؟
+
+- **في محرك الغسيل (غير خانق):** يمتلك المحرك فائض طاقة قدره 33.3% مقارنة بحاجة الخط (`40 ÷ 120`). إذا توقف لساعة قصيرة أو تباطأ، يستوعب المخزن المؤقت جزءاً من الأثر وتستطيع السرعة الفائضة تعويض النقص سريعاً. وبالتالي، فإن استرداد ساعة تشغيل هنا يولّد مبيعات إضافية قدرها **صفر دولار** (`$0`)، مما يجعل العائد المالي للاستثمار سلبياً.
+- **في محرك التعبئة (نقطة الاختناق):** كل ساعة توقف غير مخطط له هنا تحرم المصنع للأبد من 4,800 زجاجة مباعة بقيمة **24,000 دولار**. إن تفادي 4 ساعات توقف فقط خلال شهر واحد بفضل الإنذار المبكر يمنح المصنع حماية مباشرة لدخل قدره **96,000 دولار** مقابل ميزانية قدرها 10,000 دولار، أي عائد استثماري يتجاوز التكلفة بأضعاف مضاعفة منذ الشهر الأول.
+
+<TocMaintenanceRoiVisual client:visible lang="ar" />
+
+إن هذا الحساب يوضّح خطأ السعي وراء <TermDecoder client:load lang="ar" term="Local Optimum" fullName="Local Optimum Trap" plain="فخ التحسين المحلي: محاولة تعظيم مؤشر أو كفاءة قسم أو معدة منفردة (مثل تقليل تكلفة صيانة معدة حرجة أو رفع سرعة محطة غير خانقة) على حساب الأداء المالي الكلي للمصنع." analogy="يشبه فريق كرة قدم يحاول كل لاعب فيه تسجيل أكبر عدد من التمريرات لنفسه حتى لو خسر الفريق المباراة." />. فالقاعدة الذهبية التي تتفق عليها أدلة SMRP وكتاب *الهدف* لغولدرات هي: **"ساعة ضائعة على نقطة الاختناق هي ساعة ضائعة من المصنع بأكمله ولا يمكن تعويضها أبداً، بينما ساعة ضائعة على معدة غير خانقة تمتلك طاقة فائضة ليست سوى سراب."**
+
+<Callout type="tip">
+**تطبيق عملي في نظام CMMS:** أضف علامة حرجية خاصة للأصول المصنفة حالياً كنقاط اختناق (`Constraint Flag`). اجعل لهذه الأصول أعلى أولوية في تخطيط أوامر الشغل، وحزم العمل الجاهزة (`Kitting`)، ومراقبة الاهتزاز، والاحتفاظ بالقطع التأمينية الحرجة. والأهم: حدّث هذه العلامة فور انتقال الاختناق إلى معدة أخرى بعد تنفيذ أي مشروع رفع للطاقة.
+</Callout>
+
+## 6. أنواع القيود الثلاثة ومحاسبة التدفق (`Throughput Accounting`)
+
+من الأخطاء الشائعة في المصانع افتراض أن نقطة الاختناق تكون دائماً آلة معدنية ملموسة يمكن لمسها أو سماع صوتها. يصنّف جولدرات القيود الصناعية إلى ثلاثة أنواع رئيسية، ويحتاج مهندس الموثوقية إلى التمييز بينها قبل اقتراح أي خطة صيانة أو استثمار:
+
+- **القيود المادية (`Physical Constraints`):** هي الماكينات، الأفران، المضخات، أو خطوط التعبئة التي تقل طاقتها الفعلية عن حجم الطلب، كما في مثال ماكينة التعبئة عند 80 زجاجة في الدقيقة.
+- **قيود السياسات والإجراءات (`Policy Constraints`):** وهي الأكثر انتشاراً والأقل تكلفة في الإصلاح! تشمل اشتراط حد أدنى ضخم للتشغيلة الإنتاجية يمنع سرعة التبديل، أو إيقاف المعدة الحرجة بالكامل خلال الاستراحات وتبديل الورديات، أو بطء اعتماد طلبات قطع الغيار الحرجة في المشتريات. غالباً ما يكفي تعديل سياسة واحدة لتحرير طاقة إضافية فورية دون إنفاق دولار واحد على معدات جديدة.
+- **قيود السوق (`Market Constraints`):** وتحدث عندما تتجاوز طاقة المصنع الكاملة حجم طلبات العملاء الحالية. في هذه الحالة لا يعود التركيز على زيادة سرعة الإنتاج المادي، بل على الموثوقية التسليمية (`On-Time Delivery`) وجودة المنتج وخفض تكلفة التشغيل (`Operating Expense`) للفوز بحصة سوقية أكبر.
+
+ولتقييم أي قرار هندسي بموضوعية، تعتمد نظرية القيود على ثلاثة مقاييس مالية مترابطة بدلاً من مؤشرات الكفاءة الفردية المضللة: **صافي التدفق (`T` - Throughput)** وهو معدل توليد النقد من المبيعات الفعلية، و**المخزون (`I` - Inventory)** وهو كل الأموال المجمدة داخل المصنع في صورة خامات ومخزون تحت التشغيل ومعدات، و**مصروفات التشغيل (`OE` - Operating Expense)** وهي الأموال المنفقة لتحويل المخزون إلى تدفق (مثل الرواتب والطاقة والصيانة). في ضوء هذه المقاييس، فإن أي مهمة صيانة تمنع توقف نقطة الاختناق ترفع `T` فوراً وتحافظ على انخفاض `I` وتبرر تكلفتها ضمن `OE` بعائد واضح يفوق الإنفاق بمراحل.
+
+<Callout type="tip">
+**الترتيب الذهبي للمقاييس المالية في TOC:** على عكس المحاسبة التقليدية التي تبدأ بخفض مصروفات التشغيل (`OE`) أولاً (فتختصر ميزانية الصيانة التنبؤية وقطع الغيار!)، يبدأ مهندس الموثوقية الخبير بحماية ورفع صافي التدفق (`T`) على نقطة الاختناق، ثم تقليص المخزون المجمد (`I`)، وأخيراً ترشيد مصروفات التشغيل (`OE`) دون الإضرار بالموثوقية.
+</Callout>
+
+## 7. فخاخ امتحان CMRP في موضوع تدفق العمليات
+
+يركز ممتحنو SMRP في أسئلة ركيزة موثوقية العمليات على فهم السبب والنتيجة لا على حفظ التعريفات. إليك أكثر أربعة فخاخ شيوعاً وكيف تتجاوزها بدقة:
+
+| الفخ الشائع في الامتحان | التفسير الخاطئ | القاعدة الهندسية الصحيحة |
+| :--- | :--- | :--- |
+| حساب إنتاجية الخط بالمتوسط | جمع سرعات المحطات الأربع ثم القسمة على 4 | إنتاجية الخط المتسلسل تساوي دائماً `min(Rᵢ)` |
+| القفز للإنفاق الرأسمالي | شراء آلة جديدة فور اكتشاف الاختناق | طبّق الاستغلال والإخضاع أولاً قبل الرفع الرأسمالي |
+| تصفير المخزن قبل القيد | إلغاء المخزن المؤقت لخفض قيمة المخزون | المخزن الزمني المحسوب قبل القيد يحمي من الجوع |
+| تثبيت أولوية الصيانة تاريخياً | إبقاء كل الموارد على القيد السابق بعد كسره | عد للخطوة 1 فور انتقال القيد لتفادي القصور الذاتي |
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="يمتلك مصنع ميزانية محدودة لشراء قطعة غيار تأمينية (Insurance Spare) واحدة لمحركين متطابقين: أحدهما يعمل على محطة الغسيل (طاقة 120) والآخر على محطة التعبئة الخانقة (طاقة 80). ما القرار الموثوقي الصحيح؟"
+  hint="قارن بين خسارة ساعة توقف على المعدة ذات الفائض مقابل خسارة ساعة على القيد الحاكم."
+  options={[
+    {
+      label: 'تخصيص القطعة التأمينية لمحرك محطة التعبئة الخانقة أولاً.',
+      isCorrect: true,
+      feedback: 'صحيح تماماً؛ القيمة المالية لحماية زمن التشغيل على نقطة الاختناق تفوق بمراحل حمايتها على محطة تملك طاقة فائضة.',
+    },
+    {
+      label: 'تخصيص القطعة التأمينية لمحرك محطة الغسيل لأنها أول محطة في المصنع.',
+      isCorrect: false,
+      feedback: 'ترتيب المحطة جغرافياً لا يحدد الأثر المالي؛ العبرة بموقع القيد الفعلي لا بموقع بداية الخط.',
     },
   ]}
 />
@@ -152,79 +268,210 @@ import { quizCmrp31 } from '../../../data/quiz/cmrp/quiz-cmrp-3-1';
   lang="en"
   stepLabel="STEP 7 / 21 • CMRP"
   eyebrow="Where We Are in the Story — Start of Station 3"
-  headline="One machine is never an island — the whole line runs at its slowest step!"
-  body="Now that we can maintain individual machines, let us zoom out to the entire production line. Why do plants spend millions upgrading fast machines without selling a single extra bottle?"
-  question="If a 6-lane highway narrows into a 1-lane bridge, does widening the highway to 10 lanes solve the traffic jam?"
+  headline="No machine operates as an island — the entire production line runs at its single slowest link"
+  body="Having completed Station 2 with maintenance tactics, Weibull analysis, and availability engineering, we now zoom out to Pillar 2 of the SMRP Body of Knowledge: Manufacturing Process Reliability. Countless plants spend millions upgrading machines that are already fast without selling a single extra unit, because they measure local speed instead of system-wide flow."
+  question="If a 6-lane highway narrows suddenly into a 1-lane bridge, does widening the highway to 10 lanes move more cars across the river each hour?"
 />
 
-## 1. Before the factory: the highway & narrow bridge
+## 1. Before the factory: the highway and narrow bridge analogy
 
-Widening the road before the narrow bridge only creates a bigger jam. That is the heart of <TermDecoder client:load lang="en" term="TOC" fullName="Theory of Constraints" plain="A system's throughput is governed by its single weakest/slowest link." analogy="The narrow neck of a bottle dictates how fast water pours out." />.
+Picture your morning commute on a wide 6-lane highway where each lane can carry 1,200 vehicles per hour — a combined arrival capacity of 7,200 vehicles per hour. A few kilometers ahead, that highway funnels down onto an old 1-lane bridge whose physical capacity is only 1,200 vehicles per hour. No matter how smooth the asphalt is or how fast traffic approaches on the wide highway, the number of cars reaching the opposite riverbank can never exceed 1,200 per hour. Spending a massive budget to widen the approach highway to eight or ten lanes while leaving the bridge untouched accomplishes exactly one thing: vehicles arrive at the pinch point faster and form a longer standstill queue.
+
+That everyday scene captures the engineering and management philosophy introduced by Dr. Eliyahu M. Goldratt in his 1984 classic *The Goal* under the name <TermDecoder client:load lang="en" term="TOC" fullName="Theory of Constraints" plain="A systems philosophy proving that the output and cash-generating rate of any interdependent chain is governed by at least one limiting constraint — its weakest link." analogy="A steel chain always breaks at its single weakest link, regardless of how thick the remaining links are." />. A manufacturing plant is not a bag of independent machines whose capacities can simply be added together; it is a sequential flow system. Just as the narrow bridge governs river crossings, the <TermDecoder client:load lang="en" term="Bottleneck" fullName="Bottleneck / System Constraint" plain="The stage or asset with the lowest effective capacity in a value stream, placing a hard ceiling on total plant output." analogy="The narrow neck of a glass bottle that limits pouring speed no matter how wide the body of the bottle is." /> governs everything the factory can sell.
+
+<TocHighwayBridgeVisual client:visible lang="en" />
+
+Once you view a production line through TOC, the intuitive belief that speeding up any machine raises profit collapses immediately. In a serial line without parallel bypasses, system output is ruled by `Throughput = min(R1, R2, R3, ..., Rn)`, where `Ri` is the effective rate of each station. Any positive gap between an upstream station and the constraint never turns into revenue; instead it accumulates on the factory floor as <TermDecoder client:load lang="en" term="WIP" fullName="Work-in-Process Inventory" plain="Partially finished goods or materials sitting between stations waiting to be processed and sold." analogy="Cars idling at the entrance to a narrow bridge, or dirty dishes stacked beside the sink waiting for their turn." />.
+
+<Callout type="myth">
+**Common Myth:** "If every station runs at 100% speed and maximum local utilization, plant profits will automatically peak."
+**Engineering Reality:** Running upstream non-constraints faster than the bottleneck adds zero incremental sales. It traps working capital in WIP inventory, raises handling damage and breakage risk, stretches customer lead times, and burns electricity and wear on machines that cannot increase revenue.
+</Callout>
+
+For reliability professionals following `SMRP Body of Knowledge — Pillar 2: Manufacturing Process Reliability`, this distinction reshapes how maintenance resources are deployed. The goal is never to spend equal money keeping every machine equally spotless; the goal is to sustain and protect <TermDecoder client:load lang="en" term="Throughput" fullName="Throughput (T)" plain="The rate at which the system generates real money through completed sales minus direct variable costs — not inventory stacked in a warehouse." analogy="Cash actually entering the register from sold juice bottles, not empty washed bottles stacked in an aisle." /> at the lowest total lifecycle cost.
+
+## 2. Anatomy of a bottling line: watching WIP build in real time
+
+Let us move from traffic to the plant floor with a four-station juice bottling line: Washing & Sterilizing at 120 bottles/min, Precision Filling at 80 bottles/min, Capping at 110 bottles/min, and Carton Packing at 130 bottles/min. Assume each sold bottle contributes `$5` in margin.
 
 <FlowChart
-  title="A four-station filling line: where is the production constraint?"
+  title="Four-station bottling line: where is the real production ceiling?"
   steps={[
-    { title: 'Washing', detail: '120 bottles/min', icon: '🫧', type: 'step' },
-    { title: 'Filling', detail: '80 bottles/min — the bottleneck: governs final output', icon: '⏳', type: 'decision' },
-    { title: 'Capping', detail: '110 bottles/min', icon: '🧢', type: 'step' },
-    { title: 'Packing', detail: '130 bottles/min — final throughput is inevitably 80', icon: '📦', type: 'end' },
+    { title: 'Washing & Sterilizing', detail: '120 bpm — excess capacity (+40)', icon: '1', type: 'step' },
+    { title: 'Precision Filling', detail: '80 bpm — governing plant constraint', icon: '2', type: 'decision' },
+    { title: 'Capping', detail: '110 bpm — effectively runs at 80', icon: '3', type: 'step' },
+    { title: 'Carton Packing', detail: '130 bpm — final output capped at 80', icon: '4', type: 'end' },
   ]}
-  caption="Investing in washing (160) would not increase sales by a single bottle and would pile up WIP before filling."
+  caption="Even though the arithmetic average of the four stations is 110 bottles/min, true line output remains locked at 80 bottles/min."
 />
 
-<QuickCheck
-  client:load
-  lang="en"
-  question="Management wants to upgrade Washing from 120 to 160 bpm while Filling runs at 80 bpm. Your advice?"
-  hint="Line output equals the slowest step!"
-  options={[
-    {
-      label: 'Buy the faster washer immediately.',
-      isCorrect: false,
-      feedback: 'Sales will not move by a single bottle — excess bottles only pile up as WIP!',
-    },
-    {
-      label: 'Invest in the 80 bpm Filling bottleneck first.',
-      isCorrect: true,
-      feedback: 'Spot on! Every lost hour at the bottleneck loses revenue for the entire plant.',
-    },
-  ]}
-/>
+Notice that the arithmetic mean of the four stations is 110 bottles/min — a dangerously misleading figure. Serial lines obey the minimum, never the mean. Suppose plant leadership spends `$200,000` on a high-speed washer lifting Washing from 120 to 160 bottles/min. What actually happens physically and financially?
 
-## 2. The five focusing steps
-
-1. **Identify** • 2. **Exploit** • 3. **Subordinate** • 4. **Elevate** • 5. **Repeat** (beware inertia!).
-
-## 3. <TermDecoder client:load lang="en" term="DBR" fullName="Drum-Buffer-Rope" plain="Pacing the whole plant to the bottleneck without flooding inventory." analogy="Drum sets the beat, Buffer prevents starvation, Rope holds back raw input." />
-
-<Infographic
-  title="The Drum-Buffer-Rope mechanism"
-  cols={3}
-  items={[
-    { title: 'Drum', detail: 'The bottleneck rhythm; the whole plant runs to its beat without exceeding it.', icon: '🥁', color: 'rose' },
-    { title: 'Buffer', detail: 'A time or material stock before the bottleneck protecting it from starvation.', icon: '🛡️', color: 'amber' },
-    { title: 'Rope', detail: 'A channel feeding new materials only at the bottleneck consumption rate.', icon: '🪢', color: 'teal' },
-  ]}
-  caption="Three elements regulate the rhythm: drum sets speed, buffer protects flow, rope stops WIP buildup."
-/>
+- Empty bottles surge toward the zone between Washing and Filling at 160 bottles/min.
+- The Filling nozzles cannot accept more than 80 bottles/min.
+- The surplus (`160 - 80 = +80` bottles/min, or 4,800 bottles every hour) piles up across conveyor rails, accumulation tables, and aisles directly upstream of Filling.
+- Downstream, Capping and Packing remain relatively starved: the 130 bpm packer receives only 80 bpm, leaving 38.5% of its capacity idle (`(130 - 80) ÷ 130 = 38.5%`).
+- Final plant sales stay pinned at 80 bottles/min. The incremental return on the `$200,000` capital outlay is `$0`, plus added holding cost and glass breakage.
 
 <BottlingConveyorVisual client:visible lang="en" />
 
+This physics makes constraints easy to spot during a plant walkdown. Three field signatures reveal the true bottleneck: the largest persistent standing WIP queue directly ahead of one machine, continuous operation of that asset with minimal material starvation, and visible gaps or intermittent waiting (`Starvation`) at the machines immediately downstream.
+
 <QuickCheck
   client:load
   lang="en"
-  question="After elevating Filling from 80 to 150 bpm, which remaining station (Wash 120, Cap 110, Pack 130) becomes the new bottleneck?"
-  hint="Pick the slowest remaining station!"
+  question="Management proposes spending capital to upgrade Washing from 120 to 160 bpm while Filling remains at 80 bpm. What is your engineering recommendation?"
+  hint="A serial line produces only as fast as its slowest stage."
   options={[
     {
-      label: 'Packing (130).',
+      label: 'Approve the faster washer immediately to boost front-end flow.',
       isCorrect: false,
-      feedback: 'Packing is actually the fastest step left!',
+      feedback: 'Sales will not increase by a single bottle; the extra 80 bpm only stacks up as WIP right ahead of Filling.',
     },
     {
-      label: 'Capping (110).',
+      label: 'Redirect capital and predictive maintenance to the 80 bpm Filling bottleneck first.',
       isCorrect: true,
-      feedback: 'Correct! Breaking one constraint immediately shifts the bottleneck to the next slowest station.',
+      feedback: 'Correct. Every extra bottle passing through the bottleneck converts directly into revenue, whereas speeding up a non-constraint creates zero-return inventory.',
+    },
+  ]}
+/>
+
+## 3. Goldratt’s Five Focusing Steps
+
+TOC goes beyond diagnosing bottlenecks; it enforces a disciplined five-step continuous improvement loop. The sequence is critical because it stops organizations from jumping straight into expensive capital projects before extracting free capacity already hidden inside existing equipment.
+
+1. **Identify:** Locate the single constraint limiting overall system throughput. Here, it is the 80 bpm Filling machine. Constraints can be physical equipment, policies, or market demand.
+2. **Exploit:** Squeeze every usable minute and unit of output out of the constraint with minimal investment before buying new machinery. Keep the bottleneck running through shift handovers and meal breaks by staggering operator coverage, inspect incoming materials ahead of it so zero constraint minutes are wasted on defective parts, and pre-stage tools and maintenance kits (`Kitting`) to shrink changeovers. On many real lines, disciplined exploitation lifts Filling from 80 to 95 bpm without major capex.
+3. **Subordinate:** Align every non-constraint station, maintenance schedule, and material release rule to serve the constraint’s rhythm. Washing is paced down to 95 bpm rather than pushing 120, and maintenance planners dispatch immediate response whenever a bottleneck work order arises.
+4. **Elevate:** Only after exploitation and subordination are exhausted — and customer demand still exceeds capacity — should the plant invest major capital to expand the constraint (for example, adding a parallel filling head or servo drive to jump from 95 to 150 bpm).
+5. **Repeat & Guard Against Inertia:** Lifting Filling from 95 to 150 bpm does not make line output 150! The bottleneck immediately jumps to the next slowest remaining station: Capping at 110 bpm. Here Goldratt issues his famous warning against <TermDecoder client:load lang="en" term="Inertia" fullName="Constraint Inertia" plain="Relying on legacy policies, PM schedules, or spares allocations created for an old constraint even after the bottleneck has shifted elsewhere." analogy="Keeping every traffic officer assigned to a newly widened bridge while the real jam has moved down to the next intersection." />. Loop back to Step 1 immediately and refocus reliability efforts on Capping.
+
+<TocFiveStepsVisual client:visible lang="en" />
+
+<Callout type="warn">
+**Costliest Plant Mistake:** Jumping straight from Step 1 (Identify) to Step 4 (Elevate)! Consider a food plant losing 90 minutes out of every 480-minute 8-hour shift (**18.75%** of available time) because the filler sits idle during handovers, breaks, and waiting for un-staged supplies. Recovering that time via Step 2 (Exploit) unlocks immediate revenue before anyone signs a purchase order for a `$350,000` parallel machine.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="After an engineering upgrade elevates Filling from 80 to 150 bpm (Wash 120, Cap 110, Pack 130), where does the new bottleneck reside?"
+  hint="Pick the lowest remaining capacity across the serial line."
+  options={[
+    {
+      label: 'Carton Packing (130 bpm).',
+      isCorrect: false,
+      feedback: 'Packing remains the fastest station left, holding 20 bpm of spare capacity above Capping.',
+    },
+    {
+      label: 'Capping (110 bpm).',
+      isCorrect: true,
+      feedback: 'Spot on. Breaking Filling immediately shifts the system ceiling to Capping at 110 bpm, so maintenance priorities must shift with it.',
+    },
+  ]}
+/>
+
+## 4. Drum-Buffer-Rope (`DBR`) flow control
+
+Knowing the five steps raises an operational question: how do you actually run a live factory every hour so the bottleneck never starves while aisles stay clear of WIP? TOC answers with <TermDecoder client:load lang="en" term="DBR" fullName="Drum-Buffer-Rope" plain="A synchronization method that sets plant speed to the constraint, protects it with a sized time buffer, and throttles raw material release." analogy="A marching column paced by a drum beat, separated by a safe spacing buffer, and tied by a rope so the front row never races ahead." />.
+
+<Infographic
+  title="The three pillars of Drum-Buffer-Rope (DBR)"
+  cols={3}
+  items={[
+    { title: 'Drum', detail: 'The bottleneck’s sustainable rhythm; sets the master schedule for the entire plant without exceeding constraint capacity.', icon: '1', color: 'amber' },
+    { title: 'Buffer', detail: 'A calculated time cushion positioned right ahead of the constraint to absorb short upstream micro-stops.', icon: '2', color: 'teal' },
+    { title: 'Rope', detail: 'A feedback signal linking the constraint back to raw material release so new inputs enter strictly at the drum’s consumption rate.', icon: '3', color: 'rose' },
+  ]}
+  caption="DBR protects throughput from both extremes: it prevents bottleneck starvation while eliminating uncontrolled WIP flooding."
+/>
+
+Warehouse managers chasing strict "zero inventory" often misunderstand the <TermDecoder client:load lang="en" term="Buffer" fullName="Protective Time Buffer" plain="A deliberately sized stock of work-in-process held immediately ahead of the bottleneck to shield it from upstream variability and micro-stops." analogy="A rooftop water reserve tank that keeps faucets flowing during a 10-minute city supply interruption." />. TOC rejects bloated random WIP created by pushing upstream stations blindly, yet insists on a calculated protective buffer strictly ahead of the constraint. If the washer experiences recurring 10-minute micro-stops, holding a 15-minute time buffer keeps the filler running smoothly through the entire stoppage with 5 minutes to spare. Cutting that buffer to zero causes instant bottleneck starvation and permanent revenue loss.
+
+<TocDrumBufferRopeVisual client:visible lang="en" />
+
+Notice the direct reliability link: the size of the protective buffer should track upstream reliability. As washer reliability improves and micro-stops shrink, the buffer can safely shrink as well — freeing floor space and cash without exposing Filling to starvation. Meanwhile, engaging the Rope matches raw release strictly to 80 bpm, stopping excess WIP buildup and making line abnormalities immediately visible for root-cause correction.
+
+<Callout type="example">
+**Worked Plant Example:** On the 80 bpm bottling line at `$5` contribution margin per bottle, one hour of constraint production equals `80 × 60 × 5 = $24,000/hr`. If Washing suffers a 10-minute micro-stop with a zero-minute buffer, Filling starves immediately and loses `80 × 10 × 5 = $4,000` in just ten minutes. Holding a controlled 15-minute time buffer (`80 × 15 = 1,200` pre-staged bottles) shields that entire revenue stream uninterrupted.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="In a DBR-managed line, the upstream washer stops briefly for 8 minutes to clear a minor jam. What keeps plant sales running continuously during those 8 minutes?"
+  hint="Identify the mechanism specifically engineered to absorb upstream variability."
+  options={[
+    {
+      label: 'The protective time buffer positioned directly ahead of the bottleneck.',
+      isCorrect: true,
+      feedback: 'Correct. The sized buffer feeds the filler smoothly throughout the 8-minute upstream pause, preventing starvation and lost sales.',
+    },
+    {
+      label: 'Speeding up the downstream carton packer.',
+      isCorrect: false,
+      feedback: 'Downstream stations cannot manufacture bottles that have not yet passed through the bottleneck.',
+    },
+  ]}
+/>
+
+## 5. Financial priority of maintenance: why the constraint leads every budget
+
+Linking TOC to maintenance economics produces one of the highest-yield rules on the CMRP exam. Predictive maintenance (`CBM`), online vibration and thermal sensors, and insurance spares should never be spread thinly across all plant assets; they must follow the true financial impact of downtime.
+
+Compare two identical electric motors on our bottling line: one drives the Washer (120 bpm capacity — 33.3% spare above the 80 bpm constraint), and the other drives the Filler (the governing 80 bpm bottleneck). Suppose you hold a `$10,000` budget for continuous online CBM monitoring. Where does it go?
+
+- **On the Washer Motor (Non-Bottleneck):** Excess capacity (`40 ÷ 120 = 33.3%`) plus the buffer absorbs brief interruptions. Recovering an hour of downtime here generates **`$0`** of extra plant sales, leaving ROI strictly negative.
+- **On the Filler Motor (Bottleneck):** Every single hour of unplanned downtime permanently destroys 4,800 bottles worth **`$24,000`**. Preventing just 4 hours of downtime in a month protects **`$96,000`** in plant sales on a `$10,000` investment — paying back many times over within the very first month.
+
+<TocMaintenanceRoiVisual client:visible lang="en" />
+
+This financial reality exposes the <TermDecoder client:load lang="en" term="Local Optimum" fullName="Local Optimum Trap" plain="Optimizing an isolated metric for one department or non-constraint machine (e.g., max local speed or equal budget splits) at the expense of overall plant profitability." analogy="A soccer player chasing personal pass counts even when it causes the entire team to lose the match." />. Both SMRP guidance and Goldratt’s *The Goal* summarize this into a single golden rule: **"An hour lost on the bottleneck is an hour lost for the entire plant forever; an hour saved on a non-bottleneck with excess capacity is merely a mirage."** In day-to-day maintenance planning, this means every failure mode on a constraint asset deserves formal root cause analysis (RCA), tighter inspection intervals, and immediate escalation whenever abnormal vibration or temperature readings appear.
+
+<Callout type="tip">
+**Practical CMMS Habit:** Tag active bottleneck assets with a dedicated `Constraint Flag` inside your CMMS. Give flagged assets top priority for work-order scheduling, pre-staged job kits, online CBM routes, and insurance spares — and update that flag the instant a capital upgrade shifts the constraint to another machine.
+</Callout>
+
+## 6. The three constraint types and Throughput Accounting
+
+Many engineers assume a bottleneck must always be a physical piece of hardware you can touch or hear. Goldratt classifies industrial constraints into three distinct categories, and a CMRP engineer must distinguish between them before proposing any maintenance plan or capital request:
+
+- **Physical Constraints:** Tangible equipment — fillers, ovens, compressors, heat exchangers, or main pumps — whose effective capacity sits below market demand, such as our 80 bpm Filling machine.
+- **Policy Constraints:** By far the most common and cheapest constraints to remove. Examples include rigid batch-size rules, shutting down the bottleneck during shift handovers and lunch breaks, or slow procurement approval cycles for critical spares. Changing a single outdated policy frequently unlocks immediate capacity without spending a dollar on new iron.
+- **Market Constraints:** Situations where total plant capacity exceeds current customer orders. Here the winning strategy shifts away from raw output speed toward delivery reliability (`On-Time Delivery`), superior quality, and controlled operating expense to capture greater market share.
+
+To judge engineering decisions objectively instead of chasing misleading local efficiency metrics, TOC uses three simple financial measures: **Throughput (`T`)** — the rate at which the system generates cash through completed sales; **Inventory (`I`)** — all money currently tied up inside the plant in raw materials, WIP, finished goods, and equipment; and **Operating Expense (`OE`)** — all money spent turning inventory into throughput (labor, energy, and maintenance). Under this lens, every maintenance intervention that prevents bottleneck downtime protects `T` immediately, keeps `I` lean, and justifies its share of `OE` many times over.
+
+<Callout type="tip">
+**TOC’s Financial Priority Order:** Traditional cost-cutting starts by slashing Operating Expense (`OE`) — often gutting predictive maintenance and spares first! A reliability-focused leader reverses that sequence: protect and grow Throughput (`T`) at the constraint first, squeeze out trapped Inventory (`I`) second, and optimize Operating Expense (`OE`) third without sacrificing asset reliability.
+</Callout>
+
+## 7. Common CMRP exam traps in process flow
+
+SMRP questions in Pillar 2 test causal thinking rather than rote definitions. Watch for these four frequent traps:
+
+| Common Exam Trap | Flawed Reasoning | Correct Engineering Rule |
+| :--- | :--- | :--- |
+| Averaging line rates | Adding station speeds and dividing by 4 | Serial line throughput always equals `min(Rᵢ)` |
+| Jumping straight to capex | Buying a new machine immediately on spotting a constraint | Exhaust Exploit and Subordinate before Elevate |
+| Zeroing the buffer | Removing the buffer purely to trim WIP | Hold a sized time buffer ahead of the constraint |
+| Legacy maintenance priority | Leaving all premium spares on an old constraint | Return to Step 1 as soon as the constraint moves |
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Your plant can afford only one insurance spare motor for two identical drives: one on Washing (120 bpm) and one on Filling (80 bpm bottleneck). Which asset receives the spare?"
+  hint="Compare the lost revenue of one downtime hour on excess capacity versus the governing constraint."
+  options={[
+    {
+      label: 'The Filling bottleneck drive first.',
+      isCorrect: true,
+      feedback: 'Exact. Protecting operating time on the constraint yields dramatically higher financial value than protecting spare capacity upstream.',
+    },
+    {
+      label: 'The Washing drive simply because it sits first in the line.',
+      isCorrect: false,
+      feedback: 'Physical position along the conveyor never determines financial criticality; the constraint does.',
     },
   ]}
 />
@@ -235,19 +482,25 @@ Widening the road before the narrow bridge only creates a bigger jam. That is th
 
 ## أداة اليوم: محاكي الاختناق
 
-تحكم في سرعة محطات الخط الأربع ولاحظ كيف تحكم أبطأ محطة إنتاجية المصنع، ومتى ينتقل الاختناق، وكم تبلغ الخسارة المالية لساعة التوقف.
+غيّر طاقة محطات الخط الأربع وقارن بين صافي إنتاجية المصنع وتكدّس المخزون تحت التشغيل وخسارة ساعة التوقف في نقطة الاختناق، وراقب كيف ينتقل القيد فور تجاوز سرعة المحطة التالية.
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Today's tool: Bottleneck Simulator
+## Today’s tool: Bottleneck Simulator
 
-Control the speeds of the four line stations and observe how the slowest station governs plant output, when the bottleneck moves, and how much financial loss one hour of downtime amounts to.
+Adjust the capacity of each station across the four-stage line to examine effective plant throughput, upstream WIP accumulation, hourly bottleneck downtime cost, and how the constraint shifts once you elevate a stage past the next slowest asset.
 
 </LangSection>
 
-<BottleneckSimulator client:load />
+<LangSection lang="ar">
+  <BottleneckSimulator client:visible lang="ar" />
+</LangSection>
+
+<LangSection lang="en">
+  <BottleneckSimulator client:visible lang="en" />
+</LangSection>
 
 <LangSection lang="ar">
 
@@ -267,7 +520,7 @@ Control the speeds of the four line stations and observe how the slowest station
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على منطق نظرية القيود وتحديد الاختناق وآلية الطبلة والمخزن والحبل.
+ستة سيناريوهات عملية ثنائية اللغة تغطي منطق نظرية القيود وخطوات التركيز الخمس وآلية الطبلة والمخزن والحبل وأولويات ميزانية الصيانة.
 
 </LangSection>
 
@@ -275,7 +528,7 @@ Control the speeds of the four line stations and observe how the slowest station
 
 ## Review what you learned
 
-Scenario questions on the Theory of Constraints logic, identifying the bottleneck, and the drum-buffer-rope mechanism.
+Six bilingual engineering scenarios covering TOC flow logic, the Five Focusing Steps, Drum-Buffer-Rope synchronization, and constraint-first maintenance budgeting.
 
 </LangSection>
 
@@ -283,20 +536,20 @@ Scenario questions on the Theory of Constraints logic, identifying the bottlenec
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **نظرية القيود (TOC):** إنتاجية الخط يحكمها أضعف حلقة فيه، لا مجموع سرعات المعدات.
-- **خطوات التركيز الخمس:** حدد القيد، استغله لأقصى طاقة، أخضع الخط لإيقاعه، ارفع طاقته، ثم كرر — واحذر القصور الذاتي.
-- **الطبلة والمخزن والحبل (DBR):** إيقاع الخانقة يحكم المصنع، والمخزن يحميها من الجوع، والحبل يمنع تكدس المخزون.
-- **القاعدة المالية:** ساعة الاختناق الضائعة خسارة لا تعوض من مبيعات المصنع كله؛ فتوجه الصيانة التنبؤية والقطع التأمينية إليها أولاً.
+- **نظرية القيود (`TOC`):** صافي إنتاجية الخط المتسلسل يساوي أبطأ محطة (`min(Rᵢ)`)، لا مجموع سرعات المعدات ولا متوسطها الحسابي.
+- **خطوات التركيز الخمس:** حدّد القيد، استغله قبل الإنفاق الرأسمالي، أخضع بقية الخط لإيقاعه، ارفع طاقته عند الضرورة فقط، ثم كرر الدورة فور انتقال القيد واحذر القصور الذاتي (`Inertia`).
+- **الطبلة والمخزن المؤقت والحبل (`DBR`):** الطبلة تضبط إيقاع المبيعات، والمخزن الزمني يحمي القيد من الجوع أمام التوقفات القصيرة، والحبل يوقف ضخ الفائض ويمنع تجميد السيولة.
+- **الأولوية المالية للصيانة:** ساعة ضائعة في نقطة الاختناق تعادل ساعة مفقودة من مبيعات المصنع كله (`$24,000/ساعة` في مثالنا)، لذلك تتجه الحساسات التنبؤية والقطع التأمينية إليها أولاً.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 3.2"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="عرفنا إن نقطة الاختناق هي قلب المصنع... دلوقتي إزاي نقيس كفاءتها برقم واحد واضح؟"
-  body="في الدرس الجاي (3.2 — الكفاءة الكلية للمعدات OEE) هنتعلم أشهر رقم بيوحد كلام الصيانة والإنتاج والجودة، وهنشوف بالرسم المتحرك فين بتتسرب دقائق الوردية الـ 8 ساعات!"
+  eyebrow="الخطوة التالية في المسار"
+  headline="عرفنا كيف تحكم نقطة الاختناق مبيعات المصنع... والآن كيف نقيس كفاءتها الحقيقية برقم واحد موحّد؟"
+  body="في الدرس القادم (3.2 — الكفاءة الكلية للمعدات OEE) نفكك دقائق وردية الـ 8 ساعات لنكشف أين تختفي الطاقة الإنتاجية بين التوقفات، وتراجع السرعة، وفاقد الجودة."
 />
 
 </LangSection>
@@ -305,18 +558,18 @@ Scenario questions on the Theory of Constraints logic, identifying the bottlenec
 
 ## Summary
 
-- **The Theory of Constraints (TOC):** line throughput is governed by its weakest link, not the sum of equipment speeds.
-- **The five focusing steps:** identify the constraint, exploit it to maximum capacity, subordinate the line to its rhythm, elevate its capacity, then repeat — and beware of inertia.
-- **Drum-Buffer-Rope (DBR):** the bottleneck's rhythm governs the plant, the buffer protects it from starvation, and the rope prevents inventory build-up.
-- **The financial rule:** a lost bottleneck hour is an uncompensated loss from the whole plant's sales, so predictive maintenance and insurance spares go to it first.
+- **Theory of Constraints (`TOC`):** serial line throughput equals the single slowest station (`min(Rᵢ)`), never the sum or arithmetic average of equipment speeds.
+- **Five Focusing Steps:** identify the constraint, exploit existing capacity before spending capital, subordinate the line to its rhythm, elevate only when justified, then repeat as the constraint shifts and guard against inertia.
+- **Drum-Buffer-Rope (`DBR`):** the drum paces plant sales, the time buffer shields the constraint from upstream micro-stops, and the rope stops raw material pushes that flood aisles with WIP.
+- **Maintenance Financial Priority:** one hour lost on the constraint equals one hour of total plant revenue lost forever (`$24,000/hr` in our example), placing CBM sensors and insurance spares there first.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 3.2"
   eyebrow="Next Step in the Story"
-  headline="Now that we know the bottleneck is the heart of the plant — how do we score its real effectiveness?"
-  body="Lesson 3.2 introduces OEE (Overall Equipment Effectiveness) and an interactive 8-hour shift waterfall showing exactly where productive minutes disappear!"
+  headline="Now that we know the bottleneck sets total plant revenue — how do we measure its true effectiveness in one clear score?"
+  body="Lesson 3.2 introduces OEE (Overall Equipment Effectiveness), breaking down an 8-hour shift to reveal exactly where productive minutes disappear across Availability, Performance, and Quality."
 />
 
 </LangSection>

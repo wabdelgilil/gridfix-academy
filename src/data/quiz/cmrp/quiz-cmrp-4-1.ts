@@ -5,261 +5,317 @@ export const quizCmrp41: QuizBank = {
   questions: [
     {
       scenario:
-        'في مراجعة لإدارة الصيانة بمصنع كيميائي، لاحظ مدير الموثوقية أن الفنيين يقومون بإصلاح الأعطال الميكانيكية والكهربائية اليومية دون فتح أي أوامر شغل في نظام الـ CMMS، ويقومون بتسجيل أمر عمل واحد عام ومفتوح في نهاية الشهر باسم "صيانة عامة للورشة".',
+        'في مراجعة لإدارة الصيانة بمصنع بتروكيماويات، لاحظ مدير الموثوقية أن الفنيين ينفذون إصلاحات ميكانيكية يومية على طلمبات خط الإنتاج دون فتح أوامر شغل فردية في نظام CMMS، ويسجلون جميع الساعات نهاية الشهر على أمر شغل عام واحد باسم «صيانة عامة للورشة».',
       scenarioEn:
-        'In a maintenance management review at a chemical plant, the reliability manager noticed that technicians perform daily mechanical and electrical repairs without opening any work orders in the CMMS, and they record one general open work order at the end of the month under the name "general workshop maintenance".',
+        'During a maintenance audit at a petrochemical plant, the reliability manager discovers that technicians execute daily mechanical repairs on process pumps without opening asset-specific work orders in the CMMS, charging all hours at month-end to a single blanket ticket titled "General Workshop Maintenance."',
       question:
-        'وفقاً لمعايير إدارة الأعمال (Work Management) في SMRP، ما هي الخسارة الاستراتيجية الأخطر المترتبة على هذه الممارسة السيئة؟',
+        'وفقاً لمبادئ إدارة الأعمال (Work Management) ومرجع Terry Wireman، ما هي الخسارة الاستراتيجية الأخطر المترتبة على هذه الممارسة؟',
       questionEn:
-        'Per SMRP work management standards, what is the most serious strategic loss resulting from this bad practice?',
+        'Per SMRP Work Management principles and Terry Wireman’s CMMS guidelines, what is the most serious strategic loss caused by this practice?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'فقدان سجل التاريخ الفني للأصل (Asset History) واستحالة معرفة التكلفة الحقيقية لصيانة كل معدة أو حساب معدلات MTBF و MTTR وتحليل الأعطال المتكررة.',
+          text: 'فقدان السجل التاريخي لكل أصل (Asset History) واستحالة تتبع تكلفة المعدة الحقيقية أو حساب MTBF وMTTR وتحليل الأعطال المتكررة.',
           textEn:
-            'Losing the asset history record, making it impossible to know the true maintenance cost of each asset or calculate MTBF and MTTR rates and analyze recurring failures.',
+            'Loss of each asset’s technical history, making it impossible to track true equipment cost, calculate MTBF/MTTR, or identify recurring bad actors.',
           isCorrect: true,
           explanation:
-            'الـ CMMS ليس مجرد أداة لإثبات حضور العمال، بل هو "بنك ذاكرة المصنع". إذا نفذت الصيانة بدون أمر شغل مخصص للأصل، يفقد مهندس الموثوقية بيانات تكرار الأعطال، وتضيع تكاليف قطع الغيار وساعات العمل في حساب عام غامض، مما يجعل تحليل الأعطال (RCA) وحساب MTBF مستحيلاً.',
+            'نظام CMMS هو ذاكرة المصنع الهندسية والمالية. استخدام أمر شغل عام يدفن تكاليف القطع وساعات العمالة وتكرار الأعطال في حساب أعمى، فيفقد مهندس الموثوقية أي قدرة على حساب MTBF أو تبرير استبدال معدة مزمنة.',
           explanationEn:
-            "The CMMS is not merely a tool to prove worker attendance; it is the plant's memory bank. If maintenance is executed without a work order dedicated to the asset, the reliability engineer loses failure-recurrence data, and spare parts and labor costs vanish into a vague general account, making RCA and MTBF calculation impossible.",
+            'The CMMS is the plant’s engineering and financial memory. Charging repairs to a blanket ticket buries parts, labor hours, and failure frequencies in one blind bucket, preventing accurate MTBF calculations and bad-actor elimination.',
         },
         {
-          text: 'انخفاض سرعة دوران محركات المصنع بنسبة 20% تلقائياً.',
+          text: 'انخفاض سرعة دوران محركات المصنع تلقائياً نتيجة غياب التخطيط.',
           textEn:
-            "An automatic 20% drop in the rotation speed of the plant's motors.",
+            'An automatic drop in motor rotational speed due to lack of planning.',
           isCorrect: false,
           explanation:
-            'الـ CMMS برنامج إداري ولا يؤثر بشكل فيزيائي مباشر على سرعة دوران المحركات.',
+            'نظام CMMS لا يغيّر سرعة المحركات فيزيائياً؛ الخسارة الحقيقية هي ضياع بيانات الموثوقية والتكلفة.',
           explanationEn:
-            'The CMMS is an administrative program and has no direct physical effect on motor rotation speed.',
+            'A CMMS does not physically alter motor speed; the real loss is destroyed reliability and cost visibility.',
         },
         {
-          text: 'توقف نظام التبريد المركزي للمكاتب الإدارية.',
+          text: 'ارتفاع فواتير الإنترنت في الورشة بسبب إغلاق التذاكر يدوياً.',
           textEn:
-            'Shutdown of the central cooling system for the administrative offices.',
-          isCorrect: false,
-          explanation: 'تأثير إداري لا يرتبط بنظام أوامر الشغل الميدانية.',
-          explanationEn:
-            'An administrative effect unrelated to the field work order system.',
-        },
-        {
-          text: 'لا توجد أي خسارة، فهذه طريقة ممتازة لتوفير وقت الفنيين في استخدام الكمبيوتر.',
-          textEn:
-            "There is no loss; this is an excellent way to save the technicians' time using the computer.",
+            'Higher workshop internet bills caused by manual ticket closures.',
           isCorrect: false,
           explanation:
-            'هذه ممارسة سيئة جداً تهدم الركن الخامس في SMRP وتعتبر علامة صريحة على الصيانة الفوضوية.',
+            'أثر تشغيلي غير ذي صلة؛ المشكلة الأساسية هي تشويه بيانات الأصول وغياب قابلية التدقيق.',
           explanationEn:
-            'This is a very bad practice that destroys SMRP Pillar 5 and is a clear sign of chaotic maintenance.',
+            'Irrelevant operational cost; the core defect is corrupted asset history and lost auditability.',
+        },
+        {
+          text: 'لا توجد خسارة حقيقية لأن المهم أن تعود المعدات للعمل في أسرع وقت.',
+          textEn:
+            'There is no real loss as long as equipment returns to service quickly.',
+          isCorrect: false,
+          explanation:
+            'هذه العقلية التفاعلية تناقض القاعدة الذهبية لإدارة الأعمال: الصيانة غير المسجلة لم تحدث في سجلات المصنع.',
+          explanationEn:
+            'This reactive mindset violates the golden rule of Work Management: unrecorded maintenance never happened in the asset record.',
         },
       ],
     },
     {
       scenario:
-        'يقوم مشغلو خط التعبئة بتقديم أكثر من 40 طلب عمل (Work Request) يومياً إلى نظام الـ CMMS، يتضمن الكثير منها طلبات مكررة أو رغبات غير ضرورية (مثل طلاء جدار أو تعديل مقبض باب). يقوم فريق الصيانة بمحاولة التخطيط لكل هذه الطلبات فور ورودها.',
+        'يستقبل نظام CMMS في خط التعبئة نحو 40 طلب عمل (Work Request) يومياً، وكثير منها طلبات مكررة لنفس العطل أو تعديلات تجميلية غير عاجلة. يحاول المخطط إعداد خطط تفصيلية لكل طلب فور وصوله.',
       scenarioEn:
-        'Packaging line operators submit more than 40 work requests daily to the CMMS, many of them duplicates or unnecessary wishes (such as painting a wall or adjusting a door handle). The maintenance team tries to plan all these requests as soon as they arrive.',
+        'The CMMS on a packaging line receives roughly 40 Work Requests daily, many of which are duplicates for the same defect or cosmetic wishes. The Planner attempts to build detailed job packages for every incoming request immediately.',
       question:
-        'ما هي المرحلة المفقودة في دورة حياة أمر الشغل التي يجب تفعيلها فوراً لضبط التدفق؟',
+        'ما هي المرحلة المفقودة في دورة حياة أمر الشغل التي تحمي المخطط وتضبط تدفق العمل قبل التخطيط؟',
       questionEn:
-        'Which missing stage of the work order lifecycle must be activated immediately to control the flow?',
+        'Which missing stage of the work order lifecycle protects the Planner and controls intake before detailed planning begins?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'مرحلة التصفية والتدقيق وحراسة البوابة (Screening & Gatekeeping)؛ حيث يقوم مسؤول الصيانة والتشغيل بمراجعة واعتماد الطلبات الحقيقية فقط ورفض أو دمج الطلبات المكررة قبل دخولها لمرحلة التخطيط.',
+          text: 'مرحلة التصفية وحراسة البوابة (Screening & Gatekeeping) عبر مراجعة يومية مشتركة بين الصيانة والتشغيل لدمج المكرر ورفض غير المجدي.',
           textEn:
-            'The Screening & Gatekeeping stage, where the maintenance and operations lead reviews and approves only the genuine requests and rejects or merges the duplicates before they enter the planning stage.',
+            'Screening and Gatekeeping through a brief daily joint review between Maintenance and Operations to merge duplicates and reject low-value requests.',
           isCorrect: true,
           explanation:
-            'عملية الـ Gatekeeping أو Screening اليومية هي صمام الأمان لمنع اختناق قسم التخطيط بطلبات وهمية أو غير معتمدة. لا يدخل أي طلب عمل لمرحلة التخطيط والتسعير إلا بعد التحقق من صحته وجدواه واعتماده من مشرف التشغيل والصيانة.',
+            'حراسة البوابة هي الفلتر الرسمي الذي يفصل بين «طلب العمل» المبدئي غير المعتمد وبين «أمر الشغل» الرسمي الممول؛ بدونها يغرق المخطط في ضوضاء يومية تضيع وقت التخطيط الحقيقي.',
           explanationEn:
-            'Daily gatekeeping or screening is the safety valve that prevents the planning department from choking on fake or unapproved requests. No work request enters planning and estimating until its validity and value are verified and approved by the operations and maintenance supervisor.',
+            'Gatekeeping is the formal filter converting raw, unapproved Work Requests into authorized Work Orders. Without it, the Planner drowns in unvalidated noise instead of building quality future job plans.',
         },
         {
-          text: 'مرحلة الإغلاق المالي لأوامر الشغل القديمة.',
-          textEn: 'The financial closure stage for old work orders.',
+          text: 'مرحلة الإغلاق المالي لأوامر الشغل السابقة.',
+          textEn: 'Financial closure of prior work orders.',
           isCorrect: false,
           explanation:
-            'الإغلاق المالي يقع في نهاية الدورة بعد التنفيذ وليس في مرحلة دخول الطلبات.',
+            'الإغلاق المالي يتم في نهاية الدورة بعد التنفيذ ولا يتحكم في بوابة دخول الطلبات الجديدة.',
           explanationEn:
-            'Financial closure occurs at the end of the lifecycle after execution, not at the request intake stage.',
+            'Financial closure happens at the end of the lifecycle after execution, not at the request intake gate.',
         },
         {
-          text: 'إلغاء صلاحية المشغلين في كتابة أي طلبات عمل للأبد.',
+          text: 'منع المشغلين نهائياً من رفع أي طلبات عمل عبر النظام.',
           textEn:
-            "Canceling the operators' authority to write any work requests forever.",
+            'Permanently banning operators from submitting any Work Requests.',
           isCorrect: false,
           explanation:
-            'المشغلون هم خط الدفاع الأول في رصد الأعطال ولا يجوز منعهم بل توجيههم وتصفية طلباتهم.',
+            'المشغلون هم خط الدفاع الأول لاكتشاف الأعطال مبكراً؛ الصواب هو تشجيع البلاغات وتصفيتها يومياً.',
           explanationEn:
-            'Operators are the first line of defense in spotting failures; they should not be banned but guided, and their requests screened.',
+            'Operators are the front line of early defect detection; intake should be welcomed and screened, never banned.',
         },
         {
-          text: 'تحويل جميع الطلبات إلى أوامر عمل طارئة وتوزيعها عشوائياً على الفنيين.',
+          text: 'تحويل كافة الطلبات الـ 40 إلى أوامر طارئة وتنفيذها فوراً.',
           textEn:
-            'Converting all requests into emergency work orders and distributing them randomly to technicians.',
+            'Converting all 40 requests into emergency work orders for immediate execution.',
           isCorrect: false,
           explanation:
-            'تدمير كامل للنظام التشغيلي وتحويل المصنع لبيئة إطفاء حرائق تفاعلية.',
+            'ذلك يدمر استقرار الجدول الأسبوعي ويحول المصنع إلى فوضى إطفاء حرائق.',
           explanationEn:
-            'Complete destruction of the operating system, turning the plant into a reactive firefighting environment.',
+            'That destroys weekly schedule stability and plunges the plant into reactive firefighting.',
         },
       ],
     },
     {
       scenario:
-        'انتهى فني الصيانة من استبدال مانع تسرب ميكانيكي لمضخة مياه، وقام بإغلاق أمر الشغل في النظام وكتب في خانة الملاحظات: "تم الإصلاح والعملية تمت بنجاح" دون أي تفاصيل أخرى.',
+        'في مصنع أغذية، يشكو فريق الصيانة من تضارب المسؤوليات: المخطط يقضي نصف يومه في الاتصال بالمشغلين لتأكيد تسليم المعدات وإعادة توزيع الفنيين عند غياب أحدهم، فتتراكم الخطط الفنية دون قطع غيار جاهزة.',
       scenarioEn:
-        'A maintenance technician finished replacing a mechanical seal on a water pump, closed the work order in the system, and wrote in the notes field: "the repair was completed successfully" without any further details.',
+        'At a food processing plant, responsibilities are blurred: the Planner spends half the day calling operators to negotiate equipment release windows and shuffling crew names when someone calls out sick, leaving future job plans unfinished and un-kitted.',
       question:
-        'بصفتك مهندس الموثوقية (CMRP)، لماذا تُعد هذه التغذية الراجعة (Feedback) غير مقبولة في معايير إدارة الأعمال؟',
+        'وفقاً لقاعدة دوك بالمر (Doc Palmer) لفصل الأدوار، كيف ينبغي توزيع المسؤوليات؟',
       questionEn:
-        'As a reliability engineer (CMRP), why is this feedback unacceptable in work management standards?',
-      difficulty: 'متوسط',
+        'Under Doc Palmer’s separation of duties principle, how should these responsibilities be divided?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'لأنها تفتقر للبيانات الفنية الحيوية المطلوبة لتحسين التخطيط والموثوقية، مثل: ساعات العمل الفعلية، نوع وحالة القطع القديمة المستبدلة، والسبب الظاهري للعطل، وهل تطلب العمل وقتاً أطول من المخطط ولماذا.',
+          text: 'المخطط يجيب عن «ماذا وكيف؟» (خطوات، قطع، تصاريح للأسابيع القادمة)، بينما المجدول يجيب عن «متى ومن؟» (نوافذ التسليم مع الإنتاج وأسماء الفنيين للأسبوع القادم).',
           textEn:
-            'Because it lacks the vital technical data required to improve planning and reliability, such as: the actual labor hours, the type and condition of the old replaced parts, the apparent cause of the failure, and whether the job took longer than planned and why.',
+            'The Planner owns "What & How" (steps, parts, permits for future weeks), while the Scheduler owns "When & Who" (release windows with Operations and named crew assignments).',
           isCorrect: true,
           explanation:
-            'تغذية الفني (Craft Feedback) هي الكنز الحقيقي لإغلاق دائرة التحسين المستمر. بدون تسجيل الساعات الفعلية والقطع التي استخدمت وأسباب التأخير، لن يستطيع المخطط تحسين دقة خططه القادمة، ولن يستطيع مهندس الموثوقية معرفة لماذا تآكل مانع التسرب.',
+            'الفصل الصارم بين المخطط والمجدول والمشرف الميداني هو حجر الزاوية لرفع وقت الشغل الفعلي (Wrench Time)؛ المخطط يبني حزم المستقبل، والمجدول ينسق الأسبوع القادم، والمشرف يقود تنفيذ اليوم.',
           explanationEn:
-            'Craft feedback is the real treasure for closing the continuous-improvement loop. Without recording the actual hours, the parts used, and the reasons for delay, the planner cannot improve the accuracy of his future plans, and the reliability engineer cannot know why the seal wore out.',
+            'Separating Planner, Scheduler, and Supervisor is the cornerstone of higher wrench time: Planners engineer future packages, Schedulers coordinate the upcoming week, and Supervisors execute today.',
         },
         {
-          text: 'لأن الفني كتب باللغة العربية وكان يجب أن يكتب باللغة الصينية.',
+          text: 'المخطط يتولى الأعطال الكهربائية والمجدول يتولى الأعطال الميكانيكية.',
           textEn:
-            'Because the technician wrote in Arabic and should have written in Chinese.',
+            'The Planner handles electrical faults and the Scheduler handles mechanical faults.',
           isCorrect: false,
           explanation:
-            'اللغة ليست هي المعيار، بل اكتمال البيانات الفنية المسجلة.',
+            'الفصل في إدارة الأعمال وظيفي حسب الزمن والمهمة، وليس حسب التخصص الهندسي.',
           explanationEn:
-            'Language is not the criterion; the completeness of the recorded technical data is.',
+            'Work Management divides duties by time horizon and function, not by engineering craft.',
         },
         {
-          text: 'مقبولة جداً ولا داعي لإضاعة وقت الفني في كتابة أي تفاصيل إضافية.',
+          text: 'إلغاء دور المجدول وإسناد جميع المهام للمخطط لسرعة التواصل.',
           textEn:
-            "It is perfectly acceptable, and there is no need to waste the technician's time writing any additional details.",
+            'Eliminating the Scheduler role so the Planner handles everything for faster communication.',
           isCorrect: false,
           explanation:
-            'إهمال التغذية الراجعة يجعل التخطيط المستقبلي أعمى ومبنياً على التخمين.',
+            'دمج الدورين يعيد المخطط إلى فخ مطاردة التنسيق اليومي ويُفقد المصنع ميزة التخطيط المسبق.',
           explanationEn:
-            'Neglecting feedback makes future planning blind and based on guesswork.',
+            'Merging the roles pulls the Planner right back into daily firefighting and erodes advance planning.',
         },
         {
-          text: 'لأنه كان يجب أن يرفق صورة شخصية له بجوار المضخة.',
+          text: 'نقل مسؤولية كتابة خطوات الفك وحجز قطع الغيار إلى الفني وقت التنفيذ.',
           textEn:
-            'Because he should have attached a personal photo of himself next to the pump.',
+            'Transferring teardown steps and spare-part staging to the technician during execution.',
           isCorrect: false,
-          explanation: 'المطلوب بيانات هندسية تشغيلية تخص الأصل والعمل المنفذ.',
+          explanation:
+            'إلقاء التخطيط على الفني يخفض وقت الشغل الفعلي بشدة بسبب البحث والانتظار أمام المخزن.',
           explanationEn:
-            'What is required is operational engineering data about the asset and the work performed.',
+            'Forcing craftspeople to plan on the fly collapses wrench time through waiting and storeroom trips.',
         },
       ],
     },
     {
       scenario:
-        'ما هو الفارق الجوهري بين وظيفة "مخطط الصيانة (Maintenance Planner)" ووظيفة "منسق الجدولة (Scheduler)" في دورة حياة أمر الشغل؟',
+        'انهى فني ميكانيكي استبدال مانع التسرب الميكانيكي للطلمبة P-104 وأغلق أمر الشغل بكتابة جملة واحدة فقط: «تم الإصلاح والمعدة تعمل بحالة جيدة» دون إدخال ساعات فعلية أو رموز عطل أو رقم القطعة.',
       scenarioEn:
-        'What is the essential difference between the maintenance planner role and the scheduler role in the work order lifecycle?',
-      question: 'كيف تقسم الأدوار بوضوح وفقاً لدليل SMRP Body of Knowledge؟',
+        'A mechanical technician replaces the seal on Pump P-104 and closes the work order with a single note: "Fixed it, pump running fine," leaving actual hours, failure codes, and part numbers blank.',
+      question:
+        'ما الذي يتطلبه الإغلاق القياسي وفق معيار ISO 14224 لكي تستفيد منه هندسة الموثوقية والتخطيط؟',
       questionEn:
-        'How are the roles clearly divided per the SMRP Body of Knowledge?',
+        'What does a compliant closeout require under ISO 14224 so reliability engineering and planning can actually use the record?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'المخطط يجيب عن سؤالي (ماذا وكيف؟ - What & How) بتحديد المهارات وقطع الغيار والتصاريح، بينما المجدول يجيب عن سؤالي (متى ومن؟ - When & Who) بالتنسيق مع الإنتاج لحجز المعدة وتخصيص الفنيين بالاسم في الجدول الأسبوعي.',
+          text: 'إدخال ثلاثية رموز العطل (Problem → Cause → Remedy)، والساعات الفعلية المستغرقة، وقطع الغيار المستبدلة، وملاحظات الفحص.',
           textEn:
-            'The planner answers "what and how" by defining the skills, spare parts, and permits, while the scheduler answers "when and who" by coordinating with production to reserve the asset and assigning the technicians by name on the weekly schedule.',
+            'Structured three-part failure codes (Problem → Cause → Remedy), actual labor hours, spare parts consumed, and inspection notes.',
           isCorrect: true,
           explanation:
-            'هذا السؤال كلاسيكي جداً في امتحان CMRP. المخطط (Planner) يركز على المحتوى الفني المستقبلي (الخطوات، القطع، الأدوات، الوقت المقدر)، بينما المجدول (Scheduler) يركز على التوقيت والتنسيق (حجز نافذة التوقف مع الإنتاج وتخصيص أسماء الفنيين وفق الجدول الأسبوعي القادم).',
+            'بدون رموز ISO 14224 (مثال: LEK ← WEC ← RPL) والساعات الفعلية لا يمكن بناء منحنى ويبول أو ترتيب أكثر المعدات عطلاً (Pareto) أو ضبط دقة تقديرات المخطط.',
           explanationEn:
-            'This is a very classic CMRP exam question. The planner focuses on the future technical content (steps, parts, tools, estimated time), while the scheduler focuses on timing and coordination (reserving the downtime window with production and assigning the technician names on the upcoming weekly schedule).',
+            'Without standardized ISO 14224 codes (e.g., LEK → WEC → RPL) and actual hours, the plant cannot fit Weibull models, build bad-actor Pareto charts, or calibrate future planning estimates.',
         },
         {
-          text: 'المخطط مسؤول عن صيانة المعدات الكهربائية والمجدول مسؤول عن الميكانيكية.',
+          text: 'الاكتفاء بتوقيع مدير المصنع على ورقة الإغلاق.',
           textEn:
-            'The planner is responsible for electrical equipment maintenance and the scheduler for mechanical.',
+            'Only collecting the plant manager’s signature on the closeout sheet.',
           isCorrect: false,
           explanation:
-            'التقسيم وظيفي مرحلي (تخطيط ثم جدولة) وليس حسب التخصص الهندسي.',
+            'التوقيع الإداري لا يضيف أي قيمة تحليلية أو بيانات كمية لملف المعدة.',
           explanationEn:
-            'The division is functional and sequential (planning then scheduling), not by engineering discipline.',
+            'An administrative signature adds zero analytical or quantitative value to the asset record.',
         },
         {
-          text: 'المخطط يشتري قطع الغيار والمجدول يقوم بتركيبها بيده في الورشة.',
+          text: 'إعادة كتابة وصف البلاغ الأول كما أدخله المشغل.',
           textEn:
-            'The planner buys the spare parts and the scheduler installs them by hand in the workshop.',
+            'Copying the operator’s original symptom report verbatim into the closeout.',
           isCorrect: false,
           explanation:
-            'المخطط والمجدول وظائف مكتبية تخطيطية لا تنفذ الأعمال اليدوية في الميدان.',
+            'الوصف الأولي يعرض العارض فقط، ولا يسجل السبب الفعلي أو الإجراء المتخذ أو الزمن الفعلي.',
           explanationEn:
-            'The planner and the scheduler are office planning roles that do not perform manual field work.',
+            'The initial request only reflects the symptom, not the verified cause, remedy, or actual hours.',
         },
         {
-          text: 'لا يوجد أي فرق بينهما وهي مجرد مسميات وظيفية مترادفة لشخص واحد دائماً.',
+          text: 'حذف أمر الشغل من النظام طالما أن الطلمبة تعمل الآن.',
           textEn:
-            'There is no difference between them; they are just synonymous job titles for one person always.',
+            'Deleting the work order from the CMMS since the pump is running now.',
           isCorrect: false,
           explanation:
-            'في المصانع الاحترافية، يُفضل فصل التخطيط عن الجدولة لضمان عدم إغراق المخطط في تفاصيل التنسيق اليومي.',
+            'حذف السجلات يمحو تاريخ الأصل تماماً ويُعد خطأً فادحاً في حوكمة البيانات.',
           explanationEn:
-            'In professional plants, separating planning from scheduling is preferred to ensure the planner is not overwhelmed by daily coordination details.',
+            'Deleting records destroys asset history completely and violates basic CMMS data governance.',
         },
       ],
     },
     {
       scenario:
-        'بعد الانتهاء من تنفيذ أمر شغل لعمرة ضاغط هواء، تركت إدارة الصيانة أمر العمل في حالة "مفتوح (Open)" في نظام الـ CMMS لمدة 6 أشهر دون عمل إغلاق نهائي (Closure).',
+        'أُنجزت عمرة ضاغط هواء فعلياً في شهر يناير، لكن أمر الشغل ظل في حالة «مفتوح (Open)» في نظام CMMS لمدة 6 أشهر كاملة دون إغلاق فني ومالي.',
       scenarioEn:
-        'After completing a work order for an air compressor overhaul, the maintenance department left the work order in "open" status in the CMMS for 6 months without performing a final closure.',
+        'An air compressor overhaul was physically completed in January, yet the work order remained in "Open" status in the CMMS for six full months without technical or financial closure.',
       question:
-        'ما هو الأثر المالي والإداري السلبي المترتب على تأخير إغلاق أوامر الشغل؟',
+        'ما هو التأثير الأخطر لتأخير إغلاق أوامر الشغل المكتملة في النظام؟',
       questionEn:
-        'What is the negative financial and administrative impact resulting from delaying work order closure?',
-      difficulty: 'متوسط',
+        'What is the most damaging consequence of delaying closure on completed work orders?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'عدم ترحيل التكاليف الفعلية لمركز تكلفة الأصل، تشويه مؤشرات الأعمال المتراكمة (Backlog)، وإمكانية صرف قطع غيار إضافية أو تسجيل ساعات عمل غير صحيحة على أمر الشغل المفتوح دون وجه حق.',
+          text: 'تحول أمر الشغل إلى وعاء مالي مفتوح تتسرب إليه ساعات وقطع خاطئة، وتشويه مؤشر التراكم (Backlog) وتقارير التكلفة الشهرية.',
           textEn:
-            'Failure to post the actual costs to the asset cost center, distortion of the backlog indicators, and the possibility of issuing additional spare parts or recording incorrect labor hours on the open work order without justification.',
+            'The ticket remains an open cost bucket that attracts mischarged hours/parts while distorting Backlog KPIs and monthly cost reports.',
           isCorrect: true,
           explanation:
-            'أمر الشغل المفتوح يظل وعاءً مالياً مفتوحاً يمكن أن يسجل عليه أي شخص قطع غيار أو ساعات عمل بالخطأ. تأخير الإغلاق يمنع المحاسبين من إقفال ميزانية الصيانة الشهرية، ويجعل مؤشر الأعمال المتراكمة (Backlog) مشوهاً بأعمال انتهت فعلياً لكنها لا تزال تظهر كأعمال قيد الانتظار.',
+            'الأعمال المنتهية التي لم تُغلق ترفع رقم التراكم زيفاً وتسمح بتسجيل مصاريف أو سحب قطع من المخزن على رقم الأمر القديم، مما يفسد دقة الميزانية.',
           explanationEn:
-            'An open work order remains an open financial vessel on which anyone can erroneously record spare parts or labor hours. Delayed closure prevents the accountants from closing the monthly maintenance budget and distorts the backlog indicator with work that actually finished yet still appears as pending work.',
+            'Unclosed completed tickets artificially inflate Backlog and allow stray labor or storeroom withdrawals to be charged against the wrong asset, corrupting financial accuracy.',
         },
         {
-          text: 'توقف الضاغط عن العمل تلقائياً من خلال نظام التحكم الإلكتروني.',
+          text: 'توقف الضاغط آلياً عن العمل بعد 180 يوماً من بقاء الأمر مفتوحاً.',
           textEn:
-            'The compressor automatically stops through the electronic control system.',
+            'Automatic shutdown of the compressor after 180 days with an open ticket.',
           isCorrect: false,
           explanation:
-            'الضاغط سيعمل ميكانيكياً، لكن الخلل يكمن في الإدارة والمحاسبة والبيانات.',
+            'الأثر محاسبي ومعلوماتي داخل CMMS ولا يتسبب في إيقاف فيزيائي آلي للمعدة.',
           explanationEn:
-            'The compressor will keep working mechanically, but the defect lies in management, accounting, and data.',
+            'The impact is financial and informational inside the CMMS, not a physical auto-trip.',
         },
         {
-          text: 'احتراق لوحة التحكم الكهربائية للضاغط.',
-          textEn: "Burning out the compressor's electrical control panel.",
-          isCorrect: false,
-          explanation:
-            'الأمر إداري محاسبي بحت ولا علاقة له باحتراق اللوحات الكهربائية.',
-          explanationEn:
-            'The matter is purely administrative and accounting-related, unrelated to burning electrical panels.',
-        },
-        {
-          text: 'انخفاض راتب مدير المشتريات بالشركة.',
+          text: 'انخفاض جودة زيت التزييت داخل الضاغط بسبب تأخير الإغلاق.',
           textEn:
-            "A decrease in the salary of the company's purchasing manager.",
+            'Degradation of compressor lubricating oil due to delayed closure.',
           isCorrect: false,
           explanation:
-            'لا يؤثر تأخير الإغلاق على رواتب الموظفين بل على دقة التقارير المالية للأصول.',
+            'تدهور الزيت يعتمد على ساعات التشغيل والحرارة والتلوث لا على حالة التذكرة.',
           explanationEn:
-            'Delayed closure does not affect employee salaries but the accuracy of the asset financial reports.',
+            'Oil degradation depends on runtime, heat, and contamination rather than ticket status.',
+        },
+        {
+          text: 'ارتفاع معدل MTBF للضاغط تلقائياً دون تغيير.',
+          textEn: 'An automatic increase in the compressor’s MTBF.',
+          isCorrect: false,
+          explanation:
+            'تأخير الإغلاق يشوّه التوقيتات والتكاليف ولا يحسّن موثوقية المعدة الفعلية.',
+          explanationEn:
+            'Delayed closure distorts timestamps and costs; it never improves actual equipment reliability.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'في اجتماع تخطيط أسبوعي، طرح مشرف الصيانة سؤالاً: «هل ينبغي أن يشمل نظام CMMS أوامر الشغل الوقائية والتنبؤية (PM/PdM) أم يقتصر فقط على الأعطال المفاجئة؟». كما سأل عن المدة المثلى لإصلاح الطلمبة الحرجة إذا كان الوقت المخطط 6.0 ساعات والفعلي 5.5 ساعات.',
+      scenarioEn:
+        'During a weekly scheduling meeting, a supervisor asks whether the CMMS should track Preventive and Predictive work orders (PM/PdM) or only emergency breakdowns. The team also reviews a critical pump job planned for 6.0 hours that actually took 5.5 hours.',
+      question:
+        'ما هو الجواب المهني الصحيح وفق معايير SMRP لكي يعكس النظام الواقع الكامل للمصنع؟',
+      questionEn:
+        'What is the correct SMRP-aligned answer so the CMMS reflects the full operational reality of the plant?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'يجب تسجيل 100% من الأعمال (أعطال، وقائية، تنبؤية، وتعديلات) في CMMS لتغطية إجمالي الساعات والتكلفة؛ وفارق التنفيذ (−8.3%) يُراجع إيجابياً لتحسين دقة الخطة القياسية مستقبلاً.',
+          textEn:
+            'All work categories (breakdown, PM, PdM, modifications) must be tracked in CMMS to capture total labor and cost; the −8.3% variance is reviewed to calibrate the standard job plan.',
+          isCorrect: true,
+          explanation:
+            'مؤشرات SMRP مثل نسبة العمل المخطط والمجدول ومعدل الصيانة الاستباقية مستحيلة الحساب إن لم تُسجّل كافة فئات الأعمال. كما أن مقارنة المخطط (6.0 h) بالفعلي (5.5 h) هي جوهر التحسين المستمر لدقة التقدير.',
+          explanationEn:
+            'SMRP KPIs such as Planned Work % and Proactive Work % cannot be calculated unless every work category flows through the CMMS. Comparing planned (6.0 h) vs actual (5.5 h) refines future estimate accuracy.',
+        },
+        {
+          text: 'تسجيل الأعطال فقط لأن أعمال PM/PdM متكررة ولا تستحق فتح أوامر شغل.',
+          textEn:
+            'Track breakdowns only, since PM/PdM tasks are repetitive and do not justify work orders.',
+          isCorrect: false,
+          explanation:
+            'استبعاد PM/PdM يخفي نصف ساعات الفنيين ويفسد مؤشر الموازنة بين الصيانة الوقائية والتصحيحية.',
+          explanationEn:
+            'Excluding PM/PdM hides a huge share of craft labor and corrupts the proactive-to-reactive balance KPI.',
+        },
+        {
+          text: 'إغلاق الأمر بساعات 6.0 مطابقة للمخطط دائماً لتفادي ظهور أي انحراف.',
+          textEn:
+            'Always overwrite actual hours to match the 6.0 h plan so variance appears zero.',
+          isCorrect: false,
+          explanation:
+            'تزوير الساعات الفعلية يقتل التعلم المستمر ويخفي فرص تحسين الجدولة وتقديرات المخطط.',
+          explanationEn:
+            'Fabricating actual hours destroys continuous learning and hides opportunities to sharpen job estimates.',
+        },
+        {
+          text: 'إيقاف جدولة الأعمال التنبؤية (PdM) لأن نتائجها لا تُعد عملاً ميدانياً.',
+          textEn:
+            'Stop scheduling PdM routes because diagnostics do not count as field work.',
+          isCorrect: false,
+          explanation:
+            'جولات الفحص التنبؤي تستهلك ساعات فنية وميزانية ويجب جدولتها وتوثيقها بالكامل.',
+          explanationEn:
+            'PdM diagnostic routes consume real labor capacity and budget and must be fully scheduled and tracked.',
         },
       ],
     },

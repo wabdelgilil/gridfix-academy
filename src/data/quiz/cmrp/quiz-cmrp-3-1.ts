@@ -7,258 +7,317 @@ export const quizCmrp31: QuizBank = {
       scenario:
         'يتكون خط إنتاج تعبئة عصائر من 4 محطات متتالية: محطة الغسيل (تنتج 120 زجاجة/دقيقة)، محطة التعبئة (تنتج 80 زجاجة/دقيقة)، محطة التغطية (تنتج 110 زجاجة/دقيقة)، ومحطة التغليف الكرتوني (تنتج 130 زجاجة/دقيقة). قامت إدارة المصنع بشراء ماكينة غسيل جديدة متطورة لرفع طاقتها إلى 160 زجاجة/دقيقة بتكلفة 200 ألف دولار.',
       scenarioEn:
-        'A juice filling production line consists of 4 sequential stations: the washing station (produces 120 bottles/minute), the filling station (produces 80 bottles/minute), the capping station (produces 110 bottles/minute), and the carton packing station (produces 130 bottles/minute). Plant management bought a new advanced washing machine to raise its capacity to 160 bottles/minute at a cost of $200,000.',
+        'A juice filling production line consists of 4 sequential stations: washing (120 bottles/min), filling (80 bottles/min), capping (110 bottles/min), and carton packing (130 bottles/min). Plant management purchased a new advanced washing machine to raise washing capacity to 160 bottles/min at a cost of $200,000.',
       question:
-        'وفقاً لنظرية القيود (TOC) ودليل SMRP، ما هو التأثير الفعلي لماكينة الغسيل الجديدة على إنتاجية ومبيعات المصنع الإجمالية؟',
+        'وفقاً لنظرية القيود (TOC) وإرشادات SMRP، ما هو التأثير الفعلي لماكينة الغسيل الجديدة على إنتاجية ومبيعات المصنع الإجمالية؟',
       questionEn:
-        'According to the Theory of Constraints (TOC) and the SMRP guide, what is the actual effect of the new washing machine on the plant\u2019s total productivity and sales?',
+        'According to the Theory of Constraints (TOC) and SMRP guidance, what is the actual impact of the new washing machine on total plant throughput and sales?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'صفر؛ لن تزيد إنتاجية المصنع بزجاجة واحدة، بل ستؤدي فقط لتكدس الزجاجات الفارغة وتجميد رأس المال قبل محطة التعبئة؛ لأن محطة التعبئة هي نقطة الاختناق الحاكمة (80 زجاجة/دقيقة).',
+          text: 'صفر؛ لن تزيد إنتاجية المصنع بزجاجة واحدة، بل ستؤدي فقط لتكدس الزجاجات الفارغة وتجميد رأس المال قبل محطة التعبئة؛ لأن التعبئة هي نقطة الاختناق الحاكمة (80 زجاجة/دقيقة).',
           textEn:
-            'Zero; plant productivity will not increase by a single bottle, and it will only cause empty bottles to pile up and capital to freeze before the filling station, because the filling station is the governing bottleneck (80 bottles/minute).',
+            'Zero; plant throughput will not rise by a single bottle. It will only pile up empty bottles and freeze working capital upstream of filling because filling is the governing bottleneck (80 bottles/min).',
           isCorrect: true,
           explanation:
-            'وفقاً لـ TOC، طاقة أي خط إنتاج يحكمها أضعف جزء فيه (نقطة الاختناق). محطة التعبئة طاقتها 80 زجاجة/دقيقة، لذا فإن الإنتاج الإجمالي سيظل 80 زجاجة/دقيقة مهما بلغت سرعة الغسيل! أي استثمار في تحسين محطة غير خانقة هو هدر للمال ويخلق تكدساً للمخزون (WIP Inventory).',
+            'وفقاً لـ TOC، طاقة أي خط إنتاج متسلسل يحكمها أضعف حلقة فيه (نقطة الاختناق). ما دام معدل التعبئة 80 زجاجة/دقيقة، فسيبقى صافي المخرجات 80 زجاجة/دقيقة مهما ارتفعت سرعة الغسيل. أي استثمار في محطة غير خانقة يرفع مخزون تحت التشغيل (WIP) دون زيادة المبيعات.',
           explanationEn:
-            'According to TOC, the capacity of any production line is governed by its weakest part (the bottleneck). The filling station has a capacity of 80 bottles/minute, so total output will remain 80 bottles/minute no matter how fast the washing machine is! Any investment in improving a non-constraining station is wasted money and creates inventory pile-up (WIP).',
+            'Under TOC, a sequential production line is strictly capped by its slowest link (the constraint). While filling remains at 80 bottles/min, net output stays at 80 bottles/min regardless of washer speed. Investing in a non-constraint only builds WIP inventory with zero incremental sales.',
         },
         {
           text: 'سترتفع إنتاجية المصنع فوراً إلى 160 زجاجة/دقيقة لأن المحطة الأولى هي التي تغذي بقية الخط.',
           textEn:
-            'Plant productivity will immediately rise to 160 bottles/minute because the first station feeds the rest of the line.',
+            'Plant throughput will immediately jump to 160 bottles/min because the first station feeds the rest of the line.',
           isCorrect: false,
           explanation:
-            'الخط بأكمله سيختنق عند محطة التعبئة ولن تخرج سوى 80 زجاجة.',
+            'الخط المتسلسل لا يعمل بسرعة أول محطة بل بسرعة أبطأ محطة، فتختنق الزيادة فوراً عند التعبئة.',
           explanationEn:
-            'The whole line will choke at the filling station and only 80 bottles will come out.',
+            'Sequential lines do not run at the first station speed; excess bottles immediately choke ahead of filling.',
         },
         {
           text: 'ستزيد الإنتاجية بنسبة 25% كمتوسط حسابي بين المحطات الأربع.',
           textEn:
-            'Productivity will increase by 25% as an arithmetic average between the four stations.',
+            'Throughput will grow by 25% as the arithmetic average of all four stations.',
           isCorrect: false,
           explanation:
-            'خطوط الإنتاج لا تعمل بالمتوسطات الحسابية بل بالحد الأدنى التتابعي.',
+            'خطوط الإنتاج المتتابعة لا تعمل بالمتوسطات الحسابية بل بالحد الأدنى (`min`).',
           explanationEn:
-            'Production lines do not work by arithmetic averages but by the sequential minimum.',
+            'Sequential lines are governed by the mathematical minimum, never by the arithmetic mean.',
         },
         {
           text: 'يجب تقليل سرعة التغليف الكرتوني لتتساوى مع محطة الغسيل الجديدة.',
           textEn:
-            'The carton packing speed should be reduced to match the new washing station.',
+            'Carton packing speed should be slowed down to match the new washer.',
           isCorrect: false,
-          explanation: 'خفض سرعة التغليف سيزيد من تعطيل الخط بدون داعٍ.',
+          explanation:
+            'خفض سرعة التغليف فوق سرعة الاختناق لا يضيف قيمة، وإذا انخفض تحت 80 فسيخلق قيداً جديداً.',
           explanationEn:
-            'Reducing packing speed will unnecessarily increase line disruption.',
+            'Adjusting packing toward 160 is operationally irrelevant and ignores the real bottleneck at 80 bottles/min.',
         },
       ],
     },
     {
       scenario:
-        'سأل مدير الإنتاج مهندس الموثوقية: "لدينا ميزانية محدودة لتطبيق الصيانة التنبؤية المتقدمة بمجسات الاهتزاز والحرارة المتصلة لحظياً (Online CBM)، فأين يجب أن نوجه هذا الاستثمار أولاً لتعظيم العائد المالي للمصنع؟"',
+        'سأل مدير الإنتاج مهندس الموثوقية: "لدينا ميزانية محدودة مقدارها 10,000 دولار لتركيب مجسات اهتزاز وحرارة متصلة لحظياً (Online CBM). أين يجب أن نوجه هذا الاستثمار أولاً لتعظيم العائد المالي للمصنع؟"',
       scenarioEn:
-        'The production manager asks the reliability engineer: "We have a limited budget for advanced predictive maintenance with online vibration and temperature sensors (online CBM). Where should we direct this investment first to maximize the plant\u2019s financial return?"',
+        'The production manager asks the reliability engineer: "We have a limited $10,000 budget for online vibration and temperature sensors (online CBM). Where should we invest first to maximize the plant financial return?"',
       question:
-        'بصفتك مهندس CMRP، ما هو التوجيه الاستراتيجي الهندسي الصحيح وفق معايير SMRP؟',
+        'بصفتك مهندس CMRP، ما هو التوجيه الاستراتيجي الصحيح وفق ركيزة موثوقية العمليات في SMRP؟',
       questionEn:
-        'As a CMRP engineer, what is the correct strategic engineering direction per SMRP standards?',
-      difficulty: 'متوسط',
+        'As a CMRP engineer, what is the sound strategic recommendation under SMRP Process Reliability?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'توجيه الاستثمار لمعدة نقطة الاختناق (Bottleneck Machine) أولاً؛ لأن أي دقيقة توقف في نقطة الاختناق تعني خسارة مباشرة لا يمكن تعويضها من إنتاج ومبيعات المصنع بالكامل.',
+          text: 'توجيه الاستثمار لمعدة نقطة الاختناق (Bottleneck Asset) أولاً؛ لأن أي ساعة توقف فيها تعني خسارة مباشرة لا يمكن تعويضها من إنتاج ومبيعات المصنع بأكمله.',
           textEn:
-            'Direct the investment to the bottleneck machine first; any minute of downtime at the bottleneck is a direct, irreversible loss from the whole plant\u2019s production and sales.',
+            'Direct the investment to the bottleneck asset first; every lost hour there is an unrecoverable loss of total plant output and sales.',
           isCorrect: true,
           explanation:
-            'القاعدة المحورية لـ SMRP و TOC تنص على أن "قيمة وقت نقطة الاختناق تساوي قيمة مبيعات المصنع بأكمله". توقف المعدة الخانقة لساعة يعني فقدان ساعة إنتاج من المصنع كله، بينما توقف معدة تمتلك طاقة فائضة يمكن تعويضه بتشغيلها بنصف ساعة إضافية.',
+            'القاعدة المالية لـ Goldratt و SMRP واضحة: قيمة ساعة واحدة على نقطة الاختناق تساوي قيمة ساعة من مبيعات المصنع كله. أما توقف معدة تمتلك طاقة فائضة فيمكن تعويضه دون خسارة زجاجة مباعة واحدة.',
           explanationEn:
-            'The pivotal SMRP and TOC rule states that "the value of bottleneck time equals the value of the entire plant\u2019s sales". One hour of stoppage at the constraining asset means losing one hour of production from the whole plant, while a stoppage at an asset with surplus capacity can be compensated by running it for an extra half hour.',
+            'Goldratt and SMRP establish that one hour on the bottleneck equals one hour of revenue for the entire plant. Downtime on a non-bottleneck with spare capacity can be absorbed by buffer and excess speed without losing a single sale.',
         },
         {
-          text: 'توجيه الاستثمار للمعدة الأكبر حجماً ووزناً في المصنع بغض النظر عن موقعها.',
+          text: 'توجيه الاستثمار للمعدة الأكبر حجماً ووزناً في المصنع بغض النظر عن موقعها في التدفق.',
           textEn:
-            'Direct the investment to the largest, heaviest asset in the plant regardless of its location.',
+            'Install sensors on the physically largest and heaviest machine regardless of its flow position.',
           isCorrect: false,
           explanation:
-            'الحجم والوزن لا يعكسان الحرجية التشغيلية أو نقاط الاختناق.',
+            'الحجم والكتلة لا يعكسان الأثر المالي للتوقف أو موقع المعدة بالنسبة لقيد الإنتاج.',
           explanationEn:
-            'Size and weight do not reflect operational criticality or bottlenecks.',
+            'Physical size and weight do not correlate with throughput loss or constraint criticality.',
         },
         {
-          text: 'توزيع الميزانية بالتساوي بنسبة مئوية متماثلة على جميع معدات المصنع دون تمييز.',
+          text: 'توزيع الميزانية بالتساوي على جميع معدات المصنع دون تمييز لضمان العدالة.',
           textEn:
-            'Distribute the budget equally with a symmetric percentage across all plant assets without distinction.',
+            'Split the budget equally across every machine in the plant for fairness.',
           isCorrect: false,
           explanation:
-            'التوزيع المتساوي يشتت الميزانية ولا يحمي عنق الزجاجة الإنتاجي.',
+            'التوزيع المتساوي يشتت الموارد ويترك أخطر نقطة اختناق بلا حماية كافية.',
           explanationEn:
-            'Equal distribution spreads the budget thin and does not protect the production bottleneck.',
+            'Equal allocation dilutes resources and leaves the governing constraint under-protected.',
         },
         {
           text: 'توجيه الاستثمار للمعدات الأرخص سعراً لتركيب أكبر عدد ممكن من المجسات.',
           textEn:
-            'Direct the investment to the cheapest assets to install as many sensors as possible.',
+            'Target the cheapest assets to maximize the total number of installed sensors.',
           isCorrect: false,
           explanation:
-            'تركيب مجسات على معدات غير مؤثرة لا يضيف أي عائد مالي حقيقي للمنشأة.',
+            'كثرة الحساسات على معدات غير مؤثرة لا تولّد أي عائد إضافي (Throughput).',
           explanationEn:
-            'Installing sensors on non-impactful assets adds no real financial return to the facility.',
+            'Adding sensors to low-impact assets produces zero incremental throughput.',
         },
       ],
     },
     {
       scenario:
-        'في منهجية Drum-Buffer-Rope (DBR)، يصر فنيو الصيانة على تفكيك ماكينة التعبئة الخانقة لعمل صيانة وقائية كلما توفرت لديهم ساعة فراغ مفاجئة دون إبلاغ طاقم التشغيل.',
+        'في تطبيق منهجية الطبلة والمخزن المؤقت والحبل (Drum-Buffer-Rope)، تتعرض محطة الغسيل الأمامية لتوقفات قصيرة متكررة مدة كل منها 8 دقائق. يضغط مدير المخازن لتصفير المخزن المؤقت قبل ماكينة التعبئة الخانقة بحجة تقليل التكاليف.',
       scenarioEn:
-        'In the Drum-Buffer-Rope (DBR) methodology, maintenance technicians insist on disassembling the constraining filling machine for preventive maintenance whenever they get a sudden free hour, without notifying the operations crew.',
+        'Inside a Drum-Buffer-Rope (DBR) line, the upstream washer experiences recurring 8-minute micro-stops. The warehouse manager pushes to cut the protective buffer ahead of the filling bottleneck down to zero to lower inventory.',
       question:
-        'ما هو الدور الحاسم لـ "المخزن المؤقت (Buffer)" في حماية نقطة الاختناق وفقاً لـ TOC؟',
+        'ما هو الدور الهندسي الصحيح لـ "المخزن المؤقت (Buffer)" ولماذا يُعدّ تصفيره خطأً مكلفاً؟',
       questionEn:
-        'What is the critical role of the "buffer" in protecting the bottleneck according to TOC?',
+        'What is the engineering purpose of the protective buffer, and why is eliminating it completely a costly mistake?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'توفير مخزون زمني أو مادي آمن قبل نقطة الاختناق يضمن استمرارها في العمل بكامل طاقتها حتى لو تعطلت أي معدة تسبقها في الخط لفترة وجيزة.',
+          text: 'المخزن المؤقت يوفر وسادة زمنية آمنة قبل الاختناق تمتص التوقفات القصيرة الأمامية وتحميه من الجوع (Starvation) حتى لا تتوقف مبيعات المصنع.',
           textEn:
-            'Providing a safe time or material stock before the bottleneck ensures it keeps operating at full capacity even if any upstream line asset fails for a short period.',
+            'The buffer acts as a calculated time shield ahead of the bottleneck that absorbs upstream micro-stops and prevents starvation so plant sales continue uninterrupted.',
           isCorrect: true,
           explanation:
-            'الـ Buffer (المخزن المؤقت) في TOC هو شبكة الأمان التي تحمي نقطة الاختناق من "الجوع (Starvation)". هدفه امتصاص أي توقف أو تذبذب في المحطات السابقة لكي لا تتوقف الماكينة الخانقة لثانية واحدة.',
+            'في DBR، الهدف ليس "صفر مخزون" مطلقاً، بل مخزون زمني محسوب يكفي لحماية الطبلة (القيد) من تقلبات المحطات السابقة. إذا كان التوقف 8 دقائق والمخزن صفراً، تجوع ماكينة التعبئة 8 دقائق كاملة وتضيع مبيعات المصنع فوراً.',
           explanationEn:
-            'The buffer in TOC is the safety net that protects the bottleneck from "starvation". Its purpose is absorbing any stoppage or fluctuation in the upstream stations so the constraining machine does not stop for a single second.',
+            'DBR does not blindly target zero inventory; it holds a deliberate, sized time buffer ahead of the drum. If an upstream micro-stop lasts 8 minutes and the buffer is zero, the bottleneck starves immediately and revenue is lost permanently.',
         },
         {
-          text: 'تخزين أكبر كمية ممكنة من البضائع لتعبئة المستودعات ومضاعفة رأس المال المجمد.',
+          text: 'المخزن المؤقت يهدف لتكديس أكبر كمية ممكنة من البضائع في الممرات لرفع قيمة الأصول المتداولة.',
           textEn:
-            'Storing the largest possible quantity of goods to fill the warehouses and double the frozen capital.',
+            'The buffer exists to maximize corridor WIP so accounting current assets look higher.',
           isCorrect: false,
           explanation:
-            'TOC تحارب تكديس المخزون غير المبرر وتعتبره عبئاً تشغيلياً خاسراً.',
+            'TOC تحارب تكدس المخزون العشوائي وتستخدم فقط مخزناً زمنياً مضبوطاً قبل القيد.',
           explanationEn:
-            'TOC fights unjustified inventory pile-up and considers it a losing operational burden.',
+            'TOC discourages bloated WIP; it allows only a sized protective buffer before the constraint.',
         },
         {
-          text: 'السماح للعمال بأخذ فترات راحة أطول دون إيقاف الآلات.',
+          text: 'المخزن المؤقت يوضع بعد آخر محطة في الخط بدلاً من ما قبل نقطة الاختناق.',
           textEn:
-            'Allowing workers to take longer rest periods without stopping the machines.',
+            'The buffer must always sit after the final packing station instead of ahead of the bottleneck.',
           isCorrect: false,
           explanation:
-            'الهدف تقني إنتاجي لحماية تدفق العمليات وليس لتمديد أوقات الراحة.',
+            'المخزن الواقي من الجوع يوضع قبل نقطة الاختناق مباشرة وليس بعدها.',
           explanationEn:
-            'The goal is a technical production objective to protect process flow, not to extend rest periods.',
+            'A starvation-protection buffer must sit immediately upstream of the constraint.',
         },
         {
-          text: 'استبدال مهام الصيانة الوقائية بمهام التخزين المؤقت.',
+          text: 'المخزن المؤقت يُلغي الحاجة لتنفيذ الصيانة الوقائية والتنبؤية على محطة الغسيل.',
           textEn:
-            'Replacing preventive maintenance tasks with buffer-storage tasks.',
+            'Having a buffer removes any need to perform preventive or predictive maintenance on the washer.',
           isCorrect: false,
-          explanation: 'المخزن المؤقت يدعم الصيانة ولا يلغي خططها المجدولة.',
+          explanation:
+            'المخزن يحمي من التوقفات القصيرة المؤقتة، لكن إهمال صيانة المحطة الأمامية يؤدي لأعطال طويلة تفرغ المخزن.',
           explanationEn:
-            'The buffer supports maintenance and does not cancel its scheduled plans.',
+            'A buffer absorbs brief variability, not chronic neglect that drains the buffer completely.',
         },
       ],
     },
     {
       scenario:
-        'اقترح مشرف خط تجميع سيارات تشغيل جميع الروبوتات السابقة لنقطة الاختناق بأقصى سرعة ممكنة طوال الوردية بهدف تحقيق مؤشر كفاءة فردية 100% لكل عامل.',
+        'في خط تصنيع متسلسل، اقترح مشرف وردية تشغيل جميع المحطات السابقة لنقطة الاختناق بأقصى سرعة 100% طوال الوردية لرفع مؤشر الكفاءة الفردية لكل مشغّل إلى الحد الأقصى.',
       scenarioEn:
-        'A car assembly line supervisor proposed running all robots upstream of the bottleneck at maximum possible speed throughout the shift to achieve a 100% individual efficiency indicator for each worker.',
+        'A shift supervisor proposes running every upstream station ahead of the bottleneck at 100% maximum speed throughout the shift so every operator shows maximum local efficiency.',
       question:
-        'ما هي النتيجة الحتمية لهذا القرار على تكاليف المصنع ومؤشرات موثوقية العمليات؟',
+        'ما هي النتيجة الحتمية لهذا القرار على التدفق وتكاليف التشغيل وفق نظرية القيود؟',
       questionEn:
-        'What is the inevitable consequence of this decision on plant costs and process reliability indicators?',
+        'What is the inevitable result of this decision on flow and operating costs under TOC?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'تراكم هائل في مخزون الإنتاج تحت التشغيل (Work-in-Process - WIP)، زيادة تكاليف التخزين والتلف، وتدهور تدفق العمليات دون زيادة المبيعات بريال واحد.',
+          text: 'تكدس حاد في مخزون تحت التشغيل (WIP) أمام القيد، تجميد للسيولة، وارتفاع مخاطر التلف والتباطؤ دون زيادة المبيعات النهائية بريال واحد.',
           textEn:
-            'A huge build-up of work-in-process (WIP), increased storage and damage costs, and degraded process flow without increasing sales by a single riyal.',
+            'Severe WIP accumulation ahead of the constraint, frozen working capital, and higher handling/damage risk without generating a single extra unit of final sales.',
           isCorrect: true,
           explanation:
-            'تشغيل المحطات غير الخانقة بأسرع من طاقة الاختناق هو خطأ كارثي يحذر منه جولدرات و SMRP. يؤدي إلى تكدس مئات الأجزاء نصف المصنعة (WIP)، وصعوبة في الحركة، وتلف القطع، وتجميد السيولة المالية دون زيادة المبيعات النهائية.',
+            'تشغيل المحطات غير الخانقة بأعلى من إيقاع القيد يخالف الخطوة الثالثة من خطوات التركيز الخمس (Subordinate). السعي وراء الكفاءة الفردية المحلية (Local Optimum) يدمر الكفاءة الكلية للمصنع.',
           explanationEn:
-            'Running the non-constraining stations faster than the bottleneck capacity is a catastrophic mistake warned against by Goldratt and SMRP. It leads to hundreds of semi-finished parts piling up (WIP), movement difficulties, part damage, and financial liquidity freeze without increasing final sales.',
+            'Running non-constraints faster than the drum violates focusing step 3 (Subordinate). Chasing local efficiency creates WIP congestion and damages overall system profitability.',
         },
         {
-          text: 'مضاعفة أرباح المصنع لأن كفاءة العمال الفردية ارتفعت إلى 100%.',
+          text: 'مضاعفة أرباح المصنع تلقائياً لأن استغلال العمالة وصل إلى 100%.',
           textEn:
-            'Doubling the plant profits because individual worker efficiency rose to 100%.',
+            'Plant profits double automatically because labor utilization reaches 100%.',
           isCorrect: false,
           explanation:
-            'الكفاءة الفردية للمحطات غير الخانقة هي سراب مالي خادع لا يحقق أرباحاً حقيقية.',
+            'الكفاءة المحلية لمعدة غير خانقة لا تتحول إلى نقدية ما لم يعبر المنتج نقطة الاختناق ويُباع.',
           explanationEn:
-            'The individual efficiency of non-constraining stations is a deceptive financial mirage that does not generate real profits.',
+            'Local utilization on a non-constraint produces no cash until product clears the bottleneck and sells.',
         },
         {
-          text: 'انخفاض معدل استهلاك الكهرباء وتوقف الآلات عن العمل تلقائياً.',
+          text: 'نقل نقطة الاختناق تلقائياً إلى أول محطة في الخط.',
           textEn:
-            'Lower electricity consumption and the machines stop automatically.',
+            'It automatically moves the bottleneck to the very first station in the line.',
           isCorrect: false,
           explanation:
-            'التشغيل الأقصى المستمر يستهلك طاقة إضافية ويزيد من إهلاك المعدات.',
+            'زيادة ضخ الخامات لا تغير طاقة الماكينة الأبطأ بل تزيد الطابور أمامها.',
           explanationEn:
-            'Continuous maximum operation consumes extra energy and increases equipment wear.',
+            'Pushing more input never increases bottleneck capacity; it only lengthens the queue.',
         },
         {
-          text: 'تحول نقطة الاختناق تلقائياً إلى أول محطة في الخط.',
+          text: 'خفض استهلاك الطاقة الكهربائية وتقليل تآكل المحركات.',
           textEn:
-            'The bottleneck automatically moves to the first station of the line.',
+            'It lowers power consumption and reduces wear on electric motors.',
           isCorrect: false,
-          explanation: 'السرعة الزائدة لا تنقل الاختناق بل تفاقم التكدس أمامه.',
+          explanation:
+            'التشغيل الزائد يستهلك طاقة إضافية ويرفع الإجهاد الميكانيكي بلا عائد.',
           explanationEn:
-            'Excess speed does not move the bottleneck but worsens the pile-up in front of it.',
+            'Unnecessary max-speed operation burns extra energy and accelerates mechanical wear.',
         },
       ],
     },
     {
       scenario:
-        'بعد تطبيق حلول هندسية وصيانة دقيقة على ماكينة التعبئة الخانقة، ارتفعت طاقتها من 80 إلى 150 زجاجة/دقيقة، وأصبحت ماكينة التغطية (110 زجاجة/دقيقة) هي الأبطأ في الخط.',
+        'بعد تنفيذ تعديل هندسي وصيانة دقيقة، قفزت طاقة ماكينة التعبئة من 80 إلى 150 زجاجة/دقيقة، فأصبحت ماكينة التغطية (110 زجاجة/دقيقة) هي الأبطأ في الخط (الغسيل 120، التعبئة 150، التغطية 110، التغليف 130).',
       scenarioEn:
-        'After applying engineering solutions and precise maintenance to the constraining filling machine, its capacity rose from 80 to 150 bottles/minute, and the capping machine (110 bottles/minute) became the slowest in the line.',
+        'Following an engineering upgrade and precision maintenance, filling capacity jumps from 80 to 150 bottles/min. Capping (110 bottles/min) is now the slowest step (washing 120, filling 150, capping 110, packing 130).',
       question:
-        'وفقاً للخطوة الخامسة من خطوات TOC الخمس (The 5 Focusing Steps)، ما هو الإجراء الإلزامي التالي لإدارة الموثوقية؟',
+        'وفقاً للخطوة الخامسة من خطوات التركيز الخمس لـ Goldratt، ما هو الإجراء الإلزامي التالي لإدارة الموثوقية؟',
       questionEn:
-        'According to the fifth of the five TOC focusing steps, what is the next mandatory action for the reliability function?',
+        'According to Goldratt’s fifth focusing step, what is the mandatory next action for reliability management?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'العودة إلى الخطوة الأولى وتحديد القيد الجديد (ماكينة التغطية) وتركيز جهود الصيانة والتحسين عليها، والتحذير من أن يتحول القصور الذاتي (Inertia) إلى قيد يعطل التطوير المستمر.',
+          text: 'العودة إلى الخطوة الأولى وتحديد القيد الجديد (ماكينة التغطية عند 110) ونقل أولويات الصيانة والاستثمار إليها فوراً لمنع الجمود (Inertia).',
           textEn:
-            'Return to step one, identify the new constraint (the capping machine), and focus the maintenance and improvement efforts on it, while warning that inertia may become a constraint that stalls continuous improvement.',
+            'Return to step 1, identify the new constraint (capping at 110 bottles/min), and immediately shift maintenance and improvement priorities to it to guard against inertia.',
           isCorrect: true,
           explanation:
-            'الخطوة الخامسة لـ TOC تنص على: "إذا كُسر القيد، عد إلى الخطوة 1، ولا تدع القصور الذاتي يصبح القيد القادم". الاختناق ينتقل دائماً إلى المحطة الأقل طاقة تالياً (وهي ماكينة التغطية بـ 110)، وتنتقل معها أولويات الصيانة والاستثمار فوراً.',
+            'تنص الخطوة الخامسة على أنه فور كسر القيد يجب العودة للخطوة الأولى وعدم السماح للقصور الذاتي (Inertia) أو اللوائح القديمة بأن تصبح القيد الجديد. استمرار التركيز على التعبئة وحدها بعد انتقال القيد إلى التغطية يهدر الموارد.',
           explanationEn:
-            'Step five of TOC states: "If the constraint is broken, return to step 1, and do not let inertia become the next constraint". The bottleneck always moves to the next lowest-capacity station (the capping machine at 110), and maintenance and investment priorities move with it immediately.',
+            'Step 5 warns that once a constraint is broken, you must return to step 1 and never let inertia become the constraint. Continuing to focus exclusively on filling after capping becomes the weakest link wastes resources.',
         },
         {
-          text: 'التوقف عن أي أعمال تطوير إضافية لأن المصنع حقق هدفه بالكامل.',
+          text: 'الاستمرار في شراء قطع غيار إضافية لماكينة التعبئة فقط لأنها كانت القيد التاريخي.',
           textEn:
-            'Stop any further improvement work because the plant fully achieved its goal.',
+            'Keep allocating all premium spares solely to the filling machine because it used to be the bottleneck.',
           isCorrect: false,
-          explanation: 'التحسين المستمر عملية دائمة لا تتوقف عند كسر قيد واحد.',
+          explanation:
+            'هذا تحديداً هو فخ القصور الذاتي (Inertia) الذي تحذر منه الخطوة الخامسة.',
           explanationEn:
-            'Continuous improvement is an ongoing process that does not stop when one constraint is broken.',
+            'This is the exact inertia trap that step 5 explicitly warns against.',
         },
         {
-          text: 'إعادة ماكينة التعبئة لسرعتها القديمة 80 زجاجة/دقيقة لمنع انتقال القيد.',
+          text: 'التوقف عن أي تحسينات أخرى لأن إنتاجية الخط ارتفعت بالفعل.',
           textEn:
-            'Return the filling machine to its old speed of 80 bottles/minute to prevent the constraint moving.',
+            'Freeze all improvement projects because line throughput already increased.',
           isCorrect: false,
-          explanation: 'قرار رجعي يخفض طاقة المصنع بدلاً من استثمار التحسين.',
+          explanation:
+            'التحسين في نظرية القيود دورة مستمرة ولا ينتهي بكسر قيد واحد.',
           explanationEn:
-            'A regressive decision that lowers plant capacity instead of investing in the improvement.',
+            'TOC is a continuous improvement cycle, not a one-time intervention.',
         },
         {
-          text: 'إلغاء ماكينة التغطية والاستغناء عن تغطية الزجاجات.',
+          text: 'خفض سرعة ماكينة التعبئة إلى 80 زجاجة/دقيقة لإبقاء القيد في مكانه.',
           textEn:
-            'Remove the capping machine and dispense with capping the bottles.',
+            'Slow filling back down to 80 bottles/min so the constraint stays where it was.',
           isCorrect: false,
-          explanation: 'اقتراح مستحيل تشغيلياً يفسد جودة المنتج النهائي.',
+          explanation:
+            'إهدار الطاقة الجديدة يخفض المبيعات ويخالف أبسط قواعد الهندسة الصناعية.',
           explanationEn:
-            'An operationally impossible proposal that ruins the final product quality.',
+            'Throwing away newly gained capacity destroys throughput and violates engineering discipline.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'في مصنع أغذية، يطالب المدير المالي بشراء فوهة تعبئة موازية بقيمة 350,000 دولار فوراً لحل مشكلة بطء محطة التعبئة. عند مراجعة سجلات التوقف، اكتشف مهندس CMRP أن الماكينة تفقد 90 دقيقة كل وردية بسبب إيقافها أثناء تبديل الورديات واستراحة الغداء وعدم تجهيز أغطية التعبئة مسبقاً.',
+      scenarioEn:
+        'In a food plant, finance considers approving a $350,000 parallel filler immediately to fix slow filling output. Reviewing downtime logs, the CMRP engineer discovers the filler loses 90 minutes per shift because it shuts down during shift handovers, meal breaks, and waiting for un-staged supplies.',
+      question:
+        'أي ترتيب للقرارات يتطابق مع منهجية خطوات التركيز الخمس في نظرية القيود قبل صرف أي ميزانية رأسمالية؟',
+      questionEn:
+        'Which sequence aligns with TOC’s five focusing steps before committing major capital expenditure?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'تنفيذ الخطوة 2 (الاستغلال) والخطوة 3 (الإخضاع) أولاً: إلغاء توقفات الاستراحات وتبديل الورديات وتجهيز المستلزمات مسبقاً، ثم تقييم الحاجة للخطوة 4 (الرفع الرأسمالي) فقط بعد استنفاد السعة المتاحة.',
+          textEn:
+            'Execute Step 2 (Exploit) and Step 3 (Subordinate) first: eliminate break/handover stops and pre-stage supplies, then consider Step 4 (Elevate with capital) only after current capacity is fully exploited.',
+          isCorrect: true,
+          explanation:
+            'أغلى خطأ في المصانع هو القفز مباشرة من التحديد (1) إلى الرفع الرأسمالي (4)! استرداد 90 دقيقة ضائعة في كل وردية (18.75% من وردية 8 ساعات) يحقق قفزة فورية في المبيعات بأقل تكلفة قبل إنفاق 350,000 دولار.',
+          explanationEn:
+            'Jumping straight from Step 1 (Identify) to Step 4 (Elevate) wastes capital. Recovering 90 minutes per 8-hour shift (18.75% more running time) unlocks immediate revenue at minimal cost before spending $350,000.',
+        },
+        {
+          text: 'شراء فوهة التعبئة الموازية فوراً لأن الرفع الرأسمالي أسرع طريقة لتفادي التنسيق بين الصيانة والإنتاج.',
+          textEn:
+            'Buy the parallel filler immediately because capex is faster than coordinating maintenance and operations.',
+          isCorrect: false,
+          explanation:
+            'إذا لم يُعالج هدر الاستراحات وتبديل الورديات، فستفقد الماكينة الجديدة نفس النسبة من وقتها.',
+          explanationEn:
+            'Unfixed handover and break habits will waste the exact same fraction of time on the new machine.',
+        },
+        {
+          text: 'البدء برفع سرعة محطة التغليف أولاً لتقليص زمن انتظار المنتج النهائي.',
+          textEn:
+            'Upgrade the packing station first to shorten finished-goods wait time.',
+          isCorrect: false,
+          explanation:
+            'التغليف محطة غير خانقة، وتسريعها لن يعوّض دقيقة واحدة من توقفات التعبئة.',
+          explanationEn:
+            'Packing is a non-constraint; speeding it up recovers zero lost filler minutes.',
+        },
+        {
+          text: 'إلغاء جميع مهام الصيانة المخططة على خط التعبئة لتوفير وقت الاستراحات.',
+          textEn:
+            'Cancel all planned maintenance on the filler to free up break time.',
+          isCorrect: false,
+          explanation:
+            'إلغاء الصيانة يولّد أعطالاً مفاجئة طويلة تدمّر مبيعات المصنع بالكامل.',
+          explanationEn:
+            'Canceling planned maintenance triggers severe unplanned breakdowns that halt all plant sales.',
         },
       ],
     },

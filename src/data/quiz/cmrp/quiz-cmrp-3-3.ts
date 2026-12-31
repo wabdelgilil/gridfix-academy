@@ -5,261 +5,317 @@ export const quizCmrp33: QuizBank = {
   questions: [
     {
       scenario:
-        'تعرضت مضخة رئيسية لكسر مفاجئ في العمود الدوار (Shaft Breakage). كشف الفحص الميكانيكي الأولي أن العمود تعرض لإجهاد التواء حاد ناتج عن عدم محاذاة العمودين (Misalignment). قام الفني باستبدال العمود وتشغيل المضخة فوراً دون أي إجراء إضافي.',
+        'تعرضت مضخة مياه تبريد رئيسية (P-204) لكسر مفاجئ في العمود الدوار (Shaft Shear). كشف الفحص الميكانيكي الأولي أن العمود تعرض لإجهاد التواء حاد ناتج عن قفل المحمل وعدم محاذاة العمودين (Misalignment). قام الفني باستبدال العمود وتشغيل المضخة فوراً دون أي إجراء إضافي.',
       scenarioEn:
-        'A main pump experienced a sudden shaft breakage. The initial mechanical inspection revealed that the shaft suffered severe torsional stress caused by shaft misalignment. The technician replaced the shaft and restarted the pump immediately without any further action.',
+        'A main cooling-water pump (P-204) suffered a sudden shaft shear. Initial mechanical inspection revealed severe torsional stress caused by a seized bearing and shaft misalignment. The technician replaced the shaft and restarted the pump immediately with no further action.',
       question:
-        'وفقاً لمبادئ تحليل الأسباب الجذرية (RCA) في معايير SMRP، في أي مستوى توقف هذا الإجراء ولماذا يُعد تحليلاً فاشلاً؟',
+        'وفقاً لمبادئ تحليل الأسباب الجذرية (RCA) في معايير SMRP ومرجعية Okes، في أي مستوى توقف هذا الإجراء ولماذا يُعد تحليلاً فاشلاً؟',
       questionEn:
-        'Per the principles of Root Cause Analysis (RCA) in SMRP standards, at what level did this action stop, and why is it considered a failed analysis?',
+        'Per SMRP Root Cause Analysis (RCA) principles and Okes methodology, at which level did this action stop, and why is it considered a failed investigation?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'توقف عند مستوى "السبب المادي الفيزيائي (Physical Cause)" فقط دون البحث عن السبب الإجرائي والمؤسسي الكامن (Latent Cause)؛ وسيتكرر كسر العمود حتماً لأن الفنيين لم يدربوا على أجهزة المحاذاة بالليزر أو لا يمتلكون إجراء عمل قياسي مكتوب (SOP).',
+          text: 'توقف عند مستوى «السبب المادي الفيزيائي (Physical Cause)» فقط دون البحث عن السبب الإجرائي والكامن المؤسسي (Latent Cause)؛ وسيتكرر الكسر حتماً لأن الفنيين لا يملكون إجراء عمل قياسياً (SOP) أو أداة محاذاة بالليزر.',
           textEn:
-            'It stopped at the physical cause level only, without searching for the procedural and latent institutional cause; the shaft breakage will inevitably recur because technicians were not trained on laser alignment devices or lack a written standard operating procedure (SOP).',
+            'It stopped at the Physical Cause level only, without uncovering the procedural and Latent Organizational Cause; the fracture will recur because technicians lack a written SOP or laser alignment tool.',
           isCorrect: true,
           explanation:
-            'التحقيق الناجح لـ RCA لا يتوقف عند معرفة "ماذا انكسر" (السبب المادي)، بل يخترق للوصول إلى "السبب الكامن المؤسسي (Latent/System Cause)". معرفة أن هناك عدم محاذاة لا تمنع تكرار العطل إلا إذا عرفنا: لماذا لم يقم الفني بضبط المحاذاة؟ هل جهاز الليزر غير متوفر؟ هل تنعدم إجراءات العمل المكتوبة؟ هذا هو جوهر SMRP.',
+            'التحقيق الناجح لا يكتفي بمعرفة «ماذا انكسر» (السبب المادي)، بل يواصل النزول إلى السبب الكامن المؤسسي الذي سمح بوقوع الخلل. معرفة وجود عدم محاذاة لا تمنع تكرار العطل ما لم نعالج غياب الأداة أو الإجراء المكتوب أو التدريب.',
           explanationEn:
-            'A successful RCA investigation does not stop at knowing "what broke" (the physical cause), but penetrates to the latent/system cause. Knowing that misalignment exists does not prevent failure recurrence unless we know: why did the technician not perform alignment? Is the laser device unavailable? Are written work procedures absent? This is the essence of SMRP.',
+            'A successful RCA never stops at "what broke" (physical cause). It drills down to the latent organizational gap that permitted the error. Recognizing misalignment prevents nothing unless you fix missing tooling, SOPs, or training.',
         },
         {
-          text: 'إجراء ناجح ومكتمل 100% لأن استبدال القطعة المكسورة يعيد المضخة للعمل فوراً.',
+          text: 'إجراء ناجح ومكتمل لأن استبدال القطعة المكسورة أعاد المضخة للعمل فوراً وقلّل التوقف الحالي.',
           textEn:
-            'A successful, 100% complete action because replacing the broken part restores the pump immediately.',
+            'A complete, successful action because replacing the broken part restored the pump immediately and minimized current downtime.',
           isCorrect: false,
           explanation:
-            'هذا علاج للأعراض السطحية يضمن تكرار نفس العطل في غضون أسابيع.',
+            'استعادة التشغيل واجب الصيانة التصحيحية، لكنه لا يمثل تحقيقاً جذرياً. الاكتفاء بتغيير القطعة يعالج الأعراض فقط ويضمن عودة العطل في غضون أسابيع.',
           explanationEn:
-            'This treats surface symptoms and guarantees the same failure recurs within weeks.',
+            'Restoring operation is corrective maintenance, not root cause analysis. Simply swapping hardware treats surface symptoms and invites repeat failure within weeks.',
         },
         {
-          text: 'توقف عند السبب البشري ويجب خصم جزء من راتب الفني فوراً.',
+          text: 'توقف عند السبب البشري ويجب توقيع جزاء مالي فوري على الفني لردع بقية الوردية.',
           textEn:
-            "It stopped at the human cause, and part of the technician's salary must be deducted immediately.",
+            'It stopped at the human cause, and the technician should receive an immediate financial penalty to deter the rest of the shift.',
           isCorrect: false,
           explanation:
-            'لوم وتوبيخ الأشخاص ممارسة خاطئة تحاربها SMRP وتخفي الأسباب النظامية الحقيقية.',
+            'ثقافة اللوم والعقاب تخالف منهجية SMRP وتؤدي لإخفاء الأدلة والأعطال الوشيكة بدلاً من كشف الخلل النظامي ومعالجته.',
           explanationEn:
-            'Blaming and reprimanding people is a wrong practice that SMRP rejects and that hides the real systemic causes.',
+            'Blame and punishment violate SMRP best practices. They drive failure reporting underground instead of exposing and correcting systemic weaknesses.',
         },
         {
-          text: 'يجب استبدال العمود بآخر مصنوع من الخشب لتقليل وزن المضخة.',
+          text: 'يجب استبدال العمود الفولاذي بمادة أكثر مرونة لامتصاص أي عدم محاذاة مستقبلي.',
           textEn:
-            "The shaft should be replaced with a wooden one to reduce the pump's weight.",
+            'The steel shaft should be replaced with a more flexible material to absorb future misalignment.',
           isCorrect: false,
-          explanation: 'اقتراح مضحك يخالف مبادئ الهندسة الميكانيكية.',
+          explanation:
+            'تغيير مادة العمود للتحايل على خطأ المحاذاة لا يعالج السبب الميكانيكي، بل قد يضعف مقاومة العمود للعزم ويزيد خطر الكسر.',
           explanationEn:
-            'A ridiculous suggestion violating mechanical engineering principles.',
+            'Altering shaft metallurgy to tolerate misalignment ignores the mechanical defect and risks lowering torsional capacity, increasing fracture risk.',
         },
       ],
     },
     {
       scenario:
-        'عند تطبيق تقنية 5-Whys للتحقيق في تسرب كيميائي من صمام، وصل الفريق للنتيجة التالية:\n1. لماذا تسرب؟ لأن الحشوة تمزقت.\n2. لماذا تمزقت؟ لعدم ربط المسامير بعزم كافٍ.\n3. لماذا لم تربط؟ لأن الفني استخدم مفتاح ربط يدوي عادي.\n4. لماذا لم يستخدم مفتاح العزم (Torque Wrench)؟ لعدم توفره في الورشة.\n5. لماذا لم يتوفر؟ لعدم وجود سياسة شراء لأدوات الصيانة الدقيقة.',
+        'عند تطبيق تقنية الأسئلة الخمسة (5-Whys) للتحقيق في تسرب كيميائي من صمام، وصل الفريق للسلسلة التالية:\n1. لماذا تسرب؟ تمزقت الحشوة.\n2. لماذا تمزقت؟ لم تُربط المسامير بعزم كافٍ.\n3. لماذا لم تُربط بعزم كافٍ؟ استخدم الفني مفتاح ربط عادياً.\n4. لماذا لم يستخدم مفتاح العزم (Torque Wrench)؟ لعدم توفره في الورشة.\n5. لماذا لم يتوفر؟ لعدم وجود سياسة شراء لأدوات الصيانة الدقيقة.',
       scenarioEn:
-        'When applying the 5-Whys technique to investigate a chemical leak from a valve, the team reached the following result:\n1. Why did it leak? Because the gasket tore.\n2. Why did it tear? Because the bolts were not tightened with sufficient torque.\n3. Why were they not tightened? Because the technician used an ordinary manual wrench.\n4. Why did he not use a torque wrench? Because it was unavailable in the workshop.\n5. Why was it unavailable? Because there is no purchasing policy for precision maintenance tools.',
+        'Applying the 5-Whys technique to a chemical valve leak, the team documented:\n1. Why did it leak? The gasket tore.\n2. Why did it tear? Bolts lacked proper torque.\n3. Why? The technician used a standard open wrench.\n4. Why not a torque wrench? None was available in the workshop.\n5. Why was it unavailable? No purchasing policy exists for precision maintenance tools.',
       question:
-        'ما هو التصنيف الهندسي الصحيح لنتيجة السؤال رقم (5) وفقاً لأدبيات SMRP؟',
+        'ما التصنيف الهندسي الصحيح لمخرج السؤال الخامس (5) وفق أدبيات الاعتمادية؟',
       questionEn:
-        'What is the correct engineering classification of the result of question (5) per SMRP literature?',
+        'What is the correct engineering classification of the outcome at Why #5 in reliability literature?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'سبب كامن ومؤسسي (Latent / Organizational Root Cause) في نظام الإدارة والمشتريات، وحله يمنع تكرار التسرب في جميع صمامات المصنع وليس هذا الصمام فقط.',
+          text: 'سبب كامن مؤسسي (Latent / Organizational Root Cause) في نظام المشتريات وتوفير الأدوات، ومعالجته تحمي كل صمامات المصنع.',
           textEn:
-            'A latent organizational root cause in the management and procurement system; solving it prevents leak recurrence in all plant valves, not only this one.',
+            'A Latent / Organizational Root Cause in the procurement and tooling policy; resolving it protects every valve across the plant.',
           isCorrect: true,
           explanation:
-            'السؤال الخامس كشف الخلل النظامي الكامن (Latent Root Cause) وهو غياب سياسة شراء أدوات العزم الدقيقة. معالجة هذا السبب الجذري المؤسسي عبر شراء مفاتيح عزم معتمدة وتدريب الجميع عليها يحمي المصنع بأكمله من تسرب الصمامات مستقبلاً.',
+            'السؤال الخامس كشف الخلل النظامي الحقيقي القابل للتصحيح الدائم. اعتماد سياسة شراء ومعايرة لمفاتيح العزم يزيل هذا السبب من كل الصمامات والفلانشات في المنشأة.',
           explanationEn:
-            'The fifth question revealed the latent system weakness: the absence of a purchasing policy for precision torque tools. Treating this institutional root cause by purchasing certified torque wrenches and training everyone on them protects the entire plant from future valve leaks.',
+            'Why #5 exposes a modifiable management-system deficiency. Establishing a precision-tooling purchasing and calibration policy eliminates the exposure across every flange and valve in the facility.',
         },
         {
-          text: 'سبب فيزيائي مادي يخص نوعية الفولاذ المصنوع منه الصمام.',
+          text: 'سبب مادي فيزيائي يخص مقاومة الفولاذ الذي صُنع منه جسم الصمام.',
           textEn:
-            'A physical cause concerning the quality of the steel the valve is made of.',
+            'A physical cause concerning the yield strength of the valve body steel.',
           isCorrect: false,
           explanation:
-            'غياب مفتاح العزم خلل إجرائي تنظيمي وليس خاصية مادية للصمام.',
+            'غياب سياسة شراء أدوات دقيقة خلل تنظيمي إداري، وليس خاصية مادية في معدن الصمام.',
           explanationEn:
-            'The absence of a torque wrench is an organizational procedural defect, not a physical property of the valve.',
+            'Lack of a tooling procurement policy is an organizational gap, not a metallurgical defect in the valve body.',
         },
         {
-          text: 'خطأ ناتج عن سوء الأحوال الجوية في بيئة المصنع.',
+          text: 'خطأ بيئي (Milieu) ناتج عن تقلبات درجات الحرارة والرطوبة حول الصمام.',
           textEn:
-            'An error caused by bad weather conditions in the plant environment.',
-          isCorrect: false,
-          explanation: 'لا علاقة للطقس بنقص أدوات الورشة.',
-          explanationEn:
-            'Weather has nothing to do with missing workshop tools.',
-        },
-        {
-          text: 'يجب الاكتفاء بنتيجة السؤال الأول واستبدال الحشوة التالفة فقط.',
-          textEn:
-            'One should stop at the result of the first question and only replace the damaged gasket.',
+            'An environmental (Milieu) cause driven by ambient temperature and humidity swings.',
           isCorrect: false,
           explanation:
-            'استبدال الحشوة دون ربطها بالعزم الصحيح سيؤدي إلى تمزقها مجدداً في أول تشغيل.',
+            'لا علاقة للظروف البيئية بعدم توفر مفتاح العزم داخل ورشة الصيانة.',
           explanationEn:
-            'Replacing the gasket without tightening it to the correct torque will tear it again on first operation.',
+            'Ambient weather has no direct link to the absence of calibrated torque wrenches in the maintenance shop.',
+        },
+        {
+          text: 'تحليل مبالغ فيه وكان يجب التوقف عند السؤال الأول واستبدال الحشوة فقط.',
+          textEn:
+            'Over-analysis; the team should have stopped at Why #1 and simply replaced the gasket.',
+          isCorrect: false,
+          explanation:
+            'التوقف عند الحشوة الممزقة يعني إعادة تركيب حشوة جديدة بنفس المفتاح العادي وتكرار التسرب الكيميائي فوراً.',
+          explanationEn:
+            'Stopping at the torn gasket guarantees the new gasket is installed with the same open wrench and leaks again.',
         },
       ],
     },
     {
       scenario:
-        'في جلسة عصف ذهني لرسم مخطط عظمة السمكة (Ishikawa / Fishbone) لتحليل عطل متكرر لمكبس هيدروليكي، اقترح أحد المهندسين تصنيف الأسباب تحت تصنيفات الـ 6Ms الكلاسيكية.',
+        'في جلسة عصف ذهني لرسم مخطط عظمة السمكة (Ishikawa / Fishbone) لتحليل عطل متكرر لمكبس هيدروليكي، قرر مهندس الموثوقية استخدام التصنيف القياسي (6Ms) لضمان عدم إغفال أي محور.',
       scenarioEn:
-        'In a brainstorming session to draw an Ishikawa/fishbone diagram for a recurring hydraulic press failure, an engineer proposed classifying causes under the classic 6Ms categories.',
+        'During a brainstorming session building an Ishikawa (Fishbone) diagram for a recurring hydraulic press failure, the reliability engineer chose the standard 6Ms taxonomy to avoid blind spots.',
       question:
-        'ما هي العناصر الستة المعتمدة لفئات الـ 6Ms في مخطط عظمة السمكة الصناعي؟',
+        'أي مجموعة تمثل العناصر الستة المعتمدة لفئات الـ 6Ms في الصناعة؟',
       questionEn:
-        'What are the six sanctioned elements of the 6Ms categories in the industrial fishbone diagram?',
-      difficulty: 'متوسط',
+        'Which list represents the six standard industrial categories of the 6Ms fishbone diagram?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'الآلة (Machine)، الإنسان (Man/Operator)، المادة (Material)، الطريقة والإجراءات (Method)، القياس والمعايرة (Measurement)، والبيئة المحيطة (Mother Nature / Milieu).',
+          text: 'الآلة (Machine)، الإنسان (Man)، المادة (Material)، الطريقة (Method)، القياس (Measurement)، والبيئة المحيطة (Milieu / Mother Nature).',
           textEn:
-            'Machine, Man/Operator, Material, Method, Measurement, and Mother Nature / Milieu.',
+            'Machine, Man (People), Material, Method, Measurement, and Milieu (Mother Nature / Environment).',
           isCorrect: true,
           explanation:
-            'الـ 6Ms هي التقسيم القياسي العالمي لمخطط إيشيكاوا الصناعي: الآلة (المعدات والقطع)، الإنسان (المهارات والتدريب)، المادة (الخامات والزيوت)، الطريقة (تعليمات التشغيل SOPs)، القياس (أجهزة الفحص والمعايرة)، والبيئة (الحرارة، الرطوبة، الأتربة).',
+            'هذه الفئات الست القياسية لمخطط إيشيكاوا الصناعي: المعدات ومكوناتها، مهارات وتدريب الأفراد، جودة الخامات والزيوت وقطع الغيار، الإجراءات المكتوبة، دقة أجهزة القياس والمعايرة، والظروف البيئية المحيطة.',
           explanationEn:
-            'The 6Ms are the world-standard classification of the industrial Ishikawa diagram: machine (equipment and parts), man (skills and training), material (raw materials and oils), method (SOP operating instructions), measurement (inspection and calibration instruments), and environment (heat, humidity, dust).',
+            'Those are the classic six industrial Ishikawa bones covering equipment, people/skills, materials/lubricants, written methods/SOPs, instrumentation/calibration, and operating environment.',
         },
         {
-          text: 'المال، التسويق، الإدارة، الصيانة، الأرباح، والمبيعات.',
+          text: 'الآلة، الميزانية، التسويق، المشتريات، المخازن، والمبيعات.',
           textEn:
-            'Money, marketing, management, maintenance, profits, and sales.',
+            'Machine, budget, marketing, procurement, warehouse, and sales.',
           isCorrect: false,
           explanation:
-            'هذه مصطلحات تجارية لا تعبر عن فئات التحليل الميكانيكي لعظمة السمكة.',
+            'هذه أقسام تجارية وإدارية وليست فئات التحليل السببي القياسية في مخطط إيشيكاوا الصناعي.',
           explanationEn:
-            'These are business terms that do not represent the mechanical analysis categories of the fishbone.',
+            'Those are commercial departments rather than the standard industrial cause categories of an Ishikawa diagram.',
         },
         {
-          text: 'المحركات، المضخات، التروس، السيور، الفلاتر، والصمامات فقط.',
-          textEn: 'Motors, pumps, gears, belts, filters, and valves only.',
+          text: 'المحركات، المضخات، التروس، السيور، الصمامات، والفلاتر.',
+          textEn: 'Motors, pumps, gears, belts, valves, and filters.',
           isCorrect: false,
           explanation:
-            'هذه مكونات مادية تتبع فئة واحدة فقط هي فئة (الآلة Machine).',
+            'كل هذه مكونات ميكانيكية تقع داخل فئة واحدة فقط هي فئة الآلة (Machine).',
           explanationEn:
-            'These are physical components belonging to only one category: Machine.',
+            'All six are physical mechanical components belonging inside a single category: Machine.',
         },
         {
-          text: 'الصباح، المساء، الليل، الشتاء، الصيف، والربيع.',
-          textEn: 'Morning, evening, night, winter, summer, and spring.',
+          text: 'التخطيط، الجدولة، التنفيذ، المراجعة، الفوترة، والأرشفة.',
+          textEn:
+            'Planning, scheduling, execution, review, invoicing, and archiving.',
           isCorrect: false,
           explanation:
-            'تقسيم زمني عشوائي لا علاقة له بمنهجية إيشيكاوا الهندسية.',
+            'هذه مراحل إدارية ضمن دورة أمر الشغل أو العمل الإداري وليست فئات الـ 6Ms لتوليد أسباب الأعطال.',
           explanationEn:
-            'A random time division with no connection to the Ishikawa engineering methodology.',
+            'Those describe workflow stages rather than the 6Ms causal brainstorming framework.',
         },
       ],
     },
     {
       scenario:
-        'لاحظ مدير الموثوقية أن مصنعه ينفذ تحقيقات RCA لأكثر من 50 عطلاً أسبوعياً بشكل عشوائي، مما أصاب المهندسين بالإرهاق وأدى لتقديم تحقيقات سطحية غير مفيدة.',
+        'لاحظ مدير الموثوقية أن فريقه يفتح تحقيقات RCA رسمية لأكثر من 40 عطلاً أسبوعياً شاملة أعطالاً صغيرة تكلفتها أقل من 500 دولار، مما أصاب المهندسين بالإرهاق وأنتج تقارير سطحية مكررة.',
       scenarioEn:
-        'A reliability manager noticed that his plant conducts RCA investigations for more than 50 failures weekly in a random manner, exhausting the engineers and leading to superficial, useless investigations.',
+        'A reliability manager noticed the team opens formal RCA investigations for over 40 events weekly—including minor repairs under $500—causing engineer burnout and shallow boilerplate reports.',
       question:
-        'ما هي الممارسة الفضلى الموصى بها في معايير SMRP لتحديد متى يجب إطلاق تحقيق RCA متعمق؟',
-      questionEn:
-        'What is the best practice recommended in SMRP standards for deciding when to launch an in-depth RCA investigation?',
+        'ما الممارسة الفضلى المعتمدة في SMRP لمعالجة هذا الشلل التحليلي (Analysis Paralysis)؟',
+      questionEn: 'What SMRP best practice eliminates this analysis paralysis?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'وضع "معايير تحفيز محددة (RCA Trigger Criteria)" لإطلاق التحقيق، مثل: أي حادث يمس السلامة أو البيئة، أو أي عطل يسبب توقف إنتاج يتجاوز حداً مالياً معيناً، أو أي عطل متكرر للأصل المصنف فئة A.',
+          text: 'تحديد معايير إطلاق واضحة ومتدرجة (Trigger Criteria): أي حادث سلامة/بيئة، أو خسارة فوق حد مالي محدد، أو توقف طويل، أو تكرار نفس العطل 3 مرات على أصل حرج فئة A.',
           textEn:
-            'Establishing specific RCA trigger criteria to launch an investigation, such as: any incident affecting safety or the environment, any failure causing a production stoppage exceeding a certain financial threshold, or any recurring failure of a tier-A asset.',
+            'Define tiered Trigger Criteria: any safety/environmental event, cost or downtime above a set threshold, or 3+ repeat failures on a Tier A asset.',
           isCorrect: true,
           explanation:
-            'لا يمكن عمل RCA لكل عطل صغير في المصنع؛ هذا يهدر طاقة الفريق (Analysis Paralysis). أفضل الممارسات في SMRP تقتضي وضع محفزات معلنة (Trigger Criteria) تبدأ عندها دراسة RCA فورية، مثل: كوارث السلامة، الخسائر المالية فوق 10 آلاف دولار، أو تكرار نفس العطل 3 مرات خلال شهر.',
+            'توزيع جهد التحقيق بناءً على المخاطر والتكلفة (متدرج: تسجيل فقط / 5-Whys سريع / RCA رسمي) يركّز طاقة المهندسين على «القلة الحيوية» التي تستنزف الميزانية وتهدد السلامة.',
           explanationEn:
-            'RCA cannot be performed for every minor failure in the plant; this wastes team energy (analysis paralysis). SMRP best practice requires declared trigger criteria at which an immediate RCA study begins, such as: safety catastrophes, financial losses above $10,000, or the same failure recurring 3 times within a month.',
+            'Tiered triggers (log only / quick 5-Whys / formal RCA team) focus scarce engineering bandwidth on the vital few events driving risk, downtime, and cost.',
         },
         {
-          text: 'إجراء RCA إلزامي لكل مسمار ينكسر أو لمبة تحترق في المصنع.',
+          text: 'إلغاء برنامج RCA نهائياً والاعتماد فقط على الصيانة الوقائية بالزمن لجميع المعدات.',
           textEn:
-            'Making RCA mandatory for every broken bolt or burned-out bulb in the plant.',
-          isCorrect: false,
-          explanation: 'هدر غير مبرر للوقت يصيب الكادر بالشلل التحليلي.',
-          explanationEn:
-            'Unjustified time waste inflicting analysis paralysis on the staff.',
-        },
-        {
-          text: 'إلغاء جميع تحقيقات RCA والاعتماد فقط على استبدال المعدات القديمة بجديدة.',
-          textEn:
-            'Canceling all RCA investigations and relying only on replacing old equipment with new.',
+            'Cancel the RCA program entirely and rely solely on calendar-based PM for all assets.',
           isCorrect: false,
           explanation:
-            'استبدال المعدات دون معرفة سبب الفشل سينقل نفس العيوب للمعدات الجديدة.',
+            'إلغاء التحقيق الجذري يبقي الأعطال المزمنة بلا علاج ويضاعف خسائر المصنع على المدى المتوسط.',
           explanationEn:
-            'Replacing equipment without knowing the failure cause transfers the same defects to the new equipment.',
+            'Eliminating RCA leaves chronic defects unaddressed and steadily escalates plant losses.',
         },
         {
-          text: 'تنفيذ RCA فقط إذا طلب العميل الخارجي ذلك كتابياً.',
+          text: 'زيادة عدد المهندسين إلى ثلاثة أضعاف لاستمرار التحقيق الرسمي في كل لمبة ومسمار مكسور.',
           textEn:
-            'Executing RCA only if the external customer requests it in writing.',
+            'Triple the engineering headcount to keep running formal RCAs on every bulb and broken bolt.',
           isCorrect: false,
           explanation:
-            'RCA أداة داخلية لتحسين الموثوقية والأرباح ولا تنتظر شكاوى العملاء.',
+            'تضخيم الموارد للتحقيق في أعطال لا تستحق استثماراً تحليلياً يدمّر العائد على الاستثمار (ROI) لبرنامج الموثوقية.',
           explanationEn:
-            'RCA is an internal tool for improving reliability and profitability; it does not wait for customer complaints.',
+            'Scaling headcount to analyze trivial failures destroys the ROI of the reliability program.',
+        },
+        {
+          text: 'تأجيل جميع التحقيقات حتى نهاية السنة المالية ومراجعتها دفعة واحدة.',
+          textEn:
+            'Defer all investigations until fiscal year-end and review them in a single batch.',
+          isCorrect: false,
+          explanation:
+            'تأجيل التحقيق يمحو الأدلة الفيزيائية والذكريات الدقيقة ويجعل الأعطال تتكرر طوال العام دون تدخل.',
+          explanationEn:
+            'Delaying investigations destroys physical evidence and lets repeat failures bleed profit all year.',
         },
       ],
     },
     {
       scenario:
-        'بعد الانتهاء من تحقيق RCA لحادث توقف ضاغط هيدروجين، اقترح الفريق كتابة التقرير وأرشفته في ملفات الصيانة دون مشاركته مع المشغلين أو إدارات المصانع الأخرى التابعة للشركة.',
+        'أنهى فريق التحقيق تقرير RCA لانسداد وتلف مبرد هيدروجين حرج، ثم وقّع مدير الصيانة التقرير وأرشفه في مجلد إلكتروني دون تحديث بطاقات CMMS أو إجراءات التشغيل أو إخطار بقية خطوط الإنتاج.',
       scenarioEn:
-        'After completing an RCA investigation for a hydrogen compressor stoppage, the team proposed writing the report and filing it in the maintenance records without sharing it with the operators or the other plant departments of the company.',
+        'An investigation team finalized the RCA report for a critical hydrogen cooler failure. The maintenance manager signed the PDF and archived it without updating CMMS job plans, SOPs, or notifying sister production lines.',
       question:
-        'ما هي الخطوة الختامية الحاسمة لإغلاق دائرة التحسين المستمر وفقاً لفلسفة SMRP؟',
+        'لماذا يُعد هذا التحقيق غير مغلق فعلياً وفق دورة PDCA ومعايير SMRP؟',
       questionEn:
-        'What is the decisive closing step to close the loop of continuous improvement per SMRP philosophy?',
-      difficulty: 'متوسط',
+        'Why is this investigation NOT truly closed under PDCA and SMRP standards?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'مشاركة المعرفة والدروس المستفادة (Lessons Learned)، وتحديث إجراءات العمل القياسية (SOPs)، وتعديل خطة الصيانة الوقائية في الـ CMMS، وتطبيق الحلول على الآلات المماثلة في المنشأة لتعميم الفائدة.',
+          text: 'لأن الإغلاق الحقيقي هو «المأسسة (Institutionalization)»: تحديث خطط CMMS وSOPs ومواصفات قطع الغيار وتدريب الفرق وتعميم الدرس على كل المعدات المماثلة مع تحقق لاحق بالبيانات.',
           textEn:
-            'Sharing knowledge and lessons learned, updating the standard operating procedures (SOPs), modifying the preventive maintenance plan in the CMMS, and applying the solutions to similar machines in the facility to generalize the benefit.',
+            'Because true closure requires Institutionalization: updating CMMS plans, SOPs, spares specs, and training across all sister assets with follow-up KPI verification.',
           isCorrect: true,
           explanation:
-            'التحقيق الذي ينتهي بتقرير حبيس الأدراج هو جهد ضائع. معايير SMRP تشترط "المأسسة (Institutionalization)"؛ أي تحويل مخرجات التحقيق إلى تحديث فوري لكتيبات التشغيل، وتعديل بطاقات الصيانة الوقائية، ونشر الدروس المستفادة لمنع تكرار نفس السيناريو في أي وحدة أخرى.',
+            'التقرير الموقع في الدرج لا يغيّر شيئاً في أرض المصنع. قيمة RCA تظهر فقط حين يُدمج الحل في أنظمة العمل اليومية وتُتابع نتائجه بعد فترة (Check) لإثبات توقف التكرار.',
           explanationEn:
-            'An investigation that ends with a drawer-bound report is wasted effort. SMRP standards require "institutionalization": converting the investigation outputs into an immediate update of operating manuals, modifying the preventive maintenance cards, and publishing lessons learned to prevent the same scenario from recurring in any other unit.',
+            'A signed PDF in a folder changes zero shop-floor behavior. RCA value materializes only when fixes are embedded into living systems and verified with post-fix data (Check).',
         },
         {
-          text: 'حرق التقرير لضمان عدم وصوله إلى المفتشين الحكوميين.',
+          text: 'لأن التقرير لم يُطبع ورقياً ويُعلّق في مكتب مدير المصنع فقط.',
           textEn:
-            'Burning the report to ensure it never reaches government inspectors.',
+            'Only because the report was not printed and hung on the plant manager wall.',
           isCorrect: false,
           explanation:
-            'سلوك تضليلي خطير يخرق أخلاقيات المهنة ويعاقب عليه القانون.',
+            'الطباعة الورقية شكلية تماماً؛ الأثر الفعلي يتحقق بتعديل إجراءات العمل وخطط الصيانة وتدريب الفنيين.',
           explanationEn:
-            'A dangerous deceptive behavior violating professional ethics and punishable by law.',
+            'Printing a paper copy is cosmetic; real impact requires modifying living procedures, CMMS plans, and training.',
         },
         {
-          text: 'إغلاق التحقيق بمجرد توقيع مدير الصيانة دون أي تعديل في خطط الصيانة.',
+          text: 'لأن الفريق لم يرسل نسخة من التقرير إلى المنافسين لمقارنة النتائج.',
           textEn:
-            'Closing the investigation once the maintenance manager signs, without any change to the maintenance plans.',
+            'Because the team failed to send a copy of the report to competitors for benchmarking.',
           isCorrect: false,
           explanation:
-            'التوقيع الشكلي دون تنفيذ الإجراءات التصحيحية يلغي قيمة الـ RCA تماماً.',
+            'تفاصيل الأعطال الداخلية سر تشغيلي يخص المنشأة وفروعها، ولا يُشارك مع المنافسين.',
           explanationEn:
-            'A formal signature without implementing corrective actions completely nullifies the value of RCA.',
+            'Internal failure forensics belong to the facility and sister sites, not competitors.',
         },
         {
-          text: 'مطالبة الشركة المصنعة بدفع تعويض مالي دون تغيير أي شيء في المصنع.',
+          text: 'التحقيق يُعد مغلقاً بالكامل ما دام مدير الصيانة وقّع عليه وراجعه.',
           textEn:
-            'Demanding the manufacturer pay financial compensation without changing anything in the plant.',
+            'The investigation is fully closed as soon as the maintenance manager signs off on it.',
           isCorrect: false,
           explanation:
-            'التعويض المالي لا يصلح أخطاء التشغيل والصيانة الداخلية.',
+            'توقيع المدير خطوة اعتماد للخطة وليس بديلاً عن تنفيذها والتحقق من اختفاء العطل في الميدان.',
           explanationEn:
-            'Financial compensation does not fix internal operation and maintenance errors.',
+            'Manager sign-off authorizes the plan; it never substitutes for executing changes and confirming elimination in the field.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'في اجتماع مراجعة نتائج RCA لحادث تسرب زيت من صندوق تروس، قدّم قائد الفريق ثلاث ملاحظات:\n- أ: «أعتقد أن المشغّل رفع الحمل فوق الطبيعي» (دون بيانات SCADA).\n- ب: «تحليل الزيت أثبت وجود جسيمات نحاس وماء بنسبة 0.45%».\n- ج: «التوصية النهائية: تنبيه المشغّلين بتوخي الحذر مستقبلاً».',
+      scenarioEn:
+        'In an RCA review for a gearbox oil leak, the team lead presented three items:\n- A: "I think the operator pushed load past limit" (no SCADA trend).\n- B: "Oil lab report confirms copper wear particles and 0.45% water."\n- C: "Final recommendation: remind operators to be more careful."',
+      question:
+        'وفق قواعد التحقيق المبني على الأدلة (Latino / Okes)، أي تقييم صحيح للملاحظات الثلاث؟',
+      questionEn:
+        'Under evidence-based RCA discipline (Latino / Okes), which evaluation of items A, B, and C is correct?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'الملاحظة (ب) وحدها دليل فيزيائي مقبول، بينما (أ) تخمين غير موثق يُستبعد حتى يُتحقق منه ببيانات SCADA، و(ج) توصية ضعيفة مرفوضة لأنها تتوقف عند اللوم البشري دون إصلاح نظامي.',
+          textEn:
+            'Only item (B) is valid physical evidence. Item (A) is an unverified assumption pending SCADA data, and item (C) is rejected because "be careful" stops at human blame without systemic change.',
+          isCorrect: true,
+          explanation:
+            'جوهر التحقيق الاحترافي هو فصل الحقائق المثبتة (أدلة المختبر والقياسات) عن الفرضيات الشخصية. كما أن توصيات «توخي الحذر» لا تصمد أمام تغيير الورديات أو الضغط التشغيلي؛ يجب أن تغيّر التصميم أو الإجراء أو الحماية الهندسية.',
+          explanationEn:
+            'Professional RCA strictly separates verified facts (lab data, logged trends) from opinions. "Be careful" fails under shift turnover and stress; effective actions modify hardware, SOPs, or engineering controls.',
+        },
+        {
+          text: 'الملاحظة (أ) و(ج) كافيتان لإغلاق التحقيق فوراً دون انتظار تقارير المختبر (ب).',
+          textEn:
+            'Items (A) and (C) are enough to close the RCA immediately without waiting for lab evidence (B).',
+          isCorrect: false,
+          explanation:
+            'الاعتماد على الآراء والتنبيهات الشفهية يبني التحقيق على رمل ويضمن تكرار العطل وتدمير مصداقية فريق الموثوقية.',
+          explanationEn:
+            'Closing an RCA on guesses and verbal reminders builds solutions on sand, ensuring repeat failure and eroding credibility.',
+        },
+        {
+          text: 'كل الملاحظات الثلاث متساوية في القوة لأنها صدرت عن قائد فريق الصيانة.',
+          textEn:
+            'All three items carry equal weight because they came from the maintenance team lead.',
+          isCorrect: false,
+          explanation:
+            'الأقدمية أو المنصب لا يحوّلان التخمين إلى دليل هندسي؛ الحقيقة الفيزيائية المثبتة وحدها تقود التحقيق.',
+          explanationEn:
+            'Seniority never turns an opinion into engineering evidence; only verified data directs the investigation.',
+        },
+        {
+          text: 'الملاحظة (ب) غير مفيدة لأن نتائج مختبر الزيت لا ترتبط بالميكانيكا.',
+          textEn:
+            'Item (B) is irrelevant because oil lab results have nothing to do with mechanical wear.',
+          isCorrect: false,
+          explanation:
+            'تحليل الزيت (Tribology) من أقوى الأدلة الفيزيائية على تلوث الماء وتآكل المحامل والجلب النحاسية داخل صندوق التروس.',
+          explanationEn:
+            'Oil analysis is among the strongest physical evidence tools for detecting water ingress and bronze/bearing wear inside a gearbox.',
         },
       ],
     },

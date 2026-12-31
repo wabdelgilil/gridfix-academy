@@ -8,15 +8,15 @@ titleEn: "Complete Work Order Lifecycle"
 minutes: 35
 order: 1
 objectives:
-  - "أن يتتبع المتعلم المراحل الست لدورة حياة أمر الشغل من الطلب حتى الإغلاق المالي."
-  - "أن يفرق بدقة بين دور المخطط (ماذا وكيف) ودور المجدول (متى ومن)."
-  - "أن يشرح وظيفة التصفية وحراسة البوابة في ضبط تدفق الأعمال."
-  - "أن يبين قيمة التغذية الراجعة للفني وسجل تاريخ الأصل في نظام CMMS."
+  - "أن يتتبع المتعلم المراحل الست لدورة حياة أمر الشغل من طلب العمل حتى الإغلاق الفني والمالي."
+  - "أن يميز بدقة بين دور المخطط (ماذا وكيف) ودور المجدول (متى ومن) ودور المشرف الميداني."
+  - "أن يشرح وظيفة التصفية وحراسة البوابة في ضبط التدفق ومنع إغراق المخطط بالطلبات غير المجدية."
+  - "أن يبين قيمة التغذية الراجعة القياسية وفق ISO 14224 وسجل تاريخ الأصل في نظام CMMS."
 objectivesEn:
-  - "Trace the six stages of the work order lifecycle from request to financial closure."
-  - "Distinguish the Planner role (what and how) from the Scheduler role (when and who)."
-  - "Explain screening and gatekeeping in controlling work flow."
-  - "Show the value of craft feedback and asset history in a CMMS."
+  - "Trace the six stages of the work order lifecycle from work request to technical and financial closure."
+  - "Distinguish accurately between the Planner role (what and how), the Scheduler role (when and who), and the Field Supervisor."
+  - "Explain screening and gatekeeping in controlling intake flow and shielding planners from low-value noise."
+  - "Demonstrate the value of structured craft feedback under ISO 14224 and asset history inside the CMMS."
 hasTool: true
 toolName: "مخطط تدفق أمر الشغل"
 toolNameEn: "Work Order Flowchart"
@@ -38,6 +38,9 @@ import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import WorkOrderFlow from '../../../components/islands/tools/cmrp/WorkOrderFlow.tsx';
 import CmmsTicketJourneyVisual from '../../../components/islands/visuals/cmrp/CmmsTicketJourneyVisual.tsx';
 import WorkOrderLifecycleVisual from '../../../components/islands/visuals/cmrp/WorkOrderLifecycleVisual.tsx';
+import CmmsMedicalFileVisual from '../../../components/islands/visuals/cmrp/CmmsMedicalFileVisual.tsx';
+import PlannerVsSchedulerVisual from '../../../components/islands/visuals/cmrp/PlannerVsSchedulerVisual.tsx';
+import WorkOrderClosureLoopVisual from '../../../components/islands/visuals/cmrp/WorkOrderClosureLoopVisual.tsx';
 import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
 
 <LangSection lang="ar">
@@ -46,88 +49,247 @@ import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
   variant="start"
   lang="ar"
   stepLabel="STEP 10 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — بداية المحطة الرابعة (27% من الامتحان)"
-  headline="إزاي نحول خطط الموثوقية لشغل يومي منضبط جوه نظام CMMS؟"
-  body="إدارة الأعمال هي أكبر ركن في امتحان CMRP (حوالي 30 سؤال!). فلو معاك أحدث استراتيجيات الموثوقية في العالم، لكن الفنيين بيشتغلوا بالصوت والواتساب من غير تسجيل — كل تاريخ المعدات وتكاليفها هتضيع!"
-  question="لو فني صلّح طلمبة في المصنع وما كتبش عليها «أمر شغل» في النظام... إيه الكارثة اللي هتحصل بعد سنة؟"
+  eyebrow="أين نقف في القصة؟ — بداية المحطة الرابعة (إدارة الأعمال)"
+  headline="كيف تتحول استراتيجيات الموثوقية إلى عمل يومي منضبط داخل نظام CMMS؟"
+  body="بعد أن بنينا الأساس القيادي وهندسة الموثوقية وحوكمة التحسين في المحطة الثالثة، ندخل الآن قلب التنفيذ اليومي: إدارة الأعمال (Work Management). إنها أكبر ركيزة في امتحان CMRP، لأن أي استراتيجية موثوقية تفقد قيمتها إذا بقيت الأعمال تُنفذ بالصوت ورسائل الواتساب خارج السجلات."
+  question="لو أصلح فني طلمبة حرجة في المصنع واستبدل مانع تسرب بدون فتح أمر شغل في النظام... ماذا يحدث لذاكرة المصنع وتكاليفه بعد عام واحد؟"
 />
 
-## 1. قبل المصنع: الملف الطبي في المستشفى!
+## 1. قبل المصنع: الملف الطبي في المستشفى ونظام CMMS
 
-تخيل دكتور بيعالج مريض كل شهر بس **من غير ما يكتب أي سطر في ملفه الطبي**! بعد سنة حد يسأله: "المريض ده أخد كام دواء وتعب كام مرة؟" — مش هيعرف يجاوب!
+تخيّل مريضاً يتردد على عيادة متخصصة كل شهر بسبب ارتفاع مفاجئ في ضغط الدم. لو أن الطبيب يصف له دواءً جديداً في كل زيارة دون أن يدوّن سطراً واحداً في ملفه الطبي، ثم جاءت إدارة المستشفى بعد عام واحد لتسأل: كم مرة تكررت الأزمة؟ وما الأدوية التي جُرّبت؟ وما النتائج المخبرية السابقة؟ وكم بلغت التكلفة الإجمالية للعلاج؟ لن يملك أحد إجابة موثوقة. في تلك الحالة يتحول كل فحص جديد إلى جراحة عمياء تعتمد على التخمين والذاكرة الشخصية للطبيب المناوب في تلك اللحظة.
 
-<TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="هو الملف الطبي الإلكتروني لكل معدة في المصنع: بيتسجل فيه كل عطل، وكل أمر شغل، وكل قطعة غيار، وكل جنيه اتصرف." analogy="زي نظام المستشفى اللي بيحفظ تاريخ المريض عشان الدكتور يعالج صح." /> هو بالظبط الملف الطبي للمصنع. والقاعدة الذهبية صارمة: **أي صيانة اتعملت برّه نظام CMMS = صيانة ما حصلتش في السجلات!**
+المصانع الصناعية تواجه المعضلة ذاتها مع كل مضخة وضاغط ومحرك كهربائي وصمام تحكم. نظام <TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="قاعدة البيانات المركزية التي تعمل كملف طبي إلكتروني لكل أصل في المصنع: تحفظ تاريخ الأعطال وأوامر الشغل وقطع الغيار وساعات العمالة والتكاليف." analogy="مثل الملف الطبي الإلكتروني للمريض الذي يراجع عليه الطبيب قبل أي تشخيص أو علاج جديد." /> ليس برنامجاً إدارياً للورق الروتيني، كما يؤكد تيري وايرمان (Terry Wireman) في مرجعه الكلاسيكي عن أنظمة إدارة الصيانة المحوسبة، بل هو المصدر الوحيد للحقيقة الهندسية والمالية داخل المنشأة.
+
+<CmmsMedicalFileVisual client:visible lang="ar" />
+
+القاعدة الذهبية التي تتكرر في كل مراجعة مهنية وفي امتحان CMRP واضحة وحاسمة: **أي صيانة أُنجزت خارج نظام CMMS تُعد في سجلات المصنع كأنها لم تحدث أصلاً.** قد تعود الطلمبة للعمل بعد ساعتين من مكالمة هاتفية سريعة، لكن التكلفة الحقيقية ضاعت في حساب عام، وتاريخ العطل تلاشت آثاره، وأصبح من المستحيل حساب مؤشرات مثل MTBF أو MTTR بدقة علمية. الأسوأ من ذلك أن الإدارة حين تطلب تقريراً بأكثر عشر معدات استنزافاً لميزانية الصيانة، لن تجد إجابة حقيقية لأن الأعطال الكبرى قد تكون اختفت تماماً خارج السجلات.
+
+عندما تعتمد الورشة على الذاكرة الفردية لفني قديم يقال عنه إنه «يعرف صوت الطلمبة»، يتعرض المصنع لخطر مؤسسي مزدوج: الخطر الأول هو ضياع المعرفة بالكامل عند تقاعد هذا الفني أو انتقاله، والخطر الثاني هو استحالة اكتشاف المعدات المزمنة (Bad Actors) التي تلتهم الميزانية في صمت عبر عشرات الإصلاحات الصغيرة غير المسجلة. وبنفس القدر من الخطورة، تفشل أقسام المشتريات والمخازن في تحديد الحد الأدنى الحقيقي لقطع الغيار، لأن السحوبات غير المرتبطة بأصول محددة تجعل معدل الاستهلاك التاريخي مضللاً.
+
+ولكي يعمل هذا الملف الطبي بكفاءة، يؤكد تيري وايرمان على ثلاثة أسس للبيانات الرئيسية (Master Data) داخل نظام CMMS:
+
+- **هرمية الأصول الواضحة (Asset Hierarchy):** تقسيم المصنع من المستوى الأعلى (الموقع ← الخط الإنتاجي ← النظام ← المعدة ← المكوّن القابل للاستبدال). وجود رمز فريد (Asset Tag) لكل طلمبة يمنع خلط تاريخ الطلمبة العاملة `P-104A` بتاريخ الطلمبة الاحتياطية `P-104B`.
+- **قائمة المواد لكل أصل (Bill of Materials - BOM):** ربط كل معدة بأرقام قطع الغيار الخاصة بها (مثل مانع التسرب `#4412` ورومان البلي). هذا الربط يختصر زمن التخطيط بشكل كبير، إذ يجد المخطط القطعة الصحيحة فوراً دون بحث يدوي في آلاف البنود.
+- **التغطية الكاملة لكل فئات العمل:** لا يقتصر النظام على الأعطال الطارئة فقط؛ بل يجب أن يشمل الصيانة التصحيحية، والصيانة الوقائية (PM)، وجولات الفحص التنبؤي (PdM)، والتعديلات الهندسية، ومهام السلامة، حتى تعكس مؤشرات الأداء 100% من ساعات الفنيين الفعلية.
+
+أما أوامر الشغل الثابتة (Standing Work Orders) فتُستخدم حصراً للأنشطة العامة التي لا ترتبط بأصل بعينه، مثل نظافة الورشة أو اجتماعات السلامة الصباحية أو التدريب. الخطأ الإداري الشائع هو توسيع هذا الأمر الثابت ليشمل إصلاحات مضخات أو محركات حقيقية بذريعة اختصار الوقت؛ لأن ذلك يحرم الإدارة من معرفة أي خط إنتاج أو معدة تستنزف ساعات العمل فعلياً.
 
 <Callout type="warn">
-**القاعدة الذهبية:** لا توجد صيانة خارج النظام. الشغل غير المسجل بيمحو ذاكرة المصنع ويستحيل معاه حساب MTBF أو MTTR أو معرفة أكتر معدة بتصرف فلوس.
+**القاعدة الذهبية في أنظمة CMMS:** العمل غير المسجل على رقم أصل محدد يمحو ذاكرة المصنع. أوامر الشغل العامة مثل «صيانة عامة للورشة» هي شكل مقنّع من أشكال غياب التوثيق، لأنها تمنع تتبع تكلفة كل معدة وتُعطل حسابات الموثوقية بالكامل.
 </Callout>
 
-## 2. تابع رحلة التذكرة في 6 مراحل!
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مصنع كيميائي، ينفذ الفنيون إصلاحات ميكانيكية يومية على الطلمبات دون أوامر شغل فردية، ويجمعون ساعات الشهر كله في أمر شغل واحد باسم «صيانة عامة للورشة». ما الخسارة الاستراتيجية الأخطر؟"
+  hint="فكر في قدرة مهندس الموثوقية على تتبع تكلفة وتاريخ كل طلمبة على حدة."
+  options={[
+    {
+      label: 'فقدان سجل التاريخ الفني لكل أصل واستحالة معرفة التكلفة الحقيقية أو حساب MTBF وMTTR.',
+      isCorrect: true,
+      feedback: 'صحيح تماماً. تحميل المصاريف على أمر شغل عام يدفن بيانات الأعطال المتكررة ويمنع أي تحليل موثوقية أو مبرر استبدال للمعدة المزمنة.',
+    },
+    {
+      label: 'زيادة استهلاك الكهرباء في المحركات بنسبة ثابتة كل شهر.',
+      isCorrect: false,
+      feedback: 'نظام CMMS أداة معلوماتية وإدارية لا تغيّر استهلاك الكهرباء مباشرة؛ الخطر الحقيقي هو ضياع بيانات الأصول والتكاليف.',
+    },
+  ]}
+/>
 
-اضغط على كل محطة تحت وتابع قصة تسريب بسيط في الطلمبة P-104 من أول ما المشغّل شافه لحد ما اتقفل مالياً:
+## 2. المراحل الست لدورة حياة أمر الشغل في نظام CMMS
+
+لكي لا تتحول الصيانة إلى سلسلة من القرارات الارتجالية، تتدفق كل مهمة داخل نظام CMMS عبر ست مراحل متتابعة ومنضبطة. كل مرحلة لها مدخلات محددة، ومالك واضح، وحالة مسجلة في النظام (Status Code)، ومخرجات جاهزة للمرحلة التالية. لا يُسمح بالقفز العشوائي من بلاغ هاتفي مباشر إلى فك المعدة إلا في حالات الطوارئ الحقيقية التي تهدد السلامة أو البيئة أو توقف الخط الرئيسي، وحتى تلك الحالات يُفتح لها أمر شغل توثيقي لاستكمال التحليل وترحيل التكاليف فور السيطرة على الموقف.
+
+تأمّل قصة تسريب خفيف عند مانع التسرب الميكانيكي للطلمبة `P-104` كما تتقدم عبر مسار المحطات الست التالي:
 
 <CmmsTicketJourneyVisual client:visible lang="ar" />
 
-<WorkOrderLifecycleVisual client:visible lang="ar" />
+في المرحلة الأولى، ينبغي التمييز بدقة تامة بين وثيقتين يخلط بينهما كثير من الفرق المبتدئة:
+
+- **<TermDecoder client:load lang="ar" term="طلب العمل" fullName="Work Request (WR)" plain="إشعار مبدئي يرفعه المشغّل أو الفني عند رصد عرض غير طبيعي مثل تسريب أو ضوضاء أو ارتفاع حرارة. لم يُعتمد بعد ولم تُخصص له ميزانية." analogy="مثل ورقة موعد مبدئي يملؤها المريض في الاستقبال قبل أن يفحصه الطبيب ويقرر العلاج." />:** يحمل وصف الأعراض الفيزيائية بدقة، ورقم الأصل (Asset Tag)، وموقعه، دون أن يجبر صاحب البلاغ على تخمين السبب الجذري.
+- **<TermDecoder client:load lang="ar" term="أمر الشغل" fullName="Work Order (WO)" plain="وثيقة رسمية معتمدة وممولة بعد تصفية الطلب، تحمل رقم مركز تكلفة، وتخضع للتخطيط والجدولة والتنفيذ والإغلاق المالي." analogy="مثل الملف العلاجي الرسمي الذي يعتمده الطبيب بعد الفحص وتُصرف بموجبه الأدوية والتحاليل." />:** لا يُصدر إلا بعد التأكد من أن المشكلة حقيقية وذات جدوى تشغيلية أو سلامة تستحق تخصيص ساعات عمل ومواد من المخزن.
+
+ولأن جودة كل ما يلي تعتمد على دقة البلاغ الأول، قارن بين طريقتين لكتابة طلب العمل في الميدان: بلاغ ضعيف يقول «الطلمبة بايظة، ابعتوا حد يصلحها» يجبر المخطط على إضاعة ساعة كاملة لمجرد اكتشاف أي طلمبة وما نوع الخلل. بينما بلاغ احترافي واضح يقول: «الطلمبة `P-104A` — تسريب قطرات متقطعة (حوالي 5 قطرات في الدقيقة) من منطقة مانع التسرب الميكانيكي جهة الكوبلنج أثناء التشغيل عند ضغط `4.2 bar`». هذا الوصف الفيزيائي المباشر يخبر المخطط بكل ما يحتاجه دون أي تخمين للسبب الجذري.
 
 <FlowChart
-  title="المراحل الست لدورة حياة أمر الشغل"
+  title="المراحل الست لدورة حياة أمر الشغل في نظام CMMS"
   steps={[
-    { title: 'اكتشاف العمل', detail: 'رصد الخلل وتسجيل طلب عمل مع وصف الأعراض ورقم الأصل.', icon: '🔎', type: 'start' },
-    { title: 'تصفية وحراسة بوابة', detail: 'مراجعة يومية مشتركة تعتمد الحقيقي وترفض غير المجدي وتدمج المكرر.', icon: '🚧', type: 'decision' },
-    { title: 'تخطيط تفصيلي', detail: 'المخطط يجيب: ماذا وكيف — خطوات ومهارات وتصاريح وقطع غيار.', icon: '📐' },
-    { title: 'جدولة وتنسيق', detail: 'المجدول يجيب: متى ومن — نافذة تسليم مع الإنتاج وتسمية الفنيين.', icon: '🗓' },
-    { title: 'تنفيذ وتغذية راجعة', detail: 'تنفيذ حزمة العمل وتسجيل الساعات الفعلية والقطع المستهلكة.', icon: '🔧' },
-    { title: 'إغلاق فني ومالي', detail: 'ترحيل التكاليف وتحليل الانحراف وتحديث سجل تاريخ الأصل.', icon: '🏁', type: 'end' },
+    { title: 'اكتشاف العمل', detail: 'رصد الأعراض الفيزيائية وتسجيل طلب عمل (WR-NEW) برقم الأصل وموقعه.', icon: '01', type: 'start' },
+    { title: 'التصفية وحراسة البوابة', detail: 'مراجعة يومية مشتركة تعتمد الحقيقي وتدمج المكرر وترفض غير المجدي (WO-APPR).', icon: '02', type: 'decision' },
+    { title: 'التخطيط التفصيلي', detail: 'تحديد الخطوات والتخصصات والتصاريح وقطع الغيار داخل حزمة عمل جاهزة (WO-PLAN).', icon: '03' },
+    { title: 'الجدولة الأسبوعية', detail: 'تنسيق نافذة التسليم مع الإنتاج وتسمية الفنيين ضمن الطاقة المتاحة (WO-SCHD).', icon: '04' },
+    { title: 'التنفيذ والتغذية الراجعة', detail: 'تنفيذ آمن وتسجيل الساعات الفعلية والقطع المستهلكة ورموز ISO 14224 (WO-INPR).', icon: '05' },
+    { title: 'الإغلاق الفني والمالي', detail: 'ترحيل التكاليف وتحليل الانحراف وتحديث السجل التاريخي للأصل (WO-CLSD).', icon: '06', type: 'end' },
   ]}
-  caption="كل مرحلة بتسلم للي بعدها بوضوح: طلب العمل إشعار مبدئي غير معتمد، وأمر الشغل وثيقة رسمية ممولة."
+  caption="التسلسل المنضبط يمنع تحويل كل بلاغ عابر إلى فوضى ميدانية ويحمي دقة التكاليف والتاريخ الفني."
 />
 
-## 3. أشهر فخ في الامتحان: المخطط مقابل المجدول!
+<WorkOrderFlow client:load lang="ar" />
 
-- **<TermDecoder client:load lang="ar" term="المخطط" fullName="Maintenance Planner" plain="الشخص اللي بيجهّز المستقبل الفني: بيجاوب على سؤال (ماذا وكيف؟) — الخطوات، القطع، الأدوات، التصاريح." analogy="زي اللي بيجهز مقادير الطبخة وطريقتها كاملة قبل ما نولّع البوتاجاز." />** — *لا يسمي عمال ولا يطارد طوارئ اليوم.*
-- **<TermDecoder client:load lang="ar" term="المجدول" fullName="Maintenance Scheduler" plain="الشخص اللي بينسّق الأسبوع الحالي: بيجاوب على سؤال (متى ومن؟) — يحجز المعدة مع الإنتاج ويكتب أسماء الفنيين." analogy="زي اللي بيحدد ميعاد الغداء ومين هيقف يطبخ." />** — *يرتب المواعيد والأسماء فقط.*
+عندما يعبر أمر الشغل من مرحلة التخطيط (`WO-PLAN`) إلى مرحلة الجدولة (`WO-SCHD`)، ينبغي أن ينتبه المهندس إلى حقيقة مهمة في إدارة التراكم (Backlog): ليس كل أمر شغل مفتوح جاهزاً للتنفيذ فوراً. في الممارسة الاحترافية يُقسَّم التراكم داخل نظام CMMS إلى حالات دقيقة تشمل: **أعمال جاهزة للجدولة (Ready-to-Schedule)** اكتملت خطواتها وقطعها وتصاريحها، وأعمال **بانتظار قطع الغيار (Waiting for Parts)** لم تصل موادها للمخزن بعد، وأعمال **بانتظار هندسة أو توقف مبرمج (Waiting for Outage)** لا يمكن تنفيذها أثناء تشغيل الخط الإنتاجي. هذا التصنيف الدقيق هو ما يمنع المجدول من وضع مهمة ناقصة على جدول الأسبوع القادم ثم إلغائها صباح التنفيذ.
+
+## 3. صمام الأمان اليومي: التصفية وحراسة البوابة (Screening & Gatekeeping)
+
+ماذا يحدث في مصنع يرفع فيه المشغّلون أربعين طلب عمل كل يوم، نصفها مكرر لنفس التسريب الذي بلّغ عنه مشغّل الوردية السابقة، وربعها رغبات تجميلية مثل دهان درابزين بعيد لا يؤثر على الإنتاج أو السلامة؟ لو انتقلت هذه الطلبات كلها مباشرة إلى مكتب المخطط، فستنهار منظومة التخطيط خلال أسبوع واحد. سيضيع المخطط ساعات يومه في زيارة مواقع مكررة وحجز مواد لطلبات لن يوافق عليها أحد، بينما تتأخر الأعطال الحقيقية للمعدات الحرجة.
+
+هنا تظهر أهمية <TermDecoder client:load lang="ar" term="حراسة البوابة" fullName="Screening & Gatekeeping" plain="اجتماع مراجعة يومي قصير بين الصيانة والتشغيل لتدقيق الطلبات الواردة، ودمج المكرر، ورفض غير المجدي، واعتماد الحقيقي فقط ليتحول إلى أمر شغل رسمي." analogy="مثل بوابة الفرز الأولي في طوارئ المستشفى التي توجه كل حالة لمسارها الصحيح قبل إشغال غرف العمليات." />. في المصانع المنظمة، يُعقد هذا الاجتماع كل صباح لمدة قصيرة لا تتجاوز 15 إلى 20 دقيقة بحضور ممثل التشغيل ومشرف الصيانة والمخطط. كل طلب عمل جديد يخرج من هذه البوابة بواحد من أربعة قرارات فقط:
+
+1. **الاعتماد (Approve):** طلب حقيقي وذو قيمة واضحة، يُحوّل إلى أمر شغل رسمي (`WO-APPR`) وتُحدد أولويته المبدئية ليبدأ المخطط تجهيزه.
+2. **الدمج (Merge):** عطل سبق تسجيله بالفعل؛ يُربط البلاغ الجديد بالتذكرة المفتوحة مع حفظ اسم المبلّغ لتصله إفادة عند الإغلاق، بدلاً من إهدار أمرين لنفس الإصلاح.
+3. **الرفض مع التبرير (Reject):** طلب غير مجدٍ اقتصادياً أو خارج نطاق الصيانة؛ يُغلق مع رسالة مهنية توضّح السبب لصاحبه حتى لا يفقد الفريق ثقته في النظام.
+4. **التحويل لإجراء تشغيلي (Operational Fix):** ملاحظة بسيطة تدخل ضمن مهام التنظيف أو الشد اليومي للمشغّل ولا تستحق فتح أمر شغل للصيانة.
+
+<WorkOrderLifecycleVisual client:visible lang="ar" />
+
+<Callout type="myth">
+**خرافة شائعة في المصانع:** يظن البعض أن «تصفية الطلبات» تعني التضييق على المشغّلين أو منعهم من تسجيل الأعطال. العكس هو الصحيح تماماً! المشغّل هو عين الصيانة الأولى داخل المصنع؛ المطلوب تشجيعه على الإبلاغ المبكر عن كل صوت أو تسريب، لكن مع وجود بوابة مهنية واضحة تفصل بين الرصد الأولي والالتزام بميزانية التنفيذ.
+</Callout>
+
+## 4. أشهر فخ في امتحان CMRP: المخطط مقابل المجدول مقابل المشرف
+
+إذا أراد واضع امتحان CMRP اختبار فهم المرشح لجوهر إدارة الأعمال، فأكثر سؤال كلاسيكي يطرحه يدور حول حدود الأدوار الثلاثة: من يكتب خطوات الفك ويحجز قطع الغيار؟ ومن يحجز موعد إيقاف المعدة مع الإنتاج ويكتب أسماء الفنيين؟ ومن يتصرف حين ينفجر خط هيدروليكي فجأة صباح الثلاثاء؟
+
+يضع دوك بالمر (Doc Palmer) في مرجعه الشهير *Maintenance Planning and Scheduling Handbook* قاعدة فصل صارمة تُعد العمود الفقري لرفع وقت الشغل الفعلي للفنيين (Wrench Time):
+
+- **<TermDecoder client:load lang="ar" term="المخطط" fullName="Maintenance Planner" plain="مهندس أو فني خبير يصنع حزم العمل للأسابيع القادمة، ويجيب عن سؤال: ماذا وكيف؟ — خطوات العمل، المهارات، تصاريح العزل LOTO، الأدوات الخاصة، وقطع الغيار المحجوزة." analogy="مثل المهندس المعماري الذي يعد الرسومات والمقاسات وقائمة الخامات كاملة قبل وصول عمال البناء." />:** يعمل في أفق زمني مستقبلي (`W+1` إلى `W+4`). يزور الموقع، يراجع سجل الأصل، يكتب خطوات واضحة، ويتأكد من توفر المواد وتجهيزها في صندوق المهمة (Kitting). **لا يطارد طوارئ اليوم، ولا يحدد أسماء الفنيين في الجدول اليومي.**
+- **<TermDecoder client:load lang="ar" term="المجدول" fullName="Maintenance Scheduler" plain="منسّق الأسبوع القادم، ويجيب عن سؤال: متى ومن؟ — يتفق مع الإنتاج على نافذة تسليم المعدة ويطابق الساعات المطلوبة مع أسماء الفنيين المتاحين." analogy="مثل منسّق جدول العمليات الجراحية الذي يحجز غرفة العمليات ويحدد أسماء الفريق الطبي وتوقيت البدء." />:** يبني الجدول الأسبوعي كالتزام رسمي متبادل بين الصيانة والإنتاج، بحيث يصل الجدول إلى 100% من صافي الطاقة المتاحة للفنيين بعد خصم الإجازات والتدريب والصيانة الوقائية.
+- **المشرف الميداني (Field Supervisor):** يدير التنفيذ اليومي الحي (`Today`). يقود الفنيين في الميدان، يتابع جودة العمل وإجراءات السلامة، ويتعامل مع الأعطال الطارئة التي تقتحم اليوم دون أن يضطر المخطط لترك مكتبه وخطط المستقبل.
+
+من المبادئ الأساسية أيضاً لدى دوك بالمر أن **المخطط الجيد لا يعيد اختراع العجلة**: كلما أتم الفريق إصلاحاً متكرراً على مضخة أو مروحة، يُحفظ ذلك العمل كخطة قياسية (Standard Job Plan / Library) داخل نظام CMMS ليُعاد استخدامه وتطويره في المرات القادمة بدلاً من البدء من الصفر. ولتبسيط مراجعة هذه القواعد قبل امتحان CMRP، يلخص بالمر جوهر التخطيط والجدولة في نقاط تشغيلية متكاملة:
+
+- **قواعد التخطيط الأساسية:** قسم التخطيط منفصل عن الإشراف اليومي؛ يركز على العمل المستقبلي فقط؛ يعتمد على ملفات الأصول والمكتبات القياسية؛ يحدد المهارات وعدد الساعات والقطع بدقة دون استدراج إلى المهام اليومية؛ ويستفيد من التغذية الراجعة الصادقة بعد كل تنفيذ.
+- **قواعد الجدولة الأساسية:** تُجدول الأعمال حسب الأولوية الحقيقية وتوفر المواد؛ يُبنى الجدول الأسبوعي على التوقعات الفعلية للطاقة المتاحة بنسبة 100%؛ يركز الجدول على عدد الساعات والمهارات قبل تثبيت الأسماء اليومية؛ ويتولى المشرف الميداني ضبط التنفيذ اليومي وتغطية الأعطال الطارئة دون هدم استقرار بقية الأسبوع.
+
+كما يربط المخطط بين إعداد الإجراءات وبين التجهيز المادي في المستودع عبر **صندوق المهمة (Work Order Kitting)**: قبل أن يدرج المجدول أمر الشغل على جدول الأسبوع القادم، يتحقق أمين المخزن من وجود جميع القطع والجوانات والبراغي المطلوبة في صندوق واحد معنون برقم أمر الشغل. هذه الخطوة البسيطة تمنع وقوف الفنيين في طابور المخزن وتزيل أحد أكبر أسباب ضياع وقت العمل الفعلي داخل المصانع.
+
+<PlannerVsSchedulerVisual client:visible lang="ar" />
+
+<Callout type="tip">
+**لماذا نحمي المخطط من طوارئ اليوم؟** لأن كل ساعة ينسحب فيها المخطط لمطاردة قطعة غيار مستعجلة اليوم تعني خسارة خطط كاملة للأسبوع القادم؛ فتعود الورشة إلى الدوران في حلقة مفرغة من الإطفاء التفاعلي وضعف الإنتاجية.
+</Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="مين الشخص المسؤول عن تحديد رقم قطعة الغيار وحجزها وكتابة خطوات الفك والتركيب، ومين اللي بيحدد الفني «أحمد» هينزل يوم الثلاثاء الساعة 9؟"
-  hint="المخطط = ماذا وكيف • المجدول = متى ومن!"
+  question="تحتاج الطلمبة P-104 إلى استبدال مانع تسرب الأسبوع القادم. من المسؤول عن حجز قطعة الغيار وكتابة خطوات الفك وعزم ربط المسامير، ومن المسؤول عن تحديد الفني «طارق» يوم الثلاثاء الساعة 08:00؟"
+  hint="تذكر المعادلة: المخطط = ماذا وكيف • المجدول = متى ومن."
   options={[
     {
-      label: 'المجدول يكتب الخطوات ويحجز القطع، والمخطط يكتب اسم أحمد والميعاد.',
-      isCorrect: false,
-      feedback: 'لأ، إنت عكستهم! احفظها: التخطيط (ماذا وكيف) ← الجدولة (متى ومن).',
+      label: 'المخطط يكتب الخطوات ويحجز القطعة، والمجدول يحدد طارق ويوم الثلاثاء.',
+      isCorrect: true,
+      feedback: 'إجابة دقيقة. هذا الفصل الزمني والوظيفي هو القاعدة المعتمدة في SMRP ومرجع Doc Palmer.',
     },
     {
-      label: 'المخطط (الخطوات والقطع) — والمجدول (اسم أحمد ويوم الثلاثاء).',
-      isCorrect: true,
-      feedback: 'ممتاز! الفصل ده من أكتر الأسئلة تكراراً في امتحان CMRP.',
+      label: 'المجدول يحجز القطعة ويكتب الخطوات، والمخطط يكتب اسم طارق.',
+      isCorrect: false,
+      feedback: 'تم عكس الدورين. المخطط للمحتوى الفني المستقبلي (ماذا وكيف)، والمجدول للتوقيت والأسماء (متى ومن).',
     },
   ]}
 />
 
-## 4. التغذية الراجعة والإغلاق
+## 5. مثال مصنعي محلول بالأرقام: مقارنة المخطط والفعلي للطلمبة P-104
 
-تأخير إغلاق أمر الشغل بيتركه "حصّالة مفتوحة" تتسرب ليها ساعات وقطع غلط، وبيبوظ مؤشر الأعمال المتراكمة! عشان كده **التغذية الراجعة الدقيقة** من الفني (ساعات فعلية + قطع مستهلكة + سبب العطل) هي اللي بتعلّم المخطط ومهندس الموثوقية.
+لنفترض أن مصنعاً كيميائياً يراقب أداء الطلمبة الحرجة `P-104` داخل نظام CMMS. بعد قبول الطلب في بوابة التصفية وتحويله إلى أمر شغل رسمي `WO-40819`، أعد المخطط التقديرات التالية لحزمة العمل المجهزة مسبقاً (Planned & Kitted):
+
+- **ساعات العمالة المخططة:** `6.0 h` (فني ميكانيكي أول وفني مساعد لمدة 3.0 ساعات عمل متزامنة، أي `2 × 3.0 = 6.0 h`).
+- **تكلفة القطع المحجوزة:** مانع تسرب ميكانيكي `#4412` بقيمة `$520`، مع جوانات ومسامير استانلس بقيمة `$45` (إجمالي المواد المخططة = `$565`).
+- **متوسط سعر ساعة العمل المحمّلة:** `$40/h` (إجمالي العمالة المخططة = `6.0 × 40 = $240`).
+- **إجمالي التكلفة المخططة لأمر الشغل:** `$565 + $240 = $805`.
+
+أثناء التنفيذ الميداني، وصل الفنيان ومعهما صندوق المهمة مكتمل القطع (Kitted) وتصريح العزل LOTO جاهز وموقّع، فانتهى الفك والتركيب واختبار التشغيل في `5.5 h` فقط دون أي رحلات انتظار للمخزن، واستُهلكت المواد المخططة نفسها بقيمة `$565`.
+
+1. **إجمالي التكلفة الفعلية:** `5.5 × $40 + $565 = $220 + $565 = $785`.
+2. **انحراف الساعات (Labor Variance):** `(5.5 − 6.0) ÷ 6.0 = −8.3%` (وفر مقداره `0.5 h`).
+3. **انحراف التكلفة الكلي:** `$785 − $805 = −$20` (وفر مقداره `2.5%`).
+
+الآن قارن هذا السيناريو المنضبط بحالة افتراضية مماثلة نُفّذت **بدون تخطيط أو تجهيز مسبق** بعد توقف مفاجئ في منتصف الليل: يستهلك الفريق ساعات إضافية في البحث عن القطع وانتظار التصريح ومحاولة تحديد عزم الربط، ليرتفع إجمالي الساعات الفعلية إلى `10.0 h` بأجر إضافي (`$60/h` أي `$600` عمالة)، مع رسوم شحن مستعجل للقطعة بقيمة `$150`، لتقفز التكلفة المباشرة إلى `$1,315` بدلاً من `$785` — أي زيادة تفوق `67%` فوق التكلفة المخططة، عدا خسارة توقف الإنتاج نفسه! وتُحسب المعادلات المرجعية المستخدمة في تقييم أوامر الشغل ببساطة كالتالي:
+
+- **نسبة انحراف الساعات:** `` `(Actual Hours − Planned Hours) ÷ Planned Hours × 100%` `` — وكلما اقتربت النتيجة من الصفر أو انخفضت بثبات دون المساس بالجودة، زادت موثوقية الجدول الأسبوعي.
+- **معامل تضخم الطوارئ:** `` `Emergency Total Cost ÷ Planned Total Cost = $1,315 ÷ $785 = 1.68` `` — وهو دليل رقمي واضح على لماذا يؤدي إهمال التخطيط والتجهيز المسبق إلى استنزاف الميزانية بسرعة.
+
+<Callout type="example">
+**الدرس التحليلي من هذا المثال:** انخفاض الزمن الفعلي عن المخطط (`5.5 h` مقابل `6.0 h`) لا يدعو لتعديل الرقم في السجل ليبدو مطابقاً! القيمة الحقيقية تكمن في حفظ الرقم الفعلي الصادق ومراجعة السبب: لو تكرر هذا الأداء على ثلاث أوامر شغل متتالية للنوع نفسه من الطلمبات، يحدّث المخطط الخطة القياسية إلى `5.5 h` فتتحرر طاقة إضافية في الجدول الأسبوعي للمصنع.
+</Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="فني خلّص إصلاح الطلمبة وكتب في خانة الملاحظات: «تم الإصلاح بنجاح». هل التغذية الراجعة دي كافية؟"
-  hint="هل «تم الإصلاح» فيها ساعات فعلية أو سبب عطل أو قطع متغيرة تفيد مهندس الموثوقية؟"
+  question="إذا كان الوقت المخطط لصيانة طلمبة 6.0 ساعات وأتمها الفنيان فعلياً في 5.5 ساعات، فما التصرف الصحيح عند إغلاق أمر الشغل؟"
+  hint="فكر في مبدأ صدق البيانات والتحسين المستمر للخطط القياسية."
   options={[
     {
-      label: 'آه طبعاً، المهم الطلمبة اشتغلت!',
-      isCorrect: false,
-      feedback: 'جملة إنشائية بلا قيمة تحليلية! مش هنعرف نطور خططنا ولا نحلل الأعطال المتكررة.',
+      label: 'تسجيل الساعات الفعلية 5.5 ساعات كما حدثت لمراجعة دقة الخطة القياسية وتحسين التقديرات.',
+      isCorrect: true,
+      feedback: 'صحيح! التباين الحقيقي (−8.3%) هو المعلومة التي تساعد المخطط على معايرة خططه المستقبلية.',
     },
     {
-      label: 'لأ، لازم بيانات حقيقية: ساعات فعلية، قطع مستبدلة، سبب ظاهري، وملاحظات الفحص.',
-      isCorrect: true,
-      feedback: 'صح! البيانات الدقيقة هي الوقود اللي بيطور المخطط ويحسّن الموثوقية.',
+      label: 'تسجيل 6.0 ساعات لتطابق المخطط وتبدو نسبة الالتزام مثالية.',
+      isCorrect: false,
+      feedback: 'التلاعب بالساعات الفعلية يقتل التعلم المستمر ويزيف الطاقة الحقيقية المتاحة في الجدول الأسبوعي.',
     },
   ]}
+/>
+
+## 6. التغذية الراجعة ورموز الأعطال (ISO 14224) وبوابة الإغلاق
+
+أكثر لحظة حساسة تضيع فيها قيمة نظام CMMS هي لحظة إغلاق أمر الشغل. في كثير من المصانع، يتعب الفني بعد ساعات العمل الميدانية فيكتب في خانة الملاحظات جملة سريعة مثل: «تم الإصلاح بنجاح» ثم يضغط إغلاق. هذه الجملة الإنشائية عديمة القيمة تماماً في هندسة الموثوقية: لا يمكن لبرنامج التحليل أن يفهم منها هل كان الخلل تسريباً أم اهتزازاً، وهل حدث بسبب تآكل طبيعي أم خطأ تركيب بشري أم تجويف (Cavitation).
+
+هنا يأتي دور معيار <TermDecoder client:load lang="ar" term="ISO 14224" fullName="ISO 14224 Reliability & Maintenance Data Standard" plain="معيار دولي يوحّد لغة تسجيل بيانات الأعطال والصيانة عبر ثلاثة رموز قياسية متسلسلة: المشكلة ← السبب ← العلاج." analogy="مثل أكواد التشخيص الطبية الموحدة التي تجعل كل طبيب ومستشفى يقرأ حالة المريض بنفس اللغة الرقمية." />. باستخدام ثلاثية الرموز (`Problem → Cause → Remedy`) بجانب الساعات الفعلية وقطع الغيار المستهلكة، تتحول كل تذكرة مغلقة إلى نقطة بيانات هندسية جاهزة لتحليل منحنى ويبول وترتيب الأعطال المزمنة (Pareto).
+
+<WorkOrderClosureLoopVisual client:visible lang="ar" />
+
+في مثال الطلمبة `P-104`، يُسجَّل الإغلاق القياسي على النحو التالي:
+- **المشكلة (Problem / Failure Mode):** `LEK` — تسريب خارجي عند مانع التسرب.
+- **السبب (Cause):** `WEC` — تآكل واحتكاك طبيعي مع العمر التشغيلي.
+- **العلاج (Remedy):** `RPL` — استبدال كامل لمانع التسرب الميكانيكي.
+- **الساعات والمواد:** `5.5 h` فعلية + قطعة رقم `#4412`.
+
+عندما تتجمع عشرات السجلات النظيفة بهذا المستوى عبر عام كامل، يستفيد المصنع من ثلاث أدوات اعتمادية كبرى لا يمكن تشغيلها بالبيانات العشوائية: أولاً، **تحليل باريتو للأعطال المزمنة (Bad-Actor Pareto)** الذي يرتّب الأصول حسب تكلفة التوقف وتكرار الأعطال؛ ثانياً، **توزيع ويبول (Weibull Analysis)** الذي يفرّق إحصائياً بين وفيات الرضع والأعطال العشوائية والتآكل الزمني؛ ثالثاً، **تحسين الخطط القياسية ومراجعات RCM** التي تزيل المهام غير المجدية وتركز الجهد الهندسي على أنماط الفشل الحقيقية ذات الأثر المالي والسلامي الأكبر.
+
+ولضمان اتساق التغذية الراجعة بين جميع الورديات، يعتمد مشرف الصيانة قائمة فحص سريعة قبل الإغلاق الفني تشمل: التأكد من تسجيل رقم الأصل الصحيح وليس رقم خط إنتاج عام، مطابقة قطع الغيار المصروفة من المخزن مع الفعليات الميدانية، تدوين أي ملاحظة تخص صعوبة الوصول أو نقص أداة خاصة، والتحقق من إعادة المعدة إلى التشغيل بحالة آمنة ومستقرة.
+
+ولا يكتمل الانضباط إلا بـ **سرعة الإغلاق الفني والمالي** والتحقيق في الانحرافات الكبيرة. في إدارات الصيانة الناضجة، يُعد الإغلاق مرحلتين متكاملتين: إغلاق فني (Technical Complete) ينفذه المشرف بعد التحقق من جودة العمل والرموز والساعات، يليه إغلاق مالي نهائي (Financial Close) ينجزه قسم التكاليف بعد التأكد من ترحيل جميع فواتير المقاولين والمواد. ترك أمر شغل منتهٍ في حالة «مفتوح» لعدة أشهر يخلق ثلاث مشكلات فورية: أولاً، يتحول الأمر إلى حصّالة مالية مفتوحة تتسرب إليها ساعات وقطع من مهام أخرى بالخطأ؛ ثانياً، تتأخر المحاسبة في تحميل المصروف الفعلي على مركز تكلفة الأصل؛ ثالثاً، يتشوه مؤشر الأعمال المتراكمة (Backlog) بأعمال انتهت فعلياً في الميدان لكنها ما زالت محسوبة ضمن حجم العمل المنتظر.
+
+<Callout type="tip">
+**بوابة مراجعة التباين (Variance Audit Gate):** ضع قاعدة واضحة في فريقك: أي أمر شغل يتجاوز وقته الفعلي التقدير المخطط بأكثر من `20%` بالزيادة أو النقصان يمر بمراجعة سريعة مع المخطط قبل الإغلاق النهائي؛ ليس بغرض اللوم، بل لفهم ما إذا كان السبب خطأ في التقدير أو نقصاً في الأدوات أو عائقاً ميدانياً يجب حله في الخطة القياسية القادمة.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ظل أمر شغل لعمرة ضاغط هواء مكتملة فعلياً في حالة «مفتوح» لمدة 6 أشهر في نظام CMMS. ما الأثر الأبرز لهذه الممارسة؟"
+  hint="فكر في دقة الميزانية الشهرية ومؤشر التراكم (Backlog)."
+  options={[
+    {
+      label: 'بقاء وعاء مالي مفتوح تتسرب إليه ساعات وقطع خاطئة وتشويه مؤشر الأعمال المتراكمة.',
+      isCorrect: true,
+      feedback: 'أحسنت! التأخير في الإغلاق يفسد دقة التكاليف الفعلية للأصل ويرفع رقم التراكم زيفاً.',
+    },
+    {
+      label: 'توقف الضاغط تلقائياً بعد مرور 6 أشهر من بقاء التذكرة مفتوحة.',
+      isCorrect: false,
+      feedback: 'الأثر محاسبي ومعلوماتي داخل CMMS ولا يتسبب في إيقاف فيزيائي آلي للمعدة.',
+    },
+  ]}
+/>
+
+## 7. خلاصة سريعة وأبرز فخاخ امتحان CMRP
+
+- **لا توجد صيانة خارج نظام CMMS:** أي عمل غير موثق على رقم أصل محدد يمحو ذاكرة المصنع ويمنع حساب MTBF وMTTR وتكلفة الأصل الحقيقية.
+- **الفخ الأول — أوامر الشغل العامة (Blanket WOs):** استخدام تذكرة شهرية عامة باسم الورشة يُعد خسارة استراتيجية كاملة لتاريخ المعدة وميزانيتها.
+- **الفخ الثاني — خلط طلب العمل بأمر الشغل:** طلب العمل (`WR-NEW`) إشعار غير معتمد، وأمر الشغل (`WO-APPR`) وثيقة رسمية ممولة تمر عبر بوابة التصفية اليومية.
+- **الفخ الثالث — خلط المخطط بالمجدول:** المخطط يجيب عن *ماذا وكيف* للمستقبل (`W+1..W+4`)، والمجدول يجيب عن *متى ومن* للأسبوع القادم (`W0`)، والمشرف يقود تنفيذ *اليوم*.
+- **الفخ الرابع — التغطية الجزئية والإغلاق السطحي:** سجّل جميع فئات العمل (أعطال، وقائية، تنبؤية، تعديلات)، وأغلق التذاكر بسرعة باستخدام رموز **ISO 14224** الثلاثية مع الساعات الفعلية الصادقة.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 4.2"
+  eyebrow="الخطوة التالية في المحطة الرابعة"
+  headline="عند بوابة التصفية: كيف نرتب عشرات الطلبات بعدل بدلاً من الاستجابة لأعلى صوت؟"
+  body="بعد أن حمينا قسم التخطيط ببوابة التصفية (Gatekeeping)، نحتاج إلى معيار موضوعي يحدد أي أمر شغل يستحق الأولوية الأولى. في الدرس 4.2 سنتعرف على مؤشر RIME الذي يجمع بين حرجية المعدة وأهمية العمل ليمنع السياسة والمحسوبية من تحريك جدول الصيانة."
 />
 
 </LangSection>
@@ -138,96 +300,250 @@ import { quizCmrp41 } from '../../../data/quiz/cmrp/quiz-cmrp-4-1';
   variant="start"
   lang="en"
   stepLabel="STEP 10 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Start of Station 4 (27% of the Exam)"
-  headline="Turning reliability strategies into disciplined daily execution inside CMMS!"
-  body="Work Management holds ~27% of the CMRP exam. Without recorded work orders, even the best strategy turns into unmeasurable firefighting."
-  question="If a technician repairs a pump without logging a work order in CMMS, what happens to your plant memory a year later?"
+  eyebrow="Where We Are in the Story — Opening Station 4 (Work Management)"
+  headline="How do reliability strategies become disciplined daily execution inside the CMMS?"
+  body="After building leadership, reliability engineering, and governance foundations in Station 3, we now enter the operational engine room: Work Management. It is the single largest pillar on the CMRP exam because even world-class reliability strategies collapse when repairs happen verbally outside recorded work orders."
+  question="If a technician repairs a critical pump and replaces a seal without opening a CMMS work order, what happens to your plant memory and cost accuracy a year later?"
 />
 
-## 1. Before the factory: the hospital patient chart
+## 1. Before the Factory: The Hospital Medical Chart and the CMMS
 
-Imagine a doctor never writing notes in a patient's chart — nobody could track past treatments or costs. <TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="The electronic medical record for every machine: logging faults, parts, hours, and costs." analogy="Just like a hospital chart for your assets." /> follows one iron rule: **if it is not in the CMMS, it never happened!**
+Imagine a patient visiting a specialist clinic every month with sudden spikes in blood pressure. If the doctor prescribes a new treatment at each visit without writing a single line in the medical chart, and management asks a year later how many episodes occurred, which medications were tried, what prior labs showed, and what total care cost — nobody can give a trustworthy answer. Every future intervention becomes blind guesswork anchored solely to the memory of whoever happens to be on shift.
 
-## 2. Follow one real ticket through all 6 stages
+Industrial plants face the exact same dilemma with every centrifugal pump, compressor, electric motor, and control valve. A <TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="The central database serving as an electronic medical chart for every plant asset: logging failure history, work orders, spare parts, labor hours, and maintenance costs." analogy="Just like a hospital electronic chart that guides every diagnosis before treatment begins." /> is far more than an administrative filing tool. As Terry Wireman emphasizes in his authoritative work on CMMS implementation, it is the single source of engineering and financial truth for the entire maintenance organization.
+
+<CmmsMedicalFileVisual client:visible lang="en" />
+
+The golden rule repeated across every reliability audit and CMRP exam is uncompromising: **if maintenance work is not recorded inside the CMMS, in plant history it never happened.** A pump may restart two hours after an informal phone call, yet its true repair cost disappears into an unallocated overhead bucket, its failure mode leaves zero trace, and metrics such as MTBF and MTTR lose all mathematical credibility. Worse still, when leadership asks for the top ten assets draining the maintenance budget, no defensible answer exists because chronic failures vanished outside the system.
+
+Relying on tribal memory — the veteran technician who "knows the sound of every pump" — exposes a facility to dual institutional risk. First, unwritten knowledge walks out the door at retirement or transfer. Second, management stays blind to chronic bad-actor assets that quietly consume the maintenance budget through dozens of small, unrecorded interventions. Purchasing and storeroom teams also lose accurate reorder points because unallocated withdrawals corrupt historical usage rates.
+
+To make this electronic medical chart work reliably, Terry Wireman stresses three Master Data pillars inside the CMMS:
+
+- **Clear Asset Hierarchy:** Structuring the plant from top to bottom (Site → Production Line → System → Equipment → Replaceable Component). Unique asset tags keep history on duty pump `P-104A` completely separate from standby pump `P-104B`.
+- **Equipment Bill of Materials (BOM):** Linking every asset to its exact spare-part numbers (such as mechanical seal `#4412` and bearing kits). Planners find verified parts instantly instead of searching manually through thousands of storeroom SKUs.
+- **Complete Work-Category Coverage:** Tracking must never stop at emergency breakdowns. Corrective repairs, Preventive Maintenance (PM), Predictive Maintenance (PdM) routes, engineering modifications, and safety items must all run through the CMMS so performance KPIs reflect 100% of actual craft labor.
+
+Standing Work Orders have one legitimate purpose only: capturing non-asset overhead such as workshop housekeeping, morning safety briefings, or scheduled training. Expanding a standing ticket to absorb real pump or motor repairs under the excuse of saving clerical effort blinds management to which specific production line or machine is truly consuming craft hours.
+
+<Callout type="warn">
+**Golden Rule of CMMS Discipline:** Work performed without an asset-specific work order erases plant memory. Blanket month-end tickets such as "General Workshop Maintenance" are simply a disguised form of non-documentation, hiding true asset cost and corrupting reliability calculations.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="At a chemical plant, technicians complete daily pump repairs without individual work orders and charge all month-end labor to one blanket ticket titled 'General Workshop Maintenance.' What is the most serious strategic loss?"
+  hint="Think about the reliability engineer’s ability to track individual asset history and costs."
+  options={[
+    {
+      label: 'Loss of asset history, making true cost tracking, MTBF/MTTR calculation, and bad-actor analysis impossible.',
+      isCorrect: true,
+      feedback: 'Correct. Blanket tickets bury failure frequencies and spare-parts spend inside one blind account, blocking any data-driven reliability improvement.',
+    },
+    {
+      label: 'An automatic monthly increase in electrical power draw across all plant motors.',
+      isCorrect: false,
+      feedback: 'The CMMS is an information system and does not physically alter motor current; the damage is lost data integrity.',
+    },
+  ]}
+/>
+
+## 2. The Six Stages of the Work Order Lifecycle
+
+To prevent maintenance from degenerating into improvisation, every task travels through six disciplined, sequential stages inside the CMMS. Each stage has defined inputs, a clear accountable owner, a tracked status code, and a verified handoff to the next stage. Skipping straight from a verbal report to wrench work is reserved strictly for genuine safety, environmental, or critical line-stop emergencies — and even those receive a formal work order for post-event tracking, cost settlement, and root-cause analysis.
+
+Trace a realistic minor seal weep on centrifugal Pump `P-104` across the full six-station routing rail:
 
 <CmmsTicketJourneyVisual client:visible lang="en" />
 
-<WorkOrderLifecycleVisual client:visible lang="en" />
+At the very front of the process, teams must separate two documents that beginners routinely confuse:
+
+- **<TermDecoder client:load lang="en" term="Work Request" fullName="Work Request (WR)" plain="An unvalidated initial notification submitted by an operator or technician describing observed symptoms such as leakage, noise, or heat — with no budget approval yet." analogy="Like a patient intake form filled out at reception before a physician confirms the diagnosis." />:** Captures physical symptoms, exact asset tag, and location clearly without forcing the requester to guess the root cause.
+- **<TermDecoder client:load lang="en" term="Work Order" fullName="Work Order (WO)" plain="A formally approved, funded, and cost-coded authorization created after screening, ready for planning, scheduling, execution, and financial settlement." analogy="Like an approved clinical treatment plan authorizing prescriptions and diagnostic labs." />:** Issued only after confirming the defect warrants consuming maintenance hours and storeroom inventory.
+
+Because downstream accuracy depends heavily on intake clarity, compare two real-world requests. A weak notification stating "Pump broken, send someone fast" forces the Planner to spend an hour just locating which pump and what symptom occurred. A clear, factual notification states: "Pump `P-104A` — intermittent dripping (roughly 5 drops per minute) from the mechanical seal housing on the coupling side while running at `4.2 bar` discharge pressure." That objective symptom description gives planning immediate traction without guessing the root cause.
 
 <FlowChart
-  title="The six stages of the work order lifecycle"
+  title="Six Stages of the CMMS Work Order Lifecycle"
   steps={[
-    { title: 'Work identification', detail: 'Detecting the fault and logging a work request with symptom description and asset number.', icon: '🔎', type: 'start' },
-    { title: 'Screening & gatekeeping', detail: 'A joint daily review that approves genuine requests, rejects non-beneficial ones, and merges duplicates.', icon: '🚧', type: 'decision' },
-    { title: 'Detailed planning', detail: 'The planner answers: what and how — steps, skills, permits, and spare parts.', icon: '📐' },
-    { title: 'Scheduling', detail: 'The scheduler answers: when and who — a release window with production and technician assignment.', icon: '🗓' },
-    { title: 'Execution & feedback', detail: 'Executing the work package and recording actual hours and consumed parts.', icon: '🔧' },
-    { title: 'Closure', detail: 'Posting costs, variance analysis, and updating the asset history record.', icon: '🏁', type: 'end' },
+    { title: 'Work Identification', detail: 'Detect physical symptoms and log a Work Request (WR-NEW) with asset tag and location.', icon: '01', type: 'start' },
+    { title: 'Screening & Gatekeeping', detail: 'Daily joint review approving valid needs, merging duplicates, and rejecting noise (WO-APPR).', icon: '02', type: 'decision' },
+    { title: 'Detailed Planning', detail: 'Define steps, crafts, LOTO permits, tools, and staged parts inside a ready package (WO-PLAN).', icon: '03' },
+    { title: 'Weekly Scheduling', detail: 'Lock release windows with Operations and assign named technicians within net capacity (WO-SCHD).', icon: '04' },
+    { title: 'Execution & Feedback', detail: 'Execute safely and record actual labor hours, parts used, and ISO 14224 codes (WO-INPR).', icon: '05' },
+    { title: 'Closure & History', detail: 'Post actual costs, review variance, and update the permanent asset record (WO-CLSD).', icon: '06', type: 'end' },
   ]}
-  caption="Unrecorded work outside the system erases plant memory."
+  caption="Disciplined handoffs prevent casual requests from turning into reactive chaos and protect cost accuracy."
 />
 
-## 3. Classic exam distinction: <TermDecoder client:load lang="en" term="Planner" fullName="Maintenance Planner" plain="Answers WHAT and HOW (steps, parts, tools, permits) for future work." analogy="Prepares the full recipe and ingredients before cooking." /> vs <TermDecoder client:load lang="en" term="Scheduler" fullName="Maintenance Scheduler" plain="Answers WHEN and WHO (production window + named technicians)." analogy="Sets dinner time and who cooks." />
+<WorkOrderFlow client:load lang="en" />
+
+As a work order crosses from Planning (`WO-PLAN`) into Scheduling (`WO-SCHD`), disciplined plants track backlog status codes precisely rather than dumping every open ticket into one pool. Healthy CMMS backlogs separate **Ready-to-Schedule** jobs (complete procedure, staged parts, verified permits) from **Waiting for Parts** items (pending storeroom delivery) and **Waiting for Outage** jobs (deferred until a scheduled production window). That status separation stops schedulers from loading incomplete work onto next week’s plan only to cancel it on execution morning.
+
+## 3. The Daily Safety Valve: Screening & Gatekeeping
+
+What happens in a plant where operators submit forty Work Requests every day — half duplicating an issue already logged by the previous shift, and a quarter requesting cosmetic preferences such as repainting an isolated handrail with zero operational or safety impact? If every raw request flowed straight to the Planner’s desk, the planning function would choke within a single week. Skilled planners would waste hours walking down duplicate issues and kitting materials for requests destined to be rejected, while truly critical defects wait behind the noise.
+
+That is precisely why <TermDecoder client:load lang="en" term="Gatekeeping" fullName="Screening & Gatekeeping" plain="A brief daily joint review between Maintenance and Operations to validate incoming requests, merge duplicates, reject low-value items, and convert genuine faults into official Work Orders." analogy="Just like hospital emergency triage that routes patients appropriately before tying up operating rooms." /> exists. Conducted every morning in roughly 15 to 20 minutes with Operations, Maintenance supervision, and Planning, each incoming request exits with one of four clear decisions:
+
+1. **Approve:** A verified, value-adding need converts into an official Work Order (`WO-APPR`) with an initial priority and enters the planning backlog.
+2. **Merge:** A duplicate notification links directly to the existing open Work Order so the second requester still receives closure feedback without creating parallel rework.
+3. **Reject with Feedback:** A non-beneficial or out-of-scope wish closes with a clear, respectful explanation so operators continue trusting the reporting channel.
+4. **Route to Operational Care:** Minor housekeeping or basic operator-level adjustments return to daily operator routines rather than consuming craft maintenance capacity.
+
+<WorkOrderLifecycleVisual client:visible lang="en" />
+
+<Callout type="myth">
+**Common Plant Myth:** Some managers assume gatekeeping means discouraging operators from reporting defects. In reality, operators are the front line of early detection. The goal is to welcome every legitimate observation while maintaining a professional filter between initial symptom reporting and committed execution budgets.
+</Callout>
+
+## 4. Classic CMRP Exam Distinction: Planner vs. Scheduler vs. Supervisor
+
+Whenever CMRP exam writers want to test real mastery of Work Management, they return to role boundaries: who defines repair steps and reserves spare parts? Who locks equipment release windows with Operations and assigns named technicians? And who redirects crews when a hydraulic hose bursts during today’s shift?
+
+Doc Palmer’s classic *Maintenance Planning and Scheduling Handbook* establishes a strict separation rule designed to maximize productive wrench time:
+
+- **<TermDecoder client:load lang="en" term="Planner" fullName="Maintenance Planner" plain="An experienced specialist who builds complete future job packages answering What & How: steps, crafts, LOTO permits, special tools, and reserved spare parts." analogy="Like an architect preparing complete blueprints and bills of material before construction crews arrive." />:** Works on future time horizons (`W+1` through `W+4`). Walks down equipment, reviews asset history, writes clear procedures, and stages parts in kitted boxes. **Never chases today’s emergencies and never assigns daily crew names.**
+- **<TermDecoder client:load lang="en" term="Scheduler" fullName="Maintenance Scheduler" plain="The upcoming-week coordinator answering When & Who: negotiating release windows with Operations and matching named technicians to net available hours." analogy="Like an operating-room coordinator booking surgical slots and assigning the named medical team." />:** Builds the weekly schedule as a mutual commitment between Maintenance and Operations covering 100% of net available crew hours after accounting for vacations, training, and standing PMs.
+- **Field Supervisor:** Owns live daily execution (`Today`). Directs crews on the floor, ensures workmanship and safety compliance, and handles urgent breaks without pulling the Planner away from future readiness.
+
+Another core Doc Palmer principle is that **good planners never reinvent the wheel**: once the team completes a recurring pump or fan repair, the refined procedure saves back into the CMMS as a Standard Job Plan library entry for rapid reuse on future work orders. For quick CMRP exam recall, Palmer’s operating principles distill cleanly into two pillars:
+
+- **Core Planning Principles:** Planning operates in a dedicated department separate from daily supervision; focuses strictly on future work; maintains asset-file job libraries; specifies crafts, hours, and parts without chasing today’s fires; and continuously refines estimates through honest craft feedback.
+- **Core Scheduling Principles:** Schedules pull from job plans according to priority and material readiness; load next week to 100% of net available crew hours; match craft hours before assigning daily individual names; and leave live execution control and emergency redirection to the Field Supervisor.
+
+Planners also connect paperwork directly to physical readiness through **Work Order Kitting**: before the Scheduler commits a job to next week’s plan, the storeroom stages all required seals, gaskets, and fasteners inside a labeled bin tagged with the work order number. That single discipline eliminates storeroom queues and removes one of the largest sources of lost wrench time in industrial plants.
+
+<PlannerVsSchedulerVisual client:visible lang="en" />
+
+<Callout type="tip">
+**Why shield the Planner from today’s fires?** Every hour a Planner spends chasing an urgent part today steals preparation from next week’s schedule — trapping the entire department in an endless reactive loop and depressing wrench time.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="Who writes job steps and reserves parts, and who assigns Technician Ahmed for Tuesday at 9 AM?"
-  hint="Planner = What & How • Scheduler = When & Who!"
+  question="Pump P-104 needs a mechanical seal replacement next week. Who reserves the seal and writes the teardown steps and bolt torque values, and who assigns technician Tariq for Tuesday at 08:00?"
+  hint="Remember the core boundary: Planner = What & How • Scheduler = When & Who."
   options={[
     {
-      label: 'Scheduler writes steps; Planner assigns Ahmed.',
-      isCorrect: false,
-      feedback: 'Backwards! Keep the two roles strictly separated.',
+      label: 'Planner writes steps and reserves parts; Scheduler assigns Tariq and Tuesday.',
+      isCorrect: true,
+      feedback: 'Spot on. Separating technical future readiness from weekly timing and names follows both SMRP and Doc Palmer.',
     },
     {
-      label: 'Planner writes steps & reserves parts; Scheduler assigns Ahmed & Tuesday.',
-      isCorrect: true,
-      feedback: 'Spot on! One of the most tested CMRP rules.',
+      label: 'Scheduler writes steps and reserves parts; Planner assigns Tariq.',
+      isCorrect: false,
+      feedback: 'Backwards. Planners handle future technical content (What & How); Schedulers handle timing and crew names (When & Who).',
     },
   ]}
 />
 
-## 4. Feedback & closure
+## 5. Worked Plant Example: Planned vs. Actual Cost on Pump P-104
+
+Consider critical centrifugal Pump `P-104` tracked inside the CMMS. Once screened and authorized as Work Order `WO-40819`, the Planner builds the following baseline estimate for a planned, pre-kitted swap:
+
+- **Planned Labor Hours:** `6.0 h` (two mechanics working 3.0 clock hours simultaneously: `2 × 3.0 = 6.0 h`).
+- **Staged Materials:** Mechanical seal `#4412` at `$520`, plus gaskets and stainless fasteners at `$45` (total planned materials = `$565`).
+- **Loaded Labor Rate:** `$40/h` (total planned labor = `6.0 × $40 = $240`).
+- **Total Planned Work Order Cost:** `$565 + $240 = $805`.
+
+During field execution, the crew picks up the pre-kitted box and signed LOTO permits, completes the swap and functional test in `5.5 h` with zero storeroom delays, and consumes the planned `$565` in materials.
+
+1. **Actual Total Cost:** `5.5 × $40 + $565 = $220 + $565 = $785`.
+2. **Labor Hour Variance:** `(5.5 − 6.0) ÷ 6.0 = −8.3%` (`0.5 h` under plan).
+3. **Total Cost Variance:** `$785 − $805 = −$20` (`2.5%` favorable).
+
+Now contrast that disciplined execution against the **unplanned midnight breakdown** scenario: searching for missing parts, waiting on isolation permits, and improvising torque values stretches labor to `10.0 h` at overtime rate (`$60/h` = `$600`), plus `$150` in expedited freight. Direct cost jumps to `$1,315` instead of `$785` — more than `67%` higher than planned, before even counting lost production revenue! Two straightforward formulas anchor this financial review:
+
+- **Labor Variance %:** `` `(Actual Hours − Planned Hours) ÷ Planned Hours × 100%` `` — values hovering consistently near zero (or improving safely) signal a well-calibrated planning library.
+- **Emergency Premium Ratio:** `` `Emergency Total Cost ÷ Planned Total Cost = $1,315 ÷ $785 = 1.68` `` — concrete financial proof showing why skipping advance planning and kitting drains the maintenance budget rapidly.
+
+<Callout type="example">
+**Analytical Lesson:** Beating the estimate (`5.5 h` vs `6.0 h`) is no reason to overwrite the actual record to match plan. Recording honest actual hours drives continuous improvement: if three consecutive jobs on identical pumps finish in `5.5 h`, the Planner updates the standard job plan and unlocks real weekly capacity.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="A technician closes a ticket saying only 'Fixed successfully.' Enough?"
-  hint="Does that help future planning or root-cause analysis?"
+  question="A pump repair planned for 6.0 labor hours is completed safely in 5.5 hours. What should be logged at closeout?"
+  hint="Think about honest data and refining standard job plans."
   options={[
     {
-      label: 'Yes, as long as the pump runs.',
-      isCorrect: false,
-      feedback: 'Zero data for improving plans or tracking failure causes!',
+      label: 'Log the actual 5.5 hours so the planner can evaluate variance and sharpen future estimates.',
+      isCorrect: true,
+      feedback: 'Correct. Real variance (−8.3%) is the exact signal needed to calibrate standard job plans.',
     },
     {
-      label: 'No — log actual hours, parts replaced, observed cause, and notes.',
-      isCorrect: true,
-      feedback: 'Correct! Data-rich feedback closes the continuous learning loop.',
+      label: 'Overwrite the record to 6.0 hours so planned-versus-actual variance looks zero.',
+      isCorrect: false,
+      feedback: 'Fabricating actual hours destroys learning and hides true available crew capacity.',
     },
   ]}
 />
 
+## 6. Craft Feedback, ISO 14224 Codes, and Fast Closure
+
+The most fragile moment in the entire CMMS lifecycle is closeout. Exhausted after a field repair, technicians frequently type a single generic phrase such as "Fixed it, running fine" and hit Close. From a reliability engineering perspective, that sentence carries zero analytical value: software cannot tell whether the defect was a leak, vibration, or cavitation, nor whether it stemmed from normal wear-out or an installation alignment error.
+
+This is where <TermDecoder client:load lang="en" term="ISO 14224" fullName="ISO 14224 Reliability & Maintenance Data Standard" plain="An international taxonomy standardizing equipment failure records through three structured codes: Problem → Cause → Remedy." analogy="Just like standardized medical diagnosis codes allowing every hospital to read patient history consistently." /> transforms work orders into engineering intelligence. Pairing structured three-part codes (`Problem → Cause → Remedy`) with actual labor hours and spare-part numbers feeds Weibull analysis, bad-actor Pareto ranking, and continuous job-plan refinement automatically.
+
+<WorkOrderClosureLoopVisual client:visible lang="en" />
+
+For Pump `P-104`, compliant closeout logs:
+- **Problem (Failure Mode):** `LEK` — external fluid leakage at the mechanical seal.
+- **Cause:** `WEC` — wear-out through cumulative operating age.
+- **Remedy:** `RPL` — full replacement of the mechanical seal assembly.
+- **Actuals:** `5.5 h` labor + part `#4412`.
+
+When hundreds of clean records accumulate over a year, they unlock three major reliability disciplines impossible with informal notes: **Bad-Actor Pareto ranking** exposing assets driving the highest downtime and cost; **Weibull analysis** distinguishing infant mortality, random failures, and true wear-out; and **RCM and job-plan optimization** eliminating non-value tasks in favor of targeted engineering fixes.
+
+To keep feedback uniform across shifts, supervisors run a concise technical closeout checklist: confirm the specific asset tag rather than a generic line number, reconcile storeroom parts issued against parts actually installed, capture access constraints or missing specialty tools for the Planner, and verify safe handover back to Operations.
+
+Discipline also demands **prompt two-step closure**: a Technical Complete sign-off by the Supervisor verifying workmanship, codes, and actual hours, followed promptly by Financial Closure once contractor invoices and material issues post. Leaving a completed work order in "Open" status for months creates three immediate distortions: it acts as an open financial bucket attracting stray hours and wrong part withdrawals; it delays monthly cost allocation to the asset cost center; and it artificially inflates Backlog KPIs with jobs that are already physically finished.
+
+<Callout type="tip">
+**Variance Audit Gate:** Establish a simple team norm — any completed work order whose actual hours deviate from the planned estimate by more than `20%` (high or low) receives a quick review with the Planner before final closeout. The goal is never blame; it is fixing inaccurate estimates, missing tools, or hidden field obstacles inside the standard job plan.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A completed air compressor overhaul remains 'Open' in the CMMS for six months. What is the primary negative impact?"
+  hint="Think about monthly cost accuracy and Backlog indicators."
+  options={[
+    {
+      label: 'It stays an open cost bucket attracting mischarged hours/parts while distorting Backlog KPIs and monthly reports.',
+      isCorrect: true,
+      feedback: 'Right. Delayed closure corrupts both financial ledgers and true pending backlog visibility.',
+    },
+    {
+      label: 'The compressor shuts itself down automatically after 180 days with an open ticket.',
+      isCorrect: false,
+      feedback: 'The impact is financial and informational inside the CMMS, not an automatic physical trip.',
+    },
+  ]}
+/>
+
+## 7. Quick Summary and Top CMRP Exam Traps
+
+- **No maintenance outside the CMMS:** Unrecorded repairs erase asset history, hide true cost, and make MTBF/MTTR unreliable.
+- **Trap 1 — Blanket Work Orders:** Charging repairs to a general monthly workshop ticket destroys per-asset cost and reliability visibility.
+- **Trap 2 — Confusing WR with WO:** A Work Request (`WR-NEW`) is an unvalidated notification; a Work Order (`WO-APPR`) is an authorized, funded job that passed daily gatekeeping.
+- **Trap 3 — Mixing Planner and Scheduler:** Planners own *what and how* for future weeks (`W+1..W+4`); Schedulers own *when and who* for next week (`W0`); Supervisors execute *today*.
+- **Trap 4 — Partial Coverage and Lazy Closeout:** Track every work category (breakdown, PM, PdM, modifications) and close promptly with structured **ISO 14224** codes and honest actual hours.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 4.2"
+  eyebrow="Next Step in Station 4"
+  headline="At the screening gate, how do we prioritize competing work orders fairly without serving the loudest voice?"
+  body="Now that gatekeeping shields your planners from unvalidated noise, the team needs an objective scoring system. Lesson 4.2 introduces the RIME Index — combining asset criticality with work-type priority to keep politics out of the maintenance schedule."
+/>
+
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: مخطط تدفق أمر الشغل
-
-تتبع تحول طلب العمل عبر مراحله الست: انقر كل مرحلة لترى مسؤولها وحالة أمر الشغل في نظام CMMS والممارسة الفضلى فيها.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: Work Order Flowchart
-
-Follow the transformation of a work request through its six stages: click each stage to see its owner, the work order status in the CMMS, and the best practice within it.
-
-</LangSection>
-
-<WorkOrderFlow client:load />
 
 <LangSection lang="ar">
 
@@ -247,7 +563,7 @@ Follow the transformation of a work request through its six stages: click each s
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على دورة الحياة والتصفية والتغذية الراجعة والفصل بين المخطط والمجدول.
+ستة سيناريوهات عملية على دورة حياة أمر الشغل والتصفية والفصل بين الأدوار ورموز ISO 14224 والإغلاق المالي.
 
 </LangSection>
 
@@ -255,50 +571,8 @@ Follow the transformation of a work request through its six stages: click each s
 
 ## Review what you learned
 
-Scenario questions on the lifecycle, screening, feedback, and the separation between planner and scheduler.
+Six scenario-based questions covering the work order lifecycle, gatekeeping, role boundaries, ISO 14224 coding, and financial closure.
 
 </LangSection>
 
 <ScenarioQuiz quizId="quiz-cmrp-4-1" questions={quizCmrp41.questions} client:load />
-
-<LangSection lang="ar">
-
-## خلاصة
-
-- **دورة الحياة ست مراحل:** اكتشاف ثم تصفية ثم تخطيط ثم جدولة ثم تنفيذ ثم إغلاق فني ومالي.
-- **لا صيانة خارج نظام CMMS:** العمل غير المسجل يمحو تاريخ الأصل ويجعل حساب MTBF مستحيلاً.
-- **المخطط يجيب عن ماذا وكيف، والمجدول يجيب عن متى ومن** — فصل صارم يختبره الامتحان دائماً.
-- **التصفية اليومية** تحمي المخطط من الطلبات المكررة وغير المجدية قبل دخولها التخطيط.
-- **التغذية الراجعة الدقيقة والإغلاق السريع** يغلقان دائرة التحسين ويحميان دقة التكاليف والتراكم.
-
-<StoryBridge
-  variant="next"
-  lang="ar"
-  stepLabel="NEXT: LESSON 4.2"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="في مرحلة حراسة البوابة... مين يقرر أنهي طلب شغل يدخل الأول من غير ما يغلبنا «الصوت الأعلى»؟"
-  body="أكيد مش المدير اللي بيزعق أكتر! في الدرس الجاي (4.2 — مصفوفة RIME) هنتعلم المعادلة العادلة اللي بتحط كل أمر شغل في مكانه الصح وتحمي جدول الصيانة!"
-/>
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Summary
-
-- **A six-stage lifecycle:** identification, screening, planning, scheduling, execution, closure.
-- **No maintenance outside CMMS.**
-- **Planner = what & how; Scheduler = when & who.**
-- **Daily screening** blocks noise before planning.
-- **Rich feedback & fast closure** keep costs and backlog accurate.
-
-<StoryBridge
-  variant="next"
-  lang="en"
-  stepLabel="NEXT: LESSON 4.2"
-  eyebrow="Next Step in the Story"
-  headline="At the screening gate, how do we prioritize work fairly instead of serving whoever shouts loudest?"
-  body="Lesson 4.2 introduces the RIME Index — an objective number protecting your schedule from politics!"
-/>
-
-</LangSection>

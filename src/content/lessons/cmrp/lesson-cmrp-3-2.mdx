@@ -11,12 +11,12 @@ objectives:
   - "أن يحسب المتعلم كفاءة المعدات الكلية من عواملها الثلاثة: الإتاحة والأداء والجودة."
   - "أن يصنف الخسائر الست الكبرى ويربط كل خسارة بعاملها المؤثر في المعادلة."
   - "أن يشخص العامل المتدهور من رقم OEE الإجمالي ويقترح المعالجة المناسبة."
-  - "أن يقارن نتيجة أي معدة بالمعيار العالمي للنخبة الصناعية."
+  - "أن يقارن نتيجة أي معدة بالمعيار العالمي للنخبة الصناعية ويميز بين OEE وTEEP."
 objectivesEn:
   - "Calculate Overall Equipment Effectiveness from its three factors: Availability, Performance, and Quality."
   - "Classify the Six Big Losses and map each loss to its OEE factor."
-  - "Diagnose the degraded factor from an overall OEE figure and propose the remedy."
-  - "Benchmark any asset against the world-class manufacturing standard."
+  - "Diagnose the degraded factor from an overall OEE figure and propose the proper remedy."
+  - "Benchmark any asset against the world-class standard and distinguish OEE from TEEP."
 hasTool: true
 toolName: "حاسبة OEE"
 toolNameEn: "OEE Calculator"
@@ -38,6 +38,9 @@ import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import OEECalculator from '../../../components/islands/tools/cmrp/OEECalculator.tsx';
 import OeeClockLossesVisual from '../../../components/islands/visuals/cmrp/OeeClockLossesVisual.tsx';
 import OeePackagingVisual from '../../../components/islands/visuals/cmrp/OeePackagingVisual.tsx';
+import OeeSixLossesMatrixVisual from '../../../components/islands/visuals/cmrp/OeeSixLossesMatrixVisual.tsx';
+import OeeMultiplicationTrapVisual from '../../../components/islands/visuals/cmrp/OeeMultiplicationTrapVisual.tsx';
+import OeeWorldClassBenchmarkVisual from '../../../components/islands/visuals/cmrp/OeeWorldClassBenchmarkVisual.tsx';
 import { quizCmrp32 } from '../../../data/quiz/cmrp/quiz-cmrp-3-2';
 
 <LangSection lang="ar">
@@ -46,91 +49,246 @@ import { quizCmrp32 } from '../../../data/quiz/cmrp/quiz-cmrp-3-2';
   variant="start"
   lang="ar"
   stepLabel="STEP 8 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 3.1"
-  headline="رقم واحد بسيط بيحكي قصة المصنع كله للصيانة والإنتاج والجودة: OEE!"
-  body="بعد ما حددنا نقطة الاختناق في 3.1، لازم نقيس هي بتطلع إنتاج سليم بنسبة كام في المية؟ المشكلة إن كل قسم بيبص لرقم لوحده — الصيانة تقول «الماكينة شغالة»، الإنتاج يقول «السرعة بطيئة»، الجودة تقول «في خردة»! الـ OEE بيجمع التلاتة في رقم واحد عادل."
-  question="لو وردية 8 ساعات اتعطل منها شوية، واشتغلت أبطأ شوية، وطلّعت شوية منتجات بايظة... قد إيه فعلياً من الـ 8 ساعات اتحوّل لمنتج يتباع؟"
+  eyebrow="امتداد القصة — نكمل من درس 3.1"
+  headline="رقم هندسي واحد يوحّد الصيانة والإنتاج والجودة: الكفاءة الكلية للمعدات (OEE)"
+  body="بعد أن حدّدنا نقطة الاختناق الحاكمة في الدرس 3.1 ضمن نظرية القيود (TOC)، يظهر السؤال التشغيلي الحاسم: ما نسبة الوقت المخطط التي تنتج فيها هذه المعدة الحرجة وحدات سليمة بأقصى سرعة تصميمية؟ كثيراً ما ترى الصيانة أن المعدة متاحة، بينما يشكو الإنتاج من بطء السير، وتشكو الجودة من الخردة. هنا يأتي مؤشر OEE ليكون لغة مشتركة عادلة."
+  question="في وردية مدتها ثماني ساعات، كم دقيقة تحوّلت فعلياً إلى منتج سليم قابل للبيع بعد خصم التوقفات والبطء والعيوب؟"
 />
 
-## 1. قبل المعادلة: شوف دقائق الوردية وهي بتتسرب!
+## 1. الحدس اليومي: أين تتسرب دقائق الوردية؟
 
-حرّك الـ 3 مؤشرات تحت وشوف إزاي وردية **450 دقيقة** مخططة بتصغر خطوة ورا خطوة — وفين خط المستوى العالمي **85%**.
+تخيل سيارة أجرة تعمل بنظام وردية مدتها ثماني ساعات يومياً. صاحب السيارة لا يحقق دخلاً لمجرد أن السيارة موجودة في الشارع؛ بل يتحول الوقت إلى إيراد حقيقي فقط عندما تكون السيارة متاحة دون أعطال، وتسير بالسرعة الطبيعية للطريق دون توقفات متكررة، وتوصل الركاب إلى الوجهة الصحيحة من المرة الأولى دون خطأ. إذا توقفت السيارة ساعة في ورشة لإصلاح عطل مفاجئ، فهذا فاقد في الجاهزية. وإذا سارت بنصف سرعتها خوفاً من صوت غريب في المحرك، فهذا فاقد في الأداء. وإذا أخطأ السائق الطريق وأعاد الرحلة على حسابه، فهذا فاقد في الجودة.
+
+ينطبق المنطق نفسه حرفياً على أي خط إنتاج أو معدة حرجة في المصنع. قبل حفظ أي معادلة رياضية، يجب أن ترى الصورة الزمنية الكاملة للوردية وهي تتآكل طبقة بعد طبقة. تبدأ الوردية القياسية عادة بـ `480` دقيقة (ثماني ساعات). عند استبعاد `30` دقيقة لاستراحة الغداء المخططة، يتبقى `450` دقيقة تُعرف باسم **وقت الإنتاج المخطط** (`Planned Production Time`). هذا هو السقف الزمني الذي نبدأ منه حساب كفاءة التشغيل.
+
+من هذه الدقائق المخططة، تقتطع الأعطال المفاجئة وأزمنة تبديل القوالب شريحة أولى. بعد ذلك، يتآكل وقت التشغيل الفعلي بسبب التوقفات القصيرة التي لا تتجاوز بضع ثوانٍ أو بسبب تشغيل السير بسرعة أبطأ من المواصفة التصميمية. وأخيراً، تُخصم الدقائق التي استُهلكت في تصنيع قطع معيبة أو خردة بدء التشغيل. ما يتبقى في نهاية هذا الشلال الزمني هو **الوقت المنتج السليم بالكامل** (`Fully Productive Time`)، ونسبته إلى وقت الإنتاج المخطط هي بالضبط قيمة <TermDecoder client:load lang="ar" term="OEE" fullName="Overall Equipment Effectiveness" plain="نسبة الوقت الإنتاجي المخطط الذي تعمل فيه المعدة بأقصى سرعة تصميمية لإنتاج وحدات مطابقة للمواصفات دون أي توقفات أو عيوب." analogy="سيارة أجرة تقيس حصيلتها بضرب جاهزيتها في سرعتها الطبيعية في نسبة الرحلات الصحيحة من أول مرة." />.
 
 <OeeClockLossesVisual client:visible lang="ar" />
 
-## 2. المعادلة: الإتاحة × الأداء × الجودة (ضرب مش متوسط!)
+هذه الرؤية الزمنية تحل خلافاً مزمناً في المصانع. فقد يرى مهندس الصيانة أن إتاحة الماكينة `80%` نتيجة مقبولة إذا كانت الأعطال قليلة، بينما يغفل عن أن التوقفات الدقيقة والبطء وعيوب الإحماء التهمت معاً أكثر من `160` دقيقة إضافية في الوردية الواحدة. حين تُحوّل كل خسارة إلى دقائق مسروقة من ساعة الوردية، تصبح الأولوية واضحة أمام الإدارة العليا بالأرقام لا بالتخمين.
 
-<TermDecoder client:load lang="ar" term="OEE" fullName="Overall Equipment Effectiveness" plain="نسبة الوقت اللي الماكينة فعلاً بتطلع فيه منتج سليم بأقصى سرعة تصميمية بدون توقفات أو عيوب." analogy="زي سيارة أُجرة بتشوف: كام ساعة كانت جاهزة × مشيت بأقصى سرعة × وصلت الركاب صح." /> = **الإتاحة × الأداء × الجودة**
+وتعتمد معايير `SMRP` وتصنيفات الوقت العالمية على فصل صارم بين طبقات الزمن حتى لا تتداخل المسؤوليات بين الأقسام. فأعلى طبقة هي **الزمن التقويمي الكلي** (`Total Time`: `24` ساعة × `7` أيام = `168` ساعة أسبوعياً). نطرح منه **الوقت غير المجدول** (`Idle / Unscheduled Time`) مثل الإجازات الرسمية وفترات انعدام طلب السوق، ثم نستبعد **التوقفات المخططة خارج جدول التشغيل** كاستراحات الغداء أو العمرات السنوية المجدولة مسبقاً، لنصل إلى **وقت الإنتاج المخطط** (`Planned Production Time`). وتكمن أهمية هذا الفصل في أن نقل مهمة تنظيف أو صيانة وقائية مدتها `45` دقيقة من خانة "الوقت المخطط للإنتاج" إلى خانة "غير مجدول" قد يرفع رقم `OEE` شكلياً بنحو عشر نقاط مئوية دون أن يخرج من المصنع منتج واحد إضافي! لذلك تبدأ أي مراجعة احترافية لمؤشر `OEE` بتدقيق تعريفات شرائح الوقت قبل قراءة النسبة النهائية.
 
-- **الإتاحة (Availability):** وقت التشغيل الفعلي ÷ وقت الإنتاج المخطط (بعد خصم استراحة الغداء!).
-- **الأداء (Performance):** الإنتاج الفعلي ÷ الطاقة القصوى النظرية لوقت التشغيل.
-- **الجودة (Quality):** القطع السليمة ÷ إجمالي القطع المنتجة.
+## 2. المعادلة المركزية: لماذا نضرب العوامل الثلاثة ولا نجمع متوسطها؟
 
-*مثال سريع:* ماكينة في وردية 450 دقيقة مخططة → اتعطلت 90 دقيقة (اشتغلت 360) ← الإتاحة = `80%`. سرعتها القياسية 2 قطعة/دقيقة (المفروض 720 قطعة) وأنتجت 600 ← الأداء = `83.3%`. طلع 30 معيب (السليم 570) ← الجودة = `95%`. الناتج: `0.80 × 0.833 × 0.95 = 63.3%`!
+وفق منهجية سييتشي ناكاجيما في كتابه المرجعي *مقدمة في الصيانة الإنتاجية الشاملة (Introduction to TPM)* ومعايير جمعية محترفي الصيانة والموثوقية (`SMRP`)، تتكون الكفاءة الكلية للمعدات من حاصل ضرب متسلسل لثلاث نسب مئوية مستقلة معبّر عنها ككسور عشرية:
+
+`OEE = Availability (A) × Performance (P) × Quality (Q)`
+
+ويمكن تعريف كل عامل بدقة هندسية لا لبس فيها:
+
+- **<TermDecoder client:load lang="ar" term="Availability" fullName="Availability Rate (A)" plain="نسبة وقت التشغيل الفعلي إلى وقت الإنتاج المخطط بعد استبعاد التوقفات المخططة خارج الجدول مثل الإجازات والاستراحات." analogy="نسبة الساعات التي كانت فيها سيارة الأجرة جاهزة فعلاً على الطريق لاستقبال الركاب." />:** وتُحسب بالمعادلة `A = Operating Time ÷ Planned Production Time`. تلتهم الأعطال المفاجئة غير المخططة وأزمنة الضبط وتغيير القوالب هذا العامل مباشرة.
+- **<TermDecoder client:load lang="ar" term="Performance" fullName="Performance Rate (P)" plain="نسبة الإنتاج الفعلي إلى أقصى إنتاج نظري ممكن خلال وقت التشغيل الفعلي عند السرعة التصميمية القياسية." analogy="نسبة سرعة الرحلة الفعلية مقارنة بالسرعة القياسية للطريق المفتوح دون اختناقات أو تباطؤ متكرر." />:** وتُحسب بالمعادلة `P = (Ideal Cycle Time × Total Count) ÷ Operating Time`، أو بصيغة مكافئة `Actual Output ÷ Theoretical Output`. وتلتهم التوقفات الدقيقة العابرة وانخفاض السرعة هذا العامل.
+- **<TermDecoder client:load lang="ar" term="Quality" fullName="Quality Rate (Q)" plain="نسبة الوحدات السليمة المطابقة للمواصفات من المرة الأولى إلى إجمالي الوحدات التي دخلت الإنتاج." analogy="نسبة الرحلات التي أوصلت الراكب إلى عنوانه الصحيح دون الحاجة للعودة وإعادة المشوار." />:** وتُحسب بالمعادلة `Q = Good Count ÷ Total Count`. أي وحدة معيبة أو تحتاج لإعادة تشغيل (`Rework`) تُخصم من هذا العامل فوراً حتى لو أُعيد تدوير خامتها.
+
+ومن النقاط المهمة التي يربط فيها اختبار `CMRP` بين المحطتين الثانية والثالثة التمييز بين **الإتاحة داخل `OEE`** وبين **الإتاحة الذاتية (`Ai`) والتشغيلية (`Ao`)** اللتين درستهما في الدرس `2.4`. الإتاحة الذاتية `Ai = MTBF ÷ (MTBF + MTTR)` تقيس جودة التصميم وسرعة الإصلاح الفعلي فقط في غياب تأخيرات اللوجستيات، بينما تعكس الإتاحة التشغيلية `Ao = MTBM ÷ (MTBM + MDT)` واقع الصيانة الكلي شاملاً انتظار قطع الغيار وتصاريح العمل. أما عامل الإتاحة (`A`) داخل `OEE` فيوسع العدسة ليشمل توقفات الإنتاج التشغيلية المرتبطة بتغيير القوالب وأزمنة الضبط والانتظار أثناء الوردية المجدولة. وبعبارة أخرى، قد تحقق مضخة إتاحة ذاتية ممتازة تبلغ `99%` بينما تنخفض إتاحة الخط الإنتاجي في `OEE` إلى `82%` بسبب تبديل المنتجات ثلاث مرات يومياً.
+
+<Callout type="warn">
+**فخ التلاعب بزمن الدورة القياسي (Ideal Cycle Time):** أحياناً تعمد بعض الفرق إلى تخفيض السرعة التصميمية المسجلة على الورق—مثلاً اعتماد `1.5` عبوة/دقيقة بدل السرعة التصميمية الفعلية `2.0` عبوة/دقيقة—فتظهر نتيجة الأداء فوق `100%`! تعد معايير `SMRP` هذا الأمر خطأً منهجياً جسيماً؛ إذ يجب تثبيت السرعة القياسية استناداً إلى أسرع أداء تصميمي مستدام حققته المعدة أو مواصفة المُصنّع الأصلية (`OEM`)، لا على المتوسط التاريخي المتدني.
+</Callout>
+
+<Callout type="myth">
+**خرافة شائعة في التقارير الإدارية: استخدام المتوسط الحسابي بدل الضرب!** إذا حققت ماكينة `90%` إتاحة و`90%` أداءً و`90%` جودة، فإن المتوسط الحسابي يعطي `90%` مضللة توحي بأن المصنع في مستوى عالمي. أما الضرب المتسلسل الصحيح فيعطي `0.90 × 0.90 × 0.90 = 72.9%` فقط. الفارق البالغ `17.1` نقطة مئوية هو وهم محاسبي يخفي أن الخسائر تقع على التوالي لا على التوازي، فكل عامل يضرب في ما تبقى بعد العامل السابق.
+</Callout>
+
+<OeeMultiplicationTrapVisual client:visible lang="ar" />
+
+توضح المقارنة بين مصنعين متطابقين في نتيجة `OEE` الكلية (كلاهما حول `65%`) قاعدة تشخيصية أساسية في اختبارات `CMRP`: الرقم الإجمالي وحده لا يخبرك أين تنفق ميزانية التحسين. في المصنع الأول (`A = 72%`, `P = 92%`, `Q = 98%`, `OEE = 64.9%`)، الماكينة سريعة ودقيقة حين تعمل، لكن المشكلة الجذرية تقع في الإتاحة بسبب الأعطال المتكررة وأزمنة التبديل البطيئة؛ هنا تكون الأولوية للصيانة الموثوقة (`RCM`/`CBM`) وتقنية التبديل السريع. أما في المصنع الثاني (`A = 96%`, `P = 70%`, `Q = 97%`, `OEE = 65.2%`)، فقد نجحت الصيانة في إبقاء الماكينة متاحة تقريباً طوال الوردية، لكن التشغيل يفقد `30%` من الطاقة في التوقفات الدقيقة وبطء الدورة. إنفاق ميزانية ضخمة على عمرات صيانة وقائية إضافية في المصنع الثاني لن يحرّك المؤشر بشكل ملموس.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="ماكينة إتاحتها ممتازة (95%) وجودتها رائعة (98%)، لكن الـ OEE الكلي بتاعها طلع 58% بس! المشكلة مستخبية فين؟"
-  hint="اقسم 0.58 ÷ (0.95 × 0.98) — هتتصدم من الرقم!"
+  question="ماكينة إتاحتها 95% وجودتها 98%، لكن كفاءة المعدات الكلية (OEE) لم تتجاوز 58%. أين يختبئ السبب الجذري لهذه النتيجة؟"
+  hint="اقسم 0.58 على حاصل ضرب 0.95 في 0.98 لتكشف قيمة الأداء الفعلية."
   options={[
     {
-      label: 'أعطال مفاجئة كبيرة بتوقف الماكينة ساعات.',
+      label: 'أعطال ميكانيكية كبرى توقف الماكينة لساعات طويلة.',
       isCorrect: false,
-      feedback: 'لأ، الإتاحة أصلاً 95% يعني الأعطال الكبيرة قليلة جداً!',
+      feedback: 'الإتاحة مرتفعة بالفعل عند 95%، ما يعني أن الأعطال الكبرى الموقفة للخط محدودة جداً.',
     },
     {
-      label: 'الأداء منهار لحوالي 62% — توقفات دقيقة أقل من 5 دقائق أو سرعة بطيئة.',
+      label: 'انهيار عامل الأداء إلى قرابة 62.3% بسبب توقفات دقيقة أو بطء سرعة.',
       isCorrect: true,
-      feedback: 'ممتاز! عشان الـ OEE حاصل ضرب، عامل واحد متدهور (الأداء) جر الرقم كله لتحت.',
+      feedback: 'تحليل سليم: 0.58 ÷ (0.95 × 0.98) = 62.3%. لأن المعادلة حاصل ضرب متسلسل، جرّ عامل الأداء النتيجة الكلية إلى الأسفل.',
     },
   ]}
 />
 
-<Callout type="tip">
-**المعيار العالمي للنخبة (World-Class OEE):** إتاحة ≥ **90%** × أداء ≥ **95%** × جودة ≥ **99.9%** = **OEE ≥ 85%**.
+## 3. مثال مصنعي محلول بالأرقام خطوة بخطوة
+
+لنطبق المعادلة على خط تعبئة قياسي في وردية مدتها `480` دقيقة (ثماني ساعات). توقفت الماكينة `30` دقيقة لاستراحة غداء مجدولة مسبقاً، وخلال الإنتاج تعرضت لعطل مفاجئ في محمل المحرك استغرق `35` دقيقة، إضافة إلى تبديل يدوي لأدلة الكرتون استغرق `55` دقيقة. السرعة التصميمية القياسية للخط هي `2` عبوة في الدقيقة. بنهاية الوردية أُنتجت `600` عبوة إجمالاً، وُجد منها `18` عبوة تالفة أثناء إحماء السخان و`12` عبوة غير محكمة اللحام بسبب فك متآكل.
+
+1. **الوقت المخطط للإنتاج:** `480 − 30 = 450` دقيقة.
+2. **إجمالي توقفات الإتاحة:** `35 + 55 = 90` دقيقة.
+3. **وقت التشغيل الفعلي:** `450 − 90 = 360` دقيقة.
+4. **عامل الإتاحة (`A`):** `360 ÷ 450 = 0.800` أو `80.0%`.
+5. **الطاقة القصوى النظرية لوقت التشغيل:** `360 × 2 = 720` عبوة.
+6. **عامل الأداء (`P`):** `600 ÷ 720 = 0.833` أو `83.3%`.
+7. **إجمالي العيوب والخردة:** `18 + 12 = 30` عبوة.
+8. **العبوات السليمة من المرة الأولى:** `600 − 30 = 570` عبوة.
+9. **عامل الجودة (`Q`):** `570 ÷ 600 = 0.950` أو `95.0%`.
+10. **الكفاءة الكلية (`OEE`):** `0.800 × 0.833 × 0.950 = 0.633` أي **`63.3%`**.
+
+<Callout type="example">
+**تحويل النسبة إلى إنتاجية ضائعة:** إذا كانت الماكينة تعمل بطاقة نظرية قدرها `900` عبوة في الوردية (`450 × 2`)، لكنها لم تنتج سوى `570` عبوة سليمة، فإن المصنع خسر `330` عبوة في كل وردية واحدة (`990` عبوة يومياً في ثلاث ورديات). النسبة نفسها تظهر من القسمة المباشرة: `570 ÷ 900 = 63.3%`، وهي طريقة سريعة للتحقق من صحة حساباتك في الامتحان!
 </Callout>
 
-## 3. الخسائر الست الكبرى وطريقة علاجها
+<QuickCheck
+  client:load
+  lang="ar"
+  question="لو أراد مدير المصنع التحقق السريع من نتيجة OEE لخط ينتج 570 وحدة سليمة في وردية مخططة من 450 دقيقة بسرعة قياسية 2 وحدة/دقيقة، ما المعادلة المختصرة الصحيحة؟"
+  hint="اقسم الإنتاج السليم الفعلي على أقصى إنتاج سليم ممكن خلال الوقت المخطط بالكامل."
+  options={[
+    {
+      label: '570 ÷ (450 × 2) = 63.3%.',
+      isCorrect: true,
+      feedback: 'صحيح تماماً. هذا ما يُعرف بصيغة الحساب المبسط (OEE Simplistic Formula) ويُستخدم للتحقق السريع من دقة A × P × Q.',
+    },
+    {
+      label: '600 ÷ (480 × 2) = 62.5%.',
+      isCorrect: false,
+      feedback: 'غير دقيق لخطأين: استخدام إجمالي الإنتاج 600 بدل السليم 570، واستخدام إجمالي الوردية 480 بدل المخطط 450.',
+    },
+  ]}
+/>
 
-في منهجية <TermDecoder client:load lang="ar" term="TPM" fullName="Total Productive Maintenance" plain="الصيانة الإنتاجية الشاملة: فلسفة يابانية بتجمع المشغّل مع فني الصيانة عشان يقضوا سوا على كل توقف وعيب." analogy="زي فريق الفورمولا 1: السائق والميكانيكي قلبهم واحد على العربية." />، أي ضياع بيقع في واحدة من 6 خانات:
+## 4. الخسائر الست الكبرى في منهجية TPM
+
+الهدف من تفكيك `OEE` إلى عوامله الثلاثة هو توجيه فريق التحسين نحو مصادر الهدر الفعلية داخل أرض المصنع. في إطار <TermDecoder client:load lang="ar" term="TPM" fullName="Total Productive Maintenance" plain="منهجية الصيانة الإنتاجية الشاملة التي توحد جهود التشغيل والصيانة والهندسة للقضاء على الأعطال والتوقفات والعيوب وحوادث السلامة." analogy="فريق صيانة سباقات الفورمولا 1 حيث يتعاون السائق والميكانيكي بمسؤولية مشتركة للحفاظ على أقصى أداء للسيارة." /> الذي وضعه ناكاجيما في اليابان، تُصنّف جميع خسائر المعدات ضمن ست فئات رئيسية تُعرف باسم **الخسائر الست الكبرى** (`Six Big Losses`)، تتوزع بالتساوي على عوامل `OEE` الثلاثة.
 
 <Infographic
   cols={3}
-  title="الخسائر الست الكبرى موزعة على عوامل معادلة OEE"
+  title="توزيع الخسائر الست الكبرى على عوامل معادلة OEE"
   items={[
-    { title: 'الأعطال المفاجئة (Breakdowns)', detail: 'عامل الإتاحة — أعطال غير مخططة ككسر الأعمدة واحتراق المحركات.', icon: '💥', color: 'brand' },
-    { title: 'أزمنة الضبط والتبديل (Setup & Adjustment)', detail: 'عامل الإتاحة — كتغيير قوالب الحقن حتى 4 ساعات، والعلاج تقنية SMED.', icon: '⚙️', color: 'brand' },
-    { title: 'التوقفات الدقيقة والخمول العابر', detail: 'عامل الأداء — انحشارات أقل من 5 دقائق لا يسجلها المشغل.', icon: '⏸', color: 'amber' },
-    { title: 'انخفاض السرعة (Reduced Speed)', detail: 'عامل الأداء — تشغيل أبطأ من الطاقة التصميمية خوفاً من التعطل.', icon: '🐢', color: 'amber' },
-    { title: 'خردة بدء التشغيل والإحماء (Startup Scrap)', detail: 'عامل الجودة — قطع تالفة قبل استقرار الماكينة حرارياً.', icon: '🗑', color: 'rose' },
-    { title: 'عيوب الإنتاج المستمرة (Production Defects)', detail: 'عامل الجودة — قطع غير مطابقة أثناء التشغيل من قوالب متآكلة.', icon: '❌', color: 'rose' },
+    { title: '1. الأعطال المفاجئة', detail: 'الإتاحة — توقفات غير مخططة تزيد عن 5 دقائق ككسر المحاور وتلف المحامل.', icon: '01', color: 'brand' },
+    { title: '2. الضبط وتبديل القوالب', detail: 'الإتاحة — أزمنة تجهيز وتبديل المنتجات، وعلاجها الرئيسي تقنية SMED.', icon: '02', color: 'brand' },
+    { title: '3. التوقفات الدقيقة والخمول', detail: 'الأداء — انحشارات وتوقفات حساسات قصيرة لا يدوّنها المشغل.', icon: '03', color: 'amber' },
+    { title: '4. انخفاض السرعة التشغيلية', detail: 'الأداء — التشغيل بأقل من السرعة التصميمية خوفاً من الأعطال المتكررة.', icon: '04', color: 'amber' },
+    { title: '5. خردة بدء التشغيل والإحماء', detail: 'الجودة — عبوات تالفة حتى تستقر درجات الحرارة والضغط بعد التوقف.', icon: '05', color: 'rose' },
+    { title: '6. عيوب الإنتاج المستمرة', detail: 'الجودة — قطع معيبة أو معادة التشغيل بسبب قوالب أو فكوك متآكلة.', icon: '06', color: 'rose' },
   ]}
-  caption="كل خسارة تقترن بعاملها: الأعطال والتبديل ← الإتاحة، التوقف الدقيق والسرعة ← الأداء، الخردة والعيوب ← الجودة."
+  caption="تقسيم موحد وفق منهجية Nakajima TPM يربط كل مظهر هدر مادي بعامله المحاسبي وعلاجه الهندسي."
 />
 
-ولتقليل وقت تغيير القوالب من 4 ساعات لأقل من 10 دقائق بنستخدم تقنية <TermDecoder client:load lang="ar" term="SMED" fullName="Single Minute Exchange of Die" plain="طريقة ذكية بتحول خطوات تجهيز القالب لبرّه الوقت المتوقف، زي وقفة تغيير كاوتش الفورمولا 1!" analogy="تجهيز كل الأدوات والقطع قبل ما السيارة تدخل الصيانة." />.
+تختلف طبيعة المالك المسؤول والأداة العلاجية باختلاف الخسارة. لا يمكن لفريق الصيانة وحده أن يعالج خردة الإحماء أو التوقفات الدقيقة دون شراكة حقيقية مع المشغلين ومهندسي الجودة. ففي الأعطال المفاجئة، تقود الصيانة والموثوقية الحل عبر المراقبة المشروطة (`CBM`) والصيانة المرتكزة على الموثوقية (`RCM`) والتحليل الجذري للأعطال (`RCA`). أما في أزمنة تبديل القوالب، فتقود الشراكة بين الإنتاج والصيانة تطبيق تقنية <TermDecoder client:load lang="ar" term="SMED" fullName="Single Minute Exchange of Die" plain="منهجية التبديل السريع للقوالب التي تهدف إلى تقليص زمن الإعداد والتجهيز إلى أقل من 10 دقائق عبر تحويل المهام الداخلية إلى خارجية." analogy="تجهيز الإطارات والأدوات خارج المضمار بالكامل قبل دخول سيارة السباق لوقفة التبديل." />، حيث تُفرز الخطوات التي تتطلب إيقاف الماكينة (داخلية) وتُحوَّل قدر الإمكان إلى خطوات تجهيز مسبقة أثناء دوران الخط (خارجية).
+
+<OeeSixLossesMatrixVisual client:visible lang="ar" />
+
+تُعد **التوقفات الدقيقة** (`Minor Stoppages`) العدو الصامت الأكبر في معظم المصانع التقليدية. عندما ينحشر كرتون لمدة `20` ثانية أمام حساس ضوئي ثم يزيله المشغّل بيده فيكمل الخط عمله، نادراً ما يُسجَّل ذلك في الدفتر الورقي لأن الوردية تبدو وكأنها "تعمل باستمرار". لكن تكرار هذا الحدث `15` مرة في الساعة يستهلك `5` دقائق كاملة في كل ساعة، أي `40` دقيقة ضائعة في وردية واحدة دون أي أثر في سجل الأعطال. لذلك تعتمد المصانع المتقدمة على رصد إشارات `PLC` و`SCADA` تلقائياً لقياس التوقفات الدقيقة بالثانية.
+
+ولكي ينجح تطبيق `SMED` على أرض الواقع بدلاً من بقائه مجرد شعار نظري، يُنفّذ عبر أربع خطوات متسلسلة واضحة: أولاً، **الملاحظة والتسجيل** بتصوير عملية تبديل القالب كاملة لحصر كل حركة ثانية بثانية (البحث عن مفتاح، انتظار رافعة، فك براغي، تسخين). ثانياً، **الفصل بين المهام الداخلية والخارجية**؛ فالمهام الداخلية هي التي يستحيل تنفيذها إلا والمعدّة متوقفة، أما المهام الخارجية مثل إحضار القالب الجديد وتجهيز الأدوات والتسخين المسبق فيمكن إنجازها والخط ما يزال ينتج. ثالثاً، **تحويل المهام الداخلية إلى خارجية** عبر حوامل تجهيز مسبقة وألواح تثبيت معيارية موحدة. رابعاً، **تبسيط وتقليص زمن المتبقي** باستخدام مرابط سريعة الفك (`Quick-Release Clamps`) ومسامير توجيه تمنع الضبط بالتجربة والخطأ (`Trial and Error`).
+
+وبالتوازي مع `SMED`، تسد **الصيانة الذاتية (`Autonomous Maintenance / Jishu Hozen`)** فجوة التوقفات الدقيقة وعيوب الإنتاج المستمرة؛ إذ يتدرب المشغّل على التنظيف والفحص والتزييت اليومي البسيط لاكتشاف الرخاوة أو التسريب أو تراكم الغبار حول الحساسات قبل أن يتحول إلى انحشار متكرر أو عطل ميكانيكي. كما تُستخدم حلول **منع الخطأ (`Poka-Yoke`)** مثل حواجز التوجيه الميكانيكية والمفاتيح الحدّية لمنع تركيب قالب معكوس أو مرور عبوة ناقصة الوزن إلى ماكينة اللحام. هذه الأدوات مجتمعة تُحوّل الخسائر الست من حتمية يومية إلى أعراض يمكن إدارتها وإزالتها تدريجياً.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="انحشار كرتون 20 ثانية بيحصل كل 5 دقايق، المشغّل بيفكه بإيده وما بيكتبوش في الدفتر. ده بياكل من أنهي عامل في OEE؟"
-  hint="الانحشارات الأقل من 5 دقايق = توقفات دقيقة (Minor Stops)!"
+  question="انحشار كرتون يستغرق 20 ثانية ويتكرر كل بضع دقائق، فيزيله المشغّل يدوياً ولا يدوّنه في سجل الأعطال. ضمن أي عامل يُصنّف هذا الهدر؟"
+  hint="تذكّر الحد الفاصل بين التوقفات الكبرى التي تصيب الإتاحة والتوقفات الدقيقة العابرة."
   options={[
     {
-      label: 'الإتاحة (Availability).',
+      label: 'عامل الإتاحة (Availability) بوصفه عطلاً ميكانيكياً كبيراً.',
       isCorrect: false,
-      feedback: 'لأ، الأعطال الكبيرة والتبديل هما الإتاحة؛ التوقفات الدقيقة أقل من 5 دقائق هي القاتل الصامت للأداء.',
+      feedback: 'التوقفات الطويلة وتبديل القوالب تخص الإتاحة، بينما الانحشارات الخاطفة الأقل من 5 دقائق تُصنّف ضمن الأداء.',
     },
     {
-      label: 'الأداء (Performance).',
+      label: 'عامل الأداء (Performance) تحت بند التوقفات الدقيقة والخمول العابر.',
       isCorrect: true,
-      feedback: 'صح! 20 ثانية متكررة عشرات المرات بتسرق ساعتين تلاتة من طاقة الوردية تحت بند خسائر الأداء.',
+      feedback: 'دقيق. هذه الانحشارات غير المسجلة هي القاتل الصامت للأداء، وتحتاج رصداً آلياً وإصلاحاً ميكانيكياً لأدلة التوجيه.',
     },
   ]}
 />
 
+## 5. تشريح خط تغليف واقعي: من 63.3% إلى 85.1% دون شراء ماكينة جديدة
+
+تتجلى قوة تصنيف الخسائر الست حين نطبقه على خط مادي واحد ونرى أين يقع كل مصدر هدر على امتداد المعدة. في المقطع الهندسي التالي لخط التغليف، يبدأ التدفق من محرك الدفع الرئيسي (`1`) حيث تتسبب الأعطال المفاجئة في المحامل بإيقاف السير كاملاً. تليه بوابة التبديل والضبط (`2`) التي يضيع عندها `55` دقيقة في تبديل الأدلة يدوياً، ثم جسر الحساس البصري (`3`) الذي تتكرر عنده انحشارات الكرتون القصيرة، وصولاً إلى سرعة السير المخفّضة (`4`). وفي نهاية الخط، تظهر وحدة اللحام الحراري (`5`) التي تفرز خردة الإحماء، ثم فكوك اللحام المتآكلة ومجرى الرفض (`6`) حيث تتجمع العبوات المعيبة.
+
 <OeePackagingVisual client:visible lang="ar" />
+
+عند تطبيق حزمة تحسين متوازنة تجمع بين الموثوقية والتصنيع الرشيق دون شراء خط إنتاج جديد، تتحول الأرقام جذرياً: تخفض مراقبة الاهتزاز (`CBM`) الأعطال المفاجئة، ويقلص `SMED` زمن تبديل الأدلة إلى أقل من `10` دقائق لترتفع الإتاحة من `80.0%` إلى `90.0%`. ومع ضبط دليل الانزلاق والرصد الآلي تعود سرعة السير التصميمية فيقفز الأداء من `83.3%` إلى `95.0%`. وأخيراً، يضبط التسخين المسبق القياسي وفحص الفكوك الجودة عند `99.5%`. حاصل الضرب الجديد يبلغ `0.90 × 0.95 × 0.995 = 85.1%`، أي ارتفاع المخرجات السليمة بأكثر من `34%` من نفس الأصل الرأسمالي.
+
+وإذا ترجمنا هذه القفزة إلى لغة المال التي يخاطب بها مهندس الاعتمادية الإدارة العليا—بفرض مثال توضيحي لهامش مساهمة قدره `5` دولارات للعبوة السليمة الواحدة—فإن الانتقال من `570` عبوة سليمة إلى `766` عبوة سليمة في كل وردية يحقق `196` عبوة إضافية مجاناً. عبر ثلاث ورديات يومياً (`588` عبوة إضافية) و`300` يوم تشغيل سنوياً، يولّد هذا التحسين قرابة `882,000` دولار كهامش مساهمة إضافي سنوي من نفس الخط القائم، دون بناء صالة جديدة أو تمويل خط تغليف ثانٍ أو تعيين طاقم تشغيل إضافي. لهذا السبب تعد مشاريع رفع `OEE` على نقاط الاختناق (التي حددتها نظرية القيود في الدرس `3.1`) من أعلى الاستثمارات عائداً في عالم الصناعة.
+
+## 6. المعيار العالمي 85% والفرق الحاسم بين OEE وTEEP
+
+ينشر معهد صيانة المصانع الياباني (`JIPM`) ومنهجية ناكاجيما التوليفة المرجعية للمصانع ذات الكفاءة العالمية (`World-Class OEE`):
+
+- **الإتاحة (Availability):** `90%` فأكثر.
+- **الأداء (Performance):** `95%` فأكثر.
+- **الجودة (Quality):** `99.9%` فأكثر.
+- **الكفاءة الكلية (`OEE`):** `0.90 × 0.95 × 0.999 = 85.4%` (تُذكر عموماً كعتبة `≥ 85%`).
+
+<Callout type="tip">
+**تنبيه عملي لامتحان CMRP:** لا يعني المعيار العالمي `85%` أن يكون كل عامل `85%`! فلو كانت العوامل الثلاثة جميعاً `85%` لكان الناتج `0.85 × 0.85 × 0.85 = 61.4%` فقط. التوليفة الصحيحة المحفوظة دولياً هي `90%` إتاحة و`95%` أداءً و`99.9%` جودة. كما أن الصناعات المستمرة (كالبتروكيماويات وتوليد الطاقة) قد تستهدف إتاحة أعلى بكثير من خطوط التجميع المتقطعة ذات التبديلات الكثيرة.
+</Callout>
+
+لكن ثمة سؤال استراتيجي أوسع يواجه مديري المصانع قبل الموافقة على شراء خط إنتاج جديد: ماذا عن الساعات التي لم تُجدول أصلاً للإنتاج؟ هنا يظهر مؤشر <TermDecoder client:load lang="ar" term="TEEP" fullName="Total Effective Equipment Performance" plain="مقياس استغلال الأصل الرأسمالي على مدار كامل ساعات التقويم (168 ساعة أسبوعياً)، ويساوي نسبة الاستغلال الزمني مضروبة في OEE." analogy="حساب نسبة تشغيل سيارة الأجرة من إجمالي 24 ساعة في اليوم لا من ساعات الوردية المجدولة فقط." />. فبينما يقيس `OEE` كفاءة الأداء داخل **الوقت المخطط للإنتاج** فقط، يقيس `TEEP` فعالية المعدة مقابل **كامل وقت التقويم** (`24` ساعة × `7` أيام = `168` ساعة أسبوعياً).
+
+`TEEP = Asset Utilization × OEE`
+
+<OeeWorldClassBenchmarkVisual client:visible lang="ar" />
+
+<Callout type="warn">
+**فخ المقارنة غير العادلة في التقارير التنفيذية:** إذا قارنت مصنعاً يستبعد الصيانة الوقائية والتنظيف من "الوقت المخطط" بمصنع آخر يدرجهما داخل المقام، فسيظهر الأول برقم `OEE` أعلى شكلياً رغم أن إنتاجه الفعلي أقل! لذلك تفرض حوكمة `SMRP` توحيد تعريفات الوقت المخطط، وعدم مقارنة `OEE` وحده بين خطوط تعمل بأنظمة ورديات مختلفة دون إرفاق مؤشر `TEEP`.
+</Callout>
+
+وأخيراً، تتوقف قيمة `OEE` كلها على **ثقافة استخدام البيانات ونزاهة القياس**. إذا استخدمت الإدارة مؤشر `OEE` أداةً للوم المشغلين أو معاقبة فرق الصيانة، فسرعان ما تظهر ظاهرة "تجميل الأرقام": إخفاء التوقفات القصيرة، أو تصنيف الأعطال الميكانيكية كأعمال تنظيف، أو تسجيل سرعة تصميمية أقل من الواقع. أما المؤسسات الناضجة فتستخدم `OEE` بوصلةً للتحسين المستمر فقط، وتربطه بمؤشرات رائدة (`Leading Indicators`) مثل الالتزام بجدول الصيانة الوقائية (`PM Compliance`) والالتزام بالجدول الأسبوعي (`Schedule Compliance`) وتغطية المراقبة المشروطة (`CBM`). وعندما يثق المشغل والفني أن الرقم الدقيق يجلب لهما قطع غيار أفضل وأدلة توجيه مضبوطة بدلاً من اللوم، تتدفق البيانات الصادقة التي تقود إلى تحسين حقيقي ومستدام.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مصنع يعمل ورديتين يومياً لمدة 5 أيام أسبوعياً (80 ساعة مجدولة من أصل 168 ساعة تقويمية) ويحقق OEE قدره 80% أثناء التشغيل. كم تبلغ قيمة TEEP التقريبية؟"
+  hint="احسب أولاً نسبة الاستغلال الزمني (80 ÷ 168)، ثم اضربها في OEE."
+  options={[
+    {
+      label: 'قرابة 38.1% (47.6% استغلال × 80% OEE).',
+      isCorrect: true,
+      feedback: 'ممتاز. 80 ÷ 168 = 47.62%، وعند ضربها في 0.80 نحصل على TEEP = 38.1% (أي 64 ساعة إنتاج سليم فعلي من أصل 168 ساعة أسبوعياً).',
+    },
+    {
+      label: '80% لأن الأوقات غير المجدولة خارج حساب TEEP أيضاً.',
+      isCorrect: false,
+      feedback: 'خطأ شائع: OEE يستبعد الوقت غير المجدول، لكن TEEP يحاسب الأصل الرأسمالي على كامل الأسبوع (168 ساعة).',
+    },
+  ]}
+/>
+
+## 7. أداة اليوم: حاسبة OEE التفاعلية
+
+استخدم الحاسبة التالية لتجربة نسب `A` و`P` و`Q` مباشرة أو إدخال أرقام وردية فعلية والتحقق فوراً من أضعف عامل وموقع المعدة بالنسبة لمعيار `85%`.
+
+<OEECalculator client:load lang="ar" />
+
+## 8. خطة عملية لتفعيل OEE خلال 30 يوماً على خط الاختناق
+
+لا تحتاج المؤسسات إلى مشروع برمجي ضخم لتبدأ قياس `OEE` بفاعلية. التوصية العملية في منهجية `TPM` هي البدء بمعدة اختناق واحدة محددة مسبقاً وفق نظرية القيود (`TOC`) وتطبيق خطة منضبطة من أربع مراحل متتابعة: في **الأسبوع الأول**، يتفق التشغيل والصيانة والجودة على قاموس موحد لشرائح الوقت (المخطط، غير المجدول، التوقفات المخططة) وعلى السرعة التصميمية الأصلية للمعدة، مع تسجيل يدوي أو آلي مبسط لأسباب التوقف. وفي **الأسبوع الثاني**، تُرتّب الخسائر في مخطط باريتو لتحديد أكبر ثلاثة أسباب تلتهم الدقائق—وغالباً ما تكون أعطالاً متكررة أو تبديل قوالب أو انحشارات قصيرة. وفي **الأسبوع الثالث**، ينفّذ فريق مشترك تحسيناً مركزاً مثل ورشة `SMED` أو إعادة ضبط دليل انزلاق أو توحيد منحنى الإحماء. أما في **الأسبوع الرابع**، فيُقارن خط الأساس الجديد بالقديم وتُوثّق الإجراءات القياسية لمنع عودة الهدر.
+
+## قاموس المصطلحات
+
+<GlossaryCard terms={['cmrp-3-2-t1', 'cmrp-3-2-t2', 'cmrp-3-2-t3', 'cmrp-3-2-t4', 'cmrp-3-2-t5', 'cmrp-3-2-t6']} />
+
+## راجع ما تعلمته
+
+أسئلة سيناريو عملية بمستوى اختبار `CMRP` تغطي حساب المعادلة، تشخيص العامل الأضعف، تصنيف الخسائر الست، وتطبيق `SMED` و`TEEP`.
+
+<ScenarioQuiz quizId="quiz-cmrp-3-2" questions={quizCmrp32.questions} client:load />
+
+## خلاصة الدرس
+
+- **المعادلة الحاكمة:** `OEE = Availability × Performance × Quality` كحاصل ضرب متسلسل لنسب عشرية، لا كمتوسط حسابي أبداً.
+- **الخسائر الست الكبرى:** الأعطال المفاجئة وتبديل القوالب تستنزف الإتاحة (`A`)، التوقفات الدقيقة والسرعة المنخفضة تستنزف الأداء (`P`)، وخردة الإحماء وعيوب الإنتاج تستنزف الجودة (`Q`).
+- **التشخيص الصحيح:** العامل الأقل قيمة هو بوابة التحسين الأعلى عائداً؛ ومصنعان بنفس رقم `OEE` قد يحتاجان لعلاجين متعاكسين تماماً.
+- **المعيار العالمي:** `90%` إتاحة × `95%` أداءً × `99.9%` جودة = `≥ 85%` وفق منهجية ناكاجيما و`JIPM` و`SMRP`.
+- **OEE مقابل TEEP:** يقيس `OEE` كفاءة التشغيل داخل الوقت المجدول، بينما يكشف `TEEP` السعة الكامنة للأصل عبر كامل الأسبوع (`168` ساعة) قبل أي إنفاق رأسمالي جديد.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 3.3"
+  eyebrow="الخطوة التالية في القصة"
+  headline="كشف لنا OEE أن هناك خسائر مزمنة تتكرر كل وردية — كيف نقتلع السبب الجذري للأبد؟"
+  body="إصلاح العطل يعيد الخط للعمل اليوم فقط، لكنه لا يمنع تكراره غداً. في الدرس القادم (3.3: التحسين المستمر والتحليل الجذري للأعطال RCA)، سنستخدم مخطط عظمة السمكة وتقنية الأسئلة الخمسة لمحو الأسباب الكامنة نهائياً من النظام."
+/>
 
 </LangSection>
 
@@ -140,149 +298,245 @@ import { quizCmrp32 } from '../../../data/quiz/cmrp/quiz-cmrp-3-2';
   variant="start"
   lang="en"
   stepLabel="STEP 8 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Continuing from 3.1"
-  headline="One clear number unites Maintenance, Production, and Quality: OEE!"
-  body="After spotting the bottleneck in 3.1, we need one fair metric measuring how well it creates sellable good output without hidden waste."
-  question="Out of an 8-hour shift with some downtime, slow speed, and defects — how many minutes truly turned into sellable product?"
+  eyebrow="Continuing the Story — From Lesson 3.1"
+  headline="One Engineering Metric Unites Maintenance, Production, and Quality: OEE"
+  body="After identifying the governing bottleneck in Lesson 3.1 under the Theory of Constraints (TOC), the next operational question becomes immediate: what fraction of planned time does that critical asset spend producing sellable, zero-defect output at full design speed? Maintenance often reports high uptime while Operations fights slow cycles and Quality battles scrap. Overall Equipment Effectiveness (OEE) provides one fair, unified scorecard."
+  question="Out of an eight-hour shift eroded by downtime, slow speed, and defects, how many minutes truly turned into sellable product?"
 />
 
-## 1. Watch the 8-hour shift shrink live
+## 1. Everyday Intuition: Where Do Shift Minutes Leak Away?
+
+Picture a taxi running an eight-hour shift. The owner does not earn revenue simply because the cab exists on the street; time converts into income only when the car is available without breakdowns, cruises at normal road speed without repeated stalls, and delivers passengers to the right destination on the first try. An hour lost in a repair bay is an availability loss. Driving at half speed to avoid a strange engine knock is a performance loss. Taking the wrong turn and repeating the trip free of charge is a quality loss.
+
+The exact same physical logic governs every production line and critical plant asset. Before memorizing any formula, visualize the entire shift timeline eroding layer by layer. A standard shift starts with `480` minutes (eight hours). Once `30` minutes for a scheduled lunch break are excluded, `450` minutes remain as **Planned Production Time**. That is the ceiling from which effective equipment measurement begins.
+
+From those planned minutes, sudden breakdowns and mold changeovers carve away the first slice. Next, actual operating time shrinks due to brief unlogged stops lasting only seconds or running the conveyor below design speed. Finally, minutes spent producing startup scrap or defective units are deducted. What survives at the bottom of this waterfall is **Fully Productive Time**, and its ratio to Planned Production Time is exactly <TermDecoder client:load lang="en" term="OEE" fullName="Overall Equipment Effectiveness" plain="The fraction of planned production time an asset spends running at maximum design speed producing zero-defect units without stops." analogy="Measuring a taxi by multiplying readiness, normal cruising speed, and first-time-right trips." />.
 
 <OeeClockLossesVisual client:visible lang="en" />
 
-## 2. The equation: Availability × Performance × Quality
+This time-based perspective resolves a classic plant-floor debate. A maintenance lead may view `80%` availability as acceptable if major breakdowns are rare, overlooking that micro-stops, slow cycles, and warm-up scrap quietly consumed another `160` minutes inside the very same shift. Converting every loss category into stolen shift minutes clarifies priorities through hard numbers rather than department opinions.
 
-<TermDecoder client:load lang="en" term="OEE" fullName="Overall Equipment Effectiveness" plain="The fraction of planned time a machine runs at full speed making zero-defect parts." analogy="Ready × Full Speed × Right First Time." /> = **Availability × Performance × Quality** (serial multiplication — never an average!).
+`SMRP` best-practice definitions also enforce strict separation among calendar time buckets so accountability never blurs across departments. The widest boundary is **Total Calendar Time** (`24 × 7 = 168` hours per week). Subtracting **Unscheduled / Idle Time** (holidays, weekends without orders, or lack of market demand) and excluded **Planned Shutdowns** (scheduled lunch breaks or annual turnarounds) yields **Planned Production Time**. Reclassifying a single `45`-minute sanitation or preventive task from Planned Production Time into Unscheduled Time can artificially lift headline `OEE` by nearly `10` percentage points without shipping one additional unit. Every disciplined `OEE` audit therefore verifies the time-bucket rules before interpreting the final score.
+
+## 2. The Core Equation: Why OEE Multiplies Instead of Averaging
+
+According to Seiichi Nakajima’s foundational work (*Introduction to TPM*, Japan Institute of Plant Maintenance — JIPM) and the Society for Maintenance & Reliability Professionals (`SMRP`) metrics, OEE is the serial product of three independent percentages expressed as decimals:
+
+`OEE = Availability (A) × Performance (P) × Quality (Q)`
+
+Each factor captures a distinct physical dimension of effectiveness:
+
+- **<TermDecoder client:load lang="en" term="Availability" fullName="Availability Rate (A)" plain="The ratio of actual operating time to planned production time after excluding unscheduled periods such as holidays and planned breaks." analogy="The share of shift hours a taxi is genuinely ready on the road for passengers." />:** Calculated as `A = Operating Time ÷ Planned Production Time`. Unplanned breakdowns and setup/changeover times directly erode this factor.
+- **<TermDecoder client:load lang="en" term="Performance" fullName="Performance Rate (P)" plain="The ratio of actual output to the theoretical maximum output achievable during operating time at ideal design cycle speed." analogy="How close a taxi's actual travel pace stays to unobstructed road speed without repeated micro-stops." />:** Calculated as `P = (Ideal Cycle Time × Total Count) ÷ Operating Time` (equivalently `Actual Output ÷ Theoretical Output`). Minor stops and slow cycle speeds consume this factor.
+- **<TermDecoder client:load lang="en" term="Quality" fullName="Quality Rate (Q)" plain="The ratio of first-pass conforming good units to total units started." analogy="The share of trips delivered to the correct destination without repeating the route." />:** Calculated as `Q = Good Count ÷ Total Count`. Defective or reworked units reduce Quality immediately even if their raw material is later recycled.
+
+An important `CMRP` exam connection links Stations 2 and 3: distinguishing **`OEE` Availability (`A`)** from **Inherent Availability (`Ai`)** and **Operational Availability (`Ao`)** studied in Lesson `2.4`. Inherent availability `Ai = MTBF ÷ (MTBF + MTTR)` measures design reliability and active repair time only, excluding logistics delays. Operational availability `Ao = MTBM ÷ (MTBM + MDT)` adds real-world spare-parts waiting, permits, and preventive outages. By contrast, `OEE` Availability (`A`) expands the lens to capture production-related setup and changeover stoppages inside scheduled shifts. Consequently, a pump can post `99%` inherent availability while the packaging line logs only `82%` `OEE` Availability due to three manual format changes every day.
+
+<Callout type="warn">
+**The Ideal Cycle Time Gaming Trap:** Teams sometimes lower the recorded ideal rate on paper—for example, entering `1.5` packs/minute instead of the true `2.0` packs/minute design rate—to push Performance above `100%`! `SMRP` guidelines treat this as a serious reporting defect. Ideal cycle time must remain anchored to OEM nameplate specification or the fastest sustainable demonstrated speed, never a degraded historical average.
+</Callout>
+
+<Callout type="myth">
+**Common Reporting Myth — Averaging Instead of Multiplying:** Suppose a machine logs `90%` Availability, `90%` Performance, and `90%` Quality. A naive arithmetic average reports `90%`, falsely suggesting world-class execution. True serial multiplication gives `0.90 × 0.90 × 0.90 = 72.9%` only. That `17.1`-point gap is a phantom-capacity illusion because losses compound sequentially: each factor acts only on the productive capacity surviving the previous stage.
+</Callout>
+
+<OeeMultiplicationTrapVisual client:visible lang="en" />
+
+Comparing two plants with an identical headline `OEE` near `65%` demonstrates a vital `CMRP` diagnostic rule: the single headline score never tells you where to invest. Plant Alpha (`A = 72%`, `P = 92%`, `Q = 98%`, `OEE = 64.9%`) runs fast and clean when operating, so its constraint lies in Availability—calling for `RCM`/`CBM` reliability work and faster changeovers. Plant Beta (`A = 96%`, `P = 70%`, `Q = 97%`, `OEE = 65.2%`) stays available nearly all shift, yet Operations loses `30%` to micro-stops and slow speed. Doubling preventive maintenance spend at Plant Beta would barely move the needle.
 
 <QuickCheck
   client:load
   lang="en"
-  question="A machine has 95% Availability and 98% Quality, yet overall OEE is only 58%. Where is the hidden problem?"
-  hint="Compute 0.58 ÷ (0.95 × 0.98)!"
+  question="A machine achieves 95% Availability and 98% Quality, yet overall OEE is stuck at 58%. Where is the hidden problem?"
+  hint="Divide 0.58 by (0.95 × 0.98) to expose the implied Performance factor."
   options={[
     {
-      label: 'Major breakdowns.',
+      label: 'Major mechanical breakdowns halting the line for hours.',
       isCorrect: false,
-      feedback: 'Availability is already 95%, so major breakdowns are small!',
+      feedback: 'Availability is already 95%, meaning prolonged downtime events are minor.',
     },
     {
-      label: 'Performance dropped near 62% (minor stops / slow speed).',
+      label: 'Performance collapsed near 62.3% from minor stops or slow speed.',
       isCorrect: true,
-      feedback: 'Spot on! Because OEE multiplies, one weak factor drags down the entire score.',
+      feedback: 'Correct: 0.58 ÷ (0.95 × 0.98) = 62.3%. Because OEE multiplies, one degraded factor drags down the entire score.',
     },
   ]}
 />
 
-<Callout type="tip">
-**World-Class OEE:** ≥ **90%** Availability × ≥ **95%** Performance × ≥ **99.9%** Quality = **≥ 85% OEE**.
+## 3. Worked Plant Example Step by Step
+
+Apply the formula to a packaging line operating an `8`-hour (`480`-minute) shift. Thirty minutes are excluded for scheduled lunch. During the shift, a bearing failure stops the drive motor for `35` minutes, and manual guide-rail changeover takes `55` minutes. Standard design speed is `2` packs per minute. Total output is `600` packs, including `18` scrapped during thermal warm-up and `12` rejected for weak seals caused by a worn jaw.
+
+1. **Planned Production Time:** `480 − 30 = 450` minutes.
+2. **Total Availability Loss:** `35 + 55 = 90` minutes.
+3. **Actual Operating Time:** `450 − 90 = 360` minutes.
+4. **Availability (`A`):** `360 ÷ 450 = 0.800` (`80.0%`).
+5. **Theoretical Output for Operating Time:** `360 × 2 = 720` packs.
+6. **Performance (`P`):** `600 ÷ 720 = 0.833` (`83.3%`).
+7. **Total Defects & Scrap:** `18 + 12 = 30` packs.
+8. **First-Pass Good Packs:** `600 − 30 = 570` packs.
+9. **Quality (`Q`):** `570 ÷ 600 = 0.950` (`95.0%`).
+10. **Overall `OEE`:** `0.800 × 0.833 × 0.950 = 0.633`, or **`63.3%`**.
+
+<Callout type="example">
+**Translating Ratio into Lost Output:** At `2` packs/minute across `450` planned minutes, theoretical perfect output is `900` packs/shift. Shipping only `570` good packs means `330` sellable packs vanish every single shift (`990` packs/day across three shifts). Direct division confirms the exact same score: `570 ÷ 900 = 63.3%`, a fast exam sanity check.
 </Callout>
 
-## 3. Six Big Losses & <TermDecoder client:load lang="en" term="SMED" fullName="Single Minute Exchange of Die" plain="Cutting mold/setup changeovers under 10 minutes by preparing work externally before shutdown." analogy="A Formula 1 pit crew staging tires before the car stops." />
+<QuickCheck
+  client:load
+  lang="en"
+  question="What is the fastest cross-check formula for OEE when a line makes 570 good parts across 450 planned minutes at an ideal rate of 2 parts/min?"
+  hint="Divide good first-pass units by the maximum possible units across Planned Production Time."
+  options={[
+    {
+      label: '570 ÷ (450 × 2) = 63.3%.',
+      isCorrect: true,
+      feedback: 'Exact. This simplistic OEE check verifies your A × P × Q calculation in seconds.',
+    },
+    {
+      label: '600 ÷ (480 × 2) = 62.5%.',
+      isCorrect: false,
+      feedback: 'Incorrect for two reasons: it uses total units (600) instead of good units (570), and total shift (480) instead of planned time (450).',
+    },
+  ]}
+/>
+
+## 4. The Six Big Losses Under TPM
+
+Decomposing `OEE` into three factors aims improvement teams directly at physical waste on the shop floor. In Nakajima’s <TermDecoder client:load lang="en" term="TPM" fullName="Total Productive Maintenance" plain="A holistic maintenance philosophy uniting Operations, Maintenance, and Engineering to eliminate breakdowns, stops, defects, and safety incidents." analogy="A Formula 1 pit team where driver and mechanic share responsibility for peak car performance." /> framework, every equipment loss falls into one of six universal categories—the **Six Big Losses**—divided evenly across `A`, `P`, and `Q`.
 
 <Infographic
   cols={3}
-  title="The Six Big Losses mapped across the OEE equation factors"
+  title="The Six Big Losses Mapped to the Three OEE Factors"
   items={[
-    { title: 'Breakdowns', detail: 'Availability factor — unplanned failures such as broken shafts and burned motors.', icon: '💥', color: 'brand' },
-    { title: 'Setup & Adjustment', detail: 'Availability factor — mold changes; remedy is SMED.', icon: '⚙️', color: 'brand' },
-    { title: 'Minor stops and transient idling', detail: 'Performance factor — jams under 5 minutes.', icon: '⏸', color: 'amber' },
-    { title: 'Reduced speed', detail: 'Performance factor — running below design speed.', icon: '🐢', color: 'amber' },
-    { title: 'Startup scrap', detail: 'Quality factor — losses before thermal stability.', icon: '🗑', color: 'rose' },
-    { title: 'Production defects', detail: 'Quality factor — worn molds causing rejects.', icon: '❌', color: 'rose' },
+    { title: '1. Breakdowns', detail: 'Availability — unplanned failures over 5 min such as broken shafts or seized bearings.', icon: '01', color: 'brand' },
+    { title: '2. Setup & Adjustments', detail: 'Availability — mold/format changeover times; primary remedy is SMED.', icon: '02', color: 'brand' },
+    { title: '3. Idling & Minor Stops', detail: 'Performance — brief carton jams or sensor trips under 5 min often left unlogged.', icon: '03', color: 'amber' },
+    { title: '4. Reduced Speed', detail: 'Performance — operating slower than ideal design speed to avoid nuisance trips.', icon: '04', color: 'amber' },
+    { title: '5. Startup Rejects', detail: 'Quality — scrap produced before heaters or pressures reach thermal stability.', icon: '05', color: 'rose' },
+    { title: '6. Production Rejects', detail: 'Quality — ongoing defects or rework caused by worn tooling or drifting sensors.', icon: '06', color: 'rose' },
   ]}
-  caption="Each loss maps directly to its OEE factor."
+  caption="Canonical Nakajima TPM taxonomy linking each physical waste mode directly to its OEE factor and engineering remedy."
 />
+
+Ownership and remedies differ sharply across these six buckets. Maintenance cannot cure warm-up scrap or micro-stops in isolation; joint TPM ownership is mandatory. Breakdowns belong to Maintenance and Reliability (`CBM`, `RCM`, `RCA`). Changeovers require joint Operations–Maintenance execution of <TermDecoder client:load lang="en" term="SMED" fullName="Single Minute Exchange of Die" plain="A lean changeover method cutting setup times under 10 minutes by converting internal downtime tasks into external pre-run preparation." analogy="Staging tires, jacks, and fuel completely before a race car enters the pit box." />, separating tasks performed while stopped (internal) from tasks completed before stopping (external).
+
+<OeeSixLossesMatrixVisual client:visible lang="en" />
+
+**Minor Stoppages** (`Idling & Minor Stops`) are the silent killer of plant throughput. When a carton jams a photo-eye for `20` seconds and an operator clears it by hand, paper logs rarely capture the event because the line looks "running." Yet `15` micro-stops per hour erase `5` full minutes every hour—`40` minutes lost in a single shift without leaving a trace in CMMS downtime logs. Leading plants deploy automated `PLC`/`SCADA` capture to expose micro-stops down to the second.
+
+To make `SMED` work physically rather than as a slogan, teams execute four structured steps: first, **observe and record** an entire changeover on video to time every search, walk, wrench turn, and adjustment. Second, **separate internal and external tasks**—internal work requires the line stopped, whereas external work such as staging dies, tools, and pre-heating happens while the machine still produces. Third, **convert internal tasks to external** using pre-staged carts and standardized mounting plates. Fourth, **streamline remaining internal steps** with quick-release clamps and locating pins that eliminate trial-and-error tuning.
+
+Alongside `SMED`, **Autonomous Maintenance (`Jishu Hozen`)** closes the gap on minor stops and chronic defects by training operators in daily cleaning, inspection, and basic lubrication so loose guides, dust on photo-eyes, or minor leaks are caught before causing jams. Simple **error-proofing (`Poka-Yoke`)** devices—such as asymmetric locating pins or automated checkweigher ejectors—prevent reverse mold installation or underweight seals from escaping downstream. Together, these shop-floor practices turn the Six Big Losses from accepted daily friction into controllable engineering defects.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A 20-second carton jam repeats every few minutes and operators clear it manually without logging it. Which OEE factor absorbs this hidden loss?"
+  hint="Recall the boundary between prolonged downtime and brief transient micro-stops under 5 minutes."
+  options={[
+    {
+      label: 'Availability (A) as a major mechanical breakdown.',
+      isCorrect: false,
+      feedback: 'Prolonged breakdowns and changeovers belong to Availability; brief jams under 5 minutes drain Performance.',
+    },
+    {
+      label: 'Performance (P) under Idling and Minor Stoppages.',
+      isCorrect: true,
+      feedback: 'Right. Unlogged micro-stops silently drain Performance and require automated PLC logging plus mechanical guide-rail fixes.',
+    },
+  ]}
+/>
+
+## 5. Cutaway Packaging Line Walkthrough: Lifting 63.3% to 85.1%
+
+Mapping the Six Big Losses onto a physical machine makes abstract formulas concrete. Along the cutaway packaging line below, flow starts at the drive motor (`1`) where bearing breakdowns stop the belt. Next sits the changeover gantry (`2`) losing `55` minutes to manual rail swaps, followed by the optical sensor bridge (`3`) suffering brief carton jams, and reduced conveyor speed (`4`). Downstream, the thermal sealer (`5`) generates warm-up rejects before the reject chute (`6`) catches defective seals from worn jaws.
 
 <OeePackagingVisual client:visible lang="en" />
 
-</LangSection>
+Applying a balanced reliability-plus-lean upgrade transforms results with zero new capital equipment. Vibration monitoring (`CBM`) eliminates sudden bearing trips and `SMED` cuts changeovers under `10` minutes, raising Availability from `80.0%` to `90.0%`. Aligned guide rails and automated logging restore full design speed, lifting Performance from `83.3%` to `95.0%`. Standardized pre-heating and jaw inspection elevate Quality to `99.5%`. The new product reaches `0.90 × 0.95 × 0.995 = 85.1%`—over `34%` more sellable packs from the exact same asset.
 
-<LangSection lang="ar">
+Translating that jump into executive economics—using an illustrative contribution margin of `$5` per good pack—lifting output from `570` to `766` good packs per shift recovers `196` free packs every shift. Across three shifts per day (`588` extra packs) and `300` operating days per year, the plant unlocks approximately `$882,000` in annual incremental contribution margin from the existing line, with zero new floor space, zero second packaging machine, and zero extra operating crew. That is why targeted `OEE` recovery on the TOC bottleneck identified in Lesson `3.1` consistently ranks among the highest-ROI projects in manufacturing.
 
-## أداة اليوم: حاسبة OEE
+## 6. World-Class 85% Benchmark and OEE vs. TEEP
 
-حرك مؤشرات الإتاحة والأداء والجودة وشاهد كيف تتكون النسبة الإجمالية لحظياً، وأين تقع مع كل فئة من الخسائر الست، وهل بلغت المعيار العالمي.
+The Japan Institute of Plant Maintenance (`JIPM`) and Nakajima’s TPM framework establish the canonical **World-Class OEE** benchmark:
 
-</LangSection>
+- **Availability:** `90%` or higher.
+- **Performance:** `95%` or higher.
+- **Quality:** `99.9%` or higher.
+- **Overall `OEE`:** `0.90 × 0.95 × 0.999 = 85.4%` (commonly cited as `≥ 85%`).
 
-<LangSection lang="en">
+<Callout type="tip">
+**CMRP Exam Trap:** World-Class `85%` does **not** mean `85%` across each factor! Three factors at `85%` multiply to only `0.85 × 0.85 × 0.85 = 61.4%`. The recognized target profile is `90%` Availability, `95%` Performance, and `99.9%` Quality. Also remember that continuous 24/7 process plants (power generation, petrochemicals) typically target higher Availability than discrete batch lines with frequent changeovers.
+</Callout>
 
-## Today's tool: OEE Calculator
+Before approving capital expansion for a new production line, reliability leaders ask one broader question: how much calendar time was never even scheduled? That is captured by <TermDecoder client:load lang="en" term="TEEP" fullName="Total Effective Equipment Performance" plain="A capital utilization metric measuring productive output across all 168 calendar hours in a week, equal to Asset Utilization multiplied by OEE." analogy="Measuring how much of a full 24-hour day a taxi earns money—not just its scheduled shift hours." />. While `OEE` evaluates effectiveness inside **Planned Production Time**, `TEEP` measures the asset against **Total Calendar Time** (`24 × 7 = 168` hours/week).
 
-Move the availability, performance, and quality sliders and watch the overall ratio form instantly, see where it falls against each of the six losses, and whether you have reached the world-class benchmark.
+`TEEP = Asset Utilization × OEE`
 
-</LangSection>
+<OeeWorldClassBenchmarkVisual client:visible lang="en" />
 
-<OEECalculator client:load />
+<Callout type="warn">
+**Executive Benchmarking Trap:** Comparing `OEE` across two plants that classify planned PM or sanitation differently corrupts the comparison—a plant excluding PM from Planned Production Time inflates `OEE` artificially while producing less. `SMRP` governance enforces strict standardization of time buckets and requires pairing `OEE` with `TEEP` whenever comparing assets with different shift schedules.
+</Callout>
 
-<LangSection lang="ar">
+Finally, the value of `OEE` rests entirely on **measurement integrity and leadership culture**. Whenever management weaponizes `OEE` to blame operators or penalize maintenance crews, data gaming quickly follows: hiding brief stops, misclassifying mechanical failures as cleaning, or recording artificially slow nameplate speeds. Mature organizations use `OEE` strictly as a continuous-improvement compass paired with leading indicators such as `PM Compliance`, `Schedule Compliance`, and `CBM` route execution. Once operators and technicians trust that honest loss data brings better spares and aligned guide rails rather than blame, reliable shop-floor facts emerge to drive permanent improvement.
 
-## قاموس المصطلحات
+<QuickCheck
+  client:load
+  lang="en"
+  question="A plant runs two shifts per day, 5 days a week (80 scheduled hours out of 168 calendar hours) at 80% OEE. What is its approximate TEEP?"
+  hint="Compute Asset Utilization (80 ÷ 168) first, then multiply by OEE."
+  options={[
+    {
+      label: 'Approximately 38.1% (47.6% utilization × 80% OEE).',
+      isCorrect: true,
+      feedback: 'Spot on: 80 ÷ 168 = 47.62%, and 0.4762 × 0.80 = 38.1% (only 64 fully productive hours per 168-hour week).',
+    },
+    {
+      label: '80% because unscheduled hours are excluded from TEEP too.',
+      isCorrect: false,
+      feedback: 'Common reversal: OEE excludes unscheduled time, whereas TEEP measures against the full 168-hour calendar week.',
+    },
+  ]}
+/>
 
-</LangSection>
+## 7. Today’s Tool: Interactive OEE Calculator
 
-<LangSection lang="en">
+Use the calculator below to test factor combinations directly or enter raw shift figures to pinpoint the weakest link and benchmark performance against the `85%` threshold.
+
+<OEECalculator client:load lang="en" />
+
+## 8. Practical 30-Day OEE Rollout on a Bottleneck Line
+
+Organizations do not need an enterprise software rollout to start measuring `OEE` rigorously. Practical `TPM` deployment begins on one governing bottleneck identified under the Theory of Constraints (`TOC`) using a focused four-week sequence. In **Week 1**, Operations, Maintenance, and Quality lock down a single written definition for time buckets (planned, unscheduled, planned shutdowns) and OEM ideal cycle time, establishing an honest baseline. In **Week 2**, recorded losses are ranked in a Pareto chart to isolate the top three minute-stealing causes—typically recurring breakdowns, slow changeovers, or unlogged micro-stops. In **Week 3**, a cross-functional team executes one targeted fix such as a `SMED` changeover workshop, guide-rail alignment, or standardized thermal warm-up procedure. In **Week 4**, the team compares before-and-after output, locks the improvement into standard work procedures, and reviews performance weekly without blame.
 
 ## Glossary
 
-</LangSection>
-
 <GlossaryCard terms={['cmrp-3-2-t1', 'cmrp-3-2-t2', 'cmrp-3-2-t3', 'cmrp-3-2-t4', 'cmrp-3-2-t5', 'cmrp-3-2-t6']} />
 
-<LangSection lang="ar">
+## Review What You Learned
 
-## راجع ما تعلمته
-
-أسئلة سيناريو على حسابات المعادلة وتشخيص العامل المتدهور وتصنيف الخسائر الست.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Review what you learned
-
-Scenario questions on equation calculations, diagnosing the degraded factor, and classifying the six losses.
-
-</LangSection>
+CMRP-level scenario questions covering the core calculation, weakest-factor diagnosis, Six Big Losses classification, `SMED`, and `TEEP`.
 
 <ScenarioQuiz quizId="quiz-cmrp-3-2" questions={quizCmrp32.questions} client:load />
 
-<LangSection lang="ar">
-
-## خلاصة
-
-- **المعادلة:** OEE = الإتاحة × الأداء × الجودة، كنسب عشرية مضروبة لا متوسط حسابي.
-- **الخسائر الست:** الأعطال والتبديل يلتهمان الإتاحة (والعلاج تقنية SMED)، والتوقف الدقيق والسرعة البطيئة يلتهمان الأداء، وخردة الإحماء وعيوب الإنتاج تلتهمان الجودة.
-- **التشخيص:** العامل الأقل قيمة هو بوابة التحسين؛ والتوقفات الدقيقة أقل من 5 دقائق هي القاتل الصامت للأداء.
-- **المعيار العالمي:** 90% إتاحة و95% أداء و99.9% جودة، أي OEE إجمالي 85% فأكثر.
-
-<StoryBridge
-  variant="next"
-  lang="ar"
-  stepLabel="NEXT: LESSON 3.3"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="الـ OEE كشف لنا إن في عطل بيتكرر... إزاي نقتل السبب الجذري عشان ما يرجعش تاني أبداً؟"
-  body="تصليح العطل بيشغّل الماكينة النهارده بس! لو عايزه يختفي للأبد من المصنع، يبقى محتاج التحليل الجذري للأعطال (RCA) في الدرس الجاي (3.3) — عظمة السمكة والأسئلة الخمسة!"
-/>
-
-</LangSection>
-
-<LangSection lang="en">
-
 ## Summary
 
-- **The equation:** OEE = Availability × Performance × Quality, multiplied as decimals, not an arithmetic average.
-- **The six losses:** breakdowns and changeovers consume availability (the remedy being SMED), minor stops and slow speed consume performance, and startup scrap and production defects consume quality.
-- **Diagnosis:** the lowest factor is the gateway to improvement; minor stops under 5 minutes are the silent killer of performance.
-- **The world-class benchmark:** 90% availability, 95% performance, and 99.9% quality, giving an overall OEE of 85% or more.
+- **Core equation:** `OEE = Availability × Performance × Quality` multiplied serially as decimals—never averaged.
+- **Six Big Losses:** Breakdowns and changeovers drain Availability (`A`), minor stops and slow speed drain Performance (`P`), and startup scrap plus production defects drain Quality (`Q`).
+- **Diagnostics first:** The weakest factor offers the highest leverage; two plants sharing an identical `65%` `OEE` may require completely opposite remedies.
+- **World-Class target:** `90%` Availability × `95%` Performance × `99.9%` Quality = `≥ 85%` (Nakajima, `JIPM`, `SMRP`).
+- **OEE vs. TEEP:** `OEE` measures effectiveness within scheduled time, while `TEEP` reveals full 168-hour calendar asset capacity before spending capital on new equipment.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 3.3"
   eyebrow="Next Step in the Story"
-  headline="OEE revealed recurring losses — how do we kill the root cause so it never returns?"
-  body="Next comes Lesson 3.3 (Root Cause Analysis): Ishikawa Fishbone, 5-Whys, and institutionalizing permanent fixes!"
+  headline="OEE exposed recurring losses every shift — how do we eliminate the root cause permanently?"
+  body="Quick repairs only restart the line today. Next in Lesson 3.3 (Continuous Improvement & Root Cause Analysis — RCA), we apply the Ishikawa Fishbone and 5-Whys to erase latent organizational causes for good."
 />
 
 </LangSection>

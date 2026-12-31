@@ -37,6 +37,11 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import FishboneExplorer from '../../../components/islands/tools/cmrp/FishboneExplorer.tsx';
 import RcaPumpFailureVisual from '../../../components/islands/visuals/cmrp/RcaPumpFailureVisual.tsx';
+import RcaIcebergRootsVisual from '../../../components/islands/visuals/cmrp/RcaIcebergRootsVisual.tsx';
+import RcaFiveWhysLadderVisual from '../../../components/islands/visuals/cmrp/RcaFiveWhysLadderVisual.tsx';
+import RcaTriggerThresholdVisual from '../../../components/islands/visuals/cmrp/RcaTriggerThresholdVisual.tsx';
+import RcaPdcaCloseLoopVisual from '../../../components/islands/visuals/cmrp/RcaPdcaCloseLoopVisual.tsx';
+import RcaDepthSummaryVisual from '../../../components/islands/visuals/cmrp/RcaDepthSummaryVisual.tsx';
 import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
 
 <LangSection lang="ar">
@@ -45,88 +50,225 @@ import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
   variant="start"
   lang="ar"
   stepLabel="STEP 9 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — ختام المحطة التالتة"
-  headline="بدل ما تدي مسكّن للسخونية كل يوم... دور على الميكروب اللي عاملها واقضِ عليه!"
-  body="الـ OEE في 3.2 ورّانا إحنا بنخسر وقت فين. لكن تغيير القطعة المكسورة لوحده زي أخذ خافض حرارة من غير علاج الالتهاب — العطل هيرجع تاني الشهر الجاي! النهارده هنتعلم تحليل الأسباب الجذرية (RCA) عشان العطل يموت مرة واحدة للأبد."
-  question="لو فني ركب محمل غلط وانكسر العمود — هل الحل نخصم له من مرتبه، ولا نسأل «ليه الغلطة دي حصلت أصلاً»؟"
+  eyebrow="أين نقف في القصة؟ — ختام المحطة الثالثة"
+  headline="بدل إعطاء مسكّن للحرارة كل يوم، ابحث عن الميكروب الذي يسببها واقضِ عليه نهائياً"
+  body="أظهر لنا مقياس الفاعلية الكلية للمعدات (OEE) في الدرس 3.2 أين تتسرب دقائق الإنتاج كل وردية. لكن استبدال القطعة المكسورة وحده يشبه تناول خافض للحرارة دون علاج الالتهاب: تعود المعدة للعمل ساعات أو أسابيع ثم ينفجر نفس العطل من جديد. هنا يأتي تحليل الأسباب الجذرية (RCA) ليقتلع فئة العطل من المصنع بأكمله."
+  question="إذا ركّب فني محملاً بشكل خاطئ فانكسر العمود، فهل الحل في معاقبته أم في سؤال: لماذا سمح النظام أصلاً بحدوث هذا الخطأ؟"
 />
 
-## 1. قبل المصنع: خافض الحرارة vs علاج الالتهاب
+## 1. قبل أرض المصنع: لماذا لا يكفي «إصلاح العطل» وحده؟
 
-لو عندك سخونية وكل يوم تاخد مسكّن، الحرارة تنزل 4 ساعات وترجع! نفس الشيء في المصنع: تغيير المحمل المكسور بس = مسكّن. <TermDecoder client:load lang="ar" term="RCA" fullName="Root Cause Analysis" plain="منهجية تحقيق منظمة بتنزل تحت الأعراض السطحية لحد السبب النظامي اللي لو اتصلح العطل يختفي من المصنع كله." analogy="الدكتور الشاطر اللي بيعالج سبب العدوى مش بيكتفي بخافض الحرارة." /> بتكشفلك **3 طبقات** لأي عطل:
+تخيّل أنك طبيب في طوارئ مستشفى، ويزورك نفس المريض ثلاث مرات في شهر واحد بارتفاع شديد في الحرارة. لو اكتفيت في كل زيارة بكتابة دواء خافض للحرارة ثم إرساله إلى بيته، فستقول الإدارة الطبية إنك سريع في تصريف الحالات، لكن المريض يزداد سوءاً. هذا بالضبط ما يحدث في كثير من المصانع التي تحتفي بفرق الصيانة فقط لأنها «أبطال إطفاء الحرائق» الذين يعيدون تشغيل الخط خلال ساعتين.
 
-1. **السبب المادي (Physical):** إيه اللي اتكسر في المعدن؟ (عمود مكسور، محمل قافش).
-2. **السبب البشري (Human):** إيه التصرف الغلط؟ (الفني حط شحم غلط أو ما عملش محاذاة). *تحذير:* توبيخ الفني عمره ما كان حلاً!
-3. **السبب الكامن المؤسسي (Latent):** *ليه* الفني عمل الغلطة؟ (مفيش جهاز ليزر، مفيش <TermDecoder client:load lang="ar" term="SOP" fullName="Standard Operating Procedure" plain="ورقة خطوات واضحة ومكتوبة بتشرح إزاي نعمل المهمة صح وبأمان كل مرة." analogy="زي وصفة الطبخ المظبوطة بالجرام عشان نفس الطعم يطلع من أي شيف." /> مكتوبة، مفيش تدريب). **ده الهدف الحقيقي للتحقيق!**
+المشكلة أن سرعة استبدال القطعة التالفة تعيد التشغيل اليوم، لكنها تترك الآلية نفسها التي دمّرت القطعة تعمل في الخلفية. في علم الاعتمادية وهندسة الصيانة، يوضح كل من **Duke Okes** في مرجعه (*Root Cause Analysis*) و**Robert Latino** و**R. Keith Mobley** (*Root Cause Failure Analysis*) أن <TermDecoder client:load lang="ar" term="RCA" fullName="Root Cause Analysis" plain="منهجية تحقيق منظمة تنزل تحت الأعراض السطحية والأعطال المادية المباشرة للوصول إلى الخلل الإداري أو التصميمي الذي لو أُصلح لاختفى العطل نهائياً." analogy="الطبيب الذي يشخّص مصدر العدوى ويعالجها بدلاً من الاكتفاء بخافض الحرارة." /> ليست أداة لتوزيع اللوم، بل عدسة هندسية تكشف العيوب الخفية في طريقة عمل المنشأة.
+
+عندما تتوقف مضخة مياه التبريد الرئيسية (P-204) في منتصف وردية الصيف بسبب كسر مفاجئ في العمود الدوار، يبدأ التحقيق الفعلي من لحظة حماية الدليل في الموقع قبل أن تُلقى القطع القديمة في سلة الخردة. كل عطل صناعي جاد يمر بثلاث طبقات مترابطة تشبه جبل الجليد: طبقة صغيرة مرئية فوق السطح، وطبقتان أعمق هما اللتان تحكمان مصير المصنع.
+
+ولكي تتضح الصورة الزمنية للحادث في بيئة صناعية حقيقية، راجع تسلسل الأحداث الذي سبق التوقف المفاجئ: قبل ستين يوماً من الكسر أُغلقت جولة التشحيم الوقائية على نظام CMMS بصفتها «مكتملة» رغم أن حلمة التشحيم الخلفية خلف واقي الكوبلنج لم يصل إليها مسدس الشحم. وبعد ثلاثين يوماً بدأت طبقة الشحم المتبقية في الانهيار، فارتفعت حرارة كرسي المحمل تدريجياً وبدأت طاقة الاحتكاك غير المسموعة تتحول إلى تآكل مجهري على الكرات والمسارات. وقبل أسبوعين من التوقف وصلت الحرارة إلى مستويات حرجة، ومع عدم وجود حساس حرارة دائم أو نقطة قياس اهتزاز مجدولة على هذه المضخة بالذات، لم يلتقط أحد الإنذار المبكر حتى قفل المحمل تماماً وانكسر العمود تحت عزم التشغيل الكامل. هذا الفارق بين **لحظة وقوع الكسر** و**لحظة ولادة العيب** هو السبب الذي يجعل الاكتفاء بإصلاح المعدن عملاً قصير النظر؛ فالمصنع يدفع ثمن التوقف الإنتاجي ثلاث مرات: مرة في فقدان الإنتاج، ومرة في قطع الغيار والعمالة الإضافية، ومرة ثالثة في تدمير ثقة فريق التشغيل بالمعدات.
 
 <RcaPumpFailureVisual client:visible lang="ar" />
 
-## 2. أداتين بسيطتين للتحقيق: عظمة السمكة والأسئلة الخمسة
+في هذا التشريح الميكانيكي لمجموعة المضخة P-204 تتضح الرحلة الكاملة من اللحظة الظاهرة إلى الخلل المختبئ. السطح الظاهر أمام المشرف هو عمود مقطوع بقصّ التوائي عند زاوية 45 درجة مع محمل خلفي مقفول. لكن خلف هذه اللحظة تراكبت سخونة ناتجة عن جفاف الشحم، وخلف الجفاف تخطى فني حلمة تشحيم مخفية خلف واقي الكوبلنج، وخلف هذا الخطأ البشري غابت <TermDecoder client:load lang="ar" term="SOP" fullName="Standard Operating Procedure" plain="وثيقة خطوات عمل واضحة ومصوّرة تحدّد الأداة والعزم والتسلسل الآمن لضمان تنفيذ المهمة بنفس الجودة مع كل فني وكل وردية." analogy="وصفة مطبخ مضبوطة بالجرام تضمن نفس الطبق من أي طاهٍ." /> وبطاقة صيانة محدّثة وجهاز محاذاة بالليزر.
 
-- **عظمة السمكة (<TermDecoder client:load lang="ar" term="Ishikawa 6Ms" fullName="Ishikawa / Fishbone Diagram" plain="رسمة شبه هيكل السمكة بتلم كل الأسباب المحتملة تحت 6 عائلات (6Ms) عشان ما ننساش أي احتمال." analogy="زي قائمة تشخيص بتساعدك تفكر في كل الزوايا بهدوء." />):**
+<Callout type="tip">
+**القاعدة الذهبية للحفاظ على الأدلة (Preserving Evidence):** أكبر عدو لتحقيق RCA الناجح هو الاندفاع السريع لتنظيف مكان العطل فوراً. صوّر القطع المكسورة، احتفظ بعينة الزيت والشحم قبل التصريف، وسجّل قراءات الحرارة والاهتزاز وآخر أمر شغل مغلق على المعدة قبل البدء في التجميع الجديد.
+</Callout>
 
-<Infographic
-  cols={3}
-  title="فئات مخطط إيشيكاوا الست (6Ms)"
-  items={[
-    { title: 'الآلة (Machine)', detail: 'عيوب التصميم والمكونات.', icon: '🏭', color: 'brand' },
-    { title: 'الإنسان (Man)', detail: 'المهارات والتدريب والإجهاد.', icon: '🧑‍🔧', color: 'teal' },
-    { title: 'المادة (Material)', detail: 'جودة الزيوت وقطع الغيار والخامات.', icon: '🧱', color: 'amber' },
-    { title: 'الطريقة (Method)', detail: 'تعليمات العمل وبطاقات الصيانة.', icon: '📜', color: 'sky' },
-    { title: 'القياس (Measurement)', detail: 'معايرة الحساسات وأجهزة الفحص.', icon: '📏', color: 'rose' },
-    { title: 'البيئة (Milieu)', detail: 'الحرارة والرطوبة والأتربة.', icon: '🌡', color: 'ink' },
-  ]}
-  caption="الفئات الست تضمن عدم إغفال أي احتمال أثناء عصف الأسباب الجذرية."
-/>
+## 2. جبل الجليد للأسباب الثلاثة: المادي والبشري والكامن المؤسسي
 
-- **الأسئلة الخمسة (5-Whys):** كل ما تجاوب سؤال اسأل «ليه؟» تاني! *مثال:* العمود اتكسر ← ليه؟ المحمل قفش ← ليه؟ ناقص شحم ← ليه؟ الفني ما شحموش ← ليه؟ النقطة مستخبية ومفيش إجراء مكتوب ← ليه؟ مفيش قسم تخطيط بيكتب بطاقات مهام! (الرقم 5 مش مقدس — ممكن تقف عند 3 أو 7 المهم توصل لنظام تقدر تصلّحه).
+لماذا تفشل كثير من تحقيقات الصيانة رغم أن الفرق تجلس لساعات وتكتب تقارير طويلة؟ لأنها تتوقف مبكراً في أول طبقتين من جبل الجليد:
 
-<QuickCheck
-  client:load
-  lang="ar"
-  question="في تحقيق عطل محمل اتكرر مرتين، فريقك كتب في التوصية الأخيرة: «تنبيه الفنيين بتوخي الحذر والانتباه». رأيك إيه؟"
-  hint="هل «توخي الحذر» بيغير النظام ولا مجرد لوم للأفراد؟"
-  options={[
-    {
-      label: 'توصية ممتازة وتنهي التحقيق.',
-      isCorrect: false,
-      feedback: 'لأ! ده وقف عند السبب البشري وما وصلش للسبب الكامن — العطل هيتكرر أول ما فني جديد ييجي أو حد يتعب!',
-    },
-    {
-      label: 'توصية ضعيفة ومرفوضة — لازم نصل للسبب الكامن ونغيّر الإجراء أو الأداة أو التدريب.',
-      isCorrect: true,
-      feedback: 'صح 100%! تغيير النظام (SOP مكتوب، أداة ليزر، تدريب عملي) هو اللي بيمنع العطل لكل الفريق.',
-    },
-  ]}
-/>
+1. **السبب المادي (Physical Root):** يجيب عن سؤال: *ماذا حدث للمعدن أو المكون فيزيائياً؟* مثل شرخ إجهاد في العمود، أو احتراق ملفات المحرك، أو تصلّب حلقة مطاطية داخل مانع تسرب. هذه الطبقة ضرورية لمعرفة القطعة الواجب تغييرها اليوم، لكنها لا تخبرك إطلاقاً كيف تمنع الكسر القادم.
+2. **السبب البشري (Human Root):** يجيب عن سؤال: *ما القرار أو التصرف البشري الذي أطلق الآلية الفيزيائية؟* مثل عدم ضخ الشحم في الحلمة الخلفية، أو ربط مسامير فلانشة بمفتاح عادي بدلاً من مفتاح العزم المعايَر، أو تشغيل مضخة قبل التأكد من فتح صمام السحب. *تحذير حاسم:* الإنسان يخطئ عندما يضعه النظام في بيئة تسمح بالخطأ أو تجعله سهلاً.
+3. **السبب الكامن المؤسسي (<TermDecoder client:load lang="ar" term="Latent Root Cause" fullName="Latent / Organizational Root Cause" plain="الخلل المستتر في السياسات أو الإجراءات أو التدريب أو الأدوات أو مواصفات المشتريات، وهو السبب الذي سمح بوقوع الخطأ البشري أصلاً وتصحيحه يحمي المصنع بأكمله." analogy="خلل في تصميم التقاطع المروري يسبب حوادث أسبوعية مهما غيّرت السائقين." />):** يجيب عن سؤال: *لماذا أمكن وقوع هذا الخطأ داخل نظامنا؟* غياب إجراء مكتوب، أو نقص تدريب عملي، أو غياب أداة قياس دقيقة، أو سياسة شراء تبحث عن أرخص قطعة غيار دون مراجعة هندسية. **هذا هو الهدف الحقيقي لكل تحقيق RCA احترافي.**
 
-## 3. إمتى نعمل RCA؟ وإزاي نضمن ما يتحبسش في الدرج؟
+<RcaIcebergRootsVisual client:visible lang="ar" />
 
-مش كل مسمار مكسور هنعمله لجنة تحقيق (ده بيعمل شلل تحليلي!). نضع **معايير إطلاق واضحة** (Trigger Criteria): حادث سلامة/بيئة، أو خسارة فوق حد مالي محدد (مثلاً 10,000 دولار)، أو عطل اتكرر 3 مرات في شهر على أصل فئة A.
+تأمّل الفرق العملي بين المستويات الثلاثة: إذا كنت تدير 12 مضخة تبريد متشابهة في المصنع، فإن تغيير عمود P-204 وحده يحمي صفر بالمائة من المضخات الأخرى. وتوبيخ الفني أو نقله إلى وردية أخرى يبقي الحلمة مخفية خلف الواقي ويبقي الفخ مفتوحاً لزميله الجديد غداً. أما حين تعالج السبب الكامن — بتركيب وصلة تشحيم خارجية آمنة وتحديث بطاقة CMMS وتوفير جهاز محاذاة بالليزر — فإنك ترفع الحماية لتشمل المضخات الاثنتي عشرة معاً عبر كل الورديات.
+
+وفي الممارسة الميدانية، يساعدك **اختبار الحذف المنطقي** الذي يوصي به Latino وOkes على التحقق من أنك وصلت فعلاً إلى سبب جذري لا إلى عامل جانبي: اسأل الفريق سؤالين بسيطين عن كل فرضية: *هل لو أزلنا هذا العامل فقط لما وقع العطل؟* و*هل لو عدّينا نفس السيناريو في وردية أخرى بنفس النظام سيختفي العطل نهائياً؟* إذا كانت الإجابة «لا»، فما أمامك ليس السبب الكامن بل **عامل مساهم (Contributory Factor)** يستحق التوثيق لكنه لا يغني عن مواصلة الحفر. كما يجب التمييز بوضوح بين الخطأ البشري غير المقصود الناتج عن بيئة عمل ضعيفة وبين الإهمال المتعمّد أو مخالفة قواعد السلامة؛ فالغالبية العظمى من أخطاء الصيانة في المصانع سببها فجوات في التصميم أو الإجراءات أو ضغط الوقت لا سوء نية لدى الفني.
+
+<Callout type="example">
+**أثر المضاعف على المعدات الشقيقة (Sister Assets Multiplier):** حين ينجح فريق الموثوقية في اكتشاف عيب نظامي في مضخة واحدة (P-204) ويعمّم الإصلاح على بقية المضخات الاثنتي عشرة المتماثلة في التصميم وظروف التشغيل، فإن العائد على ساعة التحقيق الواحدة يتضاعف اثنتي عشرة مرة. بدلاً من انتظار إحدى عشرة كارثة إضافية متفرقة خلال العام، يتحول حادث واحد إلى مشروع وقائي يرفع موثوقية الوحدة الإنتاجية بأكملها.
+</Callout>
 
 <Callout type="myth">
-**أسطورة:** "توقيع المدير على التقرير وأرشفته = إغلاق التحقيق بنجاح."
-**الحقيقة:** الإغلاق الحقيقي هو **المأسسة**: تحديث الـ SOP وبطاقة الصيانة في نظام CMMS، وتطبيق الحل على **كل المكن المشابه** في المصنع!
+**أسطورة شائعة:** «توقيع الفني على تعهد بالانتباه وعدم تكرار الخطأ يحسّن موثوقية المصنع.»
+**الحقيقة الهندسية:** التحذيرات والخصومات لا تغيّر فيزياء المعدات ولا تعوّض نقص الأدوات أو غموض الإجراءات. كما يؤكد Okes وMobley، فإن ثقافة اللوم تسبّب ضرراً مضاعفاً لأنها تدفع الفرق إلى إخفاء الأعطال الوشيكة والتستر على الأخطاء الصغيرة حتى تتحول إلى كوارث مكلفة.
 </Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="وقعت نفس المشكلة مرتين: الأولى كلّفت 50 دولار على مروحة صغيرة، والتانية اتكررت 3 مرات في شهر على ضاغط حرج فئة A. تعمل RCA لأنهي؟"
-  hint="معايير الإطلاق (Trigger Criteria) بتحميك من الشلل التحليلي!"
+  question="في تحقيق عطل محمل اتكرر مرتين على نفس الخط، كتب قائد الفريق توصية واحدة في ختام التقرير: «تنبيه الفنيين بتوخي الحذر والانتباه أثناء التشحيم». ما تقييمك الهندسي؟"
+  hint="هل عبارة «توخَّ الحذر» تغيّر النظام أم تقف عند السبب البشري؟"
   options={[
     {
-      label: 'للاثنين بنفس العمق.',
+      label: 'توصية عملية وسريعة وتكفي لإغلاق التحقيق.',
       isCorrect: false,
-      feedback: 'التحقيق العميق في كل عطل بسيط يستهلك وقت الفريق ويسبب شللاً تحليلياً!',
+      feedback: 'غير صحيح! هذه التوصية تتوقف عند السبب البشري دون تغيير أي أداة أو إجراء. بمجرد ضغط العمل أو قدوم فني جديد سيتكرر نفس العطل.',
     },
     {
-      label: 'للضاغط الحرج المتكرر 3 مرات فقط.',
+      label: 'توصية ضعيفة ومرفوضة — يجب النزول للسبب الكامن وتعديل الإجراء أو الأداة أو التدريب.',
       isCorrect: true,
-      feedback: 'ممتاز! ركز طاقة التحقيق على الأخطار العالية والتكلفة الكبيرة والأعطال المتكررة على الفئة A.',
+      feedback: 'صحيح تماماً! الحل النظامي مثل تحديث SOP وتوفير وصلة تشحيم خارجية هو الذي يحمي كل الورديات ويمنع التكرار.',
     },
   ]}
 />
+
+## 3. أدوات التحقيق العملية: عظمة السمكة والأسئلة الخمسة
+
+عندما يبدأ فريق التحقيق جلسته الأولى، يواجه فخّين متعاكسين: إما القفز إلى أول فكرة تخطر ببال أكثر شخص ارتفاعاً في الصوت داخل القاعة، وإما الغرق في عشرات الاحتمالات العشوائية. لحماية الفريق من الفخين نستخدم أداتين متكاملتين:
+
+### أولاً: مخطط عظمة السمكة (<TermDecoder client:load lang="ar" term="Ishikawa 6Ms" fullName="Ishikawa / Fishbone Diagram" plain="أداة بصرية لتوليد وتصنيف كل الأسباب المحتملة لمشكلة واحدة تحت ست فئات قياسية (6Ms) تضمن شمولية التفكير قبل بدء الاختبار بالأدلة." analogy="قائمة فحص شاملة يراجعها الطبيب قبل أن يطلب التحاليل." />)
+
+تُجمع الفرضيات الميدانية تحت الفئات الست الكلاسيكية في الصناعة، لكي لا يركز مهندسو الميكانيكا على «الآلة» وحدها وينسوا «المادة» أو «القياس» أو «الطريقة»:
+
+لإنجاح جلسة عصف ذهني بمخطط عظمة السمكة دون تحويلها إلى جدل شخصي عقيم، يجب تشكيل فريق صغير متعدد التخصصات يضم: مهندس الموثوقية (ميسّر الجلسة المحايد الذي يدير المنهجية ولا يفرض رأيه)، ومشغّل الخط (الذي يعرف سلوك المعدة اليومي قبل التوقف)، وفني الصيانة (الذي فكّ القطعة ولمس الأدلة بيده)، ومخطط الصيانة (الذي يراجع بطاقات CMMS وقطع الغيار). وتبدأ الجلسة بتعريف المشكلة في رأس السمكة بعبارة موضوعية خالية من اللوم مثل: *«توقف مضخة P-204 نتيجة قفل المحمل الخلفي وكسر العمود عند الساعة 14:20 يوم الثلاثاء»*، لا بعبارة اتهامية مثل *«تقصير فريق التشحيم»*. وبعد ملء العظام الست، لا يُصوَّت على الأسباب بالأغلبية؛ بل **يُختبر كل احتمال بالأدلة الفيزيائية**: تحليل الزيت (Tribology) لكشف الماء وجسيمات التآكل، وفحص الكسر الميكانيكي (Fractography) للتفريق بين إجهاد الانحناء وإجهاد الالتواء، وسجلات SCADA للتحقق من الضغط والحرارة، وبيانات الاهتزازات السابقة لتحديد تاريخ بدء التدهور. الفرضية التي يدحضها الدليل تُشطب بهدوء وتُحفظ كدليل مستبعد، والفرضية التي يثبتها الدليل تصبح مدخلاً مباشراً لسلسلة الأسئلة الخمسة.
+
+<Infographic
+  cols={3}
+  title="فئات مخطط إيشيكاوا الست (6Ms)"
+  items={[
+    { title: 'الآلة (Machine)', detail: 'عيوب التصميم والمحاذاة والتثبيت والمكونات.', icon: '🏭', color: 'brand' },
+    { title: 'الإنسان (Man)', detail: 'المهارات والتدريب والخبرة وإجهاد الورديات.', icon: '🧑‍🔧', color: 'teal' },
+    { title: 'المادة (Material)', detail: 'مواصفات الزيوت والشحوم وقطع الغيار والخامات.', icon: '🧱', color: 'amber' },
+    { title: 'الطريقة (Method)', detail: 'تعليمات العمل المكتوبة (SOP) وبطاقات CMMS.', icon: '📜', color: 'sky' },
+    { title: 'القياس (Measurement)', detail: 'معايرة أجهزة الاهتزاز والحرارة وضغط التشغيل.', icon: '📏', color: 'rose' },
+    { title: 'البيئة (Milieu)', detail: 'حرارة الغرفة والرطوبة والغبار والتآكل الجوي.', icon: '🌡', color: 'ink' },
+  ]}
+  caption="توزيع الفرضيات على الفئات الست يمنع التحيز المبكر لسبب واحد."
+/>
+
+<FishboneExplorer client:load lang="ar" />
+
+### ثانياً: تقنية الأسئلة الخمسة (<TermDecoder client:load lang="ar" term="5-Whys" fullName="5-Whys Technique" plain="أداة تقصٍّ متتابعة تسأل «لماذا؟» بعد كل نتيجة مثبتة بالدليل حتى تخترق الأعراض وتصل إلى خلل تنظيمي قابل للتعديل الدائم." analogy="سلم تنزل عليه درجة بدرجة إلى قبو المبنى بدلاً من التخمين من الطابق الأرضي." />)
+
+الشرط الصارم في الأسئلة الخمسة — والذي يغفل عنه كثير من الهواة — هو أن **كل إجابة يجب أن تستند إلى دليل فيزيائي أو سجل موثّق**. إذا قلت «أعتقد أن المشغّل رفع الضغط» دون فتح سجلات SCADA، فقد بنيت السلم على تخمين سينهار عند أول اختبار. وتذكّر أن الرقم خمسة ليس قانوناً مقدساً: قد تصل إلى السبب الكامن عند السؤال الثالث أو تحتاج إلى سبع خطوات في حادث معقد.
+
+<RcaFiveWhysLadderVisual client:visible lang="ar" />
+
+لنراجع **مثالاً مصنعياً محلولاً بالأرقام** يبرز خطورة التخمين في سلسلة الأسئلة الخمسة. تعرضت مضخة نقل مائع ساخن (P-311) لتسرب في مانع التسرب الميكانيكي ثلاث مرات خلال شهرين، بتكلفة إصلاح وتوقف بلغت نحو 4,200 دولار في كل مرة.
+
+- **السؤال 1 (مادي):** لماذا تسرب المائع؟ لأن الحلقة المطاطية (O-ring) تصلّبت وتشققت. *(الدليل: فحص الحلقة تحت العدسة أظهر هشاشة حرارية).*
+- **السؤال 2 (مادي):** لماذا تصلّبت؟ لأن المادة المركّبة من نوع NBR أقصى تحمل حراري لها 100 درجة مئوية، بينما خط الإنتاج يعمل باستمرار عند 128 درجة مئوية. *(الدليل: سجل حرارة الخط وكتالوج الشركة المصنّعة).*
+- **السؤال 3 (بشري):** لماذا رُكّبت مادة NBR؟ لأن المخزن صرف الصنف البديل الأرخص دون التحقق من تحمل الحرارة. *(الدليل: إذن الصرف يثبت تغيير الكود من FKM إلى NBR).*
+- **السؤال 4 (كامن):** لماذا سمح النظام بالاستبدال؟ لأن وصف الصنف في قاعدة البيانات يذكر «مانع تسرب 50 مم» فقط دون ذكر كود المطاط أو درجة الحرارة. *(الدليل: شاشة ERP).*
+- **السؤال 5 (كامن مؤسسي):** لماذا غابت المواصفة عن الشراء؟ لأن سياسة المشتريات تختار السعر الأقل دون بوابة اعتماد فني لمهندس الموثوقية عند تغيير أي مورد. *(الحل: قفل المواصفة على FKM وإلزام توقيع هندسي لأي بديل).*
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في حادث تسرب صمام كيميائي، وصل الفريق إلى النتيجة التالية: «لم يستخدم الفني مفتاح العزم لعدم وجوده في الورشة، لغياب سياسة شراء أدوات دقيقة». ما التصنيف الصحيح لهذه النتيجة؟"
+  hint="هل عدم وجود سياسة شراء يخص معدن الصمام أم نظام الإدارة؟"
+  options={[
+    {
+      label: 'سبب مادي فيزيائي يخص جودة الصمام.',
+      isCorrect: false,
+      feedback: 'لا، غياب سياسة شراء الأدوات خلل إداري وتنظيمي وليس عيباً في جسم الصمام.',
+    },
+    {
+      label: 'سبب كامن مؤسسي في نظام المشتريات وتوفير الأدوات.',
+      isCorrect: true,
+      feedback: 'ممتاز! معالجة سياسة الأدوات الدقيقة تحمي كل الصمامات والفلانشات في المصنع.',
+    },
+  ]}
+/>
+
+## 4. فخ «التحقيق في كل شيء»: معايير الإطلاق المعتمدة (Trigger Criteria)
+
+عندما تتحمس إدارة الصيانة لبرنامج RCA بعد حضور دورة تدريبية، ترتكب أحياناً خطأً معاكساً: تطلق لجان تحقيق رسمية لكل مسمار مكسور ومروحة صغيرة وخرطوم تالف. النتيجة الحتمية خلال شهرين هي **الشلل التحليلي (Analysis Paralysis)**: مهندسون منهكون يكتبون تقارير سطحية مكررة لإنهاء المهام الورقية، بينما تمر الحوادث الكبرى دون عمق حقيقي.
+
+الحل القياسي وفق ممارسات SMRP وOkes هو إعلان <TermDecoder client:load lang="ar" term="Trigger Criteria" fullName="RCA Trigger Criteria" plain="قواعد رقمية ونوعية معلنة مسبقاً تحدد متى يستحق العطل تحقيقاً رسمياً كاملاً، ومتى يكفي تحليل سريع أو مجرد تسجيل في CMMS." analogy="نظام الفرز في طوارئ المستشفى: الحالات الحرجة تدخل غرفة العمليات فوراً، والجروح البسيطة تُعالج عند الممرض." /> تقسم الأعطال إلى ثلاثة مسارات متدرجة:
+
+- **المسار الأخضر (تسجيل وإصلاح فقط):** عطل بسيط منخفض الكلفة والتوقف ولم يتكرر؛ يُغلق بأكواد عطل دقيقة داخل نظام CMMS لمتابعة الاتجاهات المستقبلية دون هدر وقت الفريق.
+- **المسار الكهرماني (5-Whys سريع):** خسارة متوسطة أو توقف ملحوظ أو تكرار ثانٍ؛ ينفذه المشرف مع الفني والمشغّل في ورقة صفحة واحدة خلال 72 ساعة.
+- **المسار القرمزي (تحقيق RCA رسمي كامل):** يبدأ فوراً عند أي حادث سلامة أو بيئة (HSE Override دون النظر للمبلغ)، أو خسارة تتجاوز العتبة المالية للمصنع، أو توقف طويل، أو تكرار نفس العطل 3 مرات فأكثر على أصل حرج من الفئة A.
+
+<RcaTriggerThresholdVisual client:visible lang="ar" />
+
+ومن الأخطاء الاستراتيجية التي يغفل عنها كثير من مديري الصيانة التركيز حصرياً على الحوادث الضخمة المفاجئة (Acute Failures) مع تجاهل **الأعطال المزمنة الصغيرة (Chronic Failures)** التي تتكرر كل أسبوع بتكلفة تبدو «مقبولة» في كل مرة. فمضخة تسرّب وتحتاج ثلاث ساعات صيانة كل أسبوعين قد لا تصدر ضجيجاً في اجتماع المدير العام مثل انفجار محول كهربائي مرة كل عشر سنوات، لكنها على مدار العام تستهلك ساعات فنيين ومواد وفرص إنتاج ضائعة تفوق أحياناً تكلفة العطل الكبير. لذلك تربط المصانع الناضجة بوابة إطلاق التحقيق بتحليل **باريتو للأصول سيئة السمعة (Bad Actors)** شهرياً: رتب أعلى خمس معدات في عدد أوامر الشغل الطارئة أو إجمالي ساعات التوقف، وأطلق على المتصدّر فيها تحقيق RCA رسمي حتى لو كانت تكلفة الحادث الفردي الواحد أقل من العتبة المالية.
+
+<Callout type="example">
+**مقارنة رقمية من الواقع الصناعي:** لو عانيت في شهر واحد من تلف مروحة عادم صغيرة كلّف 450 دولاراً وتوقفاً لساعة واحدة، ففتح لجنة تحقيق رسمية لها يهدر ساعات مهندس موثوقية و4 موظفين بتكلفة أعلى من العطل نفسه! على النقيض، ضاغط فئة A توقف 3 مرات بخسارة إجمالية 55,500 دولار يستحق كل ساعة تحقيق حتى يُقتلع سببه الجذري.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مصنعك عتبة إطلاق التحقيق الرسمي هي 10,000 دولار أو 3 تكرارات، ووقع عطل بسيط تكلفته 600 دولار لكنه سبّب تسرب غاز خطير كاد يصيب عاملاً. ما القرار الصحيح؟"
+  hint="هل تنتظر بلوغ العتبة المالية في حوادث السلامة؟"
+  options={[
+    {
+      label: 'تسجيل وإغلاق فقط لأن التكلفة أقل من 10,000 دولار.',
+      isCorrect: false,
+      feedback: 'خطأ خطير! حوادث السلامة والبيئة لها أولوية مطلقة (HSE Override) تتجاوز أي عتبة مالية.',
+    },
+    {
+      label: 'إطلاق تحقيق RCA رسمي كامل فوراً بسبب خطر السلامة.',
+      isCorrect: true,
+      feedback: 'أحسنت! قاعدة السلامة تتفوق دائماً على الحسابات المالية في معايير SMRP وOSHA.',
+    },
+  ]}
+/>
+
+## 5. إغلاق الحلقة والمأسسة: كيف تمنع موت التقرير داخل الدرج؟
+
+التقرير الرائع المكتوب بخط أنيق والمحفوظ في مجلد مشترك لا ينقذ محملاً واحداً من الاحتراق. أكبر مقياس حقيقي لنضج برنامج التحسين المستمر في أي مصنع ليس «كم تقريراً أنجزنا هذا العام؟»، بل **كم عطلاً مزمناً اختفى فعلياً من سجلات CMMS خلال الأشهر التالية؟**.
+
+تحويل نتائج التحقيق إلى حصانة دائمة يُعرف بمبدأ <TermDecoder client:load lang="ar" term="Institutionalization" fullName="Institutionalization (Closed-Loop PDCA)" plain="تثبيت الدروس المستفادة داخل أنظمة العمل الحية — خطط CMMS، إجراءات SOP، مواصفات قطع الغيار، وتدريب الفرق — مع التحقق بالقياس بعد التشغيل." analogy="تحديث نظام الملاحة في الطائرات كافة بعد حادث واحد، لا الاكتفاء بإخبار الطيار الذي وقع في الخطأ." />، وتتحقق عبر دورة **PDCA** (خطط — نفّذ — تحقّق — عمّم):
+
+1. **خطط (Plan):** صياغة إجراءات تصحيحية مرتبطة مباشرة بالسبب الكامن، ولكل إجراء مالك واحد بالاسم وتاريخ استحقاق محدد.
+2. **نفّذ (Do):** تعديل بطاقات الصيانة الوقائية في CMMS، وتحديث إجراءات التشغيل والتركيب (SOP)، وقفل مواصفات قطع الغيار في المخازن، وتدريب كل الورديات.
+3. **تحقّق (Check):** مراجعة مؤشرات الأداء (MTBF، عدد التوقفات، قراءات الاهتزاز) بعد 90 يوماً للبرهنة بالأرقام أن العطل توقف فعلياً.
+4. **عمّم ومأسس (Act):** نشر ملخص الدرس المستفاد (Lessons Learned) وتطبيق نفس التعديل على **كل المعدات المماثلة** في المصنع والمنشآت الشقيقة.
+
+<RcaPdcaCloseLoopVisual client:visible lang="ar" />
+
+ولتقليل فجوة «الوعود المعلّقة» بعد تسليم تقرير RCA، تفرّق فرق الاعتمادية بين نوعين من الإجراءات: **الإجراء المؤقت للاحتواء (Interim Containment)** مثل فحص حرارة المحمل يدوياً كل وردية أو تقليل الحمل لتأمين الإنتاج ريثما تتوفر القطعة الجديدة، و**الإجراء التصحيحي الدائم (Permanent Corrective Action)** مثل إعادة تصميم وصلة التشحيم أو تعديل مواصفة المطاط في نظام الشراء. الأول يحمي المصنع اليوم فقط ويجب أن يحمل تاريخ انتهاء واضح، والثاني هو وحده الذي يسمح بإغلاق التذكرة في نظام المتابعة. كما يجب صياغة كل إجراء تصحيحي بصيغة **محددة وقابلة للتحقق**: بدلاً من كتابة *«تحسين برنامج التشحيم»*، اكتب *«تمديد وصلات تشحيم خارجية على المضخات P-201 حتى P-212 وتحديث بطاقات PM-LUBE-04 بصور واضحة قبل 30 أبريل — المالك: مهندس الصيانة الميكانيكية»*. وعند إتمام التنفيذ وتأكيد التحسّن ببيانات MTBF بعد 90 يوماً، يُدمج الدرس في برامج **تدريب الفنيين الجدد (Onboarding)** ومواصفات **المقاولين الخارجيين** حتى لا تعود نفس الغلطة مع أول تعاقد أو توظيف جديد.
+
+<Callout type="warn">
+**فخ امتحان CMRP الكلاسيكي:** إذا جاءك سؤال يصف فريقاً أنجز تحقيقاً ممتازاً ووقّعه مدير الصيانة ثم حفظه في الأرشيف دون تعديل بطاقة CMMS أو مشاركته مع خطوط الإنتاج الأخرى، فالإجابة الصحيحة دائماً أن التحقيق **غير مغلق فعلياً**؛ لأن غياب المأسسة والتعميم يهدر جهد التحقيق كله.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ما الدليل الأقوى على أن برنامج RCA في المصنع يعمل بكفاءة عالمية؟"
+  hint="فرّق بين مؤشرات النشاط الورقي ومؤشرات النتيجة الحقيقية."
+  options={[
+    {
+      label: 'إصدار أكبر عدد ممكن من تقارير PDF الموقّعة شهرياً.',
+      isCorrect: false,
+      feedback: 'هذا مؤشر نشاط شكلي لا يثبت انخفاض الأعطال أو تحسّن الموثوقية.',
+    },
+    {
+      label: 'ارتفاع نسبة الإجراءات التصحيحية المغلقة والمحققة بالبيانات وانخفاض الأعطال المتكررة.',
+      isCorrect: true,
+      feedback: 'صحيح! القيمة الحقيقية هي منع التكرار ورفع MTBF وتعميم التحسين على المعدات المماثلة.',
+    },
+  ]}
+/>
+
+## 6. متى تختار 5-Whys ومتى تنتقل إلى عظمة السمكة أو شجرة المنطق؟
+
+يخطئ البعض حين يظن أن هناك أداة واحدة تناسب كل الأعطال في المصنع. وفق الإرشاد العملي لكل من **Duke Okes** و**R. Keith Mobley**، يتدرّج عمق الأداة المختارة مع درجة تعقيد العطل وحرجية الأصل:
+
+- **الأسئلة الخمسة (5-Whys):** الأنسب للمشكلات الخطية الواضحة ذات المسار السببي المفرد أو المحدود، مثل تخطي نقطة تشحيم أو صرف قطعة غيار غير مطابقة لمواصفة الحرارة. قوتها في سرعتها ووضوحها أثناء مراجعات المشرفين اليومية، وضعفها أنها قد تخفي سبباً ثانياً متوازياً إذا استُخدمت وحدها في حادث معقد.
+- **مخطط عظمة السمكة (Ishikawa 6Ms):** الأنسب عندما تتعدد الفرضيات ولا يعرف الفريق أين يبحث أولاً — مثل اهتزاز غامض على مكبس هيدروليكي أو تذبذب جودة خط تعبئة. يساعد المخطط على توسيع زاوية التفكير بالتساوي عبر الآلة والإنسان والمادة والطريقة والقياس والبيئة قبل بدء الفحص المختبري.
+- **شجرة الأعطال أو المنطق (Logic Tree / Fault Tree):** الأنسب للحوادث الكبرى عالية العواقب (المسار القرمزي) التي تتقاطع فيها عدة أنظمة ميكانيكية وكهربائية وتشغيلية في آنٍ واحد. يبدأ التحقيق من «الحدث الأعلى» ثم يتفرّع إلى فرضيات متوازية تختبر كل واحدة منها بدليل مادي حاسم (تُؤكَّد أو تُرفَض)، مما يمنع إغفال أي سبب مشترك.
+
+قبل بدء أي جلسة تحقيق رسمية، يُنصح بكتابة **ميثاق تحقيق مختصر (RCA Charter)** من نصف صفحة يجيب عن أربعة بنود واضحة: وصف المشكلة بالبيانات والزمن دون لوم، ونطاق التحقيق وما يقع خارجه، وأسماء الفريق وميسّر الجلسة وتاريخ تسليم النتائج، ومعيار النجاح الذي سيُثبت بعد تسعين يوماً أن العطل اختفى فعلياً من سجلات نظام CMMS.
+
+## 7. مرجع مستويات العمق وأخطاء شائعة في امتحان CMRP
+
+<RcaDepthSummaryVisual client:visible lang="ar" />
+
+- **الخلط بين التحقيق السطحي والتحقيق الجذري:** قد يبدو خيار «تم استبدال المحمل التالف وإعادة التشغيل» صحيحاً لصيانة طارئة، لكنه يفشل تماماً كإغلاق لـ RCA.
+- **نسيان السبب الكامن عند وجود خطأ بشري:** أي خيار يتوقف عند «إهمال الفني» أو «توجيه إنذار» أو «توخي الحذر» هو خيار خاطئ في الامتحان ما لم يتبعه تغيير نظامي.
+- **تجاهل أولوية السلامة في معايير الإطلاق:** حوادث HSE تُطلق تحقيقاً فورياً مهما صغرت تكلفتها المالية المباشرة.
+- **الاعتماد على الآراء بدلاً من الأدلة:** يجب فصل الحقائق المختبرية والبيانات المسجلة عن الانطباعات الشخصية والتخمينات غير المفحوصة.
+- **إهمال التعميم والمأسسة:** لا يكتمل أي تحقيق إلا بتحديث خطط CMMS وSOPs والمواصفات وتطبيقه على المعدات المماثلة مع قياس الأثر بعد فترة تشغيل كافية.
 
 </LangSection>
 
@@ -137,94 +279,226 @@ import { quizCmrp33 } from '../../../data/quiz/cmrp/quiz-cmrp-3-3';
   lang="en"
   stepLabel="STEP 9 / 21 • CMRP"
   eyebrow="Where We Are in the Story — End of Station 3"
-  headline="Stop giving painkillers to a recurring fever — cure the infection once and for all!"
-  body="OEE showed where minutes leak. Simply replacing broken parts gets the machine running today, but Root Cause Analysis (RCA) stops it from breaking again across the entire plant."
-  question="If a technician mis-greased a bearing and snapped a shaft, should you blame the person or ask why the mistake was possible?"
+  headline="Stop handing out fever medicine every morning — find the infection and cure it once and for all"
+  body="Overall Equipment Effectiveness (OEE) in Lesson 3.2 exposed where production minutes leak each shift. Yet swapping broken parts merely restarts the machine today while leaving the failure mechanism active. Root Cause Analysis (RCA) eliminates the entire class of failure across the plant."
+  question="If a technician mis-installed a bearing and sheared a shaft, is the real fix to penalize the person or ask why the system allowed the error in the first place?"
 />
 
-## 1. Three cause levels
+## 1. Before the Plant Floor: Why "Fixing the Breakdown" Is Never Enough
 
-<TermDecoder client:load lang="en" term="RCA" fullName="Root Cause Analysis" plain="A structured investigation going below surface symptoms to eliminate the systemic cause permanently." analogy="Curing the infection instead of just taking fever medicine." /> uncovers: **Physical** (what broke) → **Human** (the error — never stop at blame!) → **Latent Organizational** (missing tools, training, or <TermDecoder client:load lang="en" term="SOP" fullName="Standard Operating Procedure" plain="Clear written steps ensuring every job is performed safely and accurately every time." analogy="A precise recipe card giving consistent results." />).
+Picture an emergency-room physician seeing the same patient three times in one month with a high fever. If the doctor prescribes a fever reducer and sends the patient home every time, the visit looks fast on paper—yet the underlying infection keeps worsening. Many plants operate the exact same way, celebrating "heroic firefighting" crews who restart lines in two hours while the exact failure returns next month.
+
+Speedy part replacement restores short-term production, but leaves the failure driver untouched. As **Duke Okes** (*Root Cause Analysis*), **Robert Latino**, and **R. Keith Mobley** (*Root Cause Failure Analysis*) establish, <TermDecoder client:load lang="en" term="RCA" fullName="Root Cause Analysis" plain="A structured investigation methodology that goes beneath surface symptoms and physical hardware damage to eliminate the systemic gap that allowed the failure." analogy="The physician who diagnoses and cures the infection rather than prescribing fever medicine." /> is never a tool for assigning blame—it is an engineering lens that exposes hidden weaknesses in how the facility operates.
+
+When main cooling-water pump P-204 trips during peak summer load with a sheared shaft, disciplined investigation begins by preserving evidence before scrap metal leaves the pad. Every serious industrial failure contains three connected layers resembling an iceberg: one tiny visible tip above the surface and two deeper layers that decide whether the failure returns.
+
+To see the full timeline inside a real plant, trace the sixty days preceding the sudden trip. Sixty days before shear, a preventive lubrication round was closed in CMMS as "complete," yet the rear grease nipple concealed behind the coupling guard never received a single shot of grease. Thirty days later the residual grease film began breaking down; bearing friction quietly climbed and converted unseen energy into microscopic raceway spalling. Two weeks before shutdown, housing temperature passed critical levels, and because this pump carried no permanent temperature RTD and no scheduled vibration route point, nobody caught the early warning before the bearing seized solid and snapped the shaft under full running torque. That gap between the **moment of fracture** and the **birth of the defect** explains why hardware replacement alone is shortsighted: the plant pays three times—lost production, overtime and spare parts, and eroded operator trust in equipment reliability.
 
 <RcaPumpFailureVisual client:visible lang="en" />
 
-## 2. Fishbone (<TermDecoder client:load lang="en" term="Ishikawa 6Ms" fullName="Ishikawa Diagram" plain="Grouping potential causes under Machine, Man, Material, Method, Measurement, and Milieu." analogy="A structured diagnostic checklist covering every angle." />) & 5-Whys
+The cutaway dissection of Pump P-204 traces that full journey from broken metal to management gap. What operators see first is a 45° torsional shear and a seized rear bearing. Beneath the break sits thermal runaway from grease starvation; beneath starvation sits a technician missing a hidden nipple concealed behind the coupling guard; and beneath the human error sits a missing <TermDecoder client:load lang="en" term="SOP" fullName="Standard Operating Procedure" plain="A clear, illustrated written procedure specifying tools, torque, and safe sequence so every technician executes the task consistently on every shift." analogy="A gram-accurate recipe card delivering the exact same dish regardless of who cooks." />, an outdated PM plan, and the absence of a laser alignment kit.
+
+<Callout type="tip">
+**Golden Rule of Evidence Preservation:** The biggest enemy of good RCA is over-eager cleanup. Photograph failed parts in position, pull oil and grease samples before draining, and capture vibration, temperature, and the last closed CMMS work order before reassembly begins.
+</Callout>
+
+## 2. The 3-Level Root Cause Iceberg: Physical, Human, and Latent
+
+Why do so many plant investigations fail despite hours of meetings and lengthy reports? Because teams stop too early inside the top two layers of the iceberg:
+
+1. **Physical Root Cause:** Answers *what physically happened to the hardware?* A fatigued shaft, burned stator winding, or hardened elastomer O-ring. This tells you which part to replace today, but nothing about stopping the next breakdown.
+2. **Human Root Cause:** Answers *which human action or omission initiated the physical damage?* Skipping a concealed grease nipple, using an open wrench instead of a calibrated torque tool, or starting a pump against a closed suction valve. *Critical warning:* people make errors whenever systems make errors easy or unavoidable.
+3. **Latent Organizational Root (<TermDecoder client:load lang="en" term="Latent Root Cause" fullName="Latent / Organizational Root Cause" plain="A hidden deficiency in policies, SOPs, training, tooling availability, or procurement specs that permitted the human error—fixing it protects the entire plant." analogy="A flawed intersection design that causes weekly crashes no matter how often you ticket drivers." />):** Answers *why did our system permit that error?* Missing written procedures, lack of hands-on training, unavailable precision tooling, or lowest-bid purchasing without engineering review. **This layer is the true objective of every professional RCA.**
+
+<RcaIcebergRootsVisual client:visible lang="en" />
+
+Compare the real-world leverage across the three layers. If your plant runs 12 identical cooling pumps, replacing the sheared shaft on P-204 protects zero percent of the other 11 units. Reprimanding the technician leaves the grease nipple hidden behind the guard, keeping the exact same trap armed for the next shift. Fixing the latent root—by installing remote grease extension lines, updating the CMMS job package, and stocking a laser alignment kit—protects all 12 sister pumps across every shift.
+
+In field investigations, the **logical elimination test** recommended by Latino and Okes confirms whether you have reached a true root cause rather than a side factor. Ask two sharp questions of every hypothesis: *if we removed only this factor, would the failure still have occurred?* And *if we replayed this exact scenario on a different shift under the same management system, would the failure stay gone?* Whenever the answer is no, you have uncovered a **contributory factor** worth noting—not the root cause. Keep a clear boundary too between unintentional human error caused by poor work conditions and willful negligence or safety violations; the overwhelming majority of maintenance errors arise from weak procedures, missing tools, or schedule pressure rather than bad intent.
+
+<Callout type="example">
+**Sister-Asset Multiplier Effect:** When a reliability team uncovers a systemic design gap on one cooling pump (P-204) and rolls the corrective fix across all twelve identical units operating in similar service, the return on a single investigation hour multiplies twelvefold. Instead of absorbing eleven more scattered breakdowns across the year, one disciplined event upgrades reliability for the entire production unit.
+</Callout>
+
+<Callout type="myth">
+**Common Myth:** "Having the technician sign a warning to be more careful improves plant reliability."
+**Engineering Reality:** Verbal warnings and penalties never change physics, missing tooling, or unclear instructions. As Okes and Mobley warn, blame cultures cause double damage by driving near-miss reports underground until minor defects escalate into costly outages.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="After a bearing fails twice on the same line, the team lead submits one final recommendation: 'Remind technicians to be more careful when greasing.' Verdict?"
+  hint="Does 'be more careful' alter the system or stop at human blame?"
+  options={[
+    {
+      label: 'Practical and fast—enough to close the investigation.',
+      isCorrect: false,
+      feedback: 'Incorrect. Stopping at human blame changes zero tools or procedures; under schedule pressure or shift turnover, the failure will return.',
+    },
+    {
+      label: 'Weak and rejected—dig to the latent root and update the SOP, tool, or training.',
+      isCorrect: true,
+      feedback: 'Exactly right! Systemic upgrades such as illustrated SOPs and remote grease lines protect every shift permanently.',
+    },
+  ]}
+/>
+
+## 3. Field Investigation Tools: Fishbone (6Ms) and 5-Whys
+
+When an investigation team convenes, two opposite traps threaten its work: jumping to the loudest opinion in the room, or drowning in unstructured speculation. Two complementary tools keep the team disciplined:
+
+### First: The Fishbone Diagram (<TermDecoder client:load lang="en" term="Ishikawa 6Ms" fullName="Ishikawa / Fishbone Diagram" plain="A structured cause-and-effect chart that organizes candidate failure drivers under six standard categories (6Ms) so no angle is overlooked before testing evidence." analogy="A comprehensive diagnostic checklist reviewed before ordering lab tests." />)
+
+Brainstorming across all six industrial categories ensures mechanical specialists do not focus solely on the machine while ignoring material specs, instrumentation drift, or missing methods:
+
+To run a productive fishbone session instead of an argument, assemble a compact cross-functional team: the Reliability Engineer (neutral facilitator protecting the process without forcing conclusions), the line Operator (who knows how the asset behaved before the trip), the Maintenance Technician (who disassembled the hardware and saw physical evidence firsthand), and the Maintenance Planner (who checks CMMS job history and spare-parts records). Open with a factual, blame-free problem statement inside the fish head—for example, *"Pump P-204 tripped due to rear bearing seizure and shaft shear at 14:20 Tuesday,"* never *"Lubrication crew missed PM."* Once hypotheses fill the six bones, never vote on root causes by opinion. Instead, **test and falsify every branch with physical evidence**: oil analysis (tribology) to detect water ingress and wear metals, fractography to distinguish torsional shear from bending fatigue, SCADA historians to confirm pressure and load, and prior vibration spectra to pinpoint defect onset. Disproven branches are crossed out cleanly; evidence-backed branches become the direct input to your 5-Whys ladder.
 
 <Infographic
   cols={3}
   title="The six Ishikawa diagram categories (6Ms)"
   items={[
-    { title: 'Machine', detail: 'Design and component defects.', icon: '🏭', color: 'brand' },
-    { title: 'Man', detail: 'Skills, training, and stress.', icon: '🧑‍🔧', color: 'teal' },
-    { title: 'Material', detail: 'Quality of oils, spare parts, and raw materials.', icon: '🧱', color: 'amber' },
-    { title: 'Method', detail: 'Work instructions and maintenance cards.', icon: '📜', color: 'sky' },
-    { title: 'Measurement', detail: 'Sensor calibration and inspection instruments.', icon: '📏', color: 'rose' },
-    { title: 'Milieu', detail: 'Heat, humidity, and dust.', icon: '🌡', color: 'ink' },
+    { title: 'Machine', detail: 'Design defects, alignment, mounting, and wear.', icon: '🏭', color: 'brand' },
+    { title: 'Man (People)', detail: 'Skills, training, experience, and shift fatigue.', icon: '🧑‍🔧', color: 'teal' },
+    { title: 'Material', detail: 'Lubricants, spare-parts specs, and raw inputs.', icon: '🧱', color: 'amber' },
+    { title: 'Method', detail: 'Written SOPs, checklists, and CMMS job plans.', icon: '📜', color: 'sky' },
+    { title: 'Measurement', detail: 'Sensor calibration, gauges, and test tools.', icon: '📏', color: 'rose' },
+    { title: 'Milieu', detail: 'Ambient heat, humidity, dust, and corrosion.', icon: '🌡', color: 'ink' },
   ]}
-  caption="The six categories ensure no possibility is overlooked during root-cause brainstorming."
+  caption="Grouping hypotheses into all six bones prevents premature bias toward a single cause."
 />
+
+<FishboneExplorer client:load lang="en" />
+
+### Second: The 5-Whys Technique (<TermDecoder client:load lang="en" term="5-Whys" fullName="5-Whys Technique" plain="An iterative drilling method asking 'Why?' after each evidence-backed statement until symptoms give way to a changeable organizational cause." analogy="Climbing down a ladder rung by rung into the basement instead of guessing from the lobby." />)
+
+The non-negotiable discipline inside 5-Whys is that **every link must stand on physical evidence or logged data**. Saying "operations probably spiked the pressure" without pulling SCADA trends builds the entire chain on guesswork. Remember too that five is a heuristic, not a rigid law: simple events may hit the latent system root at Why 3, while complex incidents may need Why 7.
+
+<RcaFiveWhysLadderVisual client:visible lang="en" />
+
+Consider a **worked plant example** demonstrating why evidence defeats guesses. Hot-transfer pump P-311 leaked at the mechanical seal three times in two months, costing roughly $4,200 in parts and lost output per event:
+
+- **Why 1 (Physical):** Why did fluid leak? The elastomer O-ring hardened and cracked. *(Evidence: magnified inspection confirmed brittle thermal cracks).*
+- **Why 2 (Physical):** Why did it harden? The installed NBR elastomer maxes at 100°C while the process line runs continuously at 128°C. *(Evidence: line temperature log and OEM datasheet).*
+- **Why 3 (Human):** Why was NBR installed? The storeroom issued a lower-cost substitute without checking temperature rating. *(Evidence: issue ticket showing switch from FKM to NBR).*
+- **Why 4 (Latent):** Why did the system permit substitution? The ERP item description read only "50mm seal" with no elastomer or temperature spec. *(Evidence: ERP screen audit).*
+- **Why 5 (Latent System):** Why was the spec missing from procurement? Purchasing policy awarded lowest bid with no engineering approval gate for substitutions. *(Fix: lock spec to FKM and enforce engineering sign-off on any alternate).*
 
 <QuickCheck
   client:load
   lang="en"
-  question="An RCA recommends: 'Remind technicians to be more careful.' Verdict?"
-  hint="Does 'be careful' change the system?"
+  question="In a chemical valve leak investigation, the team finds: 'The tech used an open wrench because no torque wrench was stocked, due to no precision-tooling purchasing policy.' How do you classify that finding?"
+  hint="Does a missing purchasing policy describe valve steel or the management system?"
   options={[
     {
-      label: 'Good, closes the report fast.',
+      label: 'A physical cause involving valve metallurgy.',
       isCorrect: false,
-      feedback: 'No — that stops at human blame and guarantees recurrence!',
+      feedback: 'No—missing tooling procurement policy is an organizational deficiency, not a physical property of the valve.',
     },
     {
-      label: 'Rejected — fix the latent system (SOP, tool, or training).',
+      label: 'A latent organizational root cause in procurement and tooling policy.',
       isCorrect: true,
-      feedback: 'Spot on! Systemic fixes protect every shift and every similar machine.',
+      feedback: 'Spot on! Establishing a calibrated torque-tool policy protects every flange and valve across the facility.',
     },
   ]}
 />
 
-## 3. Trigger criteria & institutionalization
+## 4. Avoiding "Investigate Everything": RCA Trigger Criteria
 
-Trigger RCA for safety/environmental incidents, losses above threshold, or 3+ repeats on Tier A — and close the loop by updating SOPs and CMMS job plans across **all similar assets**.
+Plants often swing from zero investigations to opening formal RCA teams for every broken bolt and burned-out fan. Within two months the team suffers **analysis paralysis**: burned-out engineers churning out shallow boilerplate PDFs while major chronic threats slip past unexamined.
+
+Best practice under SMRP and Okes is publishing tiered <TermDecoder client:load lang="en" term="Trigger Criteria" fullName="RCA Trigger Criteria" plain="Pre-agreed quantitative and qualitative thresholds defining which failures warrant a full formal RCA team versus a quick 5-Whys or simple CMMS log." analogy="Hospital ER triage: critical trauma goes straight to surgery while minor cuts go to routine care." /> routing events into three clear lanes:
+
+- **Green Lane (Log & Fix Only):** Minor low-cost, low-downtime, non-repeat event; close with an accurate failure code inside CMMS so trends remain visible without draining team hours.
+- **Amber Lane (Quick 5-Whys):** Moderate loss or emerging second repeat; the supervisor, technician, and operator complete a focused 1-page 5-Whys sheet within 72 hours.
+- **Crimson Lane (Full Formal RCA Team):** Triggered immediately by any safety or environmental incident (HSE override regardless of cost), loss above the site financial threshold, extended downtime, or 3+ repeat failures on a Tier A asset.
+
+<RcaTriggerThresholdVisual client:visible lang="en" />
+
+One strategic blind spot deserves special attention: many managers chase only dramatic single crashes (**acute failures**) while ignoring small **chronic failures** that repeat every other week at a cost that looks "tolerable" each time. A leaking transfer pump consuming three technician hours every fortnight never triggers the boardroom alarm of a once-a-decade transformer blowout—yet over twelve months its cumulative labor, spare parts, and lost output can rival a headline outage. Mature plants therefore pair trigger thresholds with monthly **Bad-Actor Pareto reviews**: rank the top five assets by emergency work orders or total downtime hours, and charter a formal RCA on the top offender even when any single event fell below the dollar threshold.
+
+<Callout type="example">
+**Practical Plant Comparison:** Spending a five-person engineering team's week investigating a single $450 exhaust-fan repair (1 hour downtime) costs more in labor than the failure itself. By contrast, a Tier A compressor tripping 3 times for $55,500 in combined loss justifies full formal investigation until its latent cause is gone for good.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="A $50 fan bolt snaps once vs a Tier A compressor fails 3 times in a month. Where do you run full RCA?"
-  hint="Prevent analysis paralysis using trigger criteria!"
+  question="Your site sets its formal RCA trigger at $10,000 or 3 repeats. A $600 minor repair causes a hazardous gas release that nearly injures a worker. What is the correct call?"
+  hint="Do safety events ever wait for a dollar threshold?"
   options={[
     {
-      label: 'Both with full formal teams.',
+      label: 'Log and close only, because cost stayed below $10,000.',
       isCorrect: false,
-      feedback: 'Too much overhead — focus teams where risk and repeat cost are highest!',
+      feedback: 'Dangerous error! Safety and environmental events carry an absolute override above every financial threshold.',
     },
     {
-      label: 'The Tier A compressor repeating 3 times.',
+      label: 'Launch a full formal RCA immediately due to safety risk.',
       isCorrect: true,
-      feedback: 'Correct! Clear trigger criteria keep RCA sharp and sustainable.',
+      feedback: 'Correct! Safety protection always outranks direct cost triggers under SMRP and OSHA guidance.',
     },
   ]}
 />
 
+## 5. Closing the Loop: Institutionalization Through PDCA
+
+A polished PDF report sitting inside a shared folder never saved a single bearing. The true maturity metric of a reliability improvement program is never "how many reports did we write?", but **how many chronic failure modes disappeared from CMMS history over the following quarters?**
+
+Embedding investigation outputs into living plant systems is called <TermDecoder client:load lang="en" term="Institutionalization" fullName="Institutionalization (Closed-Loop PDCA)" plain="Locking corrective actions into CMMS job plans, SOPs, spares specs, and technician training—then auditing post-fix data to verify the failure is truly gone." analogy="Updating flight-control manuals across the entire fleet after one incident rather than coaching only one pilot." />, executed through a disciplined **PDCA** cycle:
+
+1. **Plan:** Convert each latent root into a specific corrective action with one named owner and a firm due date.
+2. **Do:** Update CMMS PM plans, revise written SOPs, lock spare-part specifications in purchasing, and train every shift.
+3. **Check:** Audit MTBF, repeat counts, and vibration trends after 90 days to prove elimination with real numbers.
+4. **Act (Standardize):** Publish Lessons Learned and deploy the identical fix across **all sister equipment** in the facility and sibling sites.
+
+<RcaPdcaCloseLoopVisual client:visible lang="en" />
+
+To keep action plans from stalling after the report is delivered, distinguish sharply between **Interim Containment Actions** (such as hand-checking bearing temperature every shift or derating load to protect production while waiting for parts) and **Permanent Corrective Actions** (such as installing remote grease lines or locking elastomer specs in procurement). Containment buys time and must carry an expiration date; only permanent actions close the root cause. Write every corrective action in **SMART, verifiable terms**: replace vague wording like *"improve lubrication program"* with *"install remote grease extension lines on pumps P-201 through P-212 and update job plan PM-LUBE-04 with annotated photos by April 30 — Owner: Mechanical Reliability Engineer."* Once execution finishes and 90-day MTBF data verifies elimination, fold the lesson into **new-hire onboarding** and **contractor specifications** so future turnover never reintroduces the old failure mode.
+
+<Callout type="warn">
+**Classic CMRP Exam Trap:** If a scenario describes a strong RCA report signed by the maintenance manager and filed in an archive without updating CMMS plans or alerting other lines, the correct answer is always that the investigation is **NOT closed**. Without institutionalization and post-fix verification, effort is wasted.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="What is the strongest proof that a plant's RCA program delivers world-class reliability?"
+  hint="Distinguish paper activity metrics from verified outcome metrics."
+  options={[
+    {
+      label: 'Publishing the highest number of signed PDF reports every month.',
+      isCorrect: false,
+      feedback: 'Report volume measures paperwork, not whether repeat failures actually stopped.',
+    },
+    {
+      label: 'High closure rate of verified corrective actions paired with declining repeat failures.',
+      isCorrect: true,
+      feedback: 'Right! Real value shows up as rising MTBF, fewer repeats, and shared fixes across sister assets.',
+    },
+  ]}
+/>
+
+## 6. Choosing the Right RCA Tool & Drafting a Short Investigation Charter
+
+No single investigation tool fits every plant failure equally well. Following practical guidance from **Duke Okes** and **R. Keith Mobley**, match tool rigor directly to failure complexity and asset criticality:
+
+- **5-Whys:** Best suited for straightforward linear problems with a single dominant causal path—such as a missed lubrication point or an incorrect elastomer issued by the storeroom. Its strength lies in speed and clarity during daily reviews; its blind spot is that it can overlook parallel contributing causes inside complex events.
+- **Fishbone Diagram (Ishikawa 6Ms):** Best when multiple competing hypotheses exist and the team does not yet know where to dig—such as intermittent vibration on a hydraulic press or recurring fill-weight variation. It widens team perspective evenly across Machine, Man, Material, Method, Measurement, and Milieu before lab testing begins.
+- **Logic Tree / Fault Tree:** Best for high-consequence Crimson-lane events where mechanical, electrical, instrumentation, and operational pathways intersect simultaneously. Teams start from the top event and branch outward into parallel hypotheses, verifying or falsifying every branch strictly with physical evidence.
+
+Before convening any formal RCA team, publish a half-page **RCA Charter** covering four concrete items: a factual, blame-free problem statement with timestamps and quantified loss; clear investigation scope and boundaries; named team members, neutral facilitator, and report due date; and the measurable 90-day verification metric in CMMS confirming that the failure mode has truly disappeared.
+
+## 7. Root-Depth Quick Reference & High-Frequency CMRP Exam Pitfalls
+
+<RcaDepthSummaryVisual client:visible lang="en" />
+
+- **Confusing symptom repair with root cause:** Replacing a damaged bearing restarts production, but never closes an RCA.
+- **Stopping at human error:** Any answer stopping at "negligence," "write-up," or "be more careful" fails unless paired with a systemic fix.
+- **Ignoring HSE overrides in trigger criteria:** Safety and environmental risk always launches immediate formal investigation regardless of direct cost.
+- **Mixing opinions with verified evidence:** Separate lab results and logged trends strictly from assumptions and unverified guesses.
+- **Skipping institutionalization:** An investigation is never closed until CMMS plans, SOPs, specs, and sister assets are updated and verified with post-fix data.
+
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: مستكشف عظمة السمكة
-
-تصفح فئات التحقيق الست وافحص الأسباب المحتملة تحت كل عظمة مصنفة إلى مادي وبشري وكامن، ثم تتبع سلسلة الأسئلة الخمسة لحادث كسر عمود حقيقي حتى الجذر المؤسسي.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: Fishbone Explorer
-
-Browse the six investigation categories and examine the probable causes under each bone, classified into physical, human, and latent, then follow the five-whys chain for a real shaft-breakage incident down to the organizational root.
-
-</LangSection>
-
-<FishboneExplorer client:load />
 
 <LangSection lang="ar">
 
@@ -244,7 +518,7 @@ Browse the six investigation categories and examine the probable causes under ea
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على مستويات الأسباب الثلاثة وفئات العظمة الست ومعايير إطلاق التحقيق ومأسسته.
+ستة سيناريوهات عملية على مستويات الأسباب الثلاثة وسلسلة الأسئلة الخمسة وفئات عظمة السمكة الست ومعايير إطلاق التحقيق والمأسسة والأدلة الفيزيائية.
 
 </LangSection>
 
@@ -252,7 +526,7 @@ Browse the six investigation categories and examine the probable causes under ea
 
 ## Review what you learned
 
-Scenario questions on the three cause levels, the six fishbone categories, investigation trigger criteria, and institutionalization.
+Six practical scenarios testing the three cause levels, evidence-backed 5-Whys, the six fishbone categories, RCA trigger criteria, PDCA institutionalization, and fact-vs-opinion discipline.
 
 </LangSection>
 
@@ -262,18 +536,18 @@ Scenario questions on the three cause levels, the six fishbone categories, inves
 
 ## خلاصة
 
-- **المستويات الثلاثة:** المادي يصف ما انكسر، والبشري يصف التصرف الخاطئ، والكامن المؤسسي يفسر لماذا وقع الخطأ وهو هدف التحقيق.
-- **عظمة السمكة (Ishikawa):** ست فئات للاحتمالات — الآلة والإنسان والمادة والطريقة والقياس والبيئة.
-- **الأسئلة الخمسة (5-Whys):** تعمق متتالٍ حتى سياسة أو نظام إداري قابل للتصحيح الدائم.
-- **الإطلاق والمأسسة:** حقق عند حوادث السلامة والخسائر الكبيرة والأعطال المتكررة فقط، وحوّل النتائج إلى إجراءات وخطط صيانة محدثة ودروس معممة.
+- **المستويات الثلاثة:** السبب المادي يصف ما انكسر، والبشري يصف التصرف المباشر، والكامن المؤسسي يكشف الخلل النظامي الذي يستحق الإصلاح الدائم.
+- **عظمة السمكة (6Ms):** إطار شامل يجمع الفرضيات تحت الآلة والإنسان والمادة والطريقة والقياس والبيئة.
+- **الأسئلة الخمسة (5-Whys):** سلسلة متدرجة يجب أن تستند كل خطوة فيها إلى دليل فيزيائي أو سجل موثّق لا إلى تخمين.
+- **الإطلاق والمأسسة:** وجّه طاقة التحقيق عبر معايير إطلاق متدرجة، وأغلق الحلقة عبر PDCA بتحديث CMMS وSOPs والمواصفات وتعميم الحل على المعدات المماثلة.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 4.1"
-  eyebrow="الخطوة الجاية في القصة — بداية المحطة الرابعة (أكبر محور في الامتحان!)"
-  headline="كل الخطط الحلوة دي هتفضل حبر على ورق... لو ما حولناهاش لشغل يومي منظم في الـ CMMS!"
-  body="أهلاً بك في محرك التنفيذ اليومي — الركن اللي لوحده عليه 27% من أسئلة امتحان CMRP! في الدرس الجاي (4.1) هنتابع رحلة أمر الشغل من أول ما المشغّل يلاحظ تسريب لحد ما تتقفل مالياً جوه الـ CMMS."
+  eyebrow="الخطوة الجاية في القصة — بداية المحطة الرابعة (أكبر محور في الامتحان)"
+  headline="أفضل استراتيجيات الموثوقية تبقى حبراً على ورق دون تنفيذ يومي منضبط داخل نظام CMMS"
+  body="أهلاً بك في محرك التخطيط والجدولة — الركن الأكبر وزناً في امتحان CMRP! في الدرس التالي (4.1) نتابع رحلة أمر الشغل من لحظة رصد البلاغ الأول وحتى الإغلاق المالي والتحليلي داخل نظام CMMS، مع رسم الفاصل الواضح بين دور المخطِّط والمجدوِل."
 />
 
 </LangSection>
@@ -282,18 +556,18 @@ Scenario questions on the three cause levels, the six fishbone categories, inves
 
 ## Summary
 
-- **The three levels:** physical describes what broke, human describes the wrong action, and latent organizational explains why it happened.
-- **The fishbone (Ishikawa):** 6Ms — machine, man, material, method, measurement, and milieu.
-- **The 5-Whys:** dig until reaching a changeable policy or system.
-- **Launch and institutionalization:** investigate critical/repeat/high-loss failures and embed fixes across similar assets.
+- **Three cause levels:** physical names what broke, human identifies the error, and latent organizational exposes the modifiable system gap.
+- **Fishbone (6Ms):** a structured map spanning Machine, Man, Material, Method, Measurement, and Milieu.
+- **Evidence-backed 5-Whys:** every descending link must rest on physical evidence or logged data rather than guesswork.
+- **Trigger criteria & PDCA closure:** deploy tiered triggers to avoid analysis paralysis, then lock fixes into CMMS, SOPs, specs, and sister assets.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 4.1"
-  eyebrow="Next Step in the Story — Start of Station 4 (27% of the Exam!)"
-  headline="Great strategies stay ink on paper without a disciplined daily CMMS execution engine!"
-  body="Lesson 4.1 walks step by step through all 6 stages of the Work Order Lifecycle — and draws the iron wall between Planner and Scheduler!"
+  eyebrow="Next Step in the Story — Start of Station 4 (Largest Exam Pillar)"
+  headline="Even the best reliability strategies stay ink on paper without disciplined daily CMMS execution"
+  body="Lesson 4.1 walks step by step through the Work Order Lifecycle from initial notification to financial and analytical closeout—drawing the sharp boundary between Planner and Scheduler."
 />
 
 </LangSection>
