@@ -4,6 +4,94 @@ interface CmmsTicketJourneyVisualProps {
   lang?: 'ar' | 'en';
 }
 
+function StageHeaderIcon({ idx, color }: { idx: number; color: string }) {
+  switch (idx) {
+    case 0: // Inbox
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-5.5,-1.5 L-3.8,-4.5 L3.8,-4.5 L5.5,-1.5 L5.5,4 L-5.5,4 Z" />
+          <path d="M-5.5,-0.5 L-2,-0.5 L-1.2,1.2 L1.2,1.2 L2,-0.5 L5.5,-0.5" />
+        </g>
+      );
+    case 1: // Shield / Stamp
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M0,-5 L4.5,-3 L4,1.2 C3.6,3.2 2,4.4 0,5.2 C-2,4.4 -3.6,3.2 -4,1.2 L-4.5,-3 Z" />
+          <path d="M-1.8,0 L-0.4,1.4 L2,-1.4" />
+        </g>
+      );
+    case 2: // Folder / Kit
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-5.5,-3.8 L-1.8,-3.8 L-0.4,-2 L5.5,-2 L5.5,4.2 L-5.5,4.2 Z" />
+          <line x1="-3" y1="1.1" x2="3" y2="1.1" />
+        </g>
+      );
+    case 3: // Calendar
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="-5" y="-3" width="10" height="8" rx="1.2" />
+          <line x1="-5" y1="-0.5" x2="5" y2="-0.5" />
+          <line x1="-2.4" y1="-5" x2="-2.4" y2="-2" />
+          <line x1="2.4" y1="-5" x2="2.4" y2="-2" />
+        </g>
+      );
+    case 4: // Wrench / Clipboard
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-4.2,4 L1.4,-1.6" />
+          <path d="M1,-4.2 A2.6,2.6 0 0,1 4.2,-1 L2.2,-1.6 L1.6,-2.2 Z" />
+          <circle cx="-3.8" cy="3.6" r="1" fill={color} stroke="none" />
+        </g>
+      );
+    default: // Verified Ledger
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="-4.5" y="-4.8" width="9" height="9.6" rx="1.2" />
+          <line x1="-2.4" y1="-1.8" x2="2.4" y2="-1.8" />
+          <line x1="-2.4" y1="0.8" x2="2.4" y2="0.8" />
+          <line x1="-2.4" y1="3.1" x2="0.8" y2="3.1" />
+        </g>
+      );
+  }
+}
+
 export default function CmmsTicketJourneyVisual({
   lang = 'ar',
 }: CmmsTicketJourneyVisualProps) {
@@ -11,20 +99,9 @@ export default function CmmsTicketJourneyVisual({
   const isAr = lang === 'ar';
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
-  const railTopGrad = `${uid}-rail-top`;
-  const railGrooveGrad = `${uid}-rail-groove`;
-  const gantryGrad = `${uid}-gantry`;
-  const stanchionGrad = `${uid}-stanchion`;
-  const cardMetalGrad = `${uid}-card-metal`;
-  const cardBevelGrad = `${uid}-card-bevel`;
-  const floorShadowGrad = `${uid}-floor-shadow`;
-  const ledGlowFilter = `${uid}-led-glow`;
-  const activeLedGrad = `${uid}-active-led`;
-  const doneLedGrad = `${uid}-done-led`;
-  const idleLedGrad = `${uid}-idle-led`;
-  const rivetGrad = `${uid}-rivet`;
-  const wheelGrad = `${uid}-wheel`;
-  const cardShadowFilter = `${uid}-card-shadow`;
+  const boardGrad = `${uid}-board`;
+  const ticketShadow = `${uid}-ticket-shadow`;
+  const glowFilter = `${uid}-glow`;
 
   const stages = isAr
     ? [
@@ -165,10 +242,10 @@ export default function CmmsTicketJourneyVisual({
       ];
 
   const current = stages[step];
-  const nodeXs = [92, 208, 324, 440, 556, 672];
-  const stanchionXs = [150, 382, 614];
-  const cartX = nodeXs[step];
-  const progressEndX = nodeXs[step];
+  const colW = 112;
+  const colXs = [26, 146, 266, 386, 506, 626];
+  const colCenters = colXs.map((x) => x + colW / 2);
+  const progressEndX = colCenters[step];
 
   return (
     <figure
@@ -178,8 +255,8 @@ export default function CmmsTicketJourneyVisual({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-[#E6E2D8] px-5 py-2.5 text-xs font-bold text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-sky-200">
         <span>
           {isAr
-            ? 'الشكل 4.1 — رحلة أمر الشغل (WO-40819) عبر مسار المراحل الست في نظام CMMS'
-            : 'FIG 4.1 — Work Order Cartridge (WO-40819) Traveling Through the 6-Stage CMMS Rail'}
+            ? 'الشكل 4.1 — رحلة أمر الشغل (WO-40819) عبر شريط حالات CMMS'
+            : 'FIG 4.1 — Work Order Ticket (WO-40819) Gliding Across the CMMS Kanban Strip'}
         </span>
         <span
           dir="ltr"
@@ -191,840 +268,359 @@ export default function CmmsTicketJourneyVisual({
       </div>
 
       <div className="bg-[#F7F5F0] p-4 sm:p-5 dark:bg-slate-950/60">
-        {/* 3D Brushed-Steel Dispatch Track SVG */}
+        {/* Horizontal CMMS Status Kanban Strip SVG */}
         <div className="overflow-hidden rounded-lg border border-slate-300 bg-[#FBF9F4] p-2 dark:border-slate-700 dark:bg-slate-950/80">
           <svg
-            viewBox="0 0 766 236"
+            viewBox="0 0 766 226"
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
             aria-label={
               isAr
-                ? 'مسار ميكانيكي من ست محطات يوضح حركة بطاقة أمر الشغل عبر نظام CMMS'
-                : 'Six-station mechanical routing rail showing a work order cartridge moving through CMMS'
+                ? 'شريط كانبان أفقي من ست حالات يوضح تنقل بطاقة أمر الشغل WO-40819 داخل نظام CMMS'
+                : 'Six-column CMMS Kanban status strip showing work order ticket WO-40819 gliding through each stage'
             }
           >
             <defs>
-              {/* Brushed-steel horizontal rail */}
-              <linearGradient
-                id={railTopGrad}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#64748b" />
-                <stop offset="18%" stopColor="#e2e8f0" />
-                <stop offset="42%" stopColor="#cbd5e1" />
-                <stop offset="72%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#334155" />
+              <linearGradient id={boardGrad} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#faf8f3" />
+                <stop offset="100%" stopColor="#efeae0" />
               </linearGradient>
-
-              <linearGradient
-                id={railGrooveGrad}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#0f172a" />
-                <stop offset="50%" stopColor="#1e293b" />
-                <stop offset="100%" stopColor="#334155" />
-              </linearGradient>
-
-              {/* Gantry steel beam */}
-              <linearGradient id={gantryGrad} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#94a3b8" />
-                <stop offset="35%" stopColor="#cbd5e1" />
-                <stop offset="75%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#334155" />
-              </linearGradient>
-
-              {/* Vertical stanchion metallic shading */}
-              <linearGradient
-                id={stanchionGrad}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#334155" />
-                <stop offset="28%" stopColor="#94a3b8" />
-                <stop offset="52%" stopColor="#cbd5e1" />
-                <stop offset="80%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#1e293b" />
-              </linearGradient>
-
-              {/* Cartridge sculpted beveled tag gradients */}
-              <linearGradient
-                id={cardBevelGrad}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#f8fafc" />
-                <stop offset="32%" stopColor="#cbd5e1" />
-                <stop offset="68%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#1e293b" />
-              </linearGradient>
-
-              <linearGradient
-                id={cardMetalGrad}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#e2e8f0" />
-                <stop offset="48%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#475569" />
-              </linearGradient>
-
-              {/* Floor contact shadow */}
-              <linearGradient
-                id={floorShadowGrad}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#0f172a" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
-              </linearGradient>
-
-              {/* Rivet metallic dome */}
-              <radialGradient id={rivetGrad} cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="55%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#334155" />
-              </radialGradient>
-
-              {/* Guide wheel */}
-              <radialGradient id={wheelGrad} cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stopColor="#f1f5f9" />
-                <stop offset="55%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#0f172a" />
-              </radialGradient>
-
-              {/* Station LED gradients */}
-              <radialGradient id={activeLedGrad} cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="40%" stopColor={current.glow} />
-                <stop offset="100%" stopColor={current.color} />
-              </radialGradient>
-
-              <radialGradient id={doneLedGrad} cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#d1fae5" />
-                <stop offset="45%" stopColor="#34d399" />
-                <stop offset="100%" stopColor="#047857" />
-              </radialGradient>
-
-              <radialGradient id={idleLedGrad} cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#cbd5e1" />
-                <stop offset="65%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#334155" />
-              </radialGradient>
-
-              {/* Soft glow filter for LEDs */}
               <filter
-                id={ledGlowFilter}
-                x="-60%"
-                y="-60%"
-                width="220%"
-                height="220%"
+                id={ticketShadow}
+                x="-18%"
+                y="-18%"
+                width="136%"
+                height="150%"
               >
-                <feGaussianBlur stdDeviation="2.6" result="blur" />
+                <feDropShadow
+                  dx="0"
+                  dy="6"
+                  stdDeviation="4.5"
+                  floodColor="#0f172a"
+                  floodOpacity="0.24"
+                />
+              </filter>
+              <filter
+                id={glowFilter}
+                x="-50%"
+                y="-50%"
+                width="200%"
+                height="200%"
+              >
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
-
-              {/* Soft cast shadow for sliding cartridge */}
-              <filter
-                id={cardShadowFilter}
-                x="-15%"
-                y="-15%"
-                width="130%"
-                height="145%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="4"
-                  stdDeviation="3.2"
-                  floodColor="#0f172a"
-                  floodOpacity="0.28"
-                />
-              </filter>
             </defs>
 
-            {/* Subtle engineering drafting grid */}
-            {Array.from({ length: 19 }).map((_, i) => (
-              <line
-                key={`vx-${i}`}
-                x1={i * 42}
-                y1={0}
-                x2={i * 42}
-                y2={236}
-                stroke="#cbd5e1"
-                strokeWidth="0.6"
-                strokeDasharray="3 4"
-                opacity="0.55"
-              />
-            ))}
-            {Array.from({ length: 7 }).map((_, i) => (
-              <line
-                key={`hy-${i}`}
-                x1={0}
-                y1={i * 38}
-                x2={766}
-                y2={i * 38}
-                stroke="#cbd5e1"
-                strokeWidth="0.6"
-                strokeDasharray="3 4"
-                opacity="0.55"
-              />
-            ))}
-
-            {/* Floor shadow band & steel mounting baseplate */}
+            {/* Clean Kanban board backdrop */}
             <rect
-              x={18}
-              y={220}
-              width={730}
-              height={9}
-              fill={`url(#${floorShadowGrad})`}
-            />
-            <rect x={22} y={213} width={722} height={7} rx={2} fill="#1e293b" />
-            <line
-              x1={24}
-              y1={214}
-              x2={742}
-              y2={214}
-              stroke="#64748b"
-              strokeWidth="1"
-            />
-
-            {/* Left & Right Overhead Gantry Uprights anchored flush to floor */}
-            {[36, 718].map((ux) => (
-              <g key={`upright-${ux}`}>
-                {/* Main vertical column */}
-                <rect
-                  x={ux}
-                  y={12}
-                  width={12}
-                  height={201}
-                  rx={1.5}
-                  fill={`url(#${stanchionGrad})`}
-                  stroke="#334155"
-                  strokeWidth="1"
-                />
-                {/* Chamfered anchor foot */}
-                <polygon
-                  points={`${ux - 7},213 ${ux + 19},213 ${ux + 15},204 ${ux - 3},204`}
-                  fill="#475569"
-                  stroke="#1e293b"
-                  strokeWidth="1"
-                />
-                <circle
-                  cx={ux - 1}
-                  cy={209}
-                  r={1.6}
-                  fill={`url(#${rivetGrad})`}
-                />
-                <circle
-                  cx={ux + 13}
-                  cy={209}
-                  r={1.6}
-                  fill={`url(#${rivetGrad})`}
-                />
-                {/* Corner gusset bracket at top beam */}
-                <rect
-                  x={ux - 2}
-                  y={10}
-                  width={16}
-                  height={16}
-                  rx={2}
-                  fill="#334155"
-                  stroke="#0f172a"
-                  strokeWidth="1"
-                />
-                <circle
-                  cx={ux + 6}
-                  cy={18}
-                  r={2.2}
-                  fill={`url(#${rivetGrad})`}
-                />
-              </g>
-            ))}
-
-            {/* Overhead Brushed-Steel Gantry Beam */}
-            <rect
-              x={38}
-              y={12}
-              width={690}
-              height={12}
-              rx={2}
-              fill={`url(#${gantryGrad})`}
-              stroke="#334155"
-              strokeWidth="1.2"
-            />
-            <line
-              x1={42}
-              y1={15}
-              x2={724}
-              y2={15}
-              stroke="#f1f5f9"
-              strokeWidth="0.9"
-              opacity="0.7"
-            />
-
-            {/* 3 Chamfered Support Stanchions positioned cleanly between stations */}
-            {stanchionXs.map((px) => (
-              <g key={`st-${px}`}>
-                {/* Contact shadow ellipse on floor plate */}
-                <ellipse
-                  cx={px}
-                  cy={213}
-                  rx={22}
-                  ry={2.8}
-                  fill="#0f172a"
-                  opacity="0.28"
-                />
-                {/* Heavy chamfered column */}
-                <polygon
-                  points={`${px - 10},155 ${px + 10},155 ${px + 14},204 ${px - 14},204`}
-                  fill={`url(#${stanchionGrad})`}
-                  stroke="#334155"
-                  strokeWidth="1.1"
-                />
-                {/* Center stiffening web slot */}
-                <rect
-                  x={px - 2.5}
-                  y={162}
-                  width={5}
-                  height={34}
-                  rx={1.5}
-                  fill="#1e293b"
-                  opacity="0.45"
-                />
-                {/* Upper mounting saddle flush under rail */}
-                <rect
-                  x={px - 15}
-                  y={152}
-                  width={30}
-                  height={6}
-                  rx={1.5}
-                  fill="#475569"
-                  stroke="#1e293b"
-                  strokeWidth="1"
-                />
-                {/* Chamfered floor flange plate */}
-                <polygon
-                  points={`${px - 21},213 ${px + 21},213 ${px + 18},203 ${px - 18},203`}
-                  fill="#475569"
-                  stroke="#1e293b"
-                  strokeWidth="1.1"
-                />
-                {/* Hex bolts on baseplate */}
-                <circle
-                  cx={px - 12}
-                  cy={208}
-                  r={2}
-                  fill={`url(#${rivetGrad})`}
-                />
-                <circle
-                  cx={px + 12}
-                  cy={208}
-                  r={2}
-                  fill={`url(#${rivetGrad})`}
-                />
-              </g>
-            ))}
-
-            {/* 6 Overhead Metallic Gantry Nodes & Vertical Laser Alignment */}
-            {stages.map((s, idx) => {
-              const x = nodeXs[idx];
-              const isActive = idx === step;
-              const isDone = idx < step;
-              const ledFill = isActive
-                ? `url(#${activeLedGrad})`
-                : isDone
-                  ? `url(#${doneLedGrad})`
-                  : `url(#${idleLedGrad})`;
-              const ringColor = isActive
-                ? current.glow
-                : isDone
-                  ? '#10b981'
-                  : '#64748b';
-              return (
-                <g
-                  key={`gantry-${s.code}`}
-                  onClick={() => setStep(idx)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  {/* Vertical alignment guide line from gantry down to rail */}
-                  <line
-                    x1={x}
-                    y1={42}
-                    x2={x}
-                    y2={132}
-                    stroke={
-                      isActive ? current.color : isDone ? '#059669' : '#94a3b8'
-                    }
-                    strokeWidth={isActive ? '1.8' : '0.9'}
-                    strokeDasharray={isActive ? '4 3' : '2 4'}
-                    opacity={isActive ? '0.85' : isDone ? '0.45' : '0.35'}
-                  />
-
-                  {/* Gantry metallic drop bracket */}
-                  <rect
-                    x={x - 22}
-                    y={20}
-                    width={44}
-                    height={23}
-                    rx={4}
-                    fill={`url(#${gantryGrad})`}
-                    stroke={isActive ? '#0f172a' : '#334155'}
-                    strokeWidth={isActive ? '1.4' : '1.1'}
-                  />
-                  {/* Recessed dark LED bezel */}
-                  <rect
-                    x={x - 16}
-                    y={24}
-                    width={32}
-                    height={15}
-                    rx={3}
-                    fill="#0f172a"
-                  />
-                  {/* Glowing status LED ring */}
-                  <circle
-                    cx={x - 7}
-                    cy={31.5}
-                    r={isActive ? 5.2 : 4.4}
-                    fill="none"
-                    stroke={ringColor}
-                    strokeWidth={isActive ? '1.8' : '1.1'}
-                    opacity={isActive || isDone ? '0.95' : '0.5'}
-                    filter={isActive ? `url(#${ledGlowFilter})` : undefined}
-                  />
-                  <circle
-                    cx={x - 7}
-                    cy={31.5}
-                    r={3.2}
-                    fill={ledFill}
-                    filter={
-                      isActive || isDone ? `url(#${ledGlowFilter})` : undefined
-                    }
-                  />
-                  {/* Station code digit in gantry node */}
-                  <text
-                    x={x + 6}
-                    y={35}
-                    textAnchor="middle"
-                    fontFamily="monospace"
-                    fontSize="9.5"
-                    fontWeight="800"
-                    fill={isActive ? '#f8fafc' : isDone ? '#a7f3d0' : '#94a3b8'}
-                  >
-                    {s.code}
-                  </text>
-                  {/* Tiny bracket mounting rivets */}
-                  <circle
-                    cx={x - 19}
-                    cy={23}
-                    r={1.1}
-                    fill={`url(#${rivetGrad})`}
-                  />
-                  <circle
-                    cx={x + 19}
-                    cy={23}
-                    r={1.1}
-                    fill={`url(#${rivetGrad})`}
-                  />
-                </g>
-              );
-            })}
-
-            {/* 3D Brushed-Steel Main Dispatch Rail */}
-            {/* Ambient drop shadow along underside */}
-            <rect
-              x={38}
-              y={153}
-              width={690}
-              height={4}
-              fill="#0f172a"
-              opacity="0.18"
-            />
-            {/* Outer machined steel body */}
-            <rect
-              x={40}
-              y={131}
-              width={686}
-              height={22}
-              rx={3}
-              fill={`url(#${railTopGrad})`}
-              stroke="#334155"
+              x={12}
+              y={10}
+              width={742}
+              height={206}
+              rx={10}
+              fill={`url(#${boardGrad})`}
+              stroke="#cbd5e1"
               strokeWidth="1.4"
             />
-            {/* Top specular brushed highlight */}
-            <line
-              x1={44}
-              y1={133}
-              x2={722}
-              y2={133}
-              stroke="#ffffff"
-              strokeWidth="1"
-              opacity="0.65"
-            />
-            {/* Subtle brushed steel hairline grain */}
-            <line
-              x1={44}
-              y1={136}
-              x2={722}
-              y2={136}
-              stroke="#64748b"
-              strokeWidth="0.5"
-              opacity="0.35"
-            />
-            <line
-              x1={44}
-              y1={149}
-              x2={722}
-              y2={149}
-              stroke="#1e293b"
-              strokeWidth="0.6"
-              opacity="0.4"
-            />
-            {/* Recessed gunmetal dispatch channel */}
-            <rect
-              x={48}
-              y={138}
-              width={670}
-              height={8}
-              rx={4}
-              fill={`url(#${railGrooveGrad})`}
-            />
-
-            {/* Active illuminated progress conduit inside the channel */}
-            <line
-              x1={92}
-              y1={142}
-              x2={progressEndX}
-              y2={142}
-              stroke={current.glow}
-              strokeWidth="5.5"
-              strokeLinecap="round"
-              opacity="0.45"
-              filter={`url(#${ledGlowFilter})`}
-              className="motion-reduce:transition-none"
-              style={{ transition: 'all 340ms ease' }}
-            />
-            <line
-              x1={92}
-              y1={142}
-              x2={progressEndX}
-              y2={142}
-              stroke={current.color}
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              className="motion-reduce:transition-none"
-              style={{ transition: 'all 340ms ease' }}
-            />
-
-            {/* Bolted Left & Right End-Stop Bumpers on Rail */}
-            {[28, 720].map((bx) => (
-              <g key={`bumper-${bx}`}>
-                <rect
-                  x={bx}
-                  y={128}
-                  width={18}
-                  height={28}
-                  rx={3}
-                  fill="#334155"
-                  stroke="#0f172a"
-                  strokeWidth="1.2"
-                />
-                <rect
-                  x={bx + 3}
-                  y={132}
-                  width={12}
-                  height={20}
-                  rx={1.5}
-                  fill="#475569"
-                />
-                <circle
-                  cx={bx + 9}
-                  cy={136}
-                  r={1.8}
-                  fill={`url(#${rivetGrad})`}
-                />
-                <circle
-                  cx={bx + 9}
-                  cy={148}
-                  r={1.8}
-                  fill={`url(#${rivetGrad})`}
-                />
-              </g>
+            {Array.from({ length: 19 }).map((_, i) => (
+              <line
+                key={`gx-${i}`}
+                x1={22 + i * 39}
+                y1={10}
+                x2={22 + i * 39}
+                y2={216}
+                stroke="#cbd5e1"
+                strokeWidth="0.5"
+                strokeDasharray="2 4"
+                opacity="0.48"
+              />
             ))}
 
-            {/* Station Detent Sockets on Rail & Underside Plaques */}
+            {/* 6 Elevated Status Columns & Drop Zones */}
             {stages.map((s, idx) => {
-              const x = nodeXs[idx];
+              const x = colXs[idx];
+              const cx = colCenters[idx];
               const isActive = idx === step;
               const isDone = idx < step;
               return (
                 <g
-                  key={`station-${s.code}`}
+                  key={s.code}
                   onClick={() => setStep(idx)}
                   style={{ cursor: 'pointer' }}
                 >
-                  {/* Detent socket on rail */}
-                  <circle
-                    cx={x}
-                    cy={142}
-                    r={isActive ? 8.5 : 7}
-                    fill={
-                      isActive ? current.color : isDone ? '#059669' : '#334155'
-                    }
-                    stroke="#0f172a"
-                    strokeWidth="1.4"
-                    className="motion-reduce:transition-none"
-                    style={{ transition: 'all 240ms ease' }}
-                  />
-                  <circle
-                    cx={x}
-                    cy={142}
-                    r={isActive ? 3.8 : 2.8}
-                    fill={isActive ? '#ffffff' : isDone ? '#d1fae5' : '#94a3b8'}
-                  />
-
-                  {/* Small steel tab linking rail underside to plaque */}
+                  {/* Column Elevated Header Pill */}
                   <rect
-                    x={x - 6}
-                    y={153}
-                    width={12}
-                    height={9}
-                    fill="#64748b"
-                    stroke="#334155"
-                    strokeWidth="0.9"
-                  />
-
-                  {/* Underside engraved status plaque */}
-                  <rect
-                    x={x - 27}
-                    y={162}
-                    width={54}
-                    height={21}
-                    rx={4}
-                    fill={isActive ? s.color : isDone ? '#065f46' : '#e2e8f0'}
-                    stroke={
-                      isActive ? '#0f172a' : isDone ? '#047857' : '#64748b'
-                    }
-                    strokeWidth={isActive ? '1.6' : '1'}
-                    className="motion-reduce:transition-none"
-                    style={{ transition: 'all 220ms ease' }}
-                  />
-                  <text
                     x={x}
-                    y={175.5}
-                    textAnchor="middle"
+                    y={22}
+                    width={colW}
+                    height={30}
+                    rx={6}
+                    fill={isActive ? s.color : isDone ? '#065f46' : '#1e293b'}
+                    stroke={isActive ? '#0f172a' : '#334155'}
+                    strokeWidth={isActive ? '1.4' : '1'}
+                    className="motion-reduce:transition-none"
+                    style={{ transition: 'fill 220ms ease' }}
+                  />
+                  <g transform={`translate(${x + 15}, 37)`}>
+                    <StageHeaderIcon
+                      idx={idx}
+                      color={isActive || isDone ? '#ffffff' : '#cbd5e1'}
+                    />
+                  </g>
+                  <text
+                    x={x + 28}
+                    y={40.5}
                     fontFamily="monospace"
                     fontSize="9.2"
                     fontWeight="800"
-                    fill={isActive || isDone ? '#f8fafc' : '#1e293b'}
+                    fill="#f8fafc"
                   >
-                    {s.status.replace('WO-', '').replace('WR-', '')}
+                    {s.code} {s.status}
                   </text>
+
+                  {/* Dashed Column Drop Zone */}
+                  <rect
+                    x={x}
+                    y={82}
+                    width={colW}
+                    height={120}
+                    rx={7}
+                    fill={isActive ? '#ffffff' : isDone ? '#ecfdf5' : '#f8fafc'}
+                    fillOpacity={isActive ? '0.92' : '0.68'}
+                    stroke={isActive ? s.color : isDone ? '#10b981' : '#cbd5e1'}
+                    strokeWidth={isActive ? '1.8' : '1.1'}
+                    strokeDasharray={isActive ? undefined : '4 3'}
+                  />
+
+                  {/* Subtle Completed Stamp inside passed lanes */}
+                  {isDone && (
+                    <g opacity="0.88" transform={`translate(${cx}, 142)`}>
+                      <circle
+                        r={15}
+                        fill="#d1fae5"
+                        stroke="#059669"
+                        strokeWidth="1.5"
+                      />
+                      <path
+                        d="M-5.5,0 L-1.8,4 L6,-4.2"
+                        fill="none"
+                        stroke="#047857"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <text
+                        x={0}
+                        y={28}
+                        textAnchor="middle"
+                        fontFamily="monospace"
+                        fontSize="8"
+                        fontWeight="800"
+                        fill="#065f46"
+                      >
+                        COMPLETED
+                      </text>
+                    </g>
+                  )}
+
+                  {/* Subtle Empty Slot Placeholder for future lanes */}
+                  {!isActive && !isDone && (
+                    <g opacity="0.45">
+                      <line
+                        x1={x + 18}
+                        y1={134}
+                        x2={x + colW - 18}
+                        y2={134}
+                        stroke="#94a3b8"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                      />
+                      <line
+                        x1={x + 28}
+                        y1={146}
+                        x2={x + colW - 28}
+                        y2={146}
+                        stroke="#94a3b8"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                      />
+                      <text
+                        x={cx}
+                        y={166}
+                        textAnchor="middle"
+                        fontFamily="monospace"
+                        fontSize="7.4"
+                        fontWeight="700"
+                        fill="#64748b"
+                      >
+                        WAITING
+                      </text>
+                    </g>
+                  )}
                 </g>
               );
             })}
 
-            {/* Sliding 3D Beveled Metallic Ticket Cartridge (WO-40819) */}
+            {/* Glowing Completion Progress Bar */}
+            <line
+              x1={colCenters[0]}
+              y1={67}
+              x2={colCenters[5]}
+              y2={67}
+              stroke="#cbd5e1"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+            <line
+              x1={colCenters[0]}
+              y1={67}
+              x2={progressEndX}
+              y2={67}
+              stroke={current.color}
+              strokeWidth="4.4"
+              strokeLinecap="round"
+              filter={`url(#${glowFilter})`}
+              className="motion-reduce:transition-none"
+              style={{ transition: 'all 340ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+            />
+            {colCenters.map((cx, idx) => {
+              const isActive = idx === step;
+              const isDone = idx < step;
+              return (
+                <circle
+                  key={`dot-${idx}`}
+                  cx={cx}
+                  cy={67}
+                  r={isActive ? 6.5 : 4.5}
+                  fill={
+                    isActive ? current.color : isDone ? '#059669' : '#f8fafc'
+                  }
+                  stroke={isActive ? '#ffffff' : isDone ? '#065f46' : '#94a3b8'}
+                  strokeWidth={isActive ? '2' : '1.4'}
+                  className="motion-reduce:transition-none"
+                  style={{ transition: 'all 240ms ease', cursor: 'pointer' }}
+                  onClick={() => setStep(idx)}
+                />
+              );
+            })}
+
+            {/* Gliding 3D-Lifted Perforated Work Order Ticket Card */}
             <g
               className="motion-reduce:transition-none"
               style={{
-                transform: `translateX(${cartX}px)`,
-                transition: 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)',
+                transform: `translateX(${colCenters[step]}px)`,
+                transition: 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)',
               }}
+              filter={`url(#${ticketShadow})`}
             >
-              {/* Soft cast shadow on rail */}
-              <ellipse
-                cx={0}
-                cy={131}
-                rx={44}
-                ry={3.2}
+              {/* Main Ticket Paper Body */}
+              <path
+                d="M -49,92 L 49,92 Q 52,92 52,95 L 52,134 A 5,5 0 0,0 52,144 L 52,186 Q 52,189 49,189 L -49,189 Q -52,189 -52,186 L -52,144 A 5,5 0 0,0 -52,134 L -52,95 Q -52,92 -49,92 Z"
+                fill="#fffdf7"
+                stroke={current.color}
+                strokeWidth="1.6"
+              />
+              {/* Colored top ribbon strip */}
+              <path
+                d="M -49,92 L 49,92 Q 52,92 52,95 L 52,107 L -52,107 L -52,95 Q -52,92 -49,92 Z"
+                fill={current.color}
+              />
+              <text
+                x={0}
+                y={102.5}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="8.2"
+                fontWeight="800"
+                fill="#ffffff"
+              >
+                CMMS WORK ORDER
+              </text>
+
+              {/* Perforation tear line */}
+              <line
+                x1={-46}
+                y1={139}
+                x2={46}
+                y2={139}
+                stroke="#cbd5e1"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+
+              {/* Ticket ID + Asset Tag */}
+              <text
+                x={0}
+                y={121}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="10.2"
+                fontWeight="900"
                 fill="#0f172a"
-                opacity="0.28"
-              />
+              >
+                WO-40819
+              </text>
+              <text
+                x={0}
+                y={132.5}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="8"
+                fontWeight="700"
+                fill="#475569"
+              >
+                P-104 • SEAL LEAK
+              </text>
 
-              {/* Machined steel roller bogie clamping rail */}
+              {/* Owner / Cost chip */}
               <rect
-                x={-26}
-                y={127}
-                width={52}
-                height={10}
-                rx={2.5}
-                fill={`url(#${cardMetalGrad})`}
-                stroke="#1e293b"
-                strokeWidth="1.2"
-              />
-              {/* Twin steel roller wheels riding the brushed steel rail */}
-              <circle
-                cx={-16}
-                cy={133}
-                r={5.2}
-                fill={`url(#${wheelGrad})`}
-                stroke="#0f172a"
-                strokeWidth="1"
-              />
-              <circle cx={-16} cy={133} r={1.8} fill="#e2e8f0" />
-              <circle
-                cx={16}
-                cy={133}
-                r={5.2}
-                fill={`url(#${wheelGrad})`}
-                stroke="#0f172a"
-                strokeWidth="1"
-              />
-              <circle cx={16} cy={133} r={1.8} fill="#e2e8f0" />
-
-              {/* Center neck riser */}
-              <rect
-                x={-7}
-                y={113}
-                width={14}
+                x={-42}
+                y={146}
+                width={84}
                 height={15}
-                rx={1.5}
-                fill={`url(#${stanchionGrad})`}
-                stroke="#1e293b"
-                strokeWidth="1"
+                rx={3}
+                fill="#f1f5f9"
+                stroke="#cbd5e1"
+                strokeWidth="0.9"
               />
-              <line
-                x1={-3}
-                y1={115}
-                x2={-3}
-                y2={126}
-                stroke="#0f172a"
-                strokeWidth="0.8"
-                opacity="0.5"
+              <text
+                x={0}
+                y={156.5}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="7.6"
+                fontWeight="800"
+                fill="#1e293b"
+              >
+                {current.costCenter}
+              </text>
+
+              {/* Status Pill */}
+              <rect
+                x={-40}
+                y={166}
+                width={80}
+                height={17}
+                rx={4}
+                fill={current.color}
               />
-              <line
-                x1={3}
-                y1={115}
-                x2={3}
-                y2={126}
-                stroke="#0f172a"
-                strokeWidth="0.8"
-                opacity="0.5"
-              />
-
-              {/* Sculpted 3D Beveled Metallic Tag Card */}
-              <g filter={`url(#${cardShadowFilter})`}>
-                {/* Outer beveled metallic casing */}
-                <rect
-                  x={-68}
-                  y={52}
-                  width={136}
-                  height={62}
-                  rx={8}
-                  fill={`url(#${cardBevelGrad})`}
-                  stroke="#0f172a"
-                  strokeWidth="1.5"
-                />
-                {/* Crisp top specular edge */}
-                <line
-                  x1={-60}
-                  y1={54}
-                  x2={60}
-                  y2={54}
-                  stroke="#ffffff"
-                  strokeWidth="1.1"
-                  opacity="0.85"
-                />
-                {/* Inner recessed brushed plate */}
-                <rect
-                  x={-62}
-                  y={58}
-                  width={124}
-                  height={50}
-                  rx={5}
-                  fill="#0f172a"
-                  stroke="#334155"
-                  strokeWidth="1"
-                />
-                {/* Accent color top strip inside screen */}
-                <rect
-                  x={-62}
-                  y={58}
-                  width={124}
-                  height={4}
-                  rx={2}
-                  fill={current.color}
-                />
-
-                {/* 4 Embossed Corner Rivets */}
-                {[
-                  [-59, 58],
-                  [59, 58],
-                  [-59, 108],
-                  [59, 108],
-                ].map(([rx, ry], ri) => (
-                  <g key={`rv-${ri}`}>
-                    <circle
-                      cx={rx < 0 ? rx - 3.2 : rx + 3.2}
-                      cy={ry < 80 ? ry - 0.5 : ry + 0.5}
-                      r={2.4}
-                      fill={`url(#${rivetGrad})`}
-                      stroke="#1e293b"
-                      strokeWidth="0.6"
-                    />
-                  </g>
-                ))}
-
-                {/* Ticket ID header line */}
-                <text
-                  x={0}
-                  y={77}
-                  textAnchor="middle"
-                  fontFamily="monospace"
-                  fontSize="10.5"
-                  fontWeight="700"
-                  fill="#cbd5e1"
-                >
-                  WO-40819 • P-104
-                </text>
-
-                {/* Status Chip Pill */}
-                <rect
-                  x={-48}
-                  y={84}
-                  width={96}
-                  height={19}
-                  rx={4}
-                  fill={current.color}
-                  stroke={current.glow}
-                  strokeWidth="0.9"
-                />
-                <circle
-                  cx={-37}
-                  cy={93.5}
-                  r={3.2}
-                  fill="#ffffff"
-                  filter={`url(#${ledGlowFilter})`}
-                />
-                <text
-                  x={5}
-                  y={97}
-                  textAnchor="middle"
-                  fontFamily="monospace"
-                  fontSize="10.5"
-                  fontWeight="800"
-                  fill="#ffffff"
-                >
-                  {current.status}
-                </text>
-              </g>
+              <circle cx={-30} cy={174.5} r={2.6} fill="#ffffff" />
+              <text
+                x={4}
+                y={177.5}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="8.6"
+                fontWeight="900"
+                fill="#ffffff"
+              >
+                {current.status}
+              </text>
             </g>
           </svg>
         </div>

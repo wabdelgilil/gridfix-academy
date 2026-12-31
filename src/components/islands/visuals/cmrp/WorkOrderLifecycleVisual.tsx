@@ -4,61 +4,92 @@ interface WorkOrderLifecycleVisualProps {
   lang?: 'ar' | 'en';
 }
 
-function HexBolt({
-  cx,
-  cy,
-  r = 3.2,
-  fill,
-}: {
-  cx: number;
-  cy: number;
-  r?: number;
-  fill: string;
-}) {
-  const pts = Array.from({ length: 6 })
-    .map((_, i) => {
-      const a = (Math.PI / 3) * i - Math.PI / 6;
-      return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
-    })
-    .join(' ');
-  return (
-    <g>
-      <polygon points={pts} fill={fill} stroke="#1e293b" strokeWidth="0.7" />
-      <circle cx={cx} cy={cy} r={r * 0.36} fill="#334155" opacity="0.7" />
-    </g>
-  );
-}
-
-function PipeFlange({
-  x,
-  cy,
-  height = 28,
-  gradId,
-  boltFill,
-}: {
-  x: number;
-  cy: number;
-  height?: number;
-  gradId: string;
-  boltFill: string;
-}) {
-  const top = cy - height / 2;
-  return (
-    <g>
-      <rect
-        x={x - 3.5}
-        y={top}
-        width={7}
-        height={height}
-        rx={1.5}
-        fill={`url(#${gradId})`}
-        stroke="#1e293b"
-        strokeWidth="1"
-      />
-      <HexBolt cx={x} cy={top + 4} r={2} fill={boltFill} />
-      <HexBolt cx={x} cy={top + height - 4} r={2} fill={boltFill} />
-    </g>
-  );
+function ColumnIcon({ kind, color }: { kind: string; color: string }) {
+  switch (kind) {
+    case 'inbox':
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-6,-2 L-4,-5 L4,-5 L6,-2 L6,4 L-6,4 Z" />
+          <path d="M-6,-1 L-2.5,-1 L-1.5,1 L1.5,1 L2.5,-1 L6,-1" />
+        </g>
+      );
+    case 'gate':
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M0,-5.5 L5,-3.2 L4.5,1.2 C4.2,3.5 2.4,4.8 0,5.6 C-2.4,4.8 -4.2,3.5 -4.5,1.2 L-5,-3.2 Z" />
+          <path d="M-2,0 L-0.5,1.6 L2.4,-1.6" />
+        </g>
+      );
+    case 'folder':
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-6,-4 L-2,-4 L-0.5,-2 L6,-2 L6,4.5 L-6,4.5 Z" />
+          <line x1="-3.5" y1="1.2" x2="3.5" y2="1.2" />
+        </g>
+      );
+    case 'calendar':
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="-5.5" y="-3.5" width="11" height="8.5" rx="1.2" />
+          <line x1="-5.5" y1="-0.8" x2="5.5" y2="-0.8" />
+          <line x1="-2.8" y1="-5.5" x2="-2.8" y2="-2.2" />
+          <line x1="2.8" y1="-5.5" x2="2.8" y2="-2.2" />
+        </g>
+      );
+    case 'wrench':
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M-4.5,4.2 L1.5,-1.8" />
+          <path d="M1.2,-4.5 A2.8,2.8 0 0,1 4.5,-1.2 L2.5,-1.8 L1.8,-2.5 Z" />
+          <circle cx="-4" cy="3.8" r="1.1" fill={color} stroke="none" />
+        </g>
+      );
+    default:
+      return (
+        <g
+          fill="none"
+          stroke={color}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="-4.5" y="-5" width="9" height="10" rx="1.2" />
+          <line x1="-2.5" y1="-2" x2="2.5" y2="-2" />
+          <line x1="-2.5" y1="0.8" x2="2.5" y2="0.8" />
+          <line x1="-2.5" y1="3.2" x2="0.8" y2="3.2" />
+        </g>
+      );
+  }
 }
 
 export default function WorkOrderLifecycleVisual({
@@ -69,20 +100,81 @@ export default function WorkOrderLifecycleVisual({
   const isBypass = mode === 'bypass';
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
-  const pipeGrad = `${uid}-pipe`;
-  const pipeVertGrad = `${uid}-pipe-v`;
-  const funnelGrad = `${uid}-funnel`;
-  const steelBoxGrad = `${uid}-steel-box`;
-  const gateFaceGrad = `${uid}-gate-face`;
-  const bypassGrad = `${uid}-bypass`;
-  const vaultBodyGrad = `${uid}-vault-body`;
-  const vaultSideGrad = `${uid}-vault-side`;
-  const vaultTopGrad = `${uid}-vault-top`;
-  const boltGrad = `${uid}-bolt`;
-  const ledGlow = `${uid}-led-glow`;
-  const floorShadow = `${uid}-floor-shadow`;
-  const dropAnim = `${uid}-drop`;
+  const boardFrameGrad = `${uid}-board-frame`;
+  const boardSurfaceGrad = `${uid}-board-surface`;
+  const cardShadow = `${uid}-card-shadow`;
+  const glowFilter = `${uid}-glow`;
   const flowAnim = `${uid}-flow`;
+  const bypassAnim = `${uid}-bypass`;
+
+  const columns = [
+    {
+      x: 28,
+      num: '01',
+      label: 'WR INBOX',
+      accent: '#0284c7',
+      headerBg: '#0c4a6e',
+      icon: 'inbox',
+      ticketId: 'WR-9042',
+      sub: 'P-104 • WEAK SEAL',
+      tag: 'REQUEST',
+    },
+    {
+      x: 147,
+      num: '02',
+      label: 'TRIAGE GATE',
+      accent: '#4f46e5',
+      headerBg: '#312e81',
+      icon: 'gate',
+      ticketId: 'WO-40819',
+      sub: 'VALID • MERGED',
+      tag: 'SCREENED',
+    },
+    {
+      x: 266,
+      num: '03',
+      label: 'PLAN KIT',
+      accent: '#0369a1',
+      headerBg: '#075985',
+      icon: 'folder',
+      ticketId: 'WO-40819',
+      sub: '6.0 h • SEAL #4412',
+      tag: 'KITTED',
+    },
+    {
+      x: 385,
+      num: '04',
+      label: 'SCHEDULE',
+      accent: '#b45309',
+      headerBg: '#78350f',
+      icon: 'calendar',
+      ticketId: 'WO-40819',
+      sub: 'TUE • 08:00–14:00',
+      tag: 'LOCKED',
+    },
+    {
+      x: 504,
+      num: '05',
+      label: 'EXECUTE',
+      accent: '#c2410c',
+      headerBg: '#7c2d12',
+      icon: 'wrench',
+      ticketId: 'WO-40819',
+      sub: 'LOTO • 5.5 h ACT',
+      tag: 'FIELD OK',
+    },
+    {
+      x: 623,
+      num: '06',
+      label: 'ASSET LEDGER',
+      accent: '#047857',
+      headerBg: '#064e3b',
+      icon: 'ledger',
+      ticketId: 'P-104 LOG',
+      sub: 'MTBF + ISO 14224',
+      tag: 'ARCHIVED',
+    },
+  ];
 
   const stages = [
     { num: '01', ar: 'طلب العمل (WR)', en: 'Work Request' },
@@ -93,12 +185,10 @@ export default function WorkOrderLifecycleVisual({
     { num: '06', ar: 'الإغلاق والتاريخ', en: 'Closure & Ledger' },
   ];
 
-  // LED matrix colors for CMMS server/archive vault
-  const ledMatrix = [
-    ['#34d399', '#38bdf8', '#34d399', '#10b981'],
-    ['#10b981', '#34d399', '#fbbf24', '#34d399'],
-    ['#38bdf8', '#10b981', '#34d399', '#38bdf8'],
-  ];
+  const colW = 109;
+  const boardY = 22;
+  const headerH = 26;
+  const bodyH = 112;
 
   return (
     <figure
@@ -109,7 +199,7 @@ export default function WorkOrderLifecycleVisual({
         <span>
           {isAr
             ? 'الشكل 4.2 — لوحة حراسة البوابة: تدفق منضبط في CMMS مقابل الالتفاف الشفهي'
-            : 'FIG 4.2 — Screening Gate Control Board: Disciplined CMMS Flow vs Verbal Bypass'}
+            : 'FIG 4.2 — CMMS Magnetic Control Board: Disciplined Triage vs Verbal Bypass'}
         </span>
         <div className="flex gap-1.5">
           <button
@@ -140,173 +230,83 @@ export default function WorkOrderLifecycleVisual({
       <div className="bg-[#F7F5F0] p-4 sm:p-5 dark:bg-slate-950/60">
         <div className="overflow-hidden rounded-lg border border-slate-300 bg-[#FBF9F4] p-2 dark:border-slate-700 dark:bg-slate-950/80">
           <svg
-            viewBox="0 0 760 258"
+            viewBox="0 0 760 256"
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
             aria-label={
               isAr
-                ? 'مخطط لوحة تحكم يوضح بوابة التصفية وحماية المخطط مقابل مسار الالتفاف غير المسجل'
-                : 'Control board diagram showing the screening gate protecting planning versus an unrecorded bypass pipe'
+                ? 'لوحة تحكم مغناطيسية من ستة أعمدة توضح بوابة الفرز واعتماد أوامر الشغل مقابل الالتفاف بورقة لاصقة شفهية'
+                : 'Six-column magnetic CMMS Kanban control board showing triage gate approval versus a verbal sticky-note bypass'
             }
           >
             <defs>
               <style>{`
-                @keyframes ${dropAnim} {
-                  0% { transform: translateY(-16px); opacity: 0; }
-                  18% { opacity: 1; }
-                  78% { opacity: 1; }
-                  100% { transform: translateY(20px); opacity: 0; }
-                }
                 @keyframes ${flowAnim} {
-                  from { stroke-dashoffset: 36; }
+                  from { stroke-dashoffset: 24; }
                   to { stroke-dashoffset: 0; }
                 }
-                .${uid}-capsule {
-                  animation: ${dropAnim} 2.6s ease-in infinite;
-                }
-                .${uid}-capsule-2 {
-                  animation: ${dropAnim} 2.6s ease-in 0.85s infinite;
-                }
-                .${uid}-capsule-3 {
-                  animation: ${dropAnim} 2.6s ease-in 1.7s infinite;
+                @keyframes ${bypassAnim} {
+                  from { stroke-dashoffset: 28; }
+                  to { stroke-dashoffset: 0; }
                 }
                 .${uid}-flow {
-                  animation: ${flowAnim} 1.05s linear infinite;
+                  animation: ${flowAnim} 1.3s linear infinite;
+                }
+                .${uid}-bypass-flow {
+                  animation: ${bypassAnim} 1.1s linear infinite;
                 }
                 @media (prefers-reduced-motion: reduce) {
-                  .${uid}-capsule,
-                  .${uid}-capsule-2,
-                  .${uid}-capsule-3,
-                  .${uid}-flow {
+                  .${uid}-flow,
+                  .${uid}-bypass-flow {
                     animation: none !important;
                   }
                 }
               `}</style>
-
-              {/* Cylindrical horizontal pipe gradient */}
-              <linearGradient id={pipeGrad} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#475569" />
-                <stop offset="22%" stopColor="#e2e8f0" />
-                <stop offset="48%" stopColor="#cbd5e1" />
-                <stop offset="78%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#1e293b" />
-              </linearGradient>
-
-              {/* Cylindrical vertical pipe gradient */}
               <linearGradient
-                id={pipeVertGrad}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#334155" />
-                <stop offset="30%" stopColor="#cbd5e1" />
-                <stop offset="55%" stopColor="#f1f5f9" />
-                <stop offset="82%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#1e293b" />
-              </linearGradient>
-
-              {/* Stainless funnel metallic cone */}
-              <linearGradient id={funnelGrad} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#475569" />
-                <stop offset="24%" stopColor="#e2e8f0" />
-                <stop offset="45%" stopColor="#f8fafc" />
-                <stop offset="72%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#334155" />
-              </linearGradient>
-
-              {/* Brushed steel housing */}
-              <linearGradient
-                id={steelBoxGrad}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#e2e8f0" />
-                <stop offset="45%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#475569" />
-              </linearGradient>
-
-              {/* Screening gate face plate */}
-              <linearGradient
-                id={gateFaceGrad}
+                id={boardFrameGrad}
                 x1="0%"
                 y1="0%"
                 x2="0%"
                 y2="100%"
               >
                 <stop offset="0%" stopColor="#cbd5e1" />
-                <stop offset="50%" stopColor="#94a3b8" />
+                <stop offset="48%" stopColor="#94a3b8" />
                 <stop offset="100%" stopColor="#64748b" />
               </linearGradient>
-
-              {/* Bypass pipe gradient */}
-              <linearGradient id={bypassGrad} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#f43f5e" />
-                <stop offset="50%" stopColor="#be123c" />
-                <stop offset="100%" stopColor="#881337" />
-              </linearGradient>
-
-              {/* 3D CMMS Server/Archive Vault gradients */}
               <linearGradient
-                id={vaultBodyGrad}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="#334155" />
-                <stop offset="42%" stopColor="#1e293b" />
-                <stop offset="100%" stopColor="#0f172a" />
-              </linearGradient>
-
-              <linearGradient
-                id={vaultSideGrad}
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#0f172a" />
-                <stop offset="100%" stopColor="#020617" />
-              </linearGradient>
-
-              <linearGradient
-                id={vaultTopGrad}
+                id={boardSurfaceGrad}
                 x1="0%"
                 y1="0%"
                 x2="0%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#64748b" />
-                <stop offset="100%" stopColor="#334155" />
+                <stop offset="0%" stopColor="#faf8f3" />
+                <stop offset="100%" stopColor="#f1ede3" />
               </linearGradient>
-
-              {/* Bolt head gradient */}
-              <radialGradient id={boltGrad} cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stopColor="#f8fafc" />
-                <stop offset="55%" stopColor="#94a3b8" />
-                <stop offset="100%" stopColor="#334155" />
-              </radialGradient>
-
-              {/* Floor shadow */}
-              <linearGradient
-                id={floorShadow}
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
+              <filter
+                id={cardShadow}
+                x="-12%"
+                y="-12%"
+                width="124%"
+                height="136%"
               >
-                <stop offset="0%" stopColor="#0f172a" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
-              </linearGradient>
-
-              {/* LED glow filter */}
-              <filter id={ledGlow} x="-70%" y="-70%" width="240%" height="240%">
-                <feGaussianBlur stdDeviation="2.8" result="blur" />
+                <feDropShadow
+                  dx="0"
+                  dy="2.5"
+                  stdDeviation="2.2"
+                  floodColor="#0f172a"
+                  floodOpacity="0.18"
+                />
+              </filter>
+              <filter
+                id={glowFilter}
+                x="-40%"
+                y="-40%"
+                width="180%"
+                height="180%"
+              >
+                <feGaussianBlur stdDeviation="2.2" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -314,823 +314,474 @@ export default function WorkOrderLifecycleVisual({
               </filter>
             </defs>
 
-            {/* Engineering grid */}
-            {Array.from({ length: 18 }).map((_, i) => (
-              <line
-                key={`g-${i}`}
-                x1={i * 44}
-                y1={0}
-                x2={i * 44}
-                y2={258}
-                stroke="#cbd5e1"
-                strokeWidth="0.6"
-                strokeDasharray="3 4"
-                opacity="0.55"
-              />
-            ))}
-            {Array.from({ length: 7 }).map((_, i) => (
-              <line
-                key={`gh-${i}`}
-                x1={0}
-                y1={i * 40}
-                x2={760}
-                y2={i * 40}
-                stroke="#cbd5e1"
-                strokeWidth="0.6"
-                strokeDasharray="3 4"
-                opacity="0.45"
-              />
-            ))}
-
-            {/* Floor baseplate & ambient shadow */}
+            {/* Outer magnetic wallboard bezel */}
             <rect
-              x={16}
-              y={241}
-              width={728}
-              height={9}
-              fill={`url(#${floorShadow})`}
-            />
-            <rect x={18} y={235} width={724} height={7} rx={2} fill="#1e293b" />
-            <line
-              x1={20}
-              y1={236}
-              x2={740}
-              y2={236}
-              stroke="#64748b"
-              strokeWidth="1"
-            />
-
-            {/* Support Stanchions for Intermediate Stages 03, 04, 05 */}
-            {[358, 472, 586].map((sx) => (
-              <g key={`st-${sx}`}>
-                <rect
-                  x={sx - 6}
-                  y={137}
-                  width={12}
-                  height={98}
-                  fill={`url(#${pipeVertGrad})`}
-                  stroke="#334155"
-                  strokeWidth="0.9"
-                />
-                <polygon
-                  points={`${sx - 14},235 ${sx + 14},235 ${sx + 11},227 ${sx - 11},227`}
-                  fill="#475569"
-                  stroke="#1e293b"
-                  strokeWidth="0.9"
-                />
-              </g>
-            ))}
-
-            {/* ── BYPASS PIPE (behind reject chute junction, active in bypass mode) ── */}
-            <g opacity={isBypass ? 1 : 0.22}>
-              {/* Outer steel casing path */}
-              <path
-                d="M 76,138 L 76,174 Q 76,184 86,184 L 542,184 Q 552,184 552,194 L 552,204"
-                fill="none"
-                stroke="#334155"
-                strokeWidth="18"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Inner metallic / crimson pipe body */}
-              <path
-                d="M 76,138 L 76,174 Q 76,184 86,184 L 542,184 Q 552,184 552,194 L 552,204"
-                fill="none"
-                stroke={isBypass ? `url(#${bypassGrad})` : '#64748b'}
-                strokeWidth="13"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Animated dashed flow chevrons ONLY when bypass is active */}
-              {isBypass && (
-                <path
-                  d="M 76,138 L 76,174 Q 76,184 86,184 L 542,184 Q 552,184 552,194 L 552,204"
-                  fill="none"
-                  stroke="#fecdd3"
-                  strokeWidth="3.5"
-                  strokeDasharray="10 8"
-                  strokeLinecap="round"
-                  className={`${uid}-flow`}
-                />
-              )}
-              {/* Pipe flange collars along bypass */}
-              <PipeFlange
-                x={140}
-                cy={184}
-                height={26}
-                gradId={pipeGrad}
-                boltFill={`url(#${boltGrad})`}
-              />
-              <PipeFlange
-                x={365}
-                cy={184}
-                height={26}
-                gradId={pipeGrad}
-                boltFill={`url(#${boltGrad})`}
-              />
-              <PipeFlange
-                x={510}
-                cy={184}
-                height={26}
-                gradId={pipeGrad}
-                boltFill={`url(#${boltGrad})`}
-              />
-
-              {/* LOST HISTORY Catch Basin anchored to floor */}
-              <rect
-                x={440}
-                y={198}
-                width={224}
-                height={37}
-                rx={6}
-                fill={isBypass ? '#4c0519' : '#334155'}
-                stroke={isBypass ? '#fb7185' : '#64748b'}
-                strokeWidth="2"
-                filter={isBypass ? `url(#${ledGlow})` : undefined}
-              />
-              <rect
-                x={446}
-                y={204}
-                width={212}
-                height={25}
-                rx={3}
-                fill={isBypass ? '#881337' : '#1e293b'}
-                opacity="0.7"
-              />
-              <text
-                x={552}
-                y={220}
-                textAnchor="middle"
-                fontFamily="monospace"
-                fontSize="10.2"
-                fontWeight="800"
-                fill={isBypass ? '#fecdd3' : '#94a3b8'}
-              >
-                LOST HISTORY • ZERO MTBF
-              </text>
-              <HexBolt cx={448} cy={205} r={2} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={656} cy={205} r={2} fill={`url(#${boltGrad})`} />
-            </g>
-
-            {/* ── MAIN HORIZONTAL METALLIC PIPELINE (Hopper -> Gate -> 03 -> 04 -> 05 -> Vault) ── */}
-            {/* Segment 1: Hopper to Gatekeeper */}
-            <rect
-              x={110}
-              y={86}
-              width={66}
-              height={20}
-              fill={`url(#${pipeGrad})`}
-              stroke="#1e293b"
-              strokeWidth="1.2"
-            />
-            <PipeFlange
-              x={122}
-              cy={96}
-              height={30}
-              gradId={pipeGrad}
-              boltFill={`url(#${boltGrad})`}
-            />
-            <PipeFlange
-              x={172}
-              cy={96}
-              height={30}
-              gradId={pipeGrad}
-              boltFill={`url(#${boltGrad})`}
-            />
-
-            {/* Segment 2: Gatekeeper to CMMS Vault */}
-            <rect
-              x={282}
-              y={86}
-              width={364}
-              height={20}
-              fill={`url(#${pipeGrad})`}
-              stroke="#1e293b"
-              strokeWidth="1.2"
-              opacity={isBypass ? '0.32' : '1'}
-            />
-            {/* Active dashed flow chevrons ONLY on lifecycle path */}
-            {!isBypass && (
-              <>
-                <line
-                  x1={116}
-                  y1={96}
-                  x2={176}
-                  y2={96}
-                  stroke="#34d399"
-                  strokeWidth="4"
-                  strokeDasharray="10 8"
-                  className={`${uid}-flow`}
-                />
-                <line
-                  x1={282}
-                  y1={96}
-                  x2={644}
-                  y2={96}
-                  stroke="#34d399"
-                  strokeWidth="4"
-                  strokeDasharray="10 8"
-                  className={`${uid}-flow`}
-                />
-              </>
-            )}
-
-            {/* Flanged Pipe Joints along Controlled Pipeline */}
-            {[286, 312, 404, 426, 518, 540, 632, 643].map((fx) => (
-              <g key={`fl-${fx}`} opacity={isBypass ? 0.35 : 1}>
-                <PipeFlange
-                  x={fx}
-                  cy={96}
-                  height={30}
-                  gradId={pipeGrad}
-                  boltFill={`url(#${boltGrad})`}
-                />
-              </g>
-            ))}
-
-            {/* ── STAGE 01: 3D TAPERED STAINLESS INCOMING REQUESTS HOPPER ── */}
-            {/* Vertical support struts */}
-            <line
-              x1={42}
-              y1={128}
-              x2={42}
-              y2={235}
-              stroke="#475569"
-              strokeWidth="5"
-            />
-            <line
-              x1={110}
-              y1={128}
-              x2={110}
-              y2={235}
-              stroke="#475569"
-              strokeWidth="5"
-            />
-            <polygon
-              points="32,235 52,235 49,227 35,227"
-              fill="#334155"
-              stroke="#0f172a"
-              strokeWidth="0.9"
-            />
-            <polygon
-              points="100,235 120,235 117,227 103,227"
-              fill="#334155"
-              stroke="#0f172a"
-              strokeWidth="0.9"
-            />
-
-            {/* Animated Request Capsules dropping into funnel mouth */}
-            <g>
-              <g className={`${uid}-capsule`}>
-                <rect
-                  x={48}
-                  y={32}
-                  width={22}
-                  height={11}
-                  rx={5.5}
-                  fill="#0284c7"
-                  stroke="#0f172a"
-                  strokeWidth="0.9"
-                />
-                <circle cx={53} cy={37.5} r={1.8} fill="#e0f2fe" />
-              </g>
-              <g className={`${uid}-capsule-2`}>
-                <rect
-                  x={78}
-                  y={28}
-                  width={22}
-                  height={11}
-                  rx={5.5}
-                  fill="#f59e0b"
-                  stroke="#0f172a"
-                  strokeWidth="0.9"
-                />
-                <circle cx={83} cy={33.5} r={1.8} fill="#fef3c7" />
-              </g>
-              <g className={`${uid}-capsule-3`}>
-                <rect
-                  x={64}
-                  y={30}
-                  width={22}
-                  height={11}
-                  rx={5.5}
-                  fill="#dc2626"
-                  stroke="#0f172a"
-                  strokeWidth="0.9"
-                />
-                <circle cx={69} cy={35.5} r={1.8} fill="#fee2e2" />
-              </g>
-            </g>
-
-            {/* Tapered 3D stainless cone body */}
-            <polygon
-              points="26,59 126,59 102,130 50,130"
-              fill={`url(#${funnelGrad})`}
-              stroke="#1e293b"
-              strokeWidth="1.5"
-            />
-            {/* Inner curved rim shadow */}
-            <ellipse
-              cx={76}
-              cy={59}
-              rx={50}
-              ry={4.5}
-              fill="#334155"
-              opacity="0.55"
-            />
-            {/* Horizontal weld seam band */}
-            <line
-              x1={42}
-              y1={106}
-              x2={110}
-              y2={106}
-              stroke="#64748b"
-              strokeWidth="1.2"
-              opacity="0.6"
-            />
-            {/* Bolted Top Flange Ring */}
-            <rect
-              x={19}
-              y={50}
-              width={114}
-              height={10}
-              rx={2}
-              fill={`url(#${steelBoxGrad})`}
-              stroke="#1e293b"
-              strokeWidth="1.2"
-            />
-            {[27, 51, 76, 101, 125].map((bx) => (
-              <HexBolt
-                key={`hf-${bx}`}
-                cx={bx}
-                cy={55}
-                r={2.2}
-                fill={`url(#${boltGrad})`}
-              />
-            ))}
-            {/* Bottom Discharge Neck Flange */}
-            <rect
-              x={46}
-              y={130}
-              width={60}
-              height={9}
-              rx={1.5}
-              fill={`url(#${steelBoxGrad})`}
-              stroke="#1e293b"
-              strokeWidth="1.1"
-            />
-            <HexBolt cx={53} cy={134.5} r={2} fill={`url(#${boltGrad})`} />
-            <HexBolt cx={99} cy={134.5} r={2} fill={`url(#${boltGrad})`} />
-            {/* Hopper Header Tag */}
-            <rect x={36} y={12} width={80} height={18} rx={4} fill="#0f172a" />
-            <text
-              x={76}
-              y={24.5}
-              textAnchor="middle"
-              fontFamily="monospace"
-              fontSize="9.8"
-              fontWeight="700"
-              fill="#e2e8f0"
-            >
-              01 WR INTAKE
-            </text>
-
-            {/* ── REJECT / MERGE CHUTE DOWNWARD FROM GATEKEEPER ── */}
-            <rect
-              x={216}
-              y={152}
-              width={26}
-              height={46}
-              fill={`url(#${pipeVertGrad})`}
+              x={12}
+              y={10}
+              width={736}
+              height={236}
+              rx={10}
+              fill={`url(#${boardFrameGrad})`}
               stroke="#334155"
-              strokeWidth="1.2"
-              opacity={isBypass ? 0.45 : 1}
+              strokeWidth="1.4"
             />
             <rect
-              x={178}
-              y={198}
-              width={102}
-              height={37}
-              rx={5}
-              fill="#e2e8f0"
-              stroke="#475569"
-              strokeWidth="1.5"
-              opacity={isBypass ? 0.55 : 1}
-            />
-            <rect
-              x={186}
-              y={205}
-              width={86}
-              height={23}
-              rx={3}
-              fill="#cbd5e1"
-              stroke="#64748b"
+              x={18}
+              y={16}
+              width={724}
+              height={224}
+              rx={6}
+              fill={`url(#${boardSurfaceGrad})`}
+              stroke="#cbd5e1"
               strokeWidth="1"
             />
-            <text
-              x={229}
-              y={220}
-              textAnchor="middle"
-              fontFamily="monospace"
-              fontSize="9.5"
-              fontWeight="800"
-              fill="#334155"
-            >
-              DUP / REJECT
-            </text>
-            <HexBolt cx={185} cy={205} r={1.8} fill={`url(#${boltGrad})`} />
-            <HexBolt cx={273} cy={205} r={1.8} fill={`url(#${boltGrad})`} />
 
-            {/* ── STAGE 02: 3D CHAMFERED SCREENING GATEKEEPER VALVE HOUSING ── */}
-            <g>
-              {/* Outer 3D chamfered steel housing */}
-              <polygon
-                points="186,38 272,38 282,48 282,144 272,154 186,154 176,144 176,48"
-                fill={`url(#${steelBoxGrad})`}
-                stroke="#0f172a"
-                strokeWidth="2"
+            {/* Drafting micro-grid */}
+            {Array.from({ length: 19 }).map((_, i) => (
+              <line
+                key={`gx-${i}`}
+                x1={20 + i * 39}
+                y1={16}
+                x2={20 + i * 39}
+                y2={240}
+                stroke="#cbd5e1"
+                strokeWidth="0.5"
+                strokeDasharray="2 4"
+                opacity="0.5"
               />
-              {/* Inner machined face plate */}
-              <polygon
-                points="191,44 267,44 276,53 276,139 267,148 191,148 182,139 182,53"
-                fill={`url(#${gateFaceGrad})`}
-                stroke="#475569"
-                strokeWidth="1"
-              />
-              {/* 4 Corner Hex Bolts */}
-              <HexBolt cx={189} cy={52} r={3.2} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={269} cy={52} r={3.2} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={189} cy={140} r={3.2} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={269} cy={140} r={3.2} fill={`url(#${boltGrad})`} />
-
-              {/* Recessed Status Header Display */}
-              <rect
-                x={196}
-                y={50}
-                width={66}
-                height={19}
-                rx={3}
-                fill="#0f172a"
-              />
-              <text
-                x={229}
-                y={63}
-                textAnchor="middle"
-                fontFamily="monospace"
-                fontSize="9.8"
-                fontWeight="800"
-                fill={isBypass ? '#fb7185' : '#38bdf8'}
-              >
-                02 GATE
-              </text>
-
-              {/* Glowing Traffic LED Indicator (OPEN emerald vs BYPASS crimson) */}
-              <rect
-                x={196}
-                y={74}
-                width={66}
-                height={18}
-                rx={4}
-                fill="#0f172a"
-                stroke="#334155"
-                strokeWidth="1"
-              />
-              <circle
-                cx={207}
-                cy={83}
-                r={5}
-                fill={isBypass ? '#fb7185' : '#34d399'}
-                filter={`url(#${ledGlow})`}
-              />
-              <circle cx={205.5} cy={81.5} r={1.6} fill="#ffffff" />
-              <text
-                x={236}
-                y={86.5}
-                textAnchor="middle"
-                fontFamily="monospace"
-                fontSize="8.8"
-                fontWeight="800"
-                fill={isBypass ? '#fecdd3' : '#a7f3d0'}
-              >
-                {isBypass ? 'BYPASS' : 'OPEN'}
-              </text>
-
-              {/* Mechanical Diverter Lever quadrant arc */}
-              <path
-                d="M 229,116 m 24,0 a 24,24 0 0,1 -24,24"
-                fill="none"
-                stroke="#1e293b"
-                strokeWidth="3"
-                strokeLinecap="round"
+            ))}
+            {Array.from({ length: 6 }).map((_, i) => (
+              <line
+                key={`gy-${i}`}
+                x1={18}
+                y1={36 + i * 38}
+                x2={742}
+                y2={36 + i * 38}
+                stroke="#cbd5e1"
+                strokeWidth="0.5"
+                strokeDasharray="2 4"
                 opacity="0.45"
               />
+            ))}
 
-              {/* Pivot Hub */}
-              <circle
-                cx={229}
-                cy={116}
-                r={12}
-                fill="#334155"
-                stroke="#0f172a"
-                strokeWidth="1.5"
-              />
-              <circle cx={229} cy={116} r={5.5} fill={`url(#${boltGrad})`} />
-
-              {/* Rotating Mechanical Diverter Lever (strict transformBox: 'view-box') */}
-              <g
-                className="motion-reduce:transition-none"
-                style={{
-                  transformBox: 'view-box',
-                  transformOrigin: '229px 116px',
-                  transform: isBypass ? 'rotate(95deg)' : 'rotate(0deg)',
-                  transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              >
-                <rect
-                  x={229}
-                  y={112.5}
-                  width={31}
-                  height={7}
-                  rx={3.5}
-                  fill="#0f172a"
-                  stroke="#475569"
-                  strokeWidth="0.9"
-                />
-                <circle
-                  cx={260}
-                  cy={116}
-                  r={6.2}
-                  fill={isBypass ? '#e11d48' : '#059669'}
-                  stroke="#0f172a"
-                  strokeWidth="1.2"
-                />
-                <circle
-                  cx={258}
-                  cy={114}
-                  r={1.8}
-                  fill="#ffffff"
-                  opacity="0.7"
-                />
-              </g>
-            </g>
-
-            {/* ── INTERMEDIATE STAGES 03, 04, 05 ── */}
+            {/* 4 brushed wall-mount corner pins */}
             {[
-              { x: 316, num: '03', code: 'PLAN', color: '#0369a1' },
-              { x: 430, num: '04', code: 'SCHD', color: '#b45309' },
-              { x: 544, num: '05', code: 'EXEC', color: '#c2410c' },
-            ].map((st) => (
-              <g key={st.num} opacity={isBypass ? 0.32 : 1}>
-                <rect
-                  x={st.x}
-                  y={55}
-                  width={84}
-                  height={82}
-                  rx={7}
-                  fill={`url(#${steelBoxGrad})`}
-                  stroke="#0f172a"
-                  strokeWidth="1.6"
-                />
-                <rect
-                  x={st.x + 5}
-                  y={60}
-                  width={74}
-                  height={22}
-                  rx={4}
-                  fill={st.color}
-                />
-                <text
-                  x={st.x + 42}
-                  y={74.5}
-                  textAnchor="middle"
-                  fontFamily="monospace"
-                  fontSize="10.2"
-                  fontWeight="800"
-                  fill="#ffffff"
-                >
-                  {st.num} • {st.code}
-                </text>
-                {/* Rotary pressure/progress dial */}
+              [24, 22],
+              [736, 22],
+              [24, 234],
+              [736, 234],
+            ].map(([px, py], i) => (
+              <g key={`pin-${i}`}>
                 <circle
-                  cx={st.x + 42}
-                  cy={109}
-                  r={16}
-                  fill="#0f172a"
+                  cx={px}
+                  cy={py}
+                  r={3.2}
+                  fill="#94a3b8"
                   stroke="#334155"
-                  strokeWidth="1.5"
+                  strokeWidth="0.8"
                 />
-                <circle
-                  cx={st.x + 42}
-                  cy={109}
-                  r={11.5}
-                  fill="#f8fafc"
-                  stroke={st.color}
-                  strokeWidth="1.8"
-                />
-                <line
-                  x1={st.x + 42}
-                  y1={109}
-                  x2={st.x + 49}
-                  y2={102}
-                  stroke={st.color}
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <circle cx={st.x + 42} cy={109} r={2.5} fill="#0f172a" />
-                {/* Corner rivets */}
-                <HexBolt
-                  cx={st.x + 8}
-                  cy={129}
-                  r={1.8}
-                  fill={`url(#${boltGrad})`}
-                />
-                <HexBolt
-                  cx={st.x + 76}
-                  cy={129}
-                  r={1.8}
-                  fill={`url(#${boltGrad})`}
-                />
+                <circle cx={px - 0.8} cy={py - 0.8} r={1} fill="#f8fafc" />
               </g>
             ))}
 
-            {/* ── STAGE 06: 3D STEEL CMMS SERVER / ARCHIVE VAULT CABINET ── */}
-            <g opacity={isBypass ? 0.34 : 1}>
-              {/* Cabinet anchor feet flush to floor */}
-              <rect
-                x={656}
-                y={156}
-                width={14}
-                height={79}
-                fill={`url(#${pipeVertGrad})`}
-                stroke="#1e293b"
-                strokeWidth="1"
-              />
-              <rect
-                x={716}
-                y={156}
-                width={14}
-                height={79}
-                fill={`url(#${pipeVertGrad})`}
-                stroke="#1e293b"
-                strokeWidth="1"
-              />
-              <polygon
-                points="649,235 677,235 674,227 652,227"
-                fill="#334155"
-                stroke="#0f172a"
-                strokeWidth="0.9"
-              />
-              <polygon
-                points="709,235 737,235 734,227 712,227"
-                fill="#334155"
-                stroke="#0f172a"
-                strokeWidth="0.9"
-              />
-
-              {/* 3D Side Bevel (depth) */}
-              <polygon
-                points="734,36 744,44 744,158 734,158"
-                fill={`url(#${vaultSideGrad})`}
-                stroke="#020617"
-                strokeWidth="1"
-              />
-              {/* 3D Top Bevel */}
-              <polygon
-                points="646,36 656,28 744,28 734,36"
-                fill={`url(#${vaultTopGrad})`}
-                stroke="#0f172a"
-                strokeWidth="1"
-              />
-              {/* Main Vault Chassis */}
-              <rect
-                x={646}
-                y={36}
-                width={88}
-                height={122}
-                rx={5}
-                fill={`url(#${vaultBodyGrad})`}
-                stroke="#0f172a"
-                strokeWidth="2"
-              />
-              {/* Inner recessed steel door frame */}
-              <rect
-                x={652}
-                y={42}
-                width={76}
-                height={110}
-                rx={3}
-                fill="none"
-                stroke="#475569"
-                strokeWidth="1.2"
-              />
-              {/* Vault Header Bezel */}
-              <rect
-                x={657}
-                y={47}
-                width={66}
-                height={19}
-                rx={3}
-                fill="#020617"
-                stroke="#059669"
-                strokeWidth="1"
-              />
-              <text
-                x={690}
-                y={60}
-                textAnchor="middle"
-                fontFamily="monospace"
-                fontSize="9.8"
-                fontWeight="800"
-                fill="#6ee7b7"
-              >
-                06 CMMS
-              </text>
-
-              {/* Glowing LED Matrix (4x3 server indicators) */}
-              <rect
-                x={658}
-                y={71}
-                width={64}
-                height={26}
-                rx={3}
-                fill="#020617"
-                stroke="#334155"
-                strokeWidth="0.8"
-              />
-              {ledMatrix.map((row, ri) =>
-                row.map((col, ci) => (
-                  <circle
-                    key={`led-${ri}-${ci}`}
-                    cx={668 + ci * 14.5}
-                    cy={77.5 + ri * 6.5}
-                    r={2.2}
-                    fill={isBypass ? '#475569' : col}
-                    filter={!isBypass ? `url(#${ledGlow})` : undefined}
-                    opacity={isBypass ? 0.35 : 0.95}
+            {/* 6 Kanban Control Board Columns */}
+            {columns.map((col, idx) => {
+              const dimmed = isBypass && idx >= 2;
+              return (
+                <g
+                  key={col.num}
+                  opacity={dimmed ? 0.34 : 1}
+                  className="motion-reduce:transition-none"
+                  style={{ transition: 'opacity 280ms ease' }}
+                >
+                  {/* Column lane body */}
+                  <rect
+                    x={col.x}
+                    y={boardY + headerH}
+                    width={colW}
+                    height={bodyH}
+                    rx={0}
+                    fill="#ffffff"
+                    fillOpacity="0.88"
+                    stroke="#cbd5e1"
+                    strokeWidth="1.1"
                   />
-                ))
-              )}
+                  {/* Column header strip */}
+                  <path
+                    d={`M ${col.x} ${boardY + 5} Q ${col.x} ${boardY} ${col.x + 5} ${boardY} L ${col.x + colW - 5} ${boardY} Q ${col.x + colW} ${boardY} ${col.x + colW} ${boardY + 5} L ${col.x + colW} ${boardY + headerH} L ${col.x} ${boardY + headerH} Z`}
+                    fill={col.headerBg}
+                  />
+                  <g transform={`translate(${col.x + 13}, ${boardY + 13})`}>
+                    <ColumnIcon kind={col.icon} color="#e2e8f0" />
+                  </g>
+                  <text
+                    x={col.x + 24}
+                    y={boardY + 16.5}
+                    fontFamily="monospace"
+                    fontSize="8.8"
+                    fontWeight="800"
+                    fill="#f8fafc"
+                  >
+                    {col.num} {col.label}
+                  </text>
 
-              {/* Sculpted Circular Vault Lock Wheel */}
-              <circle
-                cx={690}
-                cy={124}
-                r={20}
-                fill="#0f172a"
-                stroke="#94a3b8"
+                  {/* Magnetic Work Order Ticket Card */}
+                  <g filter={`url(#${cardShadow})`}>
+                    <rect
+                      x={col.x + 8}
+                      y={boardY + headerH + 16}
+                      width={colW - 16}
+                      height={74}
+                      rx={5}
+                      fill="#fffdf7"
+                      stroke={col.accent}
+                      strokeWidth="1.2"
+                    />
+                    <rect
+                      x={col.x + 8}
+                      y={boardY + headerH + 16}
+                      width={colW - 16}
+                      height={6}
+                      rx={2}
+                      fill={col.accent}
+                    />
+                    {/* Magnetic push-pin */}
+                    <circle
+                      cx={col.x + colW / 2}
+                      cy={boardY + headerH + 15}
+                      r={4.2}
+                      fill={dimmed ? '#64748b' : col.accent}
+                      stroke="#ffffff"
+                      strokeWidth="1.2"
+                    />
+                    {/* Ticket ID */}
+                    <text
+                      x={col.x + colW / 2}
+                      y={boardY + headerH + 37}
+                      textAnchor="middle"
+                      fontFamily="monospace"
+                      fontSize="9.4"
+                      fontWeight="800"
+                      fill="#0f172a"
+                    >
+                      {col.ticketId}
+                    </text>
+                    {/* Tiny metadata lines */}
+                    <text
+                      x={col.x + colW / 2}
+                      y={boardY + headerH + 50}
+                      textAnchor="middle"
+                      fontFamily="monospace"
+                      fontSize="7.4"
+                      fontWeight="700"
+                      fill="#475569"
+                    >
+                      {col.sub}
+                    </text>
+                    {/* Crisp pill status badge */}
+                    <rect
+                      x={col.x + 17}
+                      y={boardY + headerH + 61}
+                      width={colW - 34}
+                      height={16}
+                      rx={3}
+                      fill={
+                        !isBypass && idx >= 1
+                          ? '#d1fae5'
+                          : idx === 0
+                            ? '#e0f2fe'
+                            : '#f1f5f9'
+                      }
+                      stroke={
+                        !isBypass && idx >= 1
+                          ? '#059669'
+                          : idx === 0
+                            ? '#0284c7'
+                            : '#94a3b8'
+                      }
+                      strokeWidth="0.9"
+                    />
+                    <text
+                      x={col.x + colW / 2}
+                      y={boardY + headerH + 72}
+                      textAnchor="middle"
+                      fontFamily="monospace"
+                      fontSize="7.2"
+                      fontWeight="800"
+                      fill={
+                        !isBypass && idx >= 1
+                          ? '#065f46'
+                          : idx === 0
+                            ? '#075985'
+                            : '#475569'
+                      }
+                    >
+                      {col.tag}
+                    </text>
+                    {/* Emerald checkmark dot in lifecycle mode */}
+                    {!isBypass && (
+                      <g
+                        transform={`translate(${col.x + colW - 14}, ${boardY + headerH + 29})`}
+                      >
+                        <circle
+                          r={6}
+                          fill="#059669"
+                          stroke="#ffffff"
+                          strokeWidth="1"
+                        />
+                        <path
+                          d="M-2.6,0 L-0.8,1.9 L2.8,-2"
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeWidth="1.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </g>
+                    )}
+                  </g>
+                </g>
+              );
+            })}
+
+            {/* Connector arrows between Columns 01 -> 06 */}
+            {[0, 1, 2, 3, 4].map((i) => {
+              const x1 = columns[i].x + colW;
+              const x2 = columns[i + 1].x;
+              const cy = boardY + headerH + 54;
+              const active = !isBypass || i === 0;
+              return (
+                <g key={`arr-${i}`} opacity={active ? 1 : 0.25}>
+                  <line
+                    x1={x1 - 1}
+                    y1={cy}
+                    x2={x2 - 2}
+                    y2={cy}
+                    stroke={active ? '#059669' : '#64748b'}
+                    strokeWidth="2.4"
+                    strokeDasharray={!isBypass ? '4 3' : undefined}
+                    className={!isBypass ? `${uid}-flow` : undefined}
+                    filter={!isBypass ? `url(#${glowFilter})` : undefined}
+                  />
+                  <polygon
+                    points={`${x2 - 4},${cy - 4} ${x2 + 1},${cy} ${x2 - 4},${cy + 4}`}
+                    fill={active ? '#059669' : '#64748b'}
+                  />
+                </g>
+              );
+            })}
+
+            {/* Tilted Rubber Stamp over Column 02 (TRIAGE GATE) */}
+            <g
+              transform="translate(201, 134) rotate(-11)"
+              className="motion-reduce:transition-none"
+              style={{ transition: 'all 260ms ease' }}
+            >
+              <rect
+                x={-44}
+                y={-14}
+                width={88}
+                height={26}
+                rx={4}
+                fill={isBypass ? '#fff1f2' : '#ecfdf5'}
+                fillOpacity="0.93"
+                stroke={isBypass ? '#be123c' : '#047857'}
                 strokeWidth="2.4"
               />
-              <circle
-                cx={690}
-                cy={124}
-                r={15.5}
+              <rect
+                x={-40}
+                y={-10}
+                width={80}
+                height={18}
+                rx={2.5}
                 fill="none"
-                stroke="#059669"
-                strokeWidth="1.4"
-                opacity={isBypass ? 0.3 : 0.9}
-              />
-              {/* 3 Chrome Lock Wheel Spokes */}
-              {[0, 120, 240].map((deg) => {
-                const rad = (deg * Math.PI) / 180;
-                return (
-                  <line
-                    key={`spoke-${deg}`}
-                    x1={690}
-                    y1={124}
-                    x2={690 + Math.cos(rad) * 18}
-                    y2={124 + Math.sin(rad) * 18}
-                    stroke="#cbd5e1"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                  />
-                );
-              })}
-              {/* Center hub + MTBF badge */}
-              <circle
-                cx={690}
-                cy={124}
-                r={7.5}
-                fill={`url(#${boltGrad})`}
-                stroke="#0f172a"
+                stroke={isBypass ? '#e11d48' : '#059669'}
                 strokeWidth="1"
+                strokeDasharray={isBypass ? '3 2' : undefined}
               />
               <text
-                x={690}
-                y={150}
+                x={0}
+                y={2.5}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="11.2"
+                fontWeight="900"
+                letterSpacing="1.2"
+                fill={isBypass ? '#9f1239' : '#065f46'}
+              >
+                {isBypass ? 'BYPASSED' : 'APPROVED'}
+              </text>
+            </g>
+
+            {/* DUP / REJECTED Inbox Tray directly below Column 02 */}
+            <g opacity={isBypass ? 0.3 : 1}>
+              <line
+                x1={201.5}
+                y1={160}
+                x2={201.5}
+                y2={176}
+                stroke="#64748b"
+                strokeWidth="1.6"
+                strokeDasharray="3 3"
+              />
+              <polygon points="198,174 205,174 201.5,180" fill="#64748b" />
+              <rect
+                x={147}
+                y={180}
+                width={109}
+                height={48}
+                rx={5}
+                fill="#e2e8f0"
+                stroke="#475569"
+                strokeWidth="1.3"
+                strokeDasharray="4 2"
+              />
+              <text
+                x={201.5}
+                y={197}
                 textAnchor="middle"
                 fontFamily="monospace"
                 fontSize="8.2"
                 fontWeight="800"
-                fill="#a7f3d0"
+                fill="#334155"
               >
-                MTBF VAULT
+                DUP / REJECTED
               </text>
+              <rect
+                x={160}
+                y={203}
+                width={83}
+                height={18}
+                rx={3}
+                fill="#f8fafc"
+                stroke="#94a3b8"
+                strokeWidth="0.9"
+              />
+              <text
+                x={201.5}
+                y={215}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="7.5"
+                fontWeight="700"
+                fill="#475569"
+              >
+                DUP-40812 MERGED
+              </text>
+            </g>
 
-              {/* Vault Corner Rivets */}
-              <HexBolt cx={656} cy={46} r={1.8} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={724} cy={46} r={1.8} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={656} cy={148} r={1.8} fill={`url(#${boltGrad})`} />
-              <HexBolt cx={724} cy={148} r={1.8} fill={`url(#${boltGrad})`} />
+            {/* Verbal Bypass Route + Yellow Sticky-Note -> LOST HISTORY Void Tray */}
+            <g opacity={isBypass ? 1 : 0.22}>
+              {/* Dashed crimson bypass path slipping below Columns 02–05 */}
+              <path
+                d="M 82,160 L 82,196 Q 82,206 92,206 L 472,206"
+                fill="none"
+                stroke={isBypass ? '#be123c' : '#64748b'}
+                strokeWidth={isBypass ? '3.4' : '2'}
+                strokeDasharray="8 6"
+                strokeLinecap="round"
+                className={isBypass ? `${uid}-bypass-flow` : undefined}
+              />
+              <polygon
+                points="468,200 480,206 468,212"
+                fill={isBypass ? '#be123c' : '#64748b'}
+              />
+
+              {/* Crumpled Yellow Sticky-Note ("WhatsApp Call") */}
+              <g
+                transform="translate(322, 200) rotate(-3)"
+                filter={`url(#${cardShadow})`}
+              >
+                <path
+                  d="M -66,-22 L 66,-22 L 66,12 L 54,24 L -66,24 Z"
+                  fill="#fef08a"
+                  stroke="#ca8a04"
+                  strokeWidth="1.2"
+                />
+                {/* Folded corner flap */}
+                <polygon
+                  points="54,24 54,12 66,12"
+                  fill="#eab308"
+                  stroke="#ca8a04"
+                  strokeWidth="0.9"
+                />
+                {/* Red pushpin */}
+                <circle
+                  cx={0}
+                  cy={-18}
+                  r={4.2}
+                  fill="#dc2626"
+                  stroke="#7f1d1d"
+                  strokeWidth="1"
+                />
+                <text
+                  x={0}
+                  y={-2}
+                  textAnchor="middle"
+                  fontFamily="monospace"
+                  fontSize="8.8"
+                  fontWeight="800"
+                  fill="#422006"
+                >
+                  &quot;WhatsApp Call&quot;
+                </text>
+                <text
+                  x={0}
+                  y={12}
+                  textAnchor="middle"
+                  fontFamily="monospace"
+                  fontSize="7.4"
+                  fontWeight="700"
+                  fill="#713f12"
+                >
+                  NO WO • VERBAL FIX
+                </text>
+              </g>
+
+              {/* LOST HISTORY • ZERO MTBF trash/void tray */}
+              <rect
+                x={484}
+                y={180}
+                width={242}
+                height={48}
+                rx={6}
+                fill={isBypass ? '#4c0519' : '#334155'}
+                stroke={isBypass ? '#fb7185' : '#64748b'}
+                strokeWidth="2"
+                strokeDasharray="6 4"
+                filter={isBypass ? `url(#${glowFilter})` : undefined}
+              />
+              <rect
+                x={492}
+                y={187}
+                width={226}
+                height={34}
+                rx={4}
+                fill={isBypass ? '#881337' : '#1e293b'}
+                opacity="0.82"
+              />
+              <text
+                x={605}
+                y={202}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="10"
+                fontWeight="900"
+                fill={isBypass ? '#fecdd3' : '#94a3b8'}
+              >
+                LOST HISTORY • ZERO MTBF
+              </text>
+              <text
+                x={605}
+                y={215}
+                textAnchor="middle"
+                fontFamily="monospace"
+                fontSize="7.4"
+                fontWeight="700"
+                fill={isBypass ? '#fda4af' : '#94a3b8'}
+              >
+                UNRECORDED LABOR &amp; SPARES VOID
+              </text>
             </g>
           </svg>
         </div>
