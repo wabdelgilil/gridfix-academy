@@ -294,6 +294,43 @@ export default function RcmProactiveVsDefaultVisual({
 
   const primaryTask = tasks.find((t) => t.status === 'recommended');
   const gridId = `${uid}-grid`;
+  const isProactivePath = pattern === 'pf' || pattern === 'wearout';
+  const activeDefaultId = !isProactivePath
+    ? consequence === 'hidden'
+      ? 'fft'
+      : consequence === 'safety'
+        ? 'redesign'
+        : 'rtf'
+    : null;
+  const activeConsequenceLabel = isAr
+    ? CONSEQUENCES.find((c) => c.key === consequence)?.ar
+    : CONSEQUENCES.find((c) => c.key === consequence)?.en;
+  const activePatternShort = isAr
+    ? pattern === 'pf'
+      ? 'نافذة P-F واضحة'
+      : pattern === 'wearout'
+        ? 'تآكل عمر (β > 1)'
+        : 'عشوائي بلا إنذار'
+    : pattern === 'pf'
+      ? 'Clear P-F Window'
+      : pattern === 'wearout'
+        ? 'Wear-Out (β > 1)'
+        : 'Random (No P-F)';
+  const defaultBranchColor =
+    consequence === 'safety'
+      ? '#be123c'
+      : consequence === 'hidden'
+        ? '#0284c7'
+        : '#d97706';
+  const defaultBranchBg =
+    consequence === 'safety'
+      ? '#fff1f2'
+      : consequence === 'hidden'
+        ? '#f0f9ff'
+        : '#fffbeb';
+  const arTextStyle = isAr
+    ? ({ direction: 'rtl', unicodeBidi: 'plaintext' } as const)
+    : undefined;
 
   const headline = isAr
     ? primaryTask
@@ -380,146 +417,508 @@ export default function RcmProactiveVsDefaultVisual({
           </div>
         </div>
 
-        {/* Crisp mini SVG architecture diagram: Proactive vs Default gate */}
-        <div className="overflow-hidden rounded-lg border border-slate-300/90 bg-[#F7F5F0] px-3 py-2 dark:border-slate-700 dark:bg-slate-950/60">
+        {/* Crisp 2-step RCM decision-tree SVG */}
+        <div className="overflow-hidden rounded-lg border border-slate-300/90 bg-[#FAF7F0] p-2.5 dark:border-slate-700 dark:bg-slate-950/60">
           <svg
-            viewBox="0 0 640 76"
+            viewBox="0 0 760 236"
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
-            aria-label="RCM gate from Consequence and Pattern to Proactive Tasks or Default Actions"
+            aria-label={
+              isAr
+                ? 'شجرة قرار RCM من خطوتين: هل يمكن التنبؤ أو المنع استباقياً؟ نعم للمهام الاستباقية أو لا للإجراءات الافتراضية'
+                : '2-step RCM decision tree: Can we predict or prevent it proactively? Yes to Proactive Tasks or No to Default Actions'
+            }
           >
             <defs>
               <pattern
                 id={gridId}
-                width="16"
-                height="16"
+                width="20"
+                height="20"
                 patternUnits="userSpaceOnUse"
               >
                 <path
-                  d="M 16 0 L 0 0 0 16"
+                  d="M 20 0 L 0 0 0 20"
                   fill="none"
                   stroke="rgba(100,116,139,0.12)"
                   strokeWidth="0.6"
                 />
               </pattern>
             </defs>
-            <rect width="640" height="76" fill={`url(#${gridId})`} rx="4" />
-            {/* Box 1: Consequence */}
-            <rect x="14" y="18" width="136" height="40" rx="6" fill="#0f172a" />
+            <rect width="760" height="236" fill="#FAF7F0" rx="6" />
+            <rect width="760" height="236" fill={`url(#${gridId})`} rx="6" />
+
+            {/* Subtle top caption strip */}
             <text
-              x="82"
-              y="35"
-              textAnchor="middle"
-              fill="#94a3b8"
-              fontSize="8.5"
-              fontFamily="monospace"
-            >
-              CONSEQUENCE
-            </text>
-            <text
-              x="82"
-              y="49"
-              textAnchor="middle"
-              fill="#38bdf8"
+              x="16"
+              y="20"
+              fill="#64748b"
               fontSize="10"
               fontFamily="monospace"
-              fontWeight="800"
+              fontWeight="700"
             >
-              {consequence.toUpperCase()}
+              {isAr
+                ? 'STEP 1 → STEP 2 // SAE JA1011 GATE'
+                : 'STEP 1 → STEP 2 // SAE JA1011 DECISION TREE'}
             </text>
-            {/* Arrow 1 */}
-            <line
-              x1="150"
-              y1="38"
-              x2="188"
-              y2="38"
-              stroke="#334155"
-              strokeWidth="2.2"
-            />
-            <polygon points="188,33 198,38 188,43" fill="#334155" />
-            {/* Box 2: Failure Pattern */}
+
+            {/* Step 1 Node: Consequence + Failure Pattern */}
             <rect
-              x="198"
-              y="18"
-              width="148"
-              height="40"
-              rx="6"
+              x="16"
+              y="72"
+              width="160"
+              height="92"
+              rx="8"
+              fill="#EFECE4"
+              stroke="#475569"
+              strokeWidth="1.8"
+            />
+            <rect x="16" y="72" width="160" height="24" rx="8" fill="#E6E2D8" />
+            <rect x="16" y="88" width="160" height="8" fill="#E6E2D8" />
+            <text
+              x="96"
+              y="88"
+              textAnchor="middle"
+              fill="#334155"
+              fontSize="10"
+              fontWeight="800"
+              style={arTextStyle}
+            >
+              {isAr ? 'الخطوة 1: المدخلات' : 'STEP 1: INPUTS'}
+            </text>
+            <text
+              x="96"
+              y="114"
+              textAnchor="middle"
               fill="#0f172a"
+              fontSize="11.5"
+              fontWeight="800"
+              style={arTextStyle}
+            >
+              {activeConsequenceLabel}
+            </text>
+            <line
+              x1="34"
+              y1="125"
+              x2="158"
+              y2="125"
+              stroke="#cbd5e1"
+              strokeWidth="1"
             />
             <text
-              x="272"
-              y="35"
+              x="96"
+              y="146"
               textAnchor="middle"
-              fill="#94a3b8"
-              fontSize="8.5"
-              fontFamily="monospace"
+              fill="#0369a1"
+              fontSize="10.5"
+              fontWeight="700"
+              style={arTextStyle}
             >
-              PATTERN
+              {activePatternShort}
             </text>
-            <text
-              x="272"
-              y="49"
-              textAnchor="middle"
-              fill="#fbbf24"
-              fontSize="9.5"
-              fontFamily="monospace"
-              fontWeight="800"
-            >
-              {pattern === 'pf'
-                ? 'P-F DETECTABLE'
-                : pattern === 'wearout'
-                  ? 'BETA > 1'
-                  : 'RANDOM / NO P-F'}
-            </text>
-            {/* Arrow 2 */}
+
+            {/* Arrow Step 1 -> Step 2 Diamond */}
             <line
-              x1="346"
-              y1="38"
-              x2="384"
-              y2="38"
+              x1="176"
+              y1="118"
+              x2="210"
+              y2="118"
               stroke="#334155"
               strokeWidth="2.2"
             />
-            <polygon points="384,33 394,38 384,43" fill="#334155" />
-            {/* Box 3: Winning Action */}
-            <rect
-              x="394"
-              y="16"
-              width="232"
-              height="44"
-              rx="6"
-              fill={
-                primaryTask?.id === 'redesign' || primaryTask?.id === 'fft'
-                  ? '#0f172a'
-                  : '#064e3b'
-              }
-              stroke="#10b981"
-              strokeWidth="2"
+            <polygon points="210,113 220,118 210,123" fill="#334155" />
+
+            {/* Step 2 Decision Diamond */}
+            <polygon
+              points="318,46 416,118 318,190 220,118"
+              fill="#EFECE4"
+              stroke="#1e293b"
+              strokeWidth="2.2"
+            />
+            <polygon
+              points="318,54 405,118 318,182 231,118"
+              fill="none"
+              stroke="#94a3b8"
+              strokeWidth="0.8"
+              strokeDasharray="3 3"
             />
             <text
-              x="510"
-              y="33"
+              x="318"
+              y="98"
               textAnchor="middle"
-              fill="#cbd5e1"
-              fontSize="8.5"
-              fontFamily="monospace"
+              fill="#475569"
+              fontSize="9.5"
+              fontWeight="800"
+              style={arTextStyle}
             >
-              {primaryTask?.group === 'proactive'
-                ? 'PROACTIVE TASK'
-                : 'DEFAULT ACTION'}
+              {isAr ? 'الخطوة 2' : 'STEP 2'}
             </text>
             <text
-              x="510"
-              y="49"
+              x="318"
+              y="116"
               textAnchor="middle"
-              fill="#6ee7b7"
-              fontSize="10.5"
-              fontFamily="monospace"
+              fill="#0f172a"
+              fontSize="11"
               fontWeight="800"
+              style={arTextStyle}
             >
-              {primaryTask ? primaryTask.labelEn.toUpperCase() : 'EVALUATE ROI'}
+              {isAr ? 'هل يمكن التنبؤ' : 'Can we predict'}
             </text>
+            <text
+              x="318"
+              y="132"
+              textAnchor="middle"
+              fill="#0f172a"
+              fontSize="11"
+              fontWeight="800"
+              style={arTextStyle}
+            >
+              {isAr ? 'أو المنع استباقياً؟' : 'or prevent it?'}
+            </text>
+
+            {/* YES Branch (top right) */}
+            <path
+              d="M 380 91 L 430 62 L 472 62"
+              fill="none"
+              stroke={isProactivePath ? '#059669' : '#cbd5e1'}
+              strokeWidth={isProactivePath ? '3' : '1.8'}
+              strokeDasharray={isProactivePath ? undefined : '5 4'}
+            />
+            <polygon
+              points={
+                isProactivePath
+                  ? '472,56 484,62 472,68'
+                  : '472,57 482,62 472,67'
+              }
+              fill={isProactivePath ? '#059669' : '#cbd5e1'}
+            />
+            <rect
+              x="414"
+              y="43"
+              width="44"
+              height="20"
+              rx="10"
+              fill={isProactivePath ? '#059669' : '#e2e8f0'}
+            />
+            <text
+              x="436"
+              y="56.5"
+              textAnchor="middle"
+              fill={isProactivePath ? '#ffffff' : '#64748b'}
+              fontSize="10"
+              fontWeight="800"
+              style={arTextStyle}
+            >
+              {isAr ? 'نعم' : 'YES'}
+            </text>
+
+            {/* NO Branch (bottom right) */}
+            <path
+              d="M 380 145 L 430 174 L 472 174"
+              fill="none"
+              stroke={!isProactivePath ? defaultBranchColor : '#cbd5e1'}
+              strokeWidth={!isProactivePath ? '3' : '1.8'}
+              strokeDasharray={!isProactivePath ? undefined : '5 4'}
+            />
+            <polygon
+              points={
+                !isProactivePath
+                  ? '472,168 484,174 472,180'
+                  : '472,169 482,174 472,179'
+              }
+              fill={!isProactivePath ? defaultBranchColor : '#cbd5e1'}
+            />
+            <rect
+              x="414"
+              y="173"
+              width="44"
+              height="20"
+              rx="10"
+              fill={!isProactivePath ? defaultBranchColor : '#e2e8f0'}
+            />
+            <text
+              x="436"
+              y="186.5"
+              textAnchor="middle"
+              fill={!isProactivePath ? '#ffffff' : '#64748b'}
+              fontSize="10"
+              fontWeight="800"
+              style={arTextStyle}
+            >
+              {isAr ? 'لا' : 'NO'}
+            </text>
+
+            {/* Outcome A: Proactive Box */}
+            <g opacity={isProactivePath ? 1 : 0.48}>
+              <rect
+                x="484"
+                y="22"
+                width="260"
+                height="84"
+                rx="8"
+                fill={isProactivePath ? '#ecfdf5' : '#EFECE4'}
+                stroke={isProactivePath ? '#059669' : '#94a3b8'}
+                strokeWidth={isProactivePath ? '2.2' : '1.4'}
+              />
+              <text
+                x="614"
+                y="43"
+                textAnchor="middle"
+                fill={isProactivePath ? '#065f46' : '#475569'}
+                fontSize="11.5"
+                fontWeight="800"
+                style={arTextStyle}
+              >
+                {isAr ? 'المهام الاستباقية (Proactive)' : 'Proactive Tasks'}
+              </text>
+              {/* Sub-chips: CBM, PM, Redesign */}
+              <rect
+                x="498"
+                y="56"
+                width="74"
+                height="36"
+                rx="6"
+                fill={
+                  isProactivePath && pattern === 'pf' ? '#047857' : '#ffffff'
+                }
+                stroke={
+                  isProactivePath && pattern === 'pf' ? '#047857' : '#94a3b8'
+                }
+                strokeWidth="1.2"
+              />
+              <text
+                x="535"
+                y="72"
+                textAnchor="middle"
+                fill={
+                  isProactivePath && pattern === 'pf' ? '#ffffff' : '#0f172a'
+                }
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="800"
+              >
+                CBM
+              </text>
+              <text
+                x="535"
+                y="85"
+                textAnchor="middle"
+                fill={
+                  isProactivePath && pattern === 'pf' ? '#d1fae5' : '#64748b'
+                }
+                fontSize="9.5"
+                fontWeight="600"
+                style={arTextStyle}
+              >
+                {isAr ? 'بالحالة' : 'P-F'}
+              </text>
+
+              <rect
+                x="577"
+                y="56"
+                width="74"
+                height="36"
+                rx="6"
+                fill={
+                  isProactivePath && pattern === 'wearout'
+                    ? '#047857'
+                    : '#ffffff'
+                }
+                stroke={
+                  isProactivePath && pattern === 'wearout'
+                    ? '#047857'
+                    : '#94a3b8'
+                }
+                strokeWidth="1.2"
+              />
+              <text
+                x="614"
+                y="72"
+                textAnchor="middle"
+                fill={
+                  isProactivePath && pattern === 'wearout'
+                    ? '#ffffff'
+                    : '#0f172a'
+                }
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="800"
+              >
+                PM
+              </text>
+              <text
+                x="614"
+                y="85"
+                textAnchor="middle"
+                fill={
+                  isProactivePath && pattern === 'wearout'
+                    ? '#d1fae5'
+                    : '#64748b'
+                }
+                fontSize="9.5"
+                fontWeight="600"
+                style={arTextStyle}
+              >
+                {isAr ? 'عمرة/بديل' : 'SR / SD'}
+              </text>
+
+              <rect
+                x="656"
+                y="56"
+                width="74"
+                height="36"
+                rx="6"
+                fill="#ffffff"
+                stroke="#94a3b8"
+                strokeWidth="1.2"
+              />
+              <text
+                x="693"
+                y="72"
+                textAnchor="middle"
+                fill="#0f172a"
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="800"
+              >
+                RD
+              </text>
+              <text
+                x="693"
+                y="85"
+                textAnchor="middle"
+                fill="#64748b"
+                fontSize="9.5"
+                fontWeight="600"
+                style={arTextStyle}
+              >
+                {isAr ? 'تصميم' : 'Redesign'}
+              </text>
+            </g>
+
+            {/* Outcome B: Default Action Box */}
+            <g opacity={!isProactivePath ? 1 : 0.48}>
+              <rect
+                x="484"
+                y="130"
+                width="260"
+                height="84"
+                rx="8"
+                fill={!isProactivePath ? defaultBranchBg : '#EFECE4'}
+                stroke={!isProactivePath ? defaultBranchColor : '#94a3b8'}
+                strokeWidth={!isProactivePath ? '2.2' : '1.4'}
+              />
+              <text
+                x="614"
+                y="151"
+                textAnchor="middle"
+                fill={!isProactivePath ? defaultBranchColor : '#475569'}
+                fontSize="11.5"
+                fontWeight="800"
+                style={arTextStyle}
+              >
+                {isAr ? 'الإجراءات الافتراضية (Default)' : 'Default Actions'}
+              </text>
+              {/* Sub-chips: FFT, RTF, Redesign */}
+              <rect
+                x="498"
+                y="164"
+                width="74"
+                height="36"
+                rx="6"
+                fill={activeDefaultId === 'fft' ? '#0284c7' : '#ffffff'}
+                stroke={activeDefaultId === 'fft' ? '#0284c7' : '#94a3b8'}
+                strokeWidth="1.2"
+              />
+              <text
+                x="535"
+                y="180"
+                textAnchor="middle"
+                fill={activeDefaultId === 'fft' ? '#ffffff' : '#0f172a'}
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="800"
+              >
+                FFT
+              </text>
+              <text
+                x="535"
+                y="193"
+                textAnchor="middle"
+                fill={activeDefaultId === 'fft' ? '#e0f2fe' : '#64748b'}
+                fontSize="9.5"
+                fontWeight="600"
+                style={arTextStyle}
+              >
+                {isAr ? 'اكتشاف' : 'Finding'}
+              </text>
+
+              <rect
+                x="577"
+                y="164"
+                width="74"
+                height="36"
+                rx="6"
+                fill={activeDefaultId === 'rtf' ? '#d97706' : '#ffffff'}
+                stroke={activeDefaultId === 'rtf' ? '#d97706' : '#94a3b8'}
+                strokeWidth="1.2"
+              />
+              <text
+                x="614"
+                y="180"
+                textAnchor="middle"
+                fill={activeDefaultId === 'rtf' ? '#ffffff' : '#0f172a'}
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="800"
+              >
+                RTF
+              </text>
+              <text
+                x="614"
+                y="193"
+                textAnchor="middle"
+                fill={activeDefaultId === 'rtf' ? '#fef3c7' : '#64748b'}
+                fontSize="9.5"
+                fontWeight="600"
+                style={arTextStyle}
+              >
+                {isAr ? 'للتعطل' : 'Run-Fail'}
+              </text>
+
+              <rect
+                x="656"
+                y="164"
+                width="74"
+                height="36"
+                rx="6"
+                fill={activeDefaultId === 'redesign' ? '#be123c' : '#ffffff'}
+                stroke={activeDefaultId === 'redesign' ? '#be123c' : '#94a3b8'}
+                strokeWidth="1.2"
+              />
+              <text
+                x="693"
+                y="180"
+                textAnchor="middle"
+                fill={activeDefaultId === 'redesign' ? '#ffffff' : '#0f172a'}
+                fontSize="10.5"
+                fontFamily="monospace"
+                fontWeight="800"
+              >
+                RD
+              </text>
+              <text
+                x="693"
+                y="193"
+                textAnchor="middle"
+                fill={activeDefaultId === 'redesign' ? '#ffe4e6' : '#64748b'}
+                fontSize="9.5"
+                fontWeight="600"
+                style={arTextStyle}
+              >
+                {isAr ? 'تصميم' : 'Redesign'}
+              </text>
+            </g>
           </svg>
         </div>
 

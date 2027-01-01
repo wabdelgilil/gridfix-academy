@@ -139,6 +139,9 @@ export default function ExamFormulaCheatSheetVisual({
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
 
   const current = SHEET_TABS.find((t) => t.id === tab) ?? SHEET_TABS[0];
+  const svgTextStyle = isAr
+    ? { direction: 'rtl' as const, unicodeBidi: 'plaintext' as const }
+    : undefined;
 
   return (
     <figure
@@ -152,10 +155,16 @@ export default function ExamFormulaCheatSheetVisual({
             : 'Open Pocket Formula Sheet — 10 Core CMRP Equations'}
         </span>
         <span
-          dir="ltr"
+          dir={isAr ? 'rtl' : 'ltr'}
           className="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300"
         >
-          60-SEC REVIEW
+          {isAr ? (
+            <>
+              مراجعة <span dir="ltr">60s</span>
+            </>
+          ) : (
+            '60-SEC REVIEW'
+          )}
         </span>
       </div>
 
@@ -328,11 +337,12 @@ export default function ExamFormulaCheatSheetVisual({
                   x="121"
                   y="42"
                   textAnchor="middle"
-                  fontSize="11"
+                  fontSize="10.5"
                   fontWeight="800"
                   fill="#fff"
+                  style={svgTextStyle}
                 >
-                  MAX
+                  {isAr ? 'أقصى' : 'MAX'}
                 </text>
                 <text
                   x="80"
@@ -341,8 +351,9 @@ export default function ExamFormulaCheatSheetVisual({
                   fontSize="10"
                   fontWeight="700"
                   fill="#475569"
+                  style={svgTextStyle}
                 >
-                  P × C MATRIX
+                  {isAr ? 'مصفوفة P × C' : 'P × C MATRIX'}
                 </text>
               </g>
             )}
@@ -390,8 +401,9 @@ export default function ExamFormulaCheatSheetVisual({
                   fontSize="9.5"
                   fontWeight="700"
                   fill="#475569"
+                  style={svgTextStyle}
                 >
-                  Ai ≥ Ao ALWAYS
+                  {isAr ? 'دائماً Ai ≥ Ao' : 'Ai ≥ Ao ALWAYS'}
                 </text>
               </g>
             )}
@@ -444,11 +456,12 @@ export default function ExamFormulaCheatSheetVisual({
                   x="80"
                   y="110"
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontWeight="700"
                   fill="#065f46"
+                  style={svgTextStyle}
                 >
-                  BACKLOG
+                  {isAr ? 'متراكم' : 'BACKLOG'}
                 </text>
                 <text
                   x="80"
@@ -457,8 +470,9 @@ export default function ExamFormulaCheatSheetVisual({
                   fontSize="10"
                   fontWeight="700"
                   fill="#475569"
+                  style={svgTextStyle}
                 >
-                  RIME PYRAMID
+                  {isAr ? 'هرم RIME' : 'RIME PYRAMID'}
                 </text>
               </g>
             )}
@@ -489,7 +503,7 @@ export default function ExamFormulaCheatSheetVisual({
                   x="80"
                   y="48"
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontWeight="800"
                   fill="#0369a1"
                 >
@@ -502,18 +516,20 @@ export default function ExamFormulaCheatSheetVisual({
                   fontSize="9.5"
                   fontWeight="800"
                   fill="#fff"
+                  style={svgTextStyle}
                 >
-                  OpEx + Maint
+                  {isAr ? 'تشغيل + صيانة' : 'OpEx + Maint'}
                 </text>
                 <text
                   x="80"
                   y="102"
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontWeight="800"
                   fill="#fff"
+                  style={svgTextStyle}
                 >
-                  + Downtime
+                  {isAr ? '+ توقف' : '+ Downtime'}
                 </text>
                 <text
                   x="80"
@@ -522,8 +538,9 @@ export default function ExamFormulaCheatSheetVisual({
                   fontSize="10"
                   fontWeight="700"
                   fill="#475569"
+                  style={svgTextStyle}
                 >
-                  LCC ICEBERG
+                  {isAr ? 'جبل LCC' : 'LCC ICEBERG'}
                 </text>
               </g>
             )}

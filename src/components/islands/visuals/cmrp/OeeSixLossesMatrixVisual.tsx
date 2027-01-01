@@ -248,7 +248,7 @@ function LossSceneSvg({
 
   return (
     <svg
-      viewBox="0 0 120 64"
+      viewBox="0 0 120 66"
       className={`h-16 w-full rounded-md border transition-colors motion-reduce:transition-none ${
         isActive
           ? 'border-slate-300 dark:border-slate-600'
@@ -310,14 +310,14 @@ function LossSceneSvg({
       </defs>
 
       {/* Subtle blueprint card background */}
-      <rect x="0" y="0" width="120" height="64" fill={`url(#${sceneBg})`} />
+      <rect x="0" y="0" width="120" height="66" fill={`url(#${sceneBg})`} />
       <g stroke="#cbd5e1" strokeWidth="0.5" opacity="0.55">
         <line x1="0" y1="16" x2="120" y2="16" />
         <line x1="0" y1="32" x2="120" y2="32" />
         <line x1="0" y1="48" x2="120" y2="48" />
-        <line x1="30" y1="0" x2="30" y2="64" />
-        <line x1="60" y1="0" x2="60" y2="64" />
-        <line x1="90" y1="0" x2="90" y2="64" />
+        <line x1="30" y1="0" x2="30" y2="66" />
+        <line x1="60" y1="0" x2="60" y2="66" />
+        <line x1="90" y1="0" x2="90" y2="66" />
       </g>
 
       {id === 'breakdowns' && (
@@ -453,12 +453,12 @@ function LossSceneSvg({
             strokeLinecap="round"
           />
           {/* Status badge */}
-          <rect x="92" y="8" width="22" height="10" rx="2" fill="#991b1b" />
+          <rect x="82" y="5" width="34" height="14.5" rx="2" fill="#991b1b" />
           <text
-            x="103"
-            y="15.3"
+            x="99"
+            y="15.5"
             textAnchor="middle"
-            fontSize="6"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="monospace"
             fill="#ffffff"
@@ -595,11 +595,12 @@ function LossSceneSvg({
             strokeLinecap="round"
           />
           <circle cx="95" cy="33" r="1.8" fill="#ffffff" />
+          <rect x="76" y="51" width="38" height="13.5" rx="2" fill="#0369a1" />
           <text
             x="95"
-            y="43"
+            y="61"
             textAnchor="middle"
-            fontSize="6"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="monospace"
             fill="#e0f2fe"
@@ -847,24 +848,31 @@ function LossSceneSvg({
           <circle cx="60" cy="50" r="1.5" fill="#0f172a" />
 
           {/* Bottom readout pills */}
-          <rect x="8" y="45" width="18" height="11" rx="2" fill="#b45309" />
+          <rect x="6" y="51.5" width="30" height="13.5" rx="2" fill="#b45309" />
           <text
-            x="17"
-            y="52.8"
+            x="21"
+            y="61.5"
             textAnchor="middle"
-            fontSize="6"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="monospace"
             fill="#ffffff"
           >
             80%
           </text>
-          <rect x="94" y="45" width="20" height="11" rx="2" fill="#047857" />
+          <rect
+            x="80"
+            y="51.5"
+            width="34"
+            height="13.5"
+            rx="2"
+            fill="#047857"
+          />
           <text
-            x="104"
-            y="52.8"
+            x="97"
+            y="61.5"
             textAnchor="middle"
-            fontSize="5.8"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="monospace"
             fill="#ffffff"
@@ -970,12 +978,12 @@ function LossSceneSvg({
             </g>
           ))}
 
-          <rect x="75" y="7" width="28" height="8" rx="1.5" fill="#047857" />
+          <rect x="70" y="2" width="46" height="13.5" rx="2" fill="#047857" />
           <text
-            x="89"
-            y="13"
+            x="93"
+            y="12"
             textAnchor="middle"
-            fontSize="5.2"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="monospace"
             fill="#ffffff"
@@ -1121,11 +1129,21 @@ function LossSceneSvg({
               strokeWidth="0.5"
             />
           </g>
+          <rect
+            x="76"
+            y="16"
+            width="40"
+            height="13.5"
+            rx="2"
+            fill="#fce7f3"
+            stroke="#be185d"
+            strokeWidth="0.7"
+          />
           <text
-            x="98"
-            y="43"
+            x="96"
+            y="26"
             textAnchor="middle"
-            fontSize="5.2"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="monospace"
             fill="#9d174d"

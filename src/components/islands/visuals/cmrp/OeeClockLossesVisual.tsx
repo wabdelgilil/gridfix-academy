@@ -67,6 +67,31 @@ export default function OeeClockLossesVisual({
   const gapToWorldClass = Math.max(0, 383 - goodMin);
   const shareOfShift = (min: number) => (min / SHIFT_MIN) * 100;
 
+  // Circular 8-hour shift ring geometry (r=68 inside 180x180 viewBox)
+  const ringRadius = 68;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringSegments = (() => {
+    const raw = [
+      { id: 'good', min: goodMin, stroke: '#059669' },
+      { id: 'qual', min: clampedQualLoss, stroke: '#db2777' },
+      { id: 'perf', min: clampedPerfLoss, stroke: '#f59e0b' },
+      { id: 'avail', min: clampedAvailLoss, stroke: '#f43f5e' },
+      { id: 'lunch', min: LUNCH_MIN, stroke: '#94a3b8' },
+    ];
+    let offsetMin = 0;
+    return raw.map((seg) => {
+      const length = (seg.min / SHIFT_MIN) * ringCircumference;
+      const offset = -(offsetMin / SHIFT_MIN) * ringCircumference;
+      offsetMin += seg.min;
+      return { ...seg, length, offset };
+    });
+  })();
+  const ringCenterColor = isWorldClass
+    ? '#34d399'
+    : isMidTier
+      ? '#fbbf24'
+      : '#fb7185';
+
   const applyPreset = (a: number, p: number, q: number) => {
     setAvailLoss(a);
     setPerfLoss(p);
@@ -296,141 +321,270 @@ export default function OeeClockLossesVisual({
           </div>
         </div>
 
-        {/* Real 8-Hour Shift Timeline (forced LTR so time always flows left -> right) */}
+        {/* 8-Hour Shift Ring + Real Shift Timeline paired side-by-side */}
         <div className="rounded-xl border border-slate-300 bg-white/90 p-4 dark:border-slate-700 dark:bg-slate-900/90">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold text-slate-800 dark:text-slate-100">
-              {isAr
-                ? 'المحور الزمني للوردية (480 دقيقة إجمالي = 450 مخططة + 30 غداء)'
-                : 'Shift Timeline Axis (480 min total = 450 planned + 30 lunch)'}
-            </span>
-            <span
-              dir="ltr"
-              className="rounded border border-emerald-600/50 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800 dark:border-emerald-500/50 dark:bg-emerald-950/60 dark:text-emerald-300"
-            >
-              85% = 383 min
-            </span>
-          </div>
-
-          <div dir="ltr" className="relative pt-1">
-            {/* Hour ruler ticks */}
-            <div className="mb-1.5 flex items-end justify-between font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
-              {SHIFT_HOURS.map((hour) => (
-                <div key={hour} className="flex flex-col items-center">
-                  <span>{hour}</span>
-                  <span className="mt-0.5 h-2 w-px bg-slate-400 dark:bg-slate-500" />
-                </div>
-              ))}
-            </div>
-
-            {/* Bars wrapper with shared dashed vertical 85% reference line */}
-            <div className="relative space-y-3">
-              {/* Dashed vertical emerald reference line across BOTH bars */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-1 bottom-0 z-10 border-l-2 border-dashed border-emerald-600 dark:border-emerald-400"
-                style={{ left: `${WORLD_CLASS_POS_PCT}%` }}
-              >
-                <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-600 bg-emerald-600 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow-sm">
-                  85%
-                </span>
-              </div>
-
-              {/* Bar 1: Your Shift Now */}
-              <div>
-                <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
-                  <span
-                    dir={isAr ? 'rtl' : 'ltr'}
-                    className="text-slate-800 dark:text-slate-100"
-                  >
-                    {isAr ? 'وردية مصنعك الآن' : 'Your Shift Now'}
-                  </span>
-                  <span className="font-mono text-slate-600 dark:text-slate-300">
-                    {goodMin} / 450 min ({oeePct.toFixed(1)}%)
-                  </span>
-                </div>
-                <div
-                  className="flex h-14 w-full overflow-hidden rounded-lg border border-slate-400/70 bg-slate-200 dark:border-slate-600 dark:bg-slate-800"
+          <div className="grid items-center gap-5 lg:grid-cols-[206px_1fr]">
+            {/* Crisp Circular 8-Hour Shift Ring (NO needle, pure center % readout) */}
+            <div className="flex flex-col items-center">
+              <div className="relative h-[180px] w-[180px]">
+                <svg
+                  width="180"
+                  height="180"
+                  viewBox="0 0 180 180"
+                  className="h-full w-full"
+                  style={{ direction: 'ltr' }}
                   role="img"
                   aria-label={
                     isAr
-                      ? `توزيع وردية مصنعك: ${goodMin} دقيقة إنتاج سليم، ${clampedQualLoss} خردة، ${clampedPerfLoss} بطء وتوقف دقيق، ${clampedAvailLoss} أعطال وتبديل، 30 غداء مخطط`
-                      : `Your shift breakdown: ${goodMin} min productive, ${clampedQualLoss} min scrap, ${clampedPerfLoss} min speed loss, ${clampedAvailLoss} min breakdowns, 30 min lunch`
+                      ? `حلقة وردية 8 ساعات: OEE ${oeePct.toFixed(1)}%، إنتاج سليم ${goodMin} دقيقة، خردة ${clampedQualLoss}، بطء ${clampedPerfLoss}، أعطال ${clampedAvailLoss}، غداء 30`
+                      : `8-hour shift ring: OEE ${oeePct.toFixed(1)}%, productive ${goodMin} min, scrap ${clampedQualLoss}, slow ${clampedPerfLoss}, breakdowns ${clampedAvailLoss}, lunch 30`
                   }
                 >
-                  {shiftSegments.map((seg) => {
-                    const widthPct = shareOfShift(seg.min);
-                    if (seg.min <= 0) return null;
-                    const showText = widthPct >= SEGMENT_LABEL_THRESHOLD_PCT;
+                  {/* Subtle outer 8-hour tick marks (one per hour) */}
+                  {[0, 1, 2, 3, 4, 5, 6, 7].map((hr) => {
+                    const angle = (hr * 45 - 90) * (Math.PI / 180);
+                    const x1 = 90 + Math.cos(angle) * 81;
+                    const y1 = 90 + Math.sin(angle) * 81;
+                    const x2 = 90 + Math.cos(angle) * 86;
+                    const y2 = 90 + Math.sin(angle) * 86;
                     return (
-                      <div
-                        key={seg.id}
-                        title={seg.title}
-                        style={{ width: `${widthPct}%`, ...seg.style }}
-                        className={`flex h-full items-center justify-center overflow-hidden border-r border-white/25 font-mono text-xs font-extrabold transition-all duration-300 last:border-r-0 motion-reduce:transition-none ${seg.className}`}
-                      >
-                        {showText && (
-                          <span className="whitespace-nowrap px-1 drop-shadow-sm">
-                            {seg.min} min
-                          </span>
-                        )}
-                      </div>
+                      <line
+                        key={hr}
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke={hr === 0 ? '#059669' : '#94a3b8'}
+                        strokeWidth={hr === 0 ? 2.4 : 1.4}
+                        strokeLinecap="round"
+                      />
                     );
                   })}
-                </div>
+
+                  {/* Background track */}
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r={ringRadius}
+                    fill="none"
+                    stroke="#e2e8f0"
+                    strokeWidth="22"
+                  />
+
+                  {/* Dynamic carved slices around the 8-hour shift ring */}
+                  <g
+                    style={{
+                      transform: 'rotate(-90deg)',
+                      transformBox: 'view-box',
+                      transformOrigin: '90px 90px',
+                    }}
+                  >
+                    {ringSegments.map((seg) =>
+                      seg.min > 0 ? (
+                        <circle
+                          key={seg.id}
+                          cx="90"
+                          cy="90"
+                          r={ringRadius}
+                          fill="none"
+                          stroke={seg.stroke}
+                          strokeWidth="22"
+                          strokeDasharray={`${seg.length} ${ringCircumference}`}
+                          strokeDashoffset={seg.offset}
+                          className="transition-all duration-300 motion-reduce:transition-none"
+                        />
+                      ) : null
+                    )}
+                  </g>
+
+                  {/* Crisp dark instrument core (zero needle crossing text) */}
+                  <circle
+                    cx="90"
+                    cy="90"
+                    r="50"
+                    fill="#0f172a"
+                    stroke="#334155"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x="90"
+                    y="72"
+                    textAnchor="middle"
+                    fontSize="10.5"
+                    fontWeight="700"
+                    fill="#cbd5e1"
+                  >
+                    OEE
+                  </text>
+                  <text
+                    x="90"
+                    y="100"
+                    textAnchor="middle"
+                    fontSize="26"
+                    fontWeight="900"
+                    fill={ringCenterColor}
+                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  >
+                    {oeePct.toFixed(0)}%
+                  </text>
+                  <text
+                    x="90"
+                    y="119"
+                    textAnchor="middle"
+                    fontSize="9.8"
+                    fontWeight="700"
+                    fill="#cbd5e1"
+                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  >
+                    {goodMin}/450m
+                  </text>
+                </svg>
+              </div>
+              <div className="mt-1.5 text-center text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                {isAr
+                  ? 'حلقة الوردية (8 ساعات)'
+                  : '8-Hour Shift Ring (480 min)'}
+              </div>
+            </div>
+
+            {/* Real 8-Hour Shift Timeline (forced LTR so time always flows left -> right) */}
+            <div className="min-w-0">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-slate-800 dark:text-slate-100">
+                  {isAr
+                    ? 'المحور الزمني للوردية (480 دقيقة إجمالي = 450 مخططة + 30 غداء)'
+                    : 'Shift Timeline Axis (480 min total = 450 planned + 30 lunch)'}
+                </span>
+                <span
+                  dir="ltr"
+                  className="rounded border border-emerald-600/50 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800 dark:border-emerald-500/50 dark:bg-emerald-950/60 dark:text-emerald-300"
+                >
+                  85% = 383 min
+                </span>
               </div>
 
-              {/* Bar 2: World-Class 85% Reference */}
-              <div>
-                <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
-                  <span
-                    dir={isAr ? 'rtl' : 'ltr'}
-                    className="text-emerald-800 dark:text-emerald-300"
-                  >
-                    {isAr ? 'المعيار العالمي 85%' : 'World-Class 85%'}
-                  </span>
-                  <span className="font-mono text-emerald-800 dark:text-emerald-300">
-                    383 / 450 min (85.0%)
-                  </span>
+              <div dir="ltr" className="relative pt-1">
+                {/* Hour ruler ticks */}
+                <div className="mb-1.5 flex items-end justify-between font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                  {SHIFT_HOURS.map((hour) => (
+                    <div key={hour} className="flex flex-col items-center">
+                      <span>{hour}</span>
+                      <span className="mt-0.5 h-2 w-px bg-slate-400 dark:bg-slate-500" />
+                    </div>
+                  ))}
                 </div>
-                <div className="flex h-11 w-full overflow-hidden rounded-lg border border-emerald-700/40 bg-slate-200 dark:border-emerald-500/40 dark:bg-slate-800">
+
+                {/* Bars wrapper with shared dashed vertical 85% reference line */}
+                <div className="relative space-y-3">
+                  {/* Dashed vertical emerald reference line across BOTH bars */}
                   <div
-                    style={{ width: `${WORLD_CLASS_POS_PCT}%` }}
-                    className="flex h-full items-center justify-center overflow-hidden border-r border-white/25 bg-emerald-600/90 font-mono text-xs font-extrabold text-white"
-                    title={
-                      isAr
-                        ? 'إنتاج سليم مستهدف: 383 دقيقة'
-                        : 'Target productive time: 383 min'
-                    }
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-1 bottom-0 z-10 border-l-2 border-dashed border-emerald-600 dark:border-emerald-400"
+                    style={{ left: `${WORLD_CLASS_POS_PCT}%` }}
                   >
-                    <span className="whitespace-nowrap px-1">383 min</span>
+                    <span className="absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-600 bg-emerald-600 px-2 py-0.5 font-mono text-[10px] font-extrabold text-white shadow-sm">
+                      85%
+                    </span>
                   </div>
-                  <div
-                    style={{
-                      width: `${shareOfShift(WORLD_CLASS_ALLOWED_LOSS_MIN)}%`,
-                      ...ALLOWED_LOSS_HATCH_STYLE,
-                    }}
-                    className="flex h-full items-center justify-center overflow-hidden border-r border-white/25 font-mono text-[11px] font-extrabold text-slate-950"
-                    title={
-                      isAr
-                        ? 'الحد الأقصى للخسائر المسموحة عالمياً: 67 دقيقة'
-                        : 'World-class allowed losses: 67 min'
-                    }
-                  >
-                    <span className="whitespace-nowrap px-1">67 min</span>
+
+                  {/* Bar 1: Your Shift Now */}
+                  <div>
+                    <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
+                      <span
+                        dir={isAr ? 'rtl' : 'ltr'}
+                        className="text-slate-800 dark:text-slate-100"
+                      >
+                        {isAr ? 'وردية مصنعك الآن' : 'Your Shift Now'}
+                      </span>
+                      <span className="font-mono text-slate-600 dark:text-slate-300">
+                        {goodMin} / 450 min ({oeePct.toFixed(1)}%)
+                      </span>
+                    </div>
+                    <div
+                      className="flex h-14 w-full overflow-hidden rounded-lg border border-slate-400/70 bg-slate-200 dark:border-slate-600 dark:bg-slate-800"
+                      role="img"
+                      aria-label={
+                        isAr
+                          ? `توزيع وردية مصنعك: ${goodMin} دقيقة إنتاج سليم، ${clampedQualLoss} خردة، ${clampedPerfLoss} بطء وتوقف دقيق، ${clampedAvailLoss} أعطال وتبديل، 30 غداء مخطط`
+                          : `Your shift breakdown: ${goodMin} min productive, ${clampedQualLoss} min scrap, ${clampedPerfLoss} min speed loss, ${clampedAvailLoss} min breakdowns, 30 min lunch`
+                      }
+                    >
+                      {shiftSegments.map((seg) => {
+                        const widthPct = shareOfShift(seg.min);
+                        if (seg.min <= 0) return null;
+                        const showText =
+                          widthPct >= SEGMENT_LABEL_THRESHOLD_PCT;
+                        return (
+                          <div
+                            key={seg.id}
+                            title={seg.title}
+                            style={{ width: `${widthPct}%`, ...seg.style }}
+                            className={`flex h-full items-center justify-center overflow-hidden border-r border-white/25 font-mono text-xs font-extrabold transition-all duration-300 last:border-r-0 motion-reduce:transition-none ${seg.className}`}
+                          >
+                            {showText && (
+                              <span className="whitespace-nowrap px-1 drop-shadow-sm">
+                                {seg.min} min
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
-                  <div
-                    style={{
-                      width: `${shareOfShift(LUNCH_MIN)}%`,
-                      ...LUNCH_HATCH_STYLE,
-                    }}
-                    className="flex h-full items-center justify-center overflow-hidden"
-                    title={
-                      isAr
-                        ? 'استراحة غداء مخططة: 30 دقيقة'
-                        : 'Planned lunch: 30 min'
-                    }
-                  />
+
+                  {/* Bar 2: World-Class 85% Reference */}
+                  <div>
+                    <div className="mb-1 flex items-center justify-between text-[11px] font-bold">
+                      <span
+                        dir={isAr ? 'rtl' : 'ltr'}
+                        className="text-emerald-800 dark:text-emerald-300"
+                      >
+                        {isAr ? 'المعيار العالمي 85%' : 'World-Class 85%'}
+                      </span>
+                      <span className="font-mono text-emerald-800 dark:text-emerald-300">
+                        383 / 450 min (85.0%)
+                      </span>
+                    </div>
+                    <div className="flex h-11 w-full overflow-hidden rounded-lg border border-emerald-700/40 bg-slate-200 dark:border-emerald-500/40 dark:bg-slate-800">
+                      <div
+                        style={{ width: `${WORLD_CLASS_POS_PCT}%` }}
+                        className="flex h-full items-center justify-center overflow-hidden border-r border-white/25 bg-emerald-600/90 font-mono text-xs font-extrabold text-white"
+                        title={
+                          isAr
+                            ? 'إنتاج سليم مستهدف: 383 دقيقة'
+                            : 'Target productive time: 383 min'
+                        }
+                      >
+                        <span className="whitespace-nowrap px-1">383 min</span>
+                      </div>
+                      <div
+                        style={{
+                          width: `${shareOfShift(WORLD_CLASS_ALLOWED_LOSS_MIN)}%`,
+                          ...ALLOWED_LOSS_HATCH_STYLE,
+                        }}
+                        className="flex h-full items-center justify-center overflow-hidden border-r border-white/25 font-mono text-[11px] font-extrabold text-slate-950"
+                        title={
+                          isAr
+                            ? 'الحد الأقصى للخسائر المسموحة عالمياً: 67 دقيقة'
+                            : 'World-class allowed losses: 67 min'
+                        }
+                      >
+                        <span className="whitespace-nowrap px-1">67 min</span>
+                      </div>
+                      <div
+                        style={{
+                          width: `${shareOfShift(LUNCH_MIN)}%`,
+                          ...LUNCH_HATCH_STYLE,
+                        }}
+                        className="flex h-full items-center justify-center overflow-hidden"
+                        title={
+                          isAr
+                            ? 'استراحة غداء مخططة: 30 دقيقة'
+                            : 'Planned lunch: 30 min'
+                        }
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

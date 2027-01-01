@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 interface CbmTechMatrixVisualProps {
   lang?: 'ar' | 'en';
@@ -158,12 +158,100 @@ const TECHS: TechEntry[] = [
   },
 ];
 
+const CURVE_X_START = 72;
+const CURVE_X_END = 690;
+const CURVE_Y_START = 32;
+const CURVE_Y_END = 118;
+
+function getPfPoint(earliness: number) {
+  const t = earliness / 100;
+  return {
+    x: CURVE_X_START + t * (CURVE_X_END - CURVE_X_START),
+    y: CURVE_Y_START + (CURVE_Y_END - CURVE_Y_START) * Math.pow(t, 2.05),
+  };
+}
+
+const PF_CURVE_PATH = Array.from({ length: 51 }, (_, i) => {
+  const p = getPfPoint(i * 2);
+  return `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+}).join(' ');
+
+const PF_AREA_PATH = `${PF_CURVE_PATH} L ${CURVE_X_END} ${CURVE_Y_END} L ${CURVE_X_START} ${CURVE_Y_END} Z`;
+
+function TechVectorIcon({
+  id,
+  stroke = '#ffffff',
+}: {
+  id: string;
+  stroke?: string;
+}) {
+  switch (id) {
+    case 'ultrasound':
+      return (
+        <g fill="none" stroke={stroke} strokeWidth="1.5" strokeLinecap="round">
+          <circle cx="-4" cy="0" r="1.4" fill={stroke} stroke="none" />
+          <path d="M -0.5 -3 A 4.2 4.2 0 0 1 -0.5 3" />
+          <path d="M 2.5 -5.2 A 7.2 7.2 0 0 1 2.5 5.2" />
+        </g>
+      );
+    case 'oil':
+      return (
+        <path
+          d="M 0 -6 C 3.8 -1.2 4.8 1.5 4.8 3.2 A 4.8 4.8 0 0 1 -4.8 3.2 C -4.8 1.5 -3.8 -1.2 0 -6 Z"
+          fill={stroke}
+        />
+      );
+    case 'vibration':
+      return (
+        <polyline
+          points="-6.5,0 -4,0 -2.4,-4.5 -0.2,4.5 1.8,-3.5 3.6,2.5 5,0 6.5,0"
+          fill="none"
+          stroke={stroke}
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      );
+    case 'mcsa':
+      return (
+        <polygon
+          points="1.2,-6.2 -4,0.8 -0.4,0.8 -1.6,6.2 4,-1 0.4,-1"
+          fill={stroke}
+        />
+      );
+    case 'thermography':
+      return (
+        <g fill="none" stroke={stroke} strokeWidth="1.4" strokeLinejoin="round">
+          <path d="M 0 -5.6 L 5 4.8 L -5 4.8 Z" />
+          <circle cx="0" cy="1.8" r="1.6" fill={stroke} stroke="none" />
+        </g>
+      );
+    default:
+      return (
+        <g fill="none" stroke={stroke} strokeWidth="1.4">
+          <path d="M -6.2 0 Q 0 -4.8 6.2 0 Q 0 4.8 -6.2 0 Z" />
+          <circle cx="0" cy="0" r="1.9" fill={stroke} stroke="none" />
+        </g>
+      );
+  }
+}
+
 export default function CbmTechMatrixVisual({
   lang = 'ar',
 }: CbmTechMatrixVisualProps) {
   const [activeId, setActiveId] = useState<string>('ultrasound');
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const isAr = lang === 'ar';
   const active = TECHS.find((t) => t.id === activeId) ?? TECHS[0];
+  const activePt = getPfPoint(active.earliness);
+
+  const curveGradId = `${uid}-curve-grad`;
+  const arrowId = `${uid}-arrow`;
+  const gridId = `${uid}-pf-grid`;
+  const clipRightId = `${uid}-clip-window`;
+
+  const windowWidth = Math.max(0, CURVE_X_END - activePt.x);
+  const windowMidX = (activePt.x + CURVE_X_END) / 2;
 
   return (
     <figure
@@ -176,10 +264,295 @@ export default function CbmTechMatrixVisual({
           : 'Learning objective: Select the right CBM/PdM technology by matching its P-F earliness with the target failure mode.'}
       </div>
 
+      {/* Compact P-F Curve SVG strip synced to active technology */}
+      <div className="border-b border-slate-300 bg-[#F7F5F0] px-4 py-3 dark:border-slate-700 dark:bg-slate-950/60">
+        <div className="overflow-hidden rounded-lg border border-slate-300/90 bg-white dark:border-slate-700 dark:bg-slate-900">
+          <svg
+            viewBox="0 0 760 155"
+            className="block h-auto w-full"
+            style={{ direction: 'ltr' }}
+            role="img"
+            aria-label={
+              isAr
+                ? `منحنى P-F يعرض موقع تقنية ${active.nameAr} ونافذة التخطيط المتبقية حتى النقطة F`
+                : `P-F curve showing ${active.nameEn} detection pin and remaining planning window to Point F`
+            }
+          >
+            <defs>
+              <pattern
+                id={gridId}
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 20 0 L 0 0 0 20"
+                  fill="none"
+                  stroke="#e2e8f0"
+                  strokeWidth="0.6"
+                  opacity="0.7"
+                />
+              </pattern>
+
+              <linearGradient
+                id={curveGradId}
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="0%"
+              >
+                <stop offset="0%" stopColor="#0284c7" />
+                <stop offset="35%" stopColor="#059669" />
+                <stop offset="68%" stopColor="#d97706" />
+                <stop offset="100%" stopColor="#dc2626" />
+              </linearGradient>
+
+              <marker
+                id={arrowId}
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
+                orient="auto-start-reverse"
+              >
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill={active.color} />
+              </marker>
+
+              <clipPath id={clipRightId}>
+                <rect
+                  x={activePt.x}
+                  y={CURVE_Y_START - 4}
+                  width={windowWidth + 2}
+                  height={CURVE_Y_END - CURVE_Y_START + 8}
+                />
+              </clipPath>
+            </defs>
+
+            <rect width="760" height="155" fill={`url(#${gridId})`} />
+
+            {/* Axes */}
+            <line
+              x1="56"
+              y1="22"
+              x2="56"
+              y2={CURVE_Y_END}
+              stroke="#64748b"
+              strokeWidth="1.4"
+            />
+            <line
+              x1="56"
+              y1={CURVE_Y_END}
+              x2="718"
+              y2={CURVE_Y_END}
+              stroke="#64748b"
+              strokeWidth="1.4"
+            />
+
+            {/* Highlighted planning window area under curve from active pin to Point F */}
+            <path
+              d={PF_AREA_PATH}
+              fill={active.color}
+              fillOpacity="0.14"
+              clipPath={`url(#${clipRightId})`}
+            />
+
+            {/* Dashed vertical drop line from active pin to X-axis */}
+            <line
+              x1={activePt.x}
+              y1={activePt.y}
+              x2={activePt.x}
+              y2={CURVE_Y_END}
+              stroke={active.color}
+              strokeWidth="1.4"
+              strokeDasharray="3.5 3"
+            />
+
+            {/* P-F decaying curve */}
+            <path
+              d={PF_CURVE_PATH}
+              fill="none"
+              stroke={`url(#${curveGradId})`}
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+
+            {/* Point P & Point F markers */}
+            <circle
+              cx={CURVE_X_START}
+              cy={CURVE_Y_START}
+              r="4.5"
+              fill="#0284c7"
+              stroke="#ffffff"
+              strokeWidth="1.5"
+            />
+            <text
+              x={CURVE_X_START - 12}
+              y={CURVE_Y_START + 4}
+              textAnchor="end"
+              fill="#0369a1"
+              fontSize="11"
+              fontWeight="900"
+              fontFamily="monospace"
+            >
+              P
+            </text>
+
+            <circle
+              cx={CURVE_X_END}
+              cy={CURVE_Y_END}
+              r="5"
+              fill="#dc2626"
+              stroke="#ffffff"
+              strokeWidth="1.5"
+            />
+            <text
+              x={CURVE_X_END + 10}
+              y={CURVE_Y_END + 4}
+              textAnchor="start"
+              fill="#b91c1c"
+              fontSize="11"
+              fontWeight="900"
+              fontFamily="monospace"
+            >
+              F
+            </text>
+
+            {/* All 6 technology pins (clickable) */}
+            {TECHS.map((t) => {
+              const pt = getPfPoint(t.earliness);
+              const isSel = t.id === activeId;
+              return (
+                <g
+                  key={t.id}
+                  onClick={() => setActiveId(t.id)}
+                  className="cursor-pointer"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={isAr ? t.nameAr : t.nameEn}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveId(t.id);
+                    }
+                  }}
+                >
+                  {isSel ? (
+                    <>
+                      {/* Outer halo */}
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r="18"
+                        fill={t.color}
+                        fillOpacity="0.16"
+                      />
+                      {/* Elevated icon badge */}
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r="12"
+                        fill={t.color}
+                        stroke="#ffffff"
+                        strokeWidth="2"
+                      />
+                      <g transform={`translate(${pt.x}, ${pt.y})`}>
+                        <TechVectorIcon id={t.id} stroke="#ffffff" />
+                      </g>
+                    </>
+                  ) : (
+                    <>
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r="7"
+                        fill="#ffffff"
+                        stroke={t.color}
+                        strokeWidth="2"
+                      />
+                      <circle cx={pt.x} cy={pt.y} r="2.8" fill={t.color} />
+                    </>
+                  )}
+                  {/* Compact code label */}
+                  <text
+                    x={pt.x}
+                    y={isSel ? Math.max(15, pt.y - 16) : pt.y + 18}
+                    textAnchor="middle"
+                    fill={isSel ? t.color : '#475569'}
+                    fontSize={isSel ? '10' : '8.5'}
+                    fontWeight={isSel ? '900' : '700'}
+                    fontFamily="monospace"
+                  >
+                    {t.code}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Planning-window horizontal double arrow from active pin to Point F */}
+            <line
+              x1={activePt.x + 4}
+              y1="138"
+              x2={CURVE_X_END - 4}
+              y2="138"
+              stroke={active.color}
+              strokeWidth="2"
+              markerStart={`url(#${arrowId})`}
+              markerEnd={`url(#${arrowId})`}
+            />
+            {windowWidth > 110 && (
+              <>
+                <rect
+                  x={windowMidX - 66}
+                  y="129"
+                  width="132"
+                  height="17"
+                  rx="8.5"
+                  fill={active.color}
+                />
+                <text
+                  x={windowMidX}
+                  y="140.5"
+                  textAnchor="middle"
+                  fill="#ffffff"
+                  fontSize="9.2"
+                  fontWeight="800"
+                  style={
+                    isAr
+                      ? { direction: 'rtl', unicodeBidi: 'plaintext' }
+                      : undefined
+                  }
+                >
+                  {isAr ? active.leadAr : active.leadEn}
+                </text>
+              </>
+            )}
+
+            {/* Vertical axis caption */}
+            <text
+              x="22"
+              y="72"
+              textAnchor="middle"
+              fill="#64748b"
+              fontSize="8.5"
+              fontWeight="700"
+              transform="rotate(-90 22 72)"
+              style={
+                isAr
+                  ? { direction: 'rtl', unicodeBidi: 'plaintext' }
+                  : undefined
+              }
+            >
+              {isAr ? 'حالة الأصل' : 'CONDITION'}
+            </text>
+          </svg>
+        </div>
+      </div>
+
       <div className="grid gap-4 p-5 lg:grid-cols-12">
         {/* Heatmap / Earliness Explorer Rows */}
         <div className="space-y-2 lg:col-span-7">
-          <div className="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
             <span>{isAr ? 'التقنية' : 'Technology'}</span>
             <span dir="ltr">P (Early) ──────► F (Late)</span>
           </div>
@@ -249,7 +622,7 @@ export default function CbmTechMatrixVisual({
 
             <div className="mt-3 space-y-2.5 text-xs leading-relaxed">
               <div className="rounded-md border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
-                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                <div className="text-[10px] font-bold text-slate-600 dark:text-slate-300">
                   {isAr
                     ? 'أفضل أنماط الفشل التي ترصدها'
                     : 'Best Failure Modes Detected'}
@@ -260,7 +633,7 @@ export default function CbmTechMatrixVisual({
               </div>
 
               <div className="rounded-md border border-slate-200 bg-white p-2.5 dark:border-slate-700 dark:bg-slate-900">
-                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                <div className="text-[10px] font-bold text-slate-600 dark:text-slate-300">
                   {isAr ? 'أبرز المعدات المستهدفة' : 'Primary Target Assets'}
                 </div>
                 <p className="mt-1 font-medium text-slate-800 dark:text-slate-200">
@@ -272,7 +645,7 @@ export default function CbmTechMatrixVisual({
                 className="rounded-md border-s-4 bg-white p-2.5 dark:bg-slate-900"
                 style={{ borderInlineStartColor: active.color }}
               >
-                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+                <div className="text-[10px] font-bold text-slate-600 dark:text-slate-300">
                   {isAr
                     ? 'ملاحظة فنية / فخ شائع'
                     : 'Field Limitation / Exam Trap'}
@@ -286,7 +659,7 @@ export default function CbmTechMatrixVisual({
 
           <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#0f172a] p-3 text-center text-white">
             <div>
-              <div className="text-[9.5px] text-slate-400">
+              <div className="text-[9.5px] font-semibold text-slate-300">
                 {isAr ? 'المهلة الزمنية' : 'Lead Time'}
               </div>
               <div className="mt-0.5 text-xs font-bold text-sky-400">
@@ -294,10 +667,11 @@ export default function CbmTechMatrixVisual({
               </div>
             </div>
             <div>
-              <div className="text-[9.5px] text-slate-400">
+              <div className="text-[9.5px] font-semibold text-slate-300">
                 {isAr ? 'مستوى التكلفة' : 'Cost Level'}
               </div>
               <div
+                dir="ltr"
                 className="mt-0.5 text-xs font-bold"
                 style={{ color: active.color }}
               >

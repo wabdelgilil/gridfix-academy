@@ -140,6 +140,7 @@ function PumpSkidAssembly({ ids, mode, culprit, isAr }: PumpSkidProps) {
         height={150}
         viewBox="0 0 380 300"
         overflow="visible"
+        style={{ direction: 'ltr' }}
       >
         <RibbedMotorUnitSvg
           failed={isFailed}
@@ -662,7 +663,7 @@ function PumpSkidAssembly({ ids, mode, culprit, isAr }: PumpSkidProps) {
               x="441"
               y="18"
               textAnchor="middle"
-              fontSize="9"
+              fontSize="9.5"
               fontFamily="monospace"
               fontWeight="800"
               fill="#dc2626"
@@ -769,7 +770,7 @@ function PumpSkidAssembly({ ids, mode, culprit, isAr }: PumpSkidProps) {
               x="538"
               y="146"
               textAnchor="middle"
-              fontSize="9"
+              fontSize="9.5"
               fontFamily="monospace"
               fontWeight="800"
               fill={isHealthy ? '#047857' : '#0369a1'}
@@ -1337,9 +1338,9 @@ export default function InfantMortalityStoryVisual({
                 </text>
                 <text
                   x="574"
-                  y="186"
+                  y="187"
                   textAnchor="middle"
-                  fontSize="8.5"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fill="#94a3b8"
                 >
@@ -1347,9 +1348,9 @@ export default function InfantMortalityStoryVisual({
                 </text>
                 <text
                   x="656"
-                  y="186"
+                  y="187"
                   textAnchor="middle"
-                  fontSize="8.5"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fill="#94a3b8"
                 >
@@ -1366,14 +1367,14 @@ export default function InfantMortalityStoryVisual({
                 />
                 <text
                   x="614"
-                  y="208"
+                  y="208.5"
                   textAnchor="middle"
-                  fontSize="7.4"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fontWeight="700"
                   fill="#a7f3d0"
                 >
-                  VIB: 0.9 mm/s • TEMP: 48°C • OK
+                  NORMAL OPERATION
                 </text>
               </g>
             )}
@@ -1466,7 +1467,7 @@ export default function InfantMortalityStoryVisual({
                   x="66"
                   y="191"
                   textAnchor="middle"
-                  fontSize="8"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fontWeight="700"
                   fill="#78350f"
@@ -1507,7 +1508,7 @@ export default function InfantMortalityStoryVisual({
                   x="630"
                   y="84.5"
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fontWeight="800"
                   fill="#fca5a5"
@@ -1546,9 +1547,9 @@ export default function InfantMortalityStoryVisual({
                 </text>
                 <text
                   x="630"
-                  y="176"
+                  y="177"
                   textAnchor="middle"
-                  fontSize="8.5"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fill="#94a3b8"
                 >
@@ -1568,12 +1569,12 @@ export default function InfantMortalityStoryVisual({
                   x="630"
                   y="205.5"
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fontWeight="800"
                   fill="#fca5a5"
                 >
-                  ZERO FAULTS FOUND
+                  ZERO FAULTS
                 </text>
               </g>
             )}
@@ -1640,6 +1641,11 @@ export default function InfantMortalityStoryVisual({
                     fontSize="11"
                     fontWeight="800"
                     fill="#991b1b"
+                    style={
+                      isAr
+                        ? { direction: 'rtl', unicodeBidi: 'plaintext' }
+                        : undefined
+                    }
                   >
                     {isAr ? '1. خطأ المحاذاة' : '1. Misalignment'}
                   </text>
@@ -1647,7 +1653,7 @@ export default function InfantMortalityStoryVisual({
                     x="117"
                     y="44"
                     textAnchor="middle"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="monospace"
                     fontWeight="700"
                     fill="#dc2626"
@@ -1704,6 +1710,11 @@ export default function InfantMortalityStoryVisual({
                     fontSize="11"
                     fontWeight="800"
                     fill="#9a3412"
+                    style={
+                      isAr
+                        ? { direction: 'rtl', unicodeBidi: 'plaintext' }
+                        : undefined
+                    }
                   >
                     {isAr ? '2. زيادة الشحم' : '2. Over-greasing'}
                   </text>
@@ -1711,7 +1722,7 @@ export default function InfantMortalityStoryVisual({
                     x="339"
                     y="44"
                     textAnchor="middle"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="monospace"
                     fontWeight="700"
                     fill="#c2410c"
@@ -1768,6 +1779,11 @@ export default function InfantMortalityStoryVisual({
                     fontSize="11"
                     fontWeight="800"
                     fill="#1e293b"
+                    style={
+                      isAr
+                        ? { direction: 'rtl', unicodeBidi: 'plaintext' }
+                        : undefined
+                    }
                   >
                     {isAr ? '3. دخول التراب' : '3. Dust & Dirt'}
                   </text>
@@ -1775,7 +1791,7 @@ export default function InfantMortalityStoryVisual({
                     x="582"
                     y="44"
                     textAnchor="middle"
-                    fontSize="9"
+                    fontSize="9.5"
                     fontFamily="monospace"
                     fontWeight="700"
                     fill="#475569"
@@ -1803,9 +1819,9 @@ export default function InfantMortalityStoryVisual({
                   />
                   <text
                     x="628"
-                    y="148"
+                    y="150"
                     textAnchor="middle"
-                    fontSize="7.5"
+                    fontSize="9.5"
                     fontFamily="monospace"
                     fontWeight="800"
                     fill="#334155"
@@ -1848,14 +1864,14 @@ export default function InfantMortalityStoryVisual({
                   ))}
                   <text
                     x="628"
-                    y="224"
+                    y="222"
                     textAnchor="middle"
-                    fontSize="7.5"
+                    fontSize="9.5"
                     fontFamily="monospace"
                     fontWeight="700"
                     fill="#78350f"
                   >
-                    GRIT IN RACE
+                    GRIT
                   </text>
                 </g>
               </g>
@@ -1954,9 +1970,9 @@ export default function InfantMortalityStoryVisual({
                 </text>
                 <text
                   x="574"
-                  y="186"
+                  y="187"
                   textAnchor="middle"
-                  fontSize="8.5"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fill="#94a3b8"
                 >
@@ -1964,9 +1980,9 @@ export default function InfantMortalityStoryVisual({
                 </text>
                 <text
                   x="656"
-                  y="186"
+                  y="187"
                   textAnchor="middle"
-                  fontSize="8.5"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fill="#94a3b8"
                 >
@@ -1985,7 +2001,7 @@ export default function InfantMortalityStoryVisual({
                   x="614"
                   y="208.5"
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontFamily="monospace"
                   fontWeight="800"
                   fill="#fef2f2"

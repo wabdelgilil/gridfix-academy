@@ -32,11 +32,13 @@ export default function RcmFfiCalculatorVisual({
   const tlRight = 568;
   const tlWidth = tlRight - tlLeft;
   const faultX = tlLeft + (faultPosPct / 100) * tlWidth;
+  const faultLabelX = Math.max(115, Math.min(505, faultX));
   const gridId = `${uid}-grid`;
-
-  const statusLine = isAr
-    ? `عند MTBF = ${mtbfMonths} شهراً وجاهزية مطلوبة ${targetAvailPct.toFixed(1)}% (U = ${(targetU * 100).toFixed(1)}%): تعطينا المعادلة FFI = ${rawFfi.toFixed(2)} شهراً، ونقرّب للأسفل إلى ${roundedDownFfi} شهراً لتحقيق جاهزية دقيقة قدرها ${actualAvailExactPct.toFixed(2)}%.`
-    : `At MTBF = ${mtbfMonths} mo and target availability ${targetAvailPct.toFixed(1)}% (U = ${(targetU * 100).toFixed(1)}%): the formula yields FFI = ${rawFfi.toFixed(2)} mo, rounded down to ${roundedDownFfi} mo for ${actualAvailExactPct.toFixed(2)}% exact availability.`;
+  const arTextStyle = {
+    direction: 'rtl' as const,
+    unicodeBidi: 'plaintext' as const,
+  };
+  const svgTextStyle = isAr ? arTextStyle : undefined;
 
   return (
     <figure
@@ -58,7 +60,11 @@ export default function RcmFfiCalculatorVisual({
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
-            aria-label="Dual timeline showing hidden device failure between two periodic FFT proof tests"
+            aria-label={
+              isAr
+                ? 'خط زمني مزدوج يوضح وقوع عطل مخفي في جهاز الحماية بين اختباري FFT الدوريين'
+                : 'Dual timeline showing hidden device failure between two periodic FFT proof tests'
+            }
           >
             <defs>
               <pattern
@@ -84,33 +90,40 @@ export default function RcmFfiCalculatorVisual({
               y="26"
               fill="#334155"
               fontSize="10.5"
-              fontFamily="monospace"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="800"
+              textAnchor={isAr ? 'end' : 'start'}
+              style={svgTextStyle}
             >
-              SINGLE TEST INTERVAL: 0 → FFI ({roundedDownFfi} MONTHS)
+              {isAr
+                ? `فترة اختبار واحدة: 0 إلى ${roundedDownFfi} شهراً (FFI)`
+                : `SINGLE TEST INTERVAL: 0 → FFI (${roundedDownFfi} MONTHS)`}
             </text>
             <text
               x="596"
               y="26"
-              textAnchor="end"
+              textAnchor={isAr ? 'start' : 'end'}
               fill="#0f172a"
               fontSize="10"
-              fontFamily="monospace"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="700"
+              style={svgTextStyle}
             >
-              AVERAGE EXPOSED = FFI / 2
+              {isAr ? 'متوسط التعرض = FFI ÷ 2' : 'AVERAGE EXPOSED = FFI / 2'}
             </text>
 
             {/* Track 1: Protective Device State */}
             <text
-              x="24"
+              x={tlLeft - 10}
               y="72"
+              textAnchor={isAr ? 'start' : 'end'}
               fill="#475569"
-              fontSize="9"
-              fontFamily="monospace"
+              fontSize="9.5"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="700"
+              style={svgTextStyle}
             >
-              DEVICE
+              {isAr ? 'الجهاز' : 'DEVICE'}
             </text>
 
             {/* Healthy segment */}
@@ -143,11 +156,12 @@ export default function RcmFfiCalculatorVisual({
                 y="73"
                 textAnchor="middle"
                 fill="#ffffff"
-                fontSize="9"
-                fontFamily="monospace"
+                fontSize="9.5"
+                fontFamily={isAr ? 'inherit' : 'monospace'}
                 fontWeight="800"
+                style={svgTextStyle}
               >
-                PROTECTED
+                {isAr ? 'محمي' : 'PROTECTED'}
               </text>
             )}
             {blindFraction >= 22 && (
@@ -156,24 +170,31 @@ export default function RcmFfiCalculatorVisual({
                 y="73"
                 textAnchor="middle"
                 fill="#ffffff"
-                fontSize="9"
-                fontFamily="monospace"
+                fontSize="9.5"
+                fontFamily={isAr ? 'inherit' : 'monospace'}
                 fontWeight="800"
+                style={svgTextStyle}
               >
-                BLIND / UNPROTECTED ({blindFraction}%)
+                {isAr
+                  ? `مكشوف (${blindFraction}%)`
+                  : blindFraction >= 36
+                    ? `BLIND / UNPROTECTED (${blindFraction}%)`
+                    : `BLIND (${blindFraction}%)`}
               </text>
             )}
 
             {/* Track 2: Demand Event Risk Window */}
             <text
-              x="24"
+              x={tlLeft - 10}
               y="128"
+              textAnchor={isAr ? 'start' : 'end'}
               fill="#475569"
-              fontSize="9"
-              fontFamily="monospace"
+              fontSize="9.5"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="700"
+              style={svgTextStyle}
             >
-              DEMAND
+              {isAr ? 'الطلب' : 'DEMAND'}
             </text>
             <rect
               x={tlLeft}
@@ -201,11 +222,12 @@ export default function RcmFfiCalculatorVisual({
                 y="128"
                 textAnchor="middle"
                 fill="#fef2f2"
-                fontSize="8.5"
-                fontFamily="monospace"
+                fontSize="9.5"
+                fontFamily={isAr ? 'inherit' : 'monospace'}
                 fontWeight="700"
+                style={svgTextStyle}
               >
-                MULTIPLE FAILURE ZONE
+                {isAr ? 'منطقة عطل مضاعف' : 'MULTIPLE FAILURE ZONE'}
               </text>
             )}
             {faultPosPct >= 26 && (
@@ -214,11 +236,12 @@ export default function RcmFfiCalculatorVisual({
                 y="128"
                 textAnchor="middle"
                 fill="#0f172a"
-                fontSize="8.5"
-                fontFamily="monospace"
+                fontSize="9.5"
+                fontFamily={isAr ? 'inherit' : 'monospace'}
                 fontWeight="700"
+                style={svgTextStyle}
               >
-                SAFE ON DEMAND
+                {isAr ? 'آمن عند الطلب' : 'SAFE ON DEMAND'}
               </text>
             )}
 
@@ -233,15 +256,16 @@ export default function RcmFfiCalculatorVisual({
             />
             <circle cx={tlLeft} cy="156" r="5" fill="#0284c7" />
             <text
-              x={tlLeft}
+              x={tlLeft - 6}
               y="174"
-              textAnchor="middle"
+              textAnchor={isAr ? 'end' : 'start'}
               fill="#0f172a"
-              fontSize="9"
-              fontFamily="monospace"
+              fontSize="9.5"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="800"
+              style={svgTextStyle}
             >
-              FFT #1 (t=0)
+              {isAr ? 'اختبار FFT #1 (t=0)' : 'FFT #1 (t=0)'}
             </text>
 
             <line
@@ -254,15 +278,18 @@ export default function RcmFfiCalculatorVisual({
             />
             <circle cx={tlRight} cy="156" r="5" fill="#0284c7" />
             <text
-              x={tlRight}
+              x={tlRight + 6}
               y="174"
-              textAnchor="middle"
+              textAnchor={isAr ? 'start' : 'end'}
               fill="#0f172a"
-              fontSize="9"
-              fontFamily="monospace"
+              fontSize="9.5"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="800"
+              style={svgTextStyle}
             >
-              FFT #2 ({roundedDownFfi} mo)
+              {isAr
+                ? `اختبار FFT #2 (${roundedDownFfi} ش)`
+                : `FFT #2 (${roundedDownFfi} mo)`}
             </text>
 
             {/* Hidden Failure Occurrence Marker */}
@@ -280,15 +307,18 @@ export default function RcmFfiCalculatorVisual({
               fill="#dc2626"
             />
             <text
-              x={faultX}
-              y="192"
+              x={faultLabelX}
+              y="194"
               textAnchor="middle"
               fill="#991b1b"
-              fontSize="8.8"
-              fontFamily="monospace"
+              fontSize="9.5"
+              fontFamily={isAr ? 'inherit' : 'monospace'}
               fontWeight="800"
+              style={svgTextStyle}
             >
-              HIDDEN FAULT ({faultPosPct}% OF FFI)
+              {isAr
+                ? `عطل مخفي (${faultPosPct}% من FFI)`
+                : `HIDDEN FAULT (${faultPosPct}% OF FFI)`}
             </text>
           </svg>
         </div>
@@ -426,7 +456,48 @@ export default function RcmFfiCalculatorVisual({
 
       {/* Status footer */}
       <figcaption className="border-t border-slate-300 bg-[#E6E2D8] px-5 py-3 text-xs font-semibold leading-relaxed text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
-        {statusLine}
+        {isAr ? (
+          <>
+            عند{' '}
+            <span dir="ltr" className="font-mono">
+              MTBF = {mtbfMonths} mo
+            </span>{' '}
+            وجاهزية مطلوبة{' '}
+            <span dir="ltr" className="font-mono">
+              {targetAvailPct.toFixed(1)}%
+            </span>{' '}
+            (
+            <span dir="ltr" className="font-mono">
+              U = {(targetU * 100).toFixed(1)}%
+            </span>
+            ): تعطينا المعادلة{' '}
+            <span dir="ltr" className="font-mono">
+              FFI = {rawFfi.toFixed(2)} mo
+            </span>
+            ، ونقرّب للأسفل إلى{' '}
+            <span dir="ltr" className="font-mono">
+              {roundedDownFfi} mo
+            </span>{' '}
+            لتحقيق جاهزية دقيقة قدرها{' '}
+            <span dir="ltr" className="font-mono">
+              {actualAvailExactPct.toFixed(2)}%
+            </span>
+            .
+          </>
+        ) : (
+          <>
+            At <span className="font-mono">MTBF = {mtbfMonths} mo</span> and
+            target availability{' '}
+            <span className="font-mono">{targetAvailPct.toFixed(1)}%</span> (
+            <span className="font-mono">U = {(targetU * 100).toFixed(1)}%</span>
+            ): the formula yields{' '}
+            <span className="font-mono">FFI = {rawFfi.toFixed(2)} mo</span>,
+            rounded down to{' '}
+            <span className="font-mono">{roundedDownFfi} mo</span> for{' '}
+            <span className="font-mono">{actualAvailExactPct.toFixed(2)}%</span>{' '}
+            exact availability.
+          </>
+        )}
       </figcaption>
     </figure>
   );

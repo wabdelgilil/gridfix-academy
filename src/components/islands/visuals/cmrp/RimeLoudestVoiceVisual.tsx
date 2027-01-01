@@ -8,16 +8,17 @@ interface QueueTicket {
   id: string;
   woCode: string;
   assetCode: string;
-  ecr: number;
-  wcr: number;
   rime: number;
   loudestRank: number;
   rimeRank: number;
+  shortAr: string;
+  shortEn: string;
   titleAr: string;
   titleEn: string;
   requesterAr: string;
   requesterEn: string;
-  tag: string;
+  tagAr: string;
+  tagEn: string;
   accent: string;
   bgTint: string;
   blockedOnRime?: boolean;
@@ -28,16 +29,17 @@ const TICKETS: QueueTicket[] = [
     id: 'boiler-pm',
     woCode: 'WO-4081',
     assetCode: 'BLR-P101',
-    ecr: 9,
-    wcr: 9,
     rime: 81,
     loudestRank: 3,
     rimeRank: 1,
+    shortAr: 'طلمبة تغذية الغلاية',
+    shortEn: 'Boiler Feedwater Pump',
     titleAr: 'صيانة طلمبة مياه التغذية للغلاية الرئيسية',
     titleEn: 'Main Boiler Feedwater Pump Overhaul',
     requesterAr: 'قسم الموثوقية (PM/PdM)',
     requesterEn: 'Reliability Engineering',
-    tag: 'P1 • CRITICAL',
+    tagAr: 'P1 • حرج',
+    tagEn: 'P1 • CRIT',
     accent: '#be123c',
     bgTint: '#fff1f2',
   },
@@ -45,16 +47,17 @@ const TICKETS: QueueTicket[] = [
     id: 'conv-brg',
     woCode: 'WO-4087',
     assetCode: 'PKG-CV04',
-    ecr: 8,
-    wcr: 8,
     rime: 64,
     loudestRank: 4,
     rimeRank: 2,
+    shortAr: 'محمل السير الخانق',
+    shortEn: 'Conveyor Bearing Vib',
     titleAr: 'اهتزاز محمل السير الناقل لخط التعبئة',
     titleEn: 'Bottleneck Conveyor Bearing Vibration',
     requesterAr: 'فريق المراقبة المشروطة',
     requesterEn: 'CBM Vibration Route',
-    tag: 'P2 • URGENT',
+    tagAr: 'P2 • عاجل',
+    tagEn: 'P2 • URGENT',
     accent: '#d97706',
     bgTint: '#fffbeb',
   },
@@ -62,16 +65,17 @@ const TICKETS: QueueTicket[] = [
     id: 'chiller-vlv',
     woCode: 'WO-4092',
     assetCode: 'CHL-V09',
-    ecr: 6,
-    wcr: 6,
     rime: 36,
     loudestRank: 2,
     rimeRank: 3,
+    shortAr: 'صمام وحدة مساعدة',
+    shortEn: 'Aux Chiller Valve',
     titleAr: 'معايرة صمام مياه مبردة لوحدة مساعدة',
     titleEn: 'Auxiliary Chilled-Water Valve Calibration',
     requesterAr: 'مشرف الوردية المسائية',
     requesterEn: 'Night Shift Supervisor',
-    tag: 'P3 • SCHEDULE',
+    tagAr: 'P3 • مجدول',
+    tagEn: 'P3 • PLAN',
     accent: '#0369a1',
     bgTint: '#f0f9ff',
   },
@@ -79,16 +83,17 @@ const TICKETS: QueueTicket[] = [
     id: 'vip-ac',
     woCode: 'WO-4099',
     assetCode: 'ADM-AC02',
-    ecr: 2,
-    wcr: 3,
     rime: 6,
     loudestRank: 1,
     rimeRank: 4,
+    shortAr: 'تكييف مكتب إداري',
+    shortEn: 'Executive Office AC',
     titleAr: 'إصلاح ديكور وتبريد إضافي لمكتب المدير',
     titleEn: 'Executive Office AC Cosmetic Touch-Up',
     requesterAr: 'اتصال مباشر من مكتب الإدارة',
     requesterEn: 'Direct Executive Call',
-    tag: 'P4 • DEFER',
+    tagAr: 'P4 • مؤجل',
+    tagEn: 'P4 • DEFER',
     accent: '#475569',
     bgTint: '#f8fafc',
     blockedOnRime: true,
@@ -96,6 +101,7 @@ const TICKETS: QueueTicket[] = [
 ];
 
 const SLOT_Y = [66, 134, 202, 270];
+const BAR_MAX_W = 128;
 
 export default function RimeLoudestVoiceVisual({
   lang = 'ar',
@@ -108,6 +114,10 @@ export default function RimeLoudestVoiceVisual({
   const gridId = `${uid}-grid`;
   const shadowId = `${uid}-shadow`;
   const slotGrad = `${uid}-slot`;
+
+  const rtlTextStyle = isAr
+    ? ({ direction: 'rtl', unicodeBidi: 'plaintext' } as const)
+    : undefined;
 
   return (
     <figure
@@ -207,19 +217,29 @@ export default function RimeLoudestVoiceVisual({
             fill={isRime ? '#0f766e' : '#881337'}
           />
           <text
-            x="34"
+            x={isAr ? '726' : '34'}
             y="36"
+            textAnchor={isAr ? 'end' : 'start'}
             fill="#f8fafc"
-            fontSize="11.5"
+            fontSize={isAr ? '12' : '11.5'}
             fontWeight="700"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            {isRime
-              ? 'ER TRIAGE DESK // SORTED BY RIME = ECR × WCR'
-              : 'CHAOTIC DISPATCH // SORTED BY CALLER VOLUME'}
+            {isAr
+              ? isRime
+                ? 'منضدة الفرز // مرتّب بمعيار RIME'
+                : 'صالة عشوائية // مرتّب بأعلى صوت'
+              : isRime
+                ? 'TRIAGE DESK // SORTED BY RIME INDEX'
+                : 'DISPATCH DESK // SORTED BY CALLER VOLUME'}
           </text>
           <rect
-            x="556"
+            x={isAr ? '34' : '556'}
             y="21"
             width="170"
             height="22"
@@ -227,15 +247,26 @@ export default function RimeLoudestVoiceVisual({
             fill={isRime ? '#064e3b' : '#4c0519'}
           />
           <text
-            x="641"
+            x={isAr ? '119' : '641'}
             y="35.5"
             textAnchor="middle"
             fill={isRime ? '#a7f3d0' : '#fecdd3'}
-            fontSize="10"
+            fontSize={isAr ? '10.5' : '10'}
             fontWeight="700"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            {isRime ? 'OBJECTIVE SCORE ACTIVE' : 'POLITICS OVERRIDING'}
+            {isAr
+              ? isRime
+                ? 'فرز رقمي محايد'
+                : 'الضغط يفرض نفسه'
+              : isRime
+                ? 'OBJECTIVE SCORE ACTIVE'
+                : 'POLITICS OVERRIDING'}
           </text>
 
           {/* Left queue rail slots */}
@@ -253,18 +284,23 @@ export default function RimeLoudestVoiceVisual({
               />
               <text
                 x="54"
-                y={y + 24}
+                y={y + 23}
                 textAnchor="middle"
                 fill="#475569"
-                fontSize="9"
+                fontSize={isAr ? '10' : '9.5'}
                 fontWeight="700"
-                fontFamily="ui-monospace, SFMono-Regular, monospace"
+                fontFamily={
+                  isAr
+                    ? 'ui-sans-serif, system-ui, sans-serif'
+                    : 'ui-monospace, SFMono-Regular, monospace'
+                }
+                style={rtlTextStyle}
               >
-                QUEUE
+                {isAr ? 'دور' : 'QUEUE'}
               </text>
               <text
                 x="54"
-                y={y + 42}
+                y={y + 43}
                 textAnchor="middle"
                 fill={idx === 0 ? (isRime ? '#0f766e' : '#be123c') : '#0f172a'}
                 fontSize="16"
@@ -293,6 +329,10 @@ export default function RimeLoudestVoiceVisual({
             const isTop = rank === 1;
             const barColor =
               isRime && ticket.blockedOnRime ? '#64748b' : ticket.accent;
+            const fillWidth = Math.max(
+              10,
+              Math.round((ticket.rime / 100) * BAR_MAX_W)
+            );
 
             return (
               <g
@@ -336,7 +376,7 @@ export default function RimeLoudestVoiceVisual({
                   strokeWidth="1.2"
                 />
 
-                {/* Ticket code & asset */}
+                {/* Ticket code & concise title */}
                 <text
                   x="40"
                   y="21"
@@ -350,8 +390,8 @@ export default function RimeLoudestVoiceVisual({
                 <text
                   x="110"
                   y="21"
-                  fill="#475569"
-                  fontSize="10.5"
+                  fill="#64748b"
+                  fontSize="10"
                   fontWeight="600"
                   fontFamily="ui-monospace, SFMono-Regular, monospace"
                 >
@@ -359,86 +399,136 @@ export default function RimeLoudestVoiceVisual({
                 </text>
                 <text
                   x="40"
-                  y="41"
-                  fill="#334155"
-                  fontSize="11.5"
-                  fontWeight="600"
+                  y="40"
+                  fill="#1e293b"
+                  fontSize={isAr ? '12.5' : '12'}
+                  fontWeight="700"
+                  fontFamily="ui-sans-serif, system-ui, sans-serif"
+                  style={rtlTextStyle}
                 >
-                  {ticket.titleEn}
+                  {isAr ? ticket.shortAr : ticket.shortEn}
                 </text>
 
-                {/* Formula Pill */}
-                <rect
-                  x="398"
-                  y="11"
-                  width="116"
-                  height="32"
-                  rx="6"
-                  fill="#0f172a"
-                />
-                <text
-                  x="456"
-                  y="23.5"
-                  textAnchor="middle"
-                  fill="#cbd5e1"
-                  fontSize="8.5"
-                  fontWeight="700"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
-                >
-                  ECR {ticket.ecr} × WCR {ticket.wcr}
-                </text>
-                <text
-                  x="456"
-                  y="37.5"
-                  textAnchor="middle"
-                  fill={
-                    ticket.rime >= 75
-                      ? '#fda4af'
-                      : ticket.rime >= 50
-                        ? '#fcd34d'
-                        : ticket.rime >= 25
-                          ? '#7dd3fc'
-                          : '#cbd5e1'
-                  }
-                  fontSize="12"
-                  fontWeight="800"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
-                >
-                  RIME = {ticket.rime}
-                </text>
+                {/* Crisp Vector Megaphone Icon on Loudest-Caller Ticket */}
+                {ticket.blockedOnRime && (
+                  <g transform="translate(216, 13)">
+                    <circle
+                      cx="14"
+                      cy="14"
+                      r="14"
+                      fill={isRime ? '#f1f5f9' : '#fee2e2'}
+                      stroke={isRime ? '#94a3b8' : '#be123c'}
+                      strokeWidth="1.4"
+                    />
+                    {/* Horn cone */}
+                    <path
+                      d="M 6 12 L 10 12 L 16 7 L 16 20 L 10 15 L 6 15 Z"
+                      fill={isRime ? '#64748b' : '#be123c'}
+                    />
+                    {/* Handle */}
+                    <rect
+                      x="8.5"
+                      y="15"
+                      width="2.4"
+                      height="5.5"
+                      rx="1"
+                      transform="rotate(-14 9.5 15)"
+                      fill={isRime ? '#475569' : '#881337'}
+                    />
+                    {/* Sound waves when overriding */}
+                    {!isRime && (
+                      <g
+                        fill="none"
+                        stroke="#be123c"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      >
+                        <path d="M 19 10.5 Q 21.5 13.5 19 16.5" />
+                        <path d="M 21.5 8 Q 25 13.5 21.5 19" />
+                      </g>
+                    )}
+                    {/* Mute slash when blocked by RIME */}
+                    {isRime && (
+                      <line
+                        x1="6"
+                        y1="22"
+                        x2="22"
+                        y2="6"
+                        stroke="#be123c"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    )}
+                  </g>
+                )}
+
+                {/* Color-coded Severity Bar + Numeric Score (replaces busy ECR x WCR pill) */}
+                <g transform="translate(362, 0)">
+                  <rect
+                    x="0"
+                    y="21"
+                    width={BAR_MAX_W}
+                    height="12"
+                    rx="6"
+                    fill="#e2e8f0"
+                  />
+                  <rect
+                    x="0"
+                    y="21"
+                    width={fillWidth}
+                    height="12"
+                    rx="6"
+                    fill={barColor}
+                  />
+                  <text
+                    x="138"
+                    y="31.5"
+                    fill={barColor}
+                    fontSize="13.5"
+                    fontWeight="900"
+                    fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  >
+                    {ticket.rime}
+                  </text>
+                </g>
 
                 {/* Tier Badge */}
                 <rect
-                  x="524"
+                  x="534"
                   y="15"
-                  width="98"
+                  width="88"
                   height="24"
                   rx="5"
                   fill={barColor}
                 />
                 <text
-                  x="573"
+                  x="578"
                   y="30.5"
                   textAnchor="middle"
                   fill="#ffffff"
-                  fontSize="9.5"
+                  fontSize={isAr ? '10.5' : '9.5'}
                   fontWeight="700"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  fontFamily={
+                    isAr
+                      ? 'ui-sans-serif, system-ui, sans-serif'
+                      : 'ui-monospace, SFMono-Regular, monospace'
+                  }
+                  style={rtlTextStyle}
                 >
-                  {ticket.tag}
+                  {isAr ? ticket.tagAr : ticket.tagEn}
                 </text>
 
                 {/* Jump-Blocked tilted rubber stamp on VIP ticket in RIME mode */}
                 {isRime && ticket.blockedOnRime && (
-                  <g transform="translate(302, 27) rotate(-8)">
+                  <g transform="translate(300, 27) rotate(-8)">
                     <rect
-                      x="-74"
-                      y="-14"
-                      width="148"
-                      height="28"
+                      x="-58"
+                      y="-13"
+                      width="116"
+                      height="26"
                       rx="3"
                       fill="#fff1f2"
-                      fillOpacity="0.92"
+                      fillOpacity="0.95"
                       stroke="#be123c"
                       strokeWidth="2.2"
                       strokeDasharray="3 2"
@@ -448,27 +538,31 @@ export default function RimeLoudestVoiceVisual({
                       y="4"
                       textAnchor="middle"
                       fill="#be123c"
-                      fontSize="10.5"
+                      fontSize={isAr ? '11.5' : '10'}
                       fontWeight="900"
-                      fontFamily="ui-monospace, SFMono-Regular, monospace"
-                      letterSpacing="0.8"
+                      fontFamily={
+                        isAr
+                          ? 'ui-sans-serif, system-ui, sans-serif'
+                          : 'ui-monospace, SFMono-Regular, monospace'
+                      }
+                      style={rtlTextStyle}
                     >
-                      QUEUE JUMP BLOCKED
+                      {isAr ? 'مرفوض القفز' : 'JUMP BLOCKED'}
                     </text>
                   </g>
                 )}
 
                 {/* Politics warning stamp on VIP ticket in loudest mode */}
                 {!isRime && ticket.blockedOnRime && (
-                  <g transform="translate(302, 27) rotate(6)">
+                  <g transform="translate(300, 27) rotate(6)">
                     <rect
-                      x="-72"
-                      y="-14"
-                      width="144"
-                      height="28"
+                      x="-60"
+                      y="-13"
+                      width="120"
+                      height="26"
                       rx="3"
                       fill="#fef2f2"
-                      fillOpacity="0.94"
+                      fillOpacity="0.96"
                       stroke="#991b1b"
                       strokeWidth="2.2"
                     />
@@ -477,12 +571,16 @@ export default function RimeLoudestVoiceVisual({
                       y="4"
                       textAnchor="middle"
                       fill="#991b1b"
-                      fontSize="10.5"
+                      fontSize={isAr ? '11.5' : '10'}
                       fontWeight="900"
-                      fontFamily="ui-monospace, SFMono-Regular, monospace"
-                      letterSpacing="0.6"
+                      fontFamily={
+                        isAr
+                          ? 'ui-sans-serif, system-ui, sans-serif'
+                          : 'ui-monospace, SFMono-Regular, monospace'
+                      }
+                      style={rtlTextStyle}
                     >
-                      UNFAIR OVERRIDE
+                      {isAr ? 'تجاوز غير عادل' : 'UNFAIR JUMP'}
                     </text>
                   </g>
                 )}
@@ -500,26 +598,44 @@ export default function RimeLoudestVoiceVisual({
             strokeWidth="1"
           />
           <text
-            x="24"
-            y="350"
+            x={isAr ? '736' : '24'}
+            y="351"
+            textAnchor={isAr ? 'end' : 'start'}
             fill="#64748b"
-            fontSize="9"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontSize={isAr ? '10' : '9.5'}
+            fontWeight="600"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            REF: NYMAN &amp; LEVITT • RIME INDEX (1–100)
+            {isAr
+              ? 'المرجع: مؤشر RIME (1–100)'
+              : 'REF: NYMAN & LEVITT • RIME INDEX (1–100)'}
           </text>
           <text
-            x="736"
-            y="350"
-            textAnchor="end"
+            x={isAr ? '24' : '736'}
+            y="351"
+            textAnchor={isAr ? 'start' : 'end'}
             fill={isRime ? '#0f766e' : '#be123c'}
-            fontSize="9"
+            fontSize={isAr ? '10.5' : '9.5'}
             fontWeight="700"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            {isRime
-              ? 'TOP SLOT = HIGHEST ASSET RISK (81)'
-              : 'TOP SLOT = LOWEST ASSET RISK (6) • CRITICAL PUMP DELAYED'}
+            {isAr
+              ? isRime
+                ? 'الصدارة: أعلى خطورة (81)'
+                : 'الصدارة: أقل خطورة (6)!'
+              : isRime
+                ? 'TOP SLOT = HIGHEST RISK (81)'
+                : 'TOP SLOT = LOWEST RISK (6)!'}
           </text>
         </svg>
 

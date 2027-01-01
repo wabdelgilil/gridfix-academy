@@ -41,31 +41,13 @@ const KPI_ITEMS: KpiItem[] = [
 ];
 
 const WO_LOGS = [
-  {
-    date: 'JAN 12',
-    wo: 'WO-40112',
-    desc: 'Seal Swap',
-    cost: '$420',
-    y: 158,
-  },
-  {
-    date: 'APR 04',
-    wo: 'WO-40488',
-    desc: 'Laser Align',
-    cost: '$180',
-    y: 184,
-  },
-  {
-    date: 'JUN 19',
-    wo: 'WO-40819',
-    desc: 'Bearing 6312',
-    cost: '$310',
-    y: 210,
-  },
+  { wo: 'WO-401', cost: '$420', y: 158 },
+  { wo: 'WO-404', cost: '$180', y: 185 },
+  { wo: 'WO-408', cost: '$310', y: 212 },
 ] as const;
 
 const VOICE_WAVEFORM = [
-  5, 10, 14, 8, 16, 11, 6, 15, 13, 7, 12, 9, 14, 6, 10, 5, 8,
+  6, 12, 17, 9, 19, 13, 7, 18, 15, 8, 14, 10, 16, 7, 12, 6, 9,
 ];
 
 export default function CmmsMedicalFileVisual({
@@ -92,6 +74,10 @@ export default function CmmsMedicalFileVisual({
 
   const cmmsActive = mode === 'compare' || mode === 'cmms';
   const chatActive = mode === 'compare' || mode === 'whatsapp';
+
+  const rtlTextStyle = isAr
+    ? ({ direction: 'rtl', unicodeBidi: 'plaintext' } as const)
+    : undefined;
 
   const narrativeText =
     mode === 'compare'
@@ -145,7 +131,7 @@ export default function CmmsMedicalFileVisual({
                 : 'border-slate-300 bg-[#F7F5F0] text-slate-700 hover:bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
             }`}
           >
-            {isAr ? 'سجل CMMS الموثّق (ملف طبي)' : 'CMMS Asset Dossier'}
+            {isAr ? 'سجل CMMS الموثّق' : 'CMMS Dossier'}
           </button>
           <button
             type="button"
@@ -157,7 +143,7 @@ export default function CmmsMedicalFileVisual({
                 : 'border-slate-300 bg-[#F7F5F0] text-slate-700 hover:bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
             }`}
           >
-            {isAr ? 'الصيانة الشفهية (واتساب)' : 'Verbal WhatsApp'}
+            {isAr ? 'الصيانة الشفهية' : 'Verbal Chat'}
           </button>
         </div>
       </div>
@@ -166,18 +152,17 @@ export default function CmmsMedicalFileVisual({
       <div className="bg-[#F7F5F0] p-4 sm:p-5 dark:bg-slate-950/60">
         <div className="overflow-hidden rounded-lg border border-slate-300 bg-[#FBF9F4] p-2 shadow-inner dark:border-slate-700 dark:bg-slate-950/80">
           <svg
-            viewBox="0 0 780 310"
+            viewBox="0 0 780 314"
             className="h-auto w-full"
             style={{ direction: 'ltr' }}
             role="img"
             aria-label={
               isAr
                 ? 'مقارنة بصرية بين ملف CMMS الطبي الرقمي للأصل P-104 ومحادثة واتساب غير موثّقة مع ملاحظة لاصقة مجهولة التكلفة'
-                : 'Side-by-side comparison of a structured CMMS digital medical chart for asset P-104 and a chaotic WhatsApp voice-note phone mockup with an unknown-cost sticky note'
+                : 'Side-by-side comparison of a structured CMMS digital medical chart for asset P-104 and a chaotic cracked-phone chat mockup with an unknown-cost sticky note'
             }
           >
             <defs>
-              {/* Frosted metal clipboard body */}
               <linearGradient
                 id={ids.bezelMetal}
                 x1="0%"
@@ -191,7 +176,6 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#1e293b" />
               </linearGradient>
 
-              {/* Top steel spring clip */}
               <linearGradient
                 id={ids.chromeClip}
                 x1="0%"
@@ -205,7 +189,6 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#334155" />
               </linearGradient>
 
-              {/* Paper dossier insert */}
               <linearGradient
                 id={ids.paperSheet}
                 x1="0%"
@@ -217,7 +200,6 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#f1f5f9" />
               </linearGradient>
 
-              {/* Compact #0f172a monitor bezel */}
               <linearGradient
                 id={ids.monitorBg}
                 x1="0%"
@@ -229,7 +211,6 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#1e293b" />
               </linearGradient>
 
-              {/* Sculpted phone titanium chassis */}
               <linearGradient
                 id={ids.phoneBody}
                 x1="0%"
@@ -242,7 +223,6 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#0f172a" />
               </linearGradient>
 
-              {/* Yellow sticky note */}
               <linearGradient
                 id={ids.stickyGrad}
                 x1="0%"
@@ -255,7 +235,6 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#facc15" />
               </linearGradient>
 
-              {/* Tape strip */}
               <linearGradient
                 id={ids.tapeGrad}
                 x1="0%"
@@ -263,12 +242,11 @@ export default function CmmsMedicalFileVisual({
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.68" />
-                <stop offset="50%" stopColor="#e2e8f0" stopOpacity="0.88" />
-                <stop offset="100%" stopColor="#f8fafc" stopOpacity="0.68" />
+                <stop offset="0%" stopColor="#f8fafc" stopOpacity="0.7" />
+                <stop offset="50%" stopColor="#e2e8f0" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#f8fafc" stopOpacity="0.7" />
               </linearGradient>
 
-              {/* Brass VS ring */}
               <linearGradient
                 id={ids.brassRing}
                 x1="0%"
@@ -281,14 +259,12 @@ export default function CmmsMedicalFileVisual({
                 <stop offset="100%" stopColor="#78350f" />
               </linearGradient>
 
-              {/* Emerald status LED glow */}
               <radialGradient id={ids.ledGlow} cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#34d399" stopOpacity="0.95" />
                 <stop offset="55%" stopColor="#10b981" stopOpacity="0.35" />
                 <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
               </radialGradient>
 
-              {/* Soft drop shadow */}
               <filter
                 id={ids.softShadow}
                 x="-12%"
@@ -305,7 +281,6 @@ export default function CmmsMedicalFileVisual({
                 />
               </filter>
 
-              {/* Subtle ECG trace glow */}
               <filter
                 id={ids.ecgGlow}
                 x="-10%"
@@ -313,28 +288,27 @@ export default function CmmsMedicalFileVisual({
                 width="120%"
                 height="160%"
               >
-                <feGaussianBlur stdDeviation="2.2" result="blur" />
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
 
-              {/* Phone screen inner clip path */}
               <clipPath id={ids.phoneClip}>
                 <rect x={463} y={33} width={168} height={232} rx={17} />
               </clipPath>
             </defs>
 
             {/* Drafting Paper Grid Background */}
-            <g opacity="0.5">
+            <g opacity="0.45">
               {Array.from({ length: 19 }).map((_, i) => (
                 <line
                   key={`vg-${i}`}
                   x1={(i + 1) * 39}
                   y1={8}
                   x2={(i + 1) * 39}
-                  y2={302}
+                  y2={306}
                   stroke="#cbd5e1"
                   strokeWidth="0.6"
                   strokeDasharray="2.5 4.5"
@@ -358,8 +332,8 @@ export default function CmmsMedicalFileVisual({
             <g stroke="#94a3b8" strokeWidth="1" fill="none" opacity="0.65">
               <path d="M10 22 V10 H22" />
               <path d="M758 10 H770 V22" />
-              <path d="M10 288 V300 H22" />
-              <path d="M758 300 H770 V288" />
+              <path d="M10 292 V304 H22" />
+              <path d="M758 304 H770 V292" />
             </g>
 
             {/* ===================================================== */}
@@ -372,7 +346,7 @@ export default function CmmsMedicalFileVisual({
               }}
               className="motion-reduce:transition-none"
             >
-              {/* Soft ground shadow */}
+              {/* Soft ground shadow & 3D thickness */}
               <rect
                 x={32}
                 y={30}
@@ -382,8 +356,6 @@ export default function CmmsMedicalFileVisual({
                 fill="#0f172a"
                 opacity="0.16"
               />
-
-              {/* Subtle 3D side thickness bevel */}
               <rect
                 x={30}
                 y={26}
@@ -404,8 +376,6 @@ export default function CmmsMedicalFileVisual({
                 stroke={mode === 'cmms' ? '#059669' : '#0f172a'}
                 strokeWidth={mode === 'cmms' ? '2.4' : '1.5'}
               />
-
-              {/* Metallic inner chamfer highlight */}
               <rect
                 x={32}
                 y={26}
@@ -425,24 +395,15 @@ export default function CmmsMedicalFileVisual({
                 [40, 262],
                 [334, 262],
               ].map(([rx, ry]) => (
-                <g key={`rv-${rx}-${ry}`}>
-                  <circle
-                    cx={rx}
-                    cy={ry}
-                    r={3}
-                    fill="#334155"
-                    stroke="#cbd5e1"
-                    strokeWidth="0.7"
-                  />
-                  <line
-                    x1={rx - 1.5}
-                    y1={ry - 1}
-                    x2={rx + 1.5}
-                    y2={ry + 1}
-                    stroke="#e2e8f0"
-                    strokeWidth="0.7"
-                  />
-                </g>
+                <circle
+                  key={`rv-${rx}-${ry}`}
+                  cx={rx}
+                  cy={ry}
+                  r={3}
+                  fill="#334155"
+                  stroke="#cbd5e1"
+                  strokeWidth="0.8"
+                />
               ))}
 
               {/* Crisp paper / chart sheet */}
@@ -457,17 +418,8 @@ export default function CmmsMedicalFileVisual({
                 strokeWidth="1"
               />
 
-              {/* Subtle second stacked sheet peeking at bottom-right */}
-              <path
-                d="M52 262 H324 A4 4 0 0 0 328 258"
-                fill="none"
-                stroke="#cbd5e1"
-                strokeWidth="1"
-              />
-
               {/* Top Steel Spring Clip */}
               <g filter={`url(#${ids.softShadow})`}>
-                {/* Wire spring bail arch */}
                 <path
                   d="M159 18 V11 A6 6 0 0 1 165 6 H209 A6 6 0 0 1 215 11 V18"
                   fill="none"
@@ -475,14 +427,6 @@ export default function CmmsMedicalFileVisual({
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
-                <path
-                  d="M159 18 V11 A6 6 0 0 1 165 6 H209 A6 6 0 0 1 215 11 V18"
-                  fill="none"
-                  stroke="#e2e8f0"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                />
-                {/* Main steel clamp body */}
                 <rect
                   x={133}
                   y={14}
@@ -493,30 +437,10 @@ export default function CmmsMedicalFileVisual({
                   stroke="#334155"
                   strokeWidth="1.4"
                 />
-                {/* Embossed grip ribs */}
-                <line
-                  x1={146}
-                  y1={23}
-                  x2={228}
-                  y2={23}
-                  stroke="#f8fafc"
-                  strokeWidth="1"
-                  opacity="0.7"
-                />
-                <line
-                  x1={146}
-                  y1={32}
-                  x2={228}
-                  y2={32}
-                  stroke="#475569"
-                  strokeWidth="1"
-                  opacity="0.55"
-                />
-                {/* Clamp pivot rivets */}
                 <circle
                   cx={145}
                   cy={28}
-                  r={3.2}
+                  r={3}
                   fill="#1e293b"
                   stroke="#e2e8f0"
                   strokeWidth="0.7"
@@ -524,12 +448,11 @@ export default function CmmsMedicalFileVisual({
                 <circle
                   cx={229}
                   cy={28}
-                  r={3.2}
+                  r={3}
                   fill="#1e293b"
                   stroke="#e2e8f0"
                   strokeWidth="0.7"
                 />
-                {/* Center status jewel notch */}
                 <circle
                   cx={187}
                   cy={28}
@@ -541,131 +464,90 @@ export default function CmmsMedicalFileVisual({
                 <circle cx={187} cy={28} r={2} fill="#34d399" />
               </g>
 
-              {/* Chart Header Bar */}
+              {/* Clean Chart Header Bar */}
               <rect
                 x={56}
                 y={52}
                 width={262}
-                height={26}
+                height={28}
                 rx={5}
                 fill="#0f172a"
               />
-              {/* Glowing emerald status LED */}
-              <circle cx={70} cy={65} r={9} fill={`url(#${ids.ledGlow})`} />
-              <circle cx={70} cy={65} r={3.8} fill="#34d399" />
-              <circle cx={68.8} cy={63.8} r={1.1} fill="#ecfdf5" />
+              <circle cx={72} cy={66} r={9} fill={`url(#${ids.ledGlow})`} />
+              <circle cx={72} cy={66} r={4} fill="#34d399" />
               <text
-                x={82}
-                y={69}
+                x={86}
+                y={70.5}
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="10.5"
-                fontWeight="700"
+                fontSize="12.5"
+                fontWeight="800"
                 fill="#ecfdf5"
-                letterSpacing="0.3"
               >
-                P-104 • DOSSIER
+                P-104
               </text>
               <rect
-                x={250}
+                x={252}
                 y={57}
-                width={60}
-                height={16}
-                rx={3.5}
+                width={56}
+                height={18}
+                rx={4}
                 fill="#065f46"
                 stroke="#34d399"
-                strokeWidth="0.7"
+                strokeWidth="0.8"
               />
               <text
                 x={280}
-                y={68.5}
+                y={69.5}
                 textAnchor="middle"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="8.2"
-                fontWeight="700"
+                fontSize="10"
+                fontWeight="800"
                 fill="#d1fae5"
               >
-                ISO 14224
+                CMMS
               </text>
 
-              {/* Compact #0f172a Vital-Signs ECG Monitor Bezel */}
+              {/* Glowing ECG Vital-Signs Monitor */}
               <rect
                 x={56}
-                y={85}
+                y={88}
                 width={262}
-                height={64}
+                height={60}
                 rx={6}
                 fill={`url(#${ids.monitorBg})`}
                 stroke="#475569"
                 strokeWidth="1.2"
               />
-              {/* Oscilloscope micro-grid */}
-              <g stroke="#334155" strokeWidth="0.6" opacity="0.75">
-                {[101, 117, 133].map((gy) => (
+              <g stroke="#334155" strokeWidth="0.6" opacity="0.65">
+                {[104, 120, 136].map((gy) => (
                   <line key={`mg-h-${gy}`} x1={62} y1={gy} x2={312} y2={gy} />
                 ))}
-                {[90, 122, 154, 186, 218, 250, 282].map((gx) => (
-                  <line key={`mg-v-${gx}`} x1={gx} y1={91} x2={gx} y2={134} />
+                {[98, 140, 182, 224, 266].map((gx) => (
+                  <line key={`mg-v-${gx}`} x1={gx} y1={94} x2={gx} y2={142} />
                 ))}
               </g>
-              {/* Monitor top labels */}
-              <text
-                x={65}
-                y={96.5}
-                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="7.4"
-                fontWeight="700"
-                fill="#6ee7b7"
-                letterSpacing="0.4"
-              >
-                VITALS • LIVE
-              </text>
-              <text
-                x={309}
-                y={96.5}
-                textAnchor="end"
-                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="7.4"
-                fontWeight="700"
-                fill="#cbd5e1"
-              >
-                ASSET HEALTH: 94%
-              </text>
-
-              {/* Glowing ECG Heart-Rate / Vibration Trace */}
               <polyline
-                points="62,118 84,118 90,113 96,118 103,118 108,125 114,98 120,130 126,118 134,118 140,111 146,118 184,118 190,113 196,118 203,118 208,125 214,98 220,130 226,118 234,118 240,111 246,118 282,118 288,113 294,118 312,118"
+                points="62,120 84,120 90,114 96,120 103,120 108,128 114,97 120,134 126,120 134,120 140,112 146,120 184,120 190,114 196,120 203,120 208,128 214,97 220,134 226,120 234,120 240,112 246,120 278,120"
                 fill="none"
                 stroke="#34d399"
-                strokeWidth="2.1"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 filter={`url(#${ids.ecgGlow})`}
               />
-
-              {/* Monitor bottom telemetry strip */}
-              <rect
-                x={57}
-                y={132}
-                width={260}
-                height={16}
-                rx={4}
-                fill="#020617"
-                opacity="0.72"
-              />
               <text
-                x={187}
-                y={143}
-                textAnchor="middle"
+                x={308}
+                y={109}
+                textAnchor="end"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="8.2"
-                fontWeight="700"
-                fill="#e2e8f0"
-                letterSpacing="0.2"
+                fontSize="13.5"
+                fontWeight="900"
+                fill="#6ee7b7"
               >
-                MTBF 184 d • VIB 1.4 mm/s • TEMP 52°C
+                94%
               </text>
 
-              {/* 3 Clean Timestamped Work Order Log Cards */}
+              {/* 3 Clean Timestamped Work Order Log Bars (minimal text, all >= 10px) */}
               {WO_LOGS.map((entry) => (
                 <g key={entry.wo}>
                   <rect
@@ -676,125 +558,108 @@ export default function CmmsMedicalFileVisual({
                     rx={4}
                     fill="#ecfdf5"
                     stroke="#6ee7b7"
-                    strokeWidth="0.95"
+                    strokeWidth="1"
                   />
-                  {/* Left emerald accent bar */}
                   <rect
                     x={56}
                     y={entry.y}
-                    width={4}
+                    width={5}
                     height={22}
                     rx={2}
                     fill="#059669"
                   />
-                  {/* Date pill */}
-                  <rect
-                    x={64}
-                    y={entry.y + 4}
-                    width={42}
-                    height={14}
-                    rx={3}
-                    fill="#d1fae5"
-                  />
                   <text
-                    x={85}
-                    y={entry.y + 13.8}
-                    textAnchor="middle"
+                    x={69}
+                    y={entry.y + 14.5}
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                    fontSize="7.4"
-                    fontWeight="700"
-                    fill="#065f46"
-                  >
-                    {entry.date}
-                  </text>
-                  {/* WO number & repair action */}
-                  <text
-                    x={113}
-                    y={entry.y + 14}
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                    fontSize="8.6"
-                    fontWeight="700"
+                    fontSize="10.5"
+                    fontWeight="800"
                     fill="#0f172a"
                   >
-                    {`${entry.wo} • ${entry.desc}`}
+                    {entry.wo}
                   </text>
-                  {/* Cost */}
+                  {/* Abstract structured metadata skeleton lines */}
+                  <rect
+                    x={126}
+                    y={entry.y + 8.5}
+                    width={84}
+                    height={5}
+                    rx={2.5}
+                    fill="#6ee7b7"
+                    opacity="0.7"
+                  />
                   <text
-                    x={292}
-                    y={entry.y + 14}
+                    x={288}
+                    y={entry.y + 14.5}
                     textAnchor="end"
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                    fontSize="8.8"
+                    fontSize="11"
                     fontWeight="800"
                     fill="#047857"
                   >
                     {entry.cost}
                   </text>
-                  {/* Crisp vector emerald check circle */}
-                  <circle cx={306} cy={entry.y + 11} r={6.2} fill="#059669" />
+                  <circle cx={304} cy={entry.y + 11} r={6.5} fill="#059669" />
                   <polyline
-                    points={`${303},${entry.y + 11.2} ${305.2},${entry.y + 13.4} ${309.4},${entry.y + 8.8}`}
+                    points={`${301},${entry.y + 11.2} ${303.2},${entry.y + 13.4} ${307.4},${entry.y + 8.8}`}
                     fill="none"
                     stroke="#ffffff"
-                    strokeWidth="1.6"
+                    strokeWidth="1.7"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </g>
               ))}
 
-              {/* Tilted Crisp Emerald Footer Seal / Pill */}
+              {/* Emerald Footer Seal */}
               <g
-                transform="rotate(-2.2 187 248)"
+                transform="rotate(-2 187 249)"
                 filter={`url(#${ids.softShadow})`}
               >
                 <rect
-                  x={72}
-                  y={237}
-                  width={230}
-                  height={22}
-                  rx={11}
+                  x={92}
+                  y={238}
+                  width={190}
+                  height={23}
+                  rx={11.5}
                   fill="#065f46"
                   stroke="#022c22"
                   strokeWidth="1"
                 />
-                <rect
-                  x={75}
-                  y={240}
-                  width={224}
-                  height={16}
-                  rx={8}
-                  fill="none"
-                  stroke="#6ee7b7"
-                  strokeWidth="1"
-                  strokeDasharray="3 2"
-                />
                 <text
                   x={187}
-                  y={251.2}
+                  y={253}
                   textAnchor="middle"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fontSize="8.7"
+                  fontFamily={
+                    isAr
+                      ? 'ui-sans-serif, system-ui, sans-serif'
+                      : 'ui-monospace, SFMono-Regular, Menlo, monospace'
+                  }
+                  fontSize="10.5"
                   fontWeight="800"
                   fill="#ecfdf5"
-                  letterSpacing="0.45"
+                  style={rtlTextStyle}
                 >
-                  MTBF / LCC VERIFIED • TOTAL: $910
+                  {isAr ? 'سجل موثّق • $910' : 'VERIFIED • $910'}
                 </text>
               </g>
 
               {/* Editorial caption */}
               <text
                 x={187}
-                y={296}
+                y={300}
                 textAnchor="middle"
-                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="8.2"
-                fontWeight="700"
+                fontFamily={
+                  isAr
+                    ? 'ui-sans-serif, system-ui, sans-serif'
+                    : 'ui-monospace, SFMono-Regular, Menlo, monospace'
+                }
+                fontSize="11"
+                fontWeight="800"
                 fill="#065f46"
-                letterSpacing="0.6"
+                style={rtlTextStyle}
               >
-                FIG A • STRUCTURED CMMS RECORD
+                {isAr ? 'ملف CMMS الموثّق' : 'CMMS DOSSIER'}
               </text>
             </g>
 
@@ -806,27 +671,17 @@ export default function CmmsMedicalFileVisual({
                 x1={390}
                 y1={20}
                 x2={390}
-                y2={288}
+                y2={290}
                 stroke="#94a3b8"
                 strokeWidth="1.4"
                 strokeDasharray="5 5"
               />
-              {/* Top & bottom diamond anchor ticks */}
-              <polygon points="390,14 394,19 390,24 386,19" fill="#64748b" />
-              <polygon
-                points="390,284 394,289 390,294 386,289"
-                fill="#64748b"
-              />
-
-              {/* Contextual focus chevron arrows */}
               {mode === 'cmms' && (
                 <polygon points="363,154 353,147 353,161" fill="#059669" />
               )}
               {mode === 'whatsapp' && (
                 <polygon points="417,154 427,147 427,161" fill="#e11d48" />
               )}
-
-              {/* Circular VS Brass/Slate Badge */}
               <g filter={`url(#${ids.softShadow})`}>
                 <circle
                   cx={390}
@@ -839,13 +694,12 @@ export default function CmmsMedicalFileVisual({
                 <circle cx={390} cy={154} r={16} fill="#0f172a" />
                 <text
                   x={390}
-                  y={158.2}
+                  y={158.5}
                   textAnchor="middle"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fontSize="11.5"
+                  fontSize="12"
                   fontWeight="800"
                   fill="#fef3c7"
-                  letterSpacing="0.8"
                 >
                   VS
                 </text>
@@ -853,7 +707,7 @@ export default function CmmsMedicalFileVisual({
             </g>
 
             {/* ===================================================== */}
-            {/* SIDE B (RIGHT): Chaotic Verbal WhatsApp Phone Mockup  */}
+            {/* SIDE B (RIGHT): Tilted Cracked Phone + Sticky Note    */}
             {/* ===================================================== */}
             <g
               style={{
@@ -862,9 +716,7 @@ export default function CmmsMedicalFileVisual({
               }}
               className="motion-reduce:transition-none"
             >
-              {/* Tilted 3D Smartphone Assembly */}
               <g transform="rotate(3.5 547 150)">
-                {/* Ground shadow */}
                 <rect
                   x={459}
                   y={30}
@@ -874,7 +726,6 @@ export default function CmmsMedicalFileVisual({
                   fill="#0f172a"
                   opacity="0.18"
                 />
-                {/* 3D thickness / side edge */}
                 <rect
                   x={459}
                   y={27}
@@ -883,7 +734,6 @@ export default function CmmsMedicalFileVisual({
                   rx={24}
                   fill="#0f172a"
                 />
-                {/* Side hardware buttons */}
                 <rect
                   x={451}
                   y={76}
@@ -909,7 +759,7 @@ export default function CmmsMedicalFileVisual({
                   fill="#334155"
                 />
 
-                {/* Outer brushed titanium phone chassis */}
+                {/* Phone chassis */}
                 <rect
                   x={454}
                   y={24}
@@ -920,22 +770,9 @@ export default function CmmsMedicalFileVisual({
                   stroke={mode === 'whatsapp' ? '#e11d48' : '#0f172a'}
                   strokeWidth={mode === 'whatsapp' ? '2.4' : '1.5'}
                 />
-                {/* Inner bezel highlight */}
-                <rect
-                  x={458}
-                  y={28}
-                  width={178}
-                  height={242}
-                  rx={20}
-                  fill="none"
-                  stroke="#94a3b8"
-                  strokeWidth="0.8"
-                  opacity="0.5"
-                />
 
                 {/* Clipped Screen Content */}
                 <g clipPath={`url(#${ids.phoneClip})`}>
-                  {/* Chat wallpaper base */}
                   <rect
                     x={463}
                     y={33}
@@ -943,264 +780,132 @@ export default function CmmsMedicalFileVisual({
                     height={232}
                     fill="#e7e3da"
                   />
-                  {/* Subtle wallpaper diagonal drafting lines */}
-                  <g stroke="#d6d1c4" strokeWidth="0.8" opacity="0.65">
-                    {Array.from({ length: 14 }).map((_, i) => (
-                      <line
-                        key={`wp-${i}`}
-                        x1={440 + i * 20}
-                        y1={33}
-                        x2={440 + i * 20 - 80}
-                        y2={265}
-                      />
-                    ))}
-                  </g>
-
                   {/* Chat App Header */}
-                  <rect x={463} y={33} width={168} height={40} fill="#1e293b" />
-                  {/* Group avatar silhouette (zero emoji) */}
+                  <rect x={463} y={33} width={168} height={38} fill="#1e293b" />
                   <circle
                     cx={482}
-                    cy={58}
+                    cy={56}
                     r={9}
                     fill="#475569"
                     stroke="#94a3b8"
                     strokeWidth="0.8"
                   />
-                  <circle cx={482} cy={55.5} r={2.8} fill="#cbd5e1" />
+                  <circle cx={482} cy={53.5} r={2.8} fill="#cbd5e1" />
                   <path
-                    d="M476.5 63.5 A5.5 4.8 0 0 1 487.5 63.5"
+                    d="M476.5 61.5 A5.5 4.8 0 0 1 487.5 61.5"
                     fill="#cbd5e1"
                   />
-                  {/* Header text */}
                   <text
-                    x={496}
-                    y={56}
+                    x={498}
+                    y={60}
                     fontFamily="ui-sans-serif, system-ui, sans-serif"
-                    fontSize="8.8"
-                    fontWeight="700"
+                    fontSize="11"
+                    fontWeight="800"
                     fill="#f8fafc"
+                    style={rtlTextStyle}
                   >
-                    Shift Maintenance
-                  </text>
-                  <text
-                    x={496}
-                    y={66}
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                    fontSize="6.8"
-                    fontWeight="700"
-                    fill="#fda4af"
-                    letterSpacing="0.2"
-                  >
-                    NO RECORD • 14 members
+                    {isAr ? 'جروب الوردية' : 'Shift Chat'}
                   </text>
 
-                  {/* Timestamp chip */}
+                  {/* Bubble 1: Incoming */}
                   <rect
-                    x={514}
-                    y={78}
-                    width={66}
-                    height={12}
-                    rx={6}
-                    fill="#cbd5e1"
-                  />
-                  <text
-                    x={547}
-                    y={86.2}
-                    textAnchor="middle"
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                    fontSize="6.1"
-                    fontWeight="700"
-                    fill="#334155"
-                  >
-                    TODAY • 02:14 AM
-                  </text>
-
-                  {/* Bubble 1: Incoming Gray */}
-                  <g>
-                    <path
-                      d="M469 102 L469 124 L465 127 L474 126"
-                      fill="#ffffff"
-                    />
-                    <rect
-                      x={469}
-                      y={95}
-                      width={138}
-                      height={31}
-                      rx={8}
-                      fill="#ffffff"
-                      stroke="#cbd5e1"
-                      strokeWidth="0.9"
-                    />
-                    <text
-                      x={477}
-                      y={105.2}
-                      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                      fontSize="6.4"
-                      fontWeight="700"
-                      fill="#e11d48"
-                    >
-                      OPERATOR
-                    </text>
-                    <text
-                      x={477}
-                      y={117.5}
-                      fontFamily="ui-sans-serif, system-ui, sans-serif"
-                      fontSize="8.3"
-                      fontWeight="700"
-                      fill="#0f172a"
-                    >
-                      &ldquo;Pump P-104 leaking again!&rdquo;
-                    </text>
-                  </g>
-
-                  {/* Bubble 2: Sent Greenish Reply */}
-                  <g>
-                    <path
-                      d="M625 148 L625 157 L629 160 L619 159"
-                      fill="#dcfce7"
-                    />
-                    <rect
-                      x={489}
-                      y={132}
-                      width={136}
-                      height={29}
-                      rx={8}
-                      fill="#dcfce7"
-                      stroke="#86efac"
-                      strokeWidth="0.9"
-                    />
-                    <text
-                      x={497}
-                      y={146.5}
-                      fontFamily="ui-sans-serif, system-ui, sans-serif"
-                      fontSize="8.3"
-                      fontWeight="700"
-                      fill="#064e3b"
-                    >
-                      &ldquo;Call Tariq to fix it quick&rdquo;
-                    </text>
-                    <text
-                      x={603}
-                      y={156.5}
-                      textAnchor="end"
-                      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                      fontSize="5.8"
-                      fontWeight="700"
-                      fill="#475569"
-                    >
-                      02:16
-                    </text>
-                    {/* Crisp double-check read tick */}
-                    <polyline
-                      points="607,154.5 609.2,156.5 612.8,152.5"
-                      fill="none"
-                      stroke="#64748b"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                    />
-                    <polyline
-                      points="611.2,154.5 613.4,156.5 617,152.5"
-                      fill="none"
-                      stroke="#64748b"
-                      strokeWidth="1"
-                      strokeLinecap="round"
-                    />
-                  </g>
-
-                  {/* Bubble 3: Voice-Note Bubble with Jagged Waveform */}
-                  <g>
-                    <rect
-                      x={469}
-                      y={167}
-                      width={148}
-                      height={41}
-                      rx={8}
-                      fill="#ffffff"
-                      stroke="#cbd5e1"
-                      strokeWidth="0.9"
-                    />
-                    {/* Circular play button */}
-                    <circle cx={485} cy={184} r={9.5} fill="#0f172a" />
-                    <polygon
-                      points="482.5,179.5 482.5,188.5 490,184"
-                      fill="#f8fafc"
-                    />
-                    {/* Jagged vector audio waveform bars */}
-                    {VOICE_WAVEFORM.map((barH, idx) => {
-                      const bx = 500 + idx * 6;
-                      const by = 184 - barH / 2;
-                      return (
-                        <rect
-                          key={`wf-${idx}`}
-                          x={bx}
-                          y={by}
-                          width={3.1}
-                          height={barH}
-                          rx={1.5}
-                          fill={idx < 8 ? '#e11d48' : '#94a3b8'}
-                        />
-                      );
-                    })}
-                    <text
-                      x={500}
-                      y={201.5}
-                      fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                      fontSize="6.7"
-                      fontWeight="700"
-                      fill="#475569"
-                    >
-                      0:14 — &ldquo;I changed something...&rdquo;
-                    </text>
-                  </g>
-
-                  {/* Faint cracked/stressed screen hairline fractures */}
-                  <g fill="none" strokeLinecap="round" opacity="0.55">
-                    <path
-                      d="M463 82 L478 92 L472 104"
-                      stroke="#334155"
-                      strokeWidth="0.9"
-                    />
-                    <path
-                      d="M478 92 L490 90"
-                      stroke="#475569"
-                      strokeWidth="0.6"
-                    />
-                    <path
-                      d="M631 122 L619 131 L624 142"
-                      stroke="#334155"
-                      strokeWidth="0.8"
-                    />
-                    <path
-                      d="M631 122 L620 120"
-                      stroke="#ffffff"
-                      strokeWidth="0.6"
-                    />
-                  </g>
-
-                  {/* Subtle input bar at bottom */}
-                  <rect
-                    x={471}
-                    y={244}
-                    width={152}
-                    height={15}
-                    rx={7.5}
-                    fill="#f8fafc"
+                    x={470}
+                    y={82}
+                    width={136}
+                    height={32}
+                    rx={9}
+                    fill="#ffffff"
                     stroke="#cbd5e1"
-                    strokeWidth="0.8"
+                    strokeWidth="1"
                   />
-                  <line
-                    x1={482}
-                    y1={251.5}
-                    x2={538}
-                    y2={251.5}
-                    stroke="#94a3b8"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
+                  <text
+                    x={538}
+                    y={102}
+                    textAnchor="middle"
+                    fontFamily="ui-sans-serif, system-ui, sans-serif"
+                    fontSize="10.5"
+                    fontWeight="800"
+                    fill="#0f172a"
+                    style={rtlTextStyle}
+                  >
+                    {isAr ? '«الطلمبة بتسرّب!»' : '"P-104 leaking!"'}
+                  </text>
+
+                  {/* Bubble 2: Sent reply */}
+                  <rect
+                    x={494}
+                    y={122}
+                    width={130}
+                    height={30}
+                    rx={9}
+                    fill="#dcfce7"
+                    stroke="#86efac"
+                    strokeWidth="1"
                   />
+                  <text
+                    x={559}
+                    y={141}
+                    textAnchor="middle"
+                    fontFamily="ui-sans-serif, system-ui, sans-serif"
+                    fontSize="10.5"
+                    fontWeight="800"
+                    fill="#064e3b"
+                    style={rtlTextStyle}
+                  >
+                    {isAr ? '«كلّم طارق!»' : '"Call Tariq!"'}
+                  </text>
+
+                  {/* Bubble 3: Bold Voice Note Waveform (visual tells the story!) */}
+                  <rect
+                    x={470}
+                    y={160}
+                    width={148}
+                    height={38}
+                    rx={9}
+                    fill="#ffffff"
+                    stroke="#cbd5e1"
+                    strokeWidth="1"
+                  />
+                  <circle cx={487} cy={179} r={10} fill="#0f172a" />
+                  <polygon points="484,174 484,184 492,179" fill="#f8fafc" />
+                  {VOICE_WAVEFORM.map((barH, idx) => (
+                    <rect
+                      key={`wf-${idx}`}
+                      x={503 + idx * 6.2}
+                      y={179 - barH / 2}
+                      width={3.4}
+                      height={barH}
+                      rx={1.7}
+                      fill={idx < 8 ? '#e11d48' : '#94a3b8'}
+                    />
+                  ))}
+
+                  {/* Cracked screen fractures */}
+                  <g fill="none" strokeLinecap="round" opacity="0.65">
+                    <path
+                      d="M463 78 L486 95 L476 116"
+                      stroke="#1e293b"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M486 95 L506 88"
+                      stroke="#475569"
+                      strokeWidth="0.9"
+                    />
+                    <path
+                      d="M631 118 L612 134 L622 152"
+                      stroke="#1e293b"
+                      strokeWidth="1.1"
+                    />
+                    <path
+                      d="M631 118 L612 114"
+                      stroke="#ffffff"
+                      strokeWidth="0.9"
+                    />
+                  </g>
                 </g>
 
-                {/* Top speaker pill / notch */}
+                {/* Top speaker pill */}
                 <rect
                   x={522}
                   y={37}
@@ -1209,25 +914,24 @@ export default function CmmsMedicalFileVisual({
                   rx={4.5}
                   fill="#0f172a"
                 />
-                <circle cx={563} cy={41.5} r={2} fill="#334155" />
 
                 {/* Red notification badge (17+) */}
                 <g filter={`url(#${ids.softShadow})`}>
                   <circle
                     cx={637}
                     cy={28}
-                    r={14}
+                    r={14.5}
                     fill="#e11d48"
                     stroke="#FBF9F4"
                     strokeWidth="2.2"
                   />
                   <text
                     x={637}
-                    y={31.8}
+                    y={32}
                     textAnchor="middle"
                     fontFamily="ui-sans-serif, system-ui, sans-serif"
-                    fontSize="9.8"
-                    fontWeight="800"
+                    fontSize="10.5"
+                    fontWeight="900"
                     fill="#ffffff"
                   >
                     17+
@@ -1235,117 +939,113 @@ export default function CmmsMedicalFileVisual({
                 </g>
               </g>
 
-              {/* Crumpled Yellow Sticky Note taped crookedly across bottom */}
+              {/* Crooked Yellow Sticky Note with Bold ??? */}
               <g
                 transform="rotate(-5 530 228)"
                 filter={`url(#${ids.softShadow})`}
               >
-                {/* Sticky note body */}
                 <path
-                  d="M440 207 H616 V241 L606 251 H440 Z"
+                  d="M448 202 H612 V244 L601 255 H448 Z"
                   fill={`url(#${ids.stickyGrad})`}
                   stroke="#ca8a04"
-                  strokeWidth="1"
+                  strokeWidth="1.1"
                 />
-                {/* Dog-ear folded corner */}
                 <path
-                  d="M606 251 V241 H616 Z"
+                  d="M601 255 V244 H612 Z"
                   fill="#eab308"
                   stroke="#ca8a04"
-                  strokeWidth="0.7"
+                  strokeWidth="0.8"
                 />
-                {/* Translucent drafting tape strip */}
                 <rect
                   x={506}
-                  y={199}
-                  width={44}
+                  y={194}
+                  width={48}
                   height={13}
                   rx={1.5}
                   fill={`url(#${ids.tapeGrad})`}
                   stroke="#cbd5e1"
                   strokeWidth="0.6"
-                  transform="rotate(4 528 205)"
+                  transform="rotate(4 530 200)"
                 />
-                {/* Missing-record text */}
                 <text
-                  x={528}
-                  y={224}
+                  x={530}
+                  y={228}
                   textAnchor="middle"
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fontSize="8.8"
-                  fontWeight="800"
+                  fontSize="19"
+                  fontWeight="900"
                   fill="#713f12"
-                  letterSpacing="0.2"
                 >
-                  COST: ??? • PART: ???
+                  ???
                 </text>
                 <text
-                  x={528}
-                  y={239}
+                  x={530}
+                  y={245}
                   textAnchor="middle"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fontSize="8.8"
+                  fontFamily={
+                    isAr
+                      ? 'ui-sans-serif, system-ui, sans-serif'
+                      : 'ui-monospace, SFMono-Regular, Menlo, monospace'
+                  }
+                  fontSize="10"
                   fontWeight="800"
                   fill="#854d0e"
-                  letterSpacing="0.2"
+                  style={rtlTextStyle}
                 >
-                  WHEN: ???
+                  {isAr ? 'التكلفة؟ القطعة؟' : 'COST? PART?'}
                 </text>
               </g>
 
-              {/* Tilted Crimson Rubber Stamp: BLIND HISTORY (clear of chat text!) */}
+              {/* Tilted Crimson Rubber Stamp (clear of phone) */}
               <g
-                transform="rotate(-12 691 148)"
+                transform="rotate(-11 694 148)"
                 filter={`url(#${ids.softShadow})`}
               >
                 <rect
-                  x={632}
-                  y={132}
-                  width={118}
-                  height={32}
+                  x={640}
+                  y={131}
+                  width={108}
+                  height={34}
                   rx={4}
                   fill="#fff1f2"
-                  fillOpacity="0.92"
+                  fillOpacity="0.95"
                   stroke="#be123c"
                   strokeWidth="2.4"
                 />
-                <rect
-                  x={636}
-                  y={136}
-                  width={110}
-                  height={24}
-                  rx={2}
-                  fill="none"
-                  stroke="#be123c"
-                  strokeWidth="0.9"
-                  strokeDasharray="4 1.5"
-                />
                 <text
-                  x={691}
-                  y={152}
+                  x={694}
+                  y={152.5}
                   textAnchor="middle"
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                  fontSize="10.4"
-                  fontWeight="800"
+                  fontFamily={
+                    isAr
+                      ? 'ui-sans-serif, system-ui, sans-serif'
+                      : 'ui-monospace, SFMono-Regular, Menlo, monospace'
+                  }
+                  fontSize="11.5"
+                  fontWeight="900"
                   fill="#be123c"
-                  letterSpacing="0.7"
+                  style={rtlTextStyle}
                 >
-                  BLIND HISTORY
+                  {isAr ? 'بلا سجل' : 'NO RECORD'}
                 </text>
               </g>
 
               {/* Editorial caption */}
               <text
-                x={584}
-                y={296}
+                x={578}
+                y={300}
                 textAnchor="middle"
-                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-                fontSize="8.2"
-                fontWeight="700"
+                fontFamily={
+                  isAr
+                    ? 'ui-sans-serif, system-ui, sans-serif'
+                    : 'ui-monospace, SFMono-Regular, Menlo, monospace'
+                }
+                fontSize="11"
+                fontWeight="800"
                 fill="#9f1239"
-                letterSpacing="0.6"
+                style={rtlTextStyle}
               >
-                FIG B • INFORMAL CHAT / NO RECORD
+                {isAr ? 'محادثة بلا سجل' : 'UNRECORDED CHAT'}
               </text>
             </g>
           </svg>

@@ -9,9 +9,11 @@ interface IncomingTicket {
   code: string;
   rime: number;
   allowed: boolean;
+  labelShortAr: string;
   labelShortEn: string;
   titleAr: string;
   titleEn: string;
+  stampAr: string;
   stampEn: string;
   reasonAr: string;
   reasonEn: string;
@@ -24,9 +26,11 @@ const TICKETS: IncomingTicket[] = [
     code: 'BRK-01',
     rime: 95,
     allowed: true,
+    labelShortAr: 'خطر سلامة / بيئة',
     labelShortEn: 'SAFETY / ENV RISK',
     titleAr: 'تسريب غاز/خطر سلامة أو بيئة داهم',
     titleEn: 'Imminent Safety / Environmental Risk',
+    stampAr: 'يُسمح بالكسر',
     stampEn: 'BREAK ALLOWED',
     reasonAr:
       'يُكسر الجدول فوراً لحماية الأرواح والبيئة، ويُوقَّع المحضر من مديري الصيانة والتشغيل.',
@@ -39,9 +43,11 @@ const TICKETS: IncomingTicket[] = [
     code: 'BRK-02',
     rime: 84,
     allowed: true,
+    labelShortAr: 'توقف خط خانق',
     labelShortEn: 'BOTTLENECK HALT',
     titleAr: 'توقف كامل لمعدة خانقة على خط الإنتاج',
     titleEn: 'Full Stoppage on Bottleneck Asset',
+    stampAr: 'يُسمح بالكسر',
     stampEn: 'BREAK ALLOWED',
     reasonAr:
       'خسارة إنتاج حقيقية ومباشرة تتجاوز 20,000 دولار/ساعة؛ يقتحم الأسبوع مع ترحيل مهمة P3 واضحة.',
@@ -54,9 +60,11 @@ const TICKETS: IncomingTicket[] = [
     code: 'BRK-03',
     rime: 12,
     allowed: false,
+    labelShortAr: 'طلب مكتب إداري',
     labelShortEn: 'VIP OFFICE REQUEST',
     titleAr: 'طلب عاجل غير إنتاجي من مكتب إداري',
     titleEn: 'Urgent Non-Critical VIP Office Request',
+    stampAr: 'يُرحَّل للقادم',
     stampEn: 'WAIT FOR NEXT WEEK',
     reasonAr:
       'لا خطر على السلامة ولا توقف للإنتاج. يُرفض كسر الجدول ويُرحَّل بمهنية إلى تراكم الأسبوع القادم.',
@@ -69,9 +77,11 @@ const TICKETS: IncomingTicket[] = [
     code: 'BRK-04',
     rime: 8,
     allowed: false,
+    labelShortAr: 'ترشيح تجميلي بسيط',
     labelShortEn: 'COSMETIC LEAK',
     titleAr: 'ترشيح تجميلي بسيط لا يهدد التشغيل',
     titleEn: 'Cosmetic Minor Seep / Touch-Up',
+    stampAr: 'يُرحَّل للقادم',
     stampEn: 'WAIT FOR NEXT WEEK',
     reasonAr:
       'أمر شغل تجميلي لا يستحق تمزيق خطة طاقم مُجهَّز. يدخل قائمة P4 للتخطيط مع العمرة القادمة.',
@@ -82,11 +92,11 @@ const TICKETS: IncomingTicket[] = [
 ];
 
 const DAYS = [
-  { key: 'SUN', job: 'PM-102' },
-  { key: 'MON', job: 'CBM-204' },
-  { key: 'TUE', job: 'WO-408' },
-  { key: 'WED', job: 'PM-118' },
-  { key: 'THU', job: 'WO-415' },
+  { key: 'SUN', labelAr: 'الأحد', job: 'PM-102' },
+  { key: 'MON', labelAr: 'الإثنين', job: 'CBM-204' },
+  { key: 'TUE', labelAr: 'الثلاثاء', job: 'WO-408' },
+  { key: 'WED', labelAr: 'الأربعاء', job: 'PM-118' },
+  { key: 'THU', labelAr: 'الخميس', job: 'WO-415' },
 ];
 
 export default function RimeBreakInGateVisual({
@@ -96,7 +106,12 @@ export default function RimeBreakInGateVisual({
   const isAr = lang === 'ar';
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const gridId = `${uid}-grid`;
+  const armClipId = `${uid}-arm-clip`;
   const active = TICKETS.find((t) => t.id === selectedId) ?? TICKETS[0];
+
+  const rtlTextStyle = isAr
+    ? ({ direction: 'rtl', unicodeBidi: 'plaintext' } as const)
+    : undefined;
 
   return (
     <figure
@@ -110,10 +125,10 @@ export default function RimeBreakInGateVisual({
             : 'Objective: Weekly frozen-schedule break-in gate — which incoming tickets break the board?'}
         </span>
         <span
-          dir="ltr"
+          dir={isAr ? 'rtl' : 'ltr'}
           className="rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] text-amber-300"
         >
-          SUN → THU FROZEN BOARD
+          {isAr ? 'الجدول الأسبوعي المجمَّد' : 'SUN → THU FROZEN BOARD'}
         </span>
       </div>
 
@@ -163,7 +178,7 @@ export default function RimeBreakInGateVisual({
           })}
         </div>
 
-        {/* SVG Magnetic Weekly Board + Gate Stamp */}
+        {/* SVG Magnetic Weekly Board + Mechanical Turnstile Barrier */}
         <svg
           viewBox="0 0 760 296"
           className="h-auto w-full rounded-lg border border-slate-300/90 bg-[#FBF9F5] dark:border-slate-700"
@@ -171,8 +186,8 @@ export default function RimeBreakInGateVisual({
           role="img"
           aria-label={
             isAr
-              ? 'لوحة الجدول الأسبوعي المغناطيسية مع بوابة فحص الأعمال الدخيلة'
-              : 'Magnetic weekly schedule wallboard with break-in gatekeeper stamp'
+              ? 'لوحة الجدول الأسبوعي المغناطيسية مع ذراع بوابة ميكانيكية لفحص الأعمال الدخيلة'
+              : 'Magnetic weekly schedule wallboard with mechanical break-in barrier arm'
           }
         >
           <defs>
@@ -189,6 +204,9 @@ export default function RimeBreakInGateVisual({
                 strokeWidth="0.6"
               />
             </pattern>
+            <clipPath id={armClipId}>
+              <rect x="334" y="106" width="60" height="8" rx="4" />
+            </clipPath>
             <marker
               id={`${uid}-arrow-ok`}
               viewBox="0 0 10 10"
@@ -198,7 +216,7 @@ export default function RimeBreakInGateVisual({
               markerHeight="7"
               orient="auto-start-reverse"
             >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#be123c" />
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669" />
             </marker>
             <marker
               id={`${uid}-arrow-wait`}
@@ -209,7 +227,7 @@ export default function RimeBreakInGateVisual({
               markerHeight="7"
               orient="auto-start-reverse"
             >
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#be123c" />
             </marker>
           </defs>
 
@@ -217,9 +235,9 @@ export default function RimeBreakInGateVisual({
 
           {/* Incoming Ticket Card (Left) */}
           <rect
-            x="24"
+            x="22"
             y="84"
-            width="166"
+            width="156"
             height="112"
             rx="8"
             fill="#ffffff"
@@ -227,38 +245,48 @@ export default function RimeBreakInGateVisual({
             strokeWidth="2.2"
           />
           <rect
-            x="24"
+            x="22"
             y="84"
-            width="166"
+            width="156"
             height="28"
             rx="6"
             fill={active.color}
           />
           <text
-            x="107"
+            x="100"
             y="102"
             textAnchor="middle"
             fill="#ffffff"
-            fontSize="10.5"
+            fontSize={isAr ? '11' : '10.5'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            INCOMING • {active.code}
+            {isAr ? `طلب وارد • ${active.code}` : `INCOMING • ${active.code}`}
           </text>
           <text
-            x="107"
-            y="134"
+            x="100"
+            y="135"
             textAnchor="middle"
             fill="#0f172a"
-            fontSize="10.5"
+            fontSize={isAr ? '11.5' : '10.5'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            {active.labelShortEn}
+            {isAr ? active.labelShortAr : active.labelShortEn}
           </text>
-          <rect x="54" y="150" width="106" height="30" rx="5" fill="#0f172a" />
+          <rect x="47" y="150" width="106" height="30" rx="5" fill="#0f172a" />
           <text
-            x="107"
+            x="100"
             y="169"
             textAnchor="middle"
             fill={active.allowed ? '#fda4af' : '#7dd3fc'}
@@ -269,62 +297,90 @@ export default function RimeBreakInGateVisual({
             RIME = {active.rime}
           </text>
 
-          {/* Gatekeeper Checkpoint (Center) */}
+          {/* Input connector */}
+          <line
+            x1="178"
+            y1="140"
+            x2="196"
+            y2="140"
+            stroke="#334155"
+            strokeWidth="2.2"
+          />
+
+          {/* Gatekeeper Checkpoint (Center Diamond) */}
           <polygon
-            points="276,82 344,140 276,198 208,140"
-            fill={active.allowed ? '#fff1f2' : '#f0fdfa'}
-            stroke={active.allowed ? '#be123c' : '#0f766e'}
+            points="258,82 320,140 258,198 196,140"
+            fill={active.allowed ? '#ecfdf5' : '#fff1f2'}
+            stroke={active.allowed ? '#059669' : '#be123c'}
             strokeWidth="2.4"
           />
           <text
-            x="276"
-            y="130"
+            x="258"
+            y="129"
             textAnchor="middle"
             fill="#0f172a"
-            fontSize="9.5"
+            fontSize={isAr ? '10.5' : '9.5'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            GATE CHECK
+            {isAr ? 'فحص البوابة' : 'GATE CHECK'}
           </text>
           <text
-            x="276"
+            x="258"
             y="146"
             textAnchor="middle"
-            fill={active.allowed ? '#be123c' : '#0f766e'}
-            fontSize="9"
+            fill={active.allowed ? '#047857' : '#be123c'}
+            fontSize={isAr ? '10.5' : '9.5'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            SAFETY / HALT?
+            {isAr ? 'سلامة / توقف؟' : 'SAFETY / HALT?'}
           </text>
           <text
-            x="276"
-            y="162"
+            x="258"
+            y="163"
             textAnchor="middle"
             fill="#475569"
-            fontSize="8.5"
+            fontSize="9.5"
             fontWeight="700"
             fontFamily="ui-monospace, SFMono-Regular, monospace"
           >
             RIME ≥ 75
           </text>
 
-          {/* Input connector */}
-          <line
-            x1="190"
-            y1="140"
-            x2="206"
-            y2="140"
-            stroke="#334155"
-            strokeWidth="2.2"
+          {/* Decision Connectors (Behind barrier arm) */}
+          <path
+            d="M 320 128 L 348 128 L 348 96 L 404 96"
+            fill="none"
+            stroke={active.allowed ? '#059669' : '#cbd5e1'}
+            strokeWidth={active.allowed ? 3 : 1.5}
+            strokeDasharray={active.allowed ? undefined : '5 4'}
+            markerEnd={active.allowed ? `url(#${uid}-arrow-ok)` : undefined}
+          />
+          <path
+            d="M 320 152 L 348 152 L 348 234 L 404 234"
+            fill="none"
+            stroke={!active.allowed ? '#be123c' : '#cbd5e1'}
+            strokeWidth={!active.allowed ? 3 : 1.5}
+            strokeDasharray={!active.allowed ? undefined : '5 4'}
+            markerEnd={!active.allowed ? `url(#${uid}-arrow-wait)` : undefined}
           />
 
           {/* Top Destination: Frozen Weekly Board (Sun -> Thu) */}
           <rect
-            x="398"
+            x="408"
             y="24"
-            width="338"
+            width="330"
             height="148"
             rx="9"
             fill="#f8fafc"
@@ -332,45 +388,64 @@ export default function RimeBreakInGateVisual({
             strokeWidth={active.allowed ? 2.4 : 1.5}
           />
           <rect
-            x="398"
+            x="408"
             y="24"
-            width="338"
+            width="330"
             height="28"
             rx="7"
             fill={active.allowed ? '#881337' : '#0f172a'}
           />
           <text
-            x="414"
+            x={isAr ? '724' : '422'}
             y="42"
+            textAnchor={isAr ? 'end' : 'start'}
             fill="#f8fafc"
-            fontSize="10"
+            fontSize={isAr ? '11' : '10'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            THIS WEEK • FROZEN SCHEDULE (W0)
+            {isAr
+              ? 'هذا الأسبوع • الجدول المجمَّد'
+              : 'THIS WEEK • FROZEN SCHEDULE (W0)'}
           </text>
           <text
-            x="722"
+            x={isAr ? '422' : '724'}
             y="42"
-            textAnchor="end"
+            textAnchor={isAr ? 'start' : 'end'}
             fill={active.allowed ? '#fecdd3' : '#86efac'}
-            fontSize="9"
+            fontSize={isAr ? '10.5' : '9.5'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            {active.allowed ? 'INTERRUPTED' : 'PROTECTED'}
+            {isAr
+              ? active.allowed
+                ? 'مُخترَق'
+                : 'محمي'
+              : active.allowed
+                ? 'INTERRUPTED'
+                : 'PROTECTED'}
           </text>
 
           {/* Sun - Thu day cards */}
           {DAYS.map((d, i) => {
-            const x = 410 + i * 64;
+            const x = 420 + i * 62;
             const replaced = active.allowed && d.key === 'TUE';
             return (
               <g key={d.key}>
                 <rect
                   x={x}
                   y="62"
-                  width="58"
+                  width="56"
                   height="96"
                   rx="5"
                   fill={replaced ? '#ffe4e6' : '#ffffff'}
@@ -380,50 +455,66 @@ export default function RimeBreakInGateVisual({
                 <rect
                   x={x}
                   y="62"
-                  width="58"
-                  height="20"
+                  width="56"
+                  height="21"
                   rx="4"
                   fill={replaced ? '#be123c' : '#e2e8f0'}
                 />
                 <text
-                  x={x + 29}
-                  y="75.5"
+                  x={x + 28}
+                  y="76"
                   textAnchor="middle"
                   fill={replaced ? '#ffffff' : '#334155'}
                   fontSize="9.5"
                   fontWeight="800"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  fontFamily={
+                    isAr
+                      ? 'ui-sans-serif, system-ui, sans-serif'
+                      : 'ui-monospace, SFMono-Regular, monospace'
+                  }
+                  style={rtlTextStyle}
                 >
-                  {d.key}
+                  {isAr ? d.labelAr : d.key}
                 </text>
                 {/* Magnetic pin */}
                 <circle
-                  cx={x + 29}
-                  cy="93"
+                  cx={x + 28}
+                  cy="94"
                   r="4"
                   fill={replaced ? '#be123c' : '#0284c7'}
                 />
                 <text
-                  x={x + 29}
-                  y="118"
+                  x={x + 28}
+                  y="119"
                   textAnchor="middle"
                   fill="#0f172a"
-                  fontSize="9"
+                  fontSize="9.5"
                   fontWeight="800"
                   fontFamily="ui-monospace, SFMono-Regular, monospace"
                 >
                   {replaced ? active.code : d.job}
                 </text>
                 <text
-                  x={x + 29}
-                  y="136"
+                  x={x + 28}
+                  y="138"
                   textAnchor="middle"
                   fill={replaced ? '#be123c' : '#64748b'}
-                  fontSize="7.8"
+                  fontSize={isAr ? '9.5' : '8.5'}
                   fontWeight="700"
-                  fontFamily="ui-monospace, SFMono-Regular, monospace"
+                  fontFamily={
+                    isAr
+                      ? 'ui-sans-serif, system-ui, sans-serif'
+                      : 'ui-monospace, SFMono-Regular, monospace'
+                  }
+                  style={rtlTextStyle}
                 >
-                  {replaced ? 'BREAK-IN' : 'KITTED'}
+                  {isAr
+                    ? replaced
+                      ? 'دخيل'
+                      : 'مُجهَّز'
+                    : replaced
+                      ? 'BREAK-IN'
+                      : 'KITTED'}
                 </text>
               </g>
             );
@@ -431,74 +522,142 @@ export default function RimeBreakInGateVisual({
 
           {/* Bottom Destination: Next Week Backlog Tray */}
           <rect
-            x="398"
+            x="408"
             y="196"
-            width="338"
+            width="330"
             height="76"
             rx="9"
-            fill={active.allowed ? '#f1f5f9' : '#ecfdf5'}
-            stroke={active.allowed ? '#94a3b8' : '#0f766e'}
+            fill={active.allowed ? '#f1f5f9' : '#fff1f2'}
+            stroke={active.allowed ? '#94a3b8' : '#be123c'}
             strokeWidth={active.allowed ? 1.4 : 2.4}
           />
           <rect
-            x="398"
+            x="408"
             y="196"
-            width="338"
+            width="330"
             height="24"
             rx="6"
-            fill={active.allowed ? '#475569' : '#0f766e'}
+            fill={active.allowed ? '#475569' : '#881337'}
           />
           <text
-            x="414"
+            x={isAr ? '724' : '422'}
             y="212"
+            textAnchor={isAr ? 'end' : 'start'}
             fill="#ffffff"
-            fontSize="10"
+            fontSize={isAr ? '11' : '10'}
             fontWeight="800"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            NEXT WEEK BACKLOG TRAY (W+1 / W+2)
+            {isAr
+              ? 'تراكم الأسبوع القادم (W+1)'
+              : 'NEXT WEEK BACKLOG TRAY (W+1 / W+2)'}
           </text>
           <text
-            x="414"
-            y="246"
+            x={isAr ? '724' : '422'}
+            y="249"
+            textAnchor={isAr ? 'end' : 'start'}
             fill="#334155"
-            fontSize="10.5"
+            fontSize={isAr ? '11.5' : '10.2'}
             fontWeight="700"
-            fontFamily="ui-monospace, SFMono-Regular, monospace"
+            fontFamily={
+              isAr
+                ? 'ui-sans-serif, system-ui, sans-serif'
+                : 'ui-monospace, SFMono-Regular, monospace'
+            }
+            style={rtlTextStyle}
           >
-            {active.allowed
-              ? 'WO-408 DISPLACED → RE-SCHEDULED TO W+1'
-              : `${active.code} STAGED CLEANLY → PLAN & KIT FOR W+1`}
+            {isAr
+              ? active.allowed
+                ? 'رُحِّل أمر WO-408 للتخطيط الأسبوع القادم'
+                : `تم تحويل ${active.code} للتجهيز للأسبوع القادم`
+              : active.allowed
+                ? 'WO-408 DISPLACED → RE-SCHEDULED TO W+1'
+                : `${active.code} STAGED CLEANLY → PLAN & KIT FOR W+1`}
           </text>
 
-          {/* Decision Connectors */}
-          <path
-            d="M 344 128 L 370 128 L 370 98 L 394 98"
-            fill="none"
-            stroke={active.allowed ? '#be123c' : '#cbd5e1'}
-            strokeWidth={active.allowed ? 3 : 1.5}
-            strokeDasharray={active.allowed ? undefined : '5 4'}
-            markerEnd={active.allowed ? `url(#${uid}-arrow-ok)` : undefined}
-          />
-          <path
-            d="M 344 152 L 370 152 L 370 234 L 394 234"
-            fill="none"
-            stroke={!active.allowed ? '#0f766e' : '#cbd5e1'}
-            strokeWidth={!active.allowed ? 3 : 1.5}
-            strokeDasharray={!active.allowed ? undefined : '5 4'}
-            markerEnd={!active.allowed ? `url(#${uid}-arrow-wait)` : undefined}
-          />
+          {/* Pivoting Mechanical Barrier / Turnstile Arm */}
+          <g>
+            {/* Floor pedestal base */}
+            <rect x="331" y="138" width="22" height="6" rx="2" fill="#1e293b" />
+            {/* Housing column */}
+            <rect
+              x="335"
+              y="102"
+              width="14"
+              height="38"
+              rx="4"
+              fill="#334155"
+              stroke="#0f172a"
+              strokeWidth="1.2"
+            />
+            {/* Beacon light atop housing */}
+            <circle
+              cx="342"
+              cy="97"
+              r="4.5"
+              fill={active.allowed ? '#10b981' : '#e11d48'}
+              stroke="#0f172a"
+              strokeWidth="1"
+            />
+            {/* Pivoting striped arm: lifts OPEN (-62deg, emerald) vs drops FLAT (0deg, crimson) */}
+            <g
+              style={{
+                transform: active.allowed ? 'rotate(-62deg)' : 'rotate(0deg)',
+                transformOrigin: '342px 110px',
+                transformBox: 'view-box',
+                transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="motion-reduce:transition-none"
+            >
+              <rect
+                x="334"
+                y="106"
+                width="60"
+                height="8"
+                rx="4"
+                fill={active.allowed ? '#059669' : '#be123c'}
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              {/* Crisp diagonal hazard stripes */}
+              <g clipPath={`url(#${armClipId})`}>
+                {[348, 362, 376, 390].map((sx) => (
+                  <path
+                    key={sx}
+                    d={`M ${sx} 105 L ${sx - 6} 115 L ${sx - 1} 115 L ${sx + 5} 105 Z`}
+                    fill="#f8fafc"
+                    opacity="0.9"
+                  />
+                ))}
+              </g>
+            </g>
+            {/* Pivot axle bolt */}
+            <circle
+              cx="342"
+              cy="110"
+              r="5.5"
+              fill="#cbd5e1"
+              stroke="#0f172a"
+              strokeWidth="1.4"
+            />
+            <circle cx="342" cy="110" r="2.2" fill="#0f172a" />
+          </g>
 
           {/* Tilted Rubber Stamp Decision */}
-          <g transform="translate(276, 246) rotate(-6)">
+          <g transform="translate(258, 246) rotate(-6)">
             <rect
               x="-88"
               y="-17"
               width="176"
               height="34"
               rx="4"
-              fill={active.allowed ? '#fff1f2' : '#ecfdf5'}
-              stroke={active.allowed ? '#be123c' : '#0f766e'}
+              fill={active.allowed ? '#ecfdf5' : '#fff1f2'}
+              stroke={active.allowed ? '#059669' : '#be123c'}
               strokeWidth="2.4"
               strokeDasharray="4 2"
             />
@@ -506,13 +665,18 @@ export default function RimeBreakInGateVisual({
               x="0"
               y="4.5"
               textAnchor="middle"
-              fill={active.allowed ? '#be123c' : '#0f766e'}
-              fontSize="11.5"
+              fill={active.allowed ? '#047857' : '#be123c'}
+              fontSize={isAr ? '13' : '11.5'}
               fontWeight="900"
-              fontFamily="ui-monospace, SFMono-Regular, monospace"
-              letterSpacing="0.8"
+              fontFamily={
+                isAr
+                  ? 'ui-sans-serif, system-ui, sans-serif'
+                  : 'ui-monospace, SFMono-Regular, monospace'
+              }
+              letterSpacing={isAr ? '0' : '0.8'}
+              style={rtlTextStyle}
             >
-              {active.stampEn}
+              {isAr ? active.stampAr : active.stampEn}
             </text>
           </g>
         </svg>
@@ -521,8 +685,8 @@ export default function RimeBreakInGateVisual({
         <div
           className={`mt-3 rounded-lg border p-3.5 text-sm ${
             active.allowed
-              ? 'border-rose-300 bg-rose-50/90 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-100'
-              : 'border-emerald-300 bg-emerald-50/90 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100'
+              ? 'border-emerald-300 bg-emerald-50/90 text-emerald-950 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-100'
+              : 'border-rose-300 bg-rose-50/90 text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-100'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -530,14 +694,16 @@ export default function RimeBreakInGateVisual({
               {isAr ? active.titleAr : active.titleEn}
             </span>
             <span
-              dir="ltr"
+              dir={isAr ? 'rtl' : 'ltr'}
               className={`rounded px-2 py-0.5 font-mono text-[11px] font-bold ${
                 active.allowed
-                  ? 'bg-rose-700 text-white'
-                  : 'bg-emerald-700 text-white'
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-rose-700 text-white'
               }`}
             >
-              {active.stampEn} • RIME {active.rime}
+              {isAr
+                ? `${active.stampAr} • RIME ${active.rime}`
+                : `${active.stampEn} • RIME ${active.rime}`}
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed">

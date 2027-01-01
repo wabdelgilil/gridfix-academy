@@ -156,6 +156,27 @@ export default function OeeWorldClassBenchmarkVisual({
     [scheduledHrs, oeePct]
   );
 
+  const scheduledBounds = useMemo(() => {
+    let minDay = DAYS_COUNT;
+    let maxDay = -1;
+    let minHour = HOURS_COUNT;
+    let maxHour = -1;
+    for (let d = 0; d < DAYS_COUNT; d += 1) {
+      for (let h = 0; h < HOURS_COUNT; h += 1) {
+        if (matrix[d][h] !== 'unscheduled') {
+          if (d < minDay) minDay = d;
+          if (d > maxDay) maxDay = d;
+          if (h < minHour) minHour = h;
+          if (h > maxHour) maxHour = h;
+        }
+      }
+    }
+    if (maxDay === -1) {
+      return { minDay: 0, maxDay: 0, minHour: 8, maxHour: 15 };
+    }
+    return { minDay, maxDay, minHour, maxHour };
+  }, [matrix]);
+
   const dayLabels = isAr ? DAY_LABELS_AR : DAY_LABELS_EN;
 
   const activePresetId = PRESETS.find(
@@ -239,108 +260,147 @@ export default function OeeWorldClassBenchmarkVisual({
             </div>
           </div>
 
-          {/* 7 × 24 Matrix (Forced LTR: 00:00 → 23:00 left-to-right) */}
+          {/* 7 × 24 Matrix framed by TWO crystal-clear denominator brackets */}
           <div className="overflow-x-auto pb-1">
-            <div dir="ltr" className="min-w-[580px]">
-              {/* Hour Axis */}
-              <div className="mb-1.5 grid grid-cols-[58px_1fr] items-end gap-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {isAr ? 'اليوم / الساعة' : 'Day / Hr'}
-                </span>
-                <div className="grid grid-cols-24 gap-[2px]">
-                  {Array.from({ length: HOURS_COUNT }, (_, hour) => (
-                    <span
-                      key={hour}
-                      className={`text-center font-mono text-[9px] leading-none ${
-                        hour % 3 === 0 || hour === 23
-                          ? 'font-bold text-slate-600 dark:text-slate-300'
-                          : 'text-transparent select-none'
-                      }`}
-                    >
-                      {String(hour).padStart(2, '0')}
-                    </span>
-                  ))}
+            <div dir="ltr" className="min-w-[580px] pt-3">
+              {/* OUTER SLATE BRACKET: TEEP = ALL 7×24 (168 h) */}
+              <div className="relative rounded-lg border-2 border-slate-500/80 bg-slate-100/50 px-3 pt-5 pb-3 dark:border-slate-400/70 dark:bg-slate-800/30">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-600 bg-slate-700 px-3 py-0.5 text-[11px] font-extrabold text-white shadow-sm dark:border-slate-400 dark:bg-slate-200 dark:text-slate-900">
+                  <span dir={isAr ? 'rtl' : 'ltr'}>
+                    {isAr
+                      ? 'TEEP = إجمالي ساعات الأسبوع (168 ساعة)'
+                      : 'TEEP = Total Week Hours (168 hr)'}
+                  </span>
                 </div>
-              </div>
 
-              {/* Day Rows */}
-              <div className="space-y-[3px]">
-                {matrix.map((row, dayIdx) => {
-                  const isWeekend = dayIdx >= 5;
-                  return (
-                    <div
-                      key={dayIdx}
-                      className="grid grid-cols-[58px_1fr] items-center gap-2"
-                    >
+                {/* Hour Axis */}
+                <div className="mb-1.5 grid grid-cols-[58px_1fr] items-end gap-2">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {isAr ? 'اليوم / الساعة' : 'Day / Hr'}
+                  </span>
+                  <div className="grid grid-cols-24 gap-[2px]">
+                    {Array.from({ length: HOURS_COUNT }, (_, hour) => (
                       <span
-                        className={`truncate text-[11px] font-bold ${
-                          isWeekend
-                            ? 'text-slate-500 dark:text-slate-400'
-                            : 'text-slate-800 dark:text-slate-200'
+                        key={hour}
+                        className={`text-center font-mono text-[9px] leading-none ${
+                          hour % 3 === 0 || hour === 23
+                            ? 'font-bold text-slate-600 dark:text-slate-300'
+                            : 'text-transparent select-none'
                         }`}
                       >
-                        {dayLabels[dayIdx]}
+                        {String(hour).padStart(2, '0')}
                       </span>
-                      <div className="grid grid-cols-24 gap-[2px]">
-                        {row.map((status, hourIdx) => {
-                          const isHovered =
-                            hovered?.day === dayIdx &&
-                            hovered?.hour === hourIdx;
-                          let cellClasses = '';
-                          let inlineStyle: React.CSSProperties | undefined;
+                    ))}
+                  </div>
+                </div>
 
-                          if (status === 'productive') {
-                            cellClasses =
-                              'border-emerald-700/60 bg-emerald-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] dark:border-emerald-400/60 dark:bg-emerald-500/90';
-                          } else if (status === 'loss-slow') {
-                            cellClasses =
-                              'border-amber-600/70 bg-amber-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] dark:border-amber-400/70 dark:bg-amber-500/90';
-                          } else if (status === 'loss-down') {
-                            cellClasses =
-                              'border-rose-700/70 bg-rose-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] dark:border-rose-400/70 dark:bg-rose-500/90';
-                          } else {
-                            cellClasses =
-                              'border-slate-300/90 bg-slate-200/80 dark:border-slate-700 dark:bg-slate-800/80';
-                            inlineStyle = {
-                              backgroundImage:
-                                'repeating-linear-gradient(-45deg, rgba(100,116,139,0.24) 0px, rgba(100,116,139,0.24) 2px, transparent 2px, transparent 6px)',
-                            };
-                          }
-
-                          return (
-                            <button
-                              key={hourIdx}
-                              type="button"
-                              aria-label={`${dayLabels[dayIdx]} ${formatHour(hourIdx)} - ${statusLabel(status)}`}
-                              onMouseEnter={() =>
-                                setHovered({
-                                  day: dayIdx,
-                                  hour: hourIdx,
-                                  status,
-                                })
-                              }
-                              onMouseLeave={() => setHovered(null)}
-                              onFocus={() =>
-                                setHovered({
-                                  day: dayIdx,
-                                  hour: hourIdx,
-                                  status,
-                                })
-                              }
-                              onBlur={() => setHovered(null)}
-                              style={inlineStyle}
-                              className={`h-5 w-full rounded-[3px] border transition-colors duration-150 motion-reduce:transition-none sm:h-[22px] ${cellClasses} ${
-                                isHovered
-                                  ? 'z-10 ring-2 ring-slate-900 dark:ring-white'
-                                  : ''
-                              }`}
-                            />
-                          );
-                        })}
-                      </div>
+                {/* Day Rows + INNER GLOWING OEE HIGHLIGHT BRACKET */}
+                <div className="relative space-y-[3px]">
+                  {/* Dynamic Inner Glowing Emerald/Sky Bracket wrapping scheduled shifts ONLY */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-[66px] right-0 z-10"
+                  >
+                    <div
+                      className="absolute rounded-[5px] border-2 border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.45)] transition-all duration-300 motion-reduce:transition-none dark:border-sky-400 dark:shadow-[0_0_14px_rgba(56,189,248,0.5)]"
+                      style={{
+                        top: `calc(${(scheduledBounds.minDay / DAYS_COUNT) * 100}% - 2px)`,
+                        height: `calc(${((scheduledBounds.maxDay - scheduledBounds.minDay + 1) / DAYS_COUNT) * 100}% + 4px)`,
+                        left: `calc(${(scheduledBounds.minHour / HOURS_COUNT) * 100}% - 2px)`,
+                        width: `calc(${((scheduledBounds.maxHour - scheduledBounds.minHour + 1) / HOURS_COUNT) * 100}% + 4px)`,
+                      }}
+                    >
+                      <span
+                        dir={isAr ? 'rtl' : 'ltr'}
+                        className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-600 bg-emerald-600 px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-sm dark:border-sky-400 dark:bg-sky-500 dark:text-slate-950"
+                      >
+                        {isAr
+                          ? `OEE = الساعات المجدولة فقط (${scheduledHrs} ساعة)`
+                          : `OEE = Scheduled Hours Only (${scheduledHrs} hr)`}
+                      </span>
                     </div>
-                  );
-                })}
+                  </div>
+
+                  {matrix.map((row, dayIdx) => {
+                    const isWeekend = dayIdx >= 5;
+                    return (
+                      <div
+                        key={dayIdx}
+                        className="grid grid-cols-[58px_1fr] items-center gap-2"
+                      >
+                        <span
+                          className={`truncate text-[11px] font-bold ${
+                            isWeekend
+                              ? 'text-slate-500 dark:text-slate-400'
+                              : 'text-slate-800 dark:text-slate-200'
+                          }`}
+                        >
+                          {dayLabels[dayIdx]}
+                        </span>
+                        <div className="grid grid-cols-24 gap-[2px]">
+                          {row.map((status, hourIdx) => {
+                            const isHovered =
+                              hovered?.day === dayIdx &&
+                              hovered?.hour === hourIdx;
+                            let cellClasses = '';
+                            let inlineStyle: React.CSSProperties | undefined;
+
+                            if (status === 'productive') {
+                              cellClasses =
+                                'border-emerald-700/60 bg-emerald-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] dark:border-emerald-400/60 dark:bg-emerald-500/90';
+                            } else if (status === 'loss-slow') {
+                              cellClasses =
+                                'border-amber-600/70 bg-amber-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] dark:border-amber-400/70 dark:bg-amber-500/90';
+                            } else if (status === 'loss-down') {
+                              cellClasses =
+                                'border-rose-700/70 bg-rose-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] dark:border-rose-400/70 dark:bg-rose-500/90';
+                            } else {
+                              cellClasses =
+                                'border-slate-300/90 bg-slate-200/80 dark:border-slate-700 dark:bg-slate-800/80';
+                              inlineStyle = {
+                                backgroundImage:
+                                  'repeating-linear-gradient(-45deg, rgba(100,116,139,0.24) 0px, rgba(100,116,139,0.24) 2px, transparent 2px, transparent 6px)',
+                              };
+                            }
+
+                            return (
+                              <button
+                                key={hourIdx}
+                                type="button"
+                                aria-label={`${dayLabels[dayIdx]} ${formatHour(hourIdx)} - ${statusLabel(status)}`}
+                                onMouseEnter={() =>
+                                  setHovered({
+                                    day: dayIdx,
+                                    hour: hourIdx,
+                                    status,
+                                  })
+                                }
+                                onMouseLeave={() => setHovered(null)}
+                                onFocus={() =>
+                                  setHovered({
+                                    day: dayIdx,
+                                    hour: hourIdx,
+                                    status,
+                                  })
+                                }
+                                onBlur={() => setHovered(null)}
+                                style={inlineStyle}
+                                className={`h-5 w-full rounded-[3px] border transition-colors duration-150 motion-reduce:transition-none sm:h-[22px] ${cellClasses} ${
+                                  isHovered
+                                    ? 'z-20 ring-2 ring-slate-900 dark:ring-white'
+                                    : ''
+                                }`}
+                              />
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Extra bottom clearance for the floating OEE pill when scheduled rows hit bottom */}
+                <div className="h-5" />
               </div>
             </div>
           </div>

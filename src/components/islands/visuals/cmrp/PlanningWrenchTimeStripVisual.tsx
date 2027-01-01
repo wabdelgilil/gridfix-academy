@@ -7,6 +7,7 @@ interface PlanningWrenchTimeStripVisualProps {
 interface StreamSlice {
   id: string;
   shortEn: string;
+  shortAr: string;
   labelAr: string;
   labelEn: string;
   unplannedMin: number;
@@ -19,7 +20,8 @@ interface StreamSlice {
 const STREAMS: StreamSlice[] = [
   {
     id: 'wrench',
-    shortEn: 'HANDS-ON TOOLS',
+    shortEn: 'WRENCH TIME',
+    shortAr: 'أداة فعلياً',
     labelAr: 'العمل المباشر بالأداة',
     labelEn: 'Hands-on-Tools',
     unplannedMin: 134,
@@ -33,6 +35,7 @@ const STREAMS: StreamSlice[] = [
   {
     id: 'parts',
     shortEn: 'PARTS HUNT',
+    shortAr: 'بحث قطع',
     labelAr: 'البحث عن القطع',
     labelEn: 'Parts Hunt',
     unplannedMin: 106,
@@ -46,6 +49,7 @@ const STREAMS: StreamSlice[] = [
   {
     id: 'tools',
     shortEn: 'TOOL FETCH',
+    shortAr: 'جلب أدوات',
     labelAr: 'جلب الأدوات',
     labelEn: 'Tool Fetch',
     unplannedMin: 62,
@@ -59,6 +63,7 @@ const STREAMS: StreamSlice[] = [
   {
     id: 'permits',
     shortEn: 'LOTO / PERMITS',
+    shortAr: 'تصاريح وعزل',
     labelAr: 'التصاريح والعزل',
     labelEn: 'LOTO / Permits',
     unplannedMin: 68,
@@ -72,6 +77,7 @@ const STREAMS: StreamSlice[] = [
   {
     id: 'travel',
     shortEn: 'TRANSIT',
+    shortAr: 'تنقل',
     labelAr: 'التنقل',
     labelEn: 'Transit',
     unplannedMin: 58,
@@ -85,6 +91,7 @@ const STREAMS: StreamSlice[] = [
   {
     id: 'scope',
     shortEn: 'SCOPE / BRIEF',
+    shortAr: 'نطاق العمل',
     labelAr: 'استيضاح النطاق',
     labelEn: 'Scope & Brief',
     unplannedMin: 52,
@@ -110,11 +117,14 @@ export default function PlanningWrenchTimeStripVisual({
 
   const totalH = 228;
   const topY = 58;
-  const leftX = 248;
-  const rightX = 562;
-  const colW = 104;
+  const leftX = 246;
+  const rightX = 550;
+  const colW = 100;
   const gap = 4;
   const usableH = totalH - gap * (STREAMS.length - 1);
+  const svgTextStyle = isAr
+    ? { direction: 'rtl' as const, unicodeBidi: 'plaintext' as const }
+    : undefined;
 
   let cyL = topY;
   const leftSegs = STREAMS.map((s) => {
@@ -136,9 +146,9 @@ export default function PlanningWrenchTimeStripVisual({
   const gainedFte = ((crew * (264 - 134)) / 134).toFixed(1);
 
   // Clockface arc helper (08:00 -> 16:00 mapped to full 360° shift dial)
-  const cx = 106;
+  const cx = 116;
   const cy = 166;
-  const r = 68;
+  const r = 64;
   const wtAngle = ((active.id === 'wrench' ? 264 : 134) / 480) * 360;
   const rad = ((wtAngle - 90) * Math.PI) / 180;
   const arcX = cx + r * Math.cos(rad);
@@ -217,10 +227,11 @@ export default function PlanningWrenchTimeStripVisual({
               fontSize="9.5"
               fontWeight="800"
               fill="#475569"
-              letterSpacing="1"
-              fontFamily="ui-monospace, monospace"
+              letterSpacing={isAr ? undefined : '1'}
+              fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+              style={svgTextStyle}
             >
-              480-MIN SHIFT DIAL
+              {isAr ? 'ساعة الوردية (480 د)' : '480-MIN SHIFT DIAL'}
             </text>
             <circle
               cx={cx}
@@ -248,7 +259,7 @@ export default function PlanningWrenchTimeStripVisual({
             <circle
               cx={cx}
               cy={cy}
-              r="28"
+              r="33"
               fill="#ffffff"
               stroke="#e2e8f0"
               strokeWidth="1.5"
@@ -266,21 +277,28 @@ export default function PlanningWrenchTimeStripVisual({
             </text>
             <text
               x={cx}
-              y={cy + 12}
+              y={cy + 13}
               textAnchor="middle"
-              fontSize="7.4"
+              fontSize="9.5"
               fontWeight="700"
               fill="#475569"
-              fontFamily="ui-monospace, monospace"
+              fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+              style={svgTextStyle}
             >
-              {active.id === 'wrench' ? 'PLANNED' : 'UNPLANNED'}
+              {isAr
+                ? active.id === 'wrench'
+                  ? 'مخطط'
+                  : 'عشوائي'
+                : active.id === 'wrench'
+                  ? 'PLANNED'
+                  : 'AD-HOC'}
             </text>
             {/* Hour tick labels */}
             <text
               x={cx}
               y={cy - r - 15}
               textAnchor="middle"
-              fontSize="8.5"
+              fontSize="9.5"
               fontWeight="700"
               fill="#334155"
               fontFamily="ui-monospace, monospace"
@@ -291,7 +309,7 @@ export default function PlanningWrenchTimeStripVisual({
               x={cx}
               y={cy + r + 23}
               textAnchor="middle"
-              fontSize="8.5"
+              fontSize="9.5"
               fontWeight="700"
               fill="#334155"
               fontFamily="ui-monospace, monospace"
@@ -302,7 +320,7 @@ export default function PlanningWrenchTimeStripVisual({
               x={cx + r + 15}
               y={cy + 3}
               textAnchor="start"
-              fontSize="8.5"
+              fontSize="9.5"
               fontWeight="700"
               fill="#334155"
               fontFamily="ui-monospace, monospace"
@@ -313,7 +331,7 @@ export default function PlanningWrenchTimeStripVisual({
               x={cx - r - 15}
               y={cy + 3}
               textAnchor="end"
-              fontSize="8.5"
+              fontSize="9.5"
               fontWeight="700"
               fill="#334155"
               fontFamily="ui-monospace, monospace"
@@ -323,9 +341,9 @@ export default function PlanningWrenchTimeStripVisual({
 
             {/* Single crisp leverage readout below dial */}
             <line
-              x1="36"
+              x1="40"
               y1="268"
-              x2="176"
+              x2="192"
               y2="268"
               stroke="#94a3b8"
               strokeWidth="1"
@@ -337,20 +355,26 @@ export default function PlanningWrenchTimeStripVisual({
               fontSize="11"
               fontWeight="800"
               fill="#0f766e"
-              fontFamily="ui-monospace, monospace"
+              fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+              style={svgTextStyle}
             >
-              +{gainedFte} VIRTUAL TECHS
+              {isAr
+                ? `+${gainedFte} فني افتراضي`
+                : `+${gainedFte} VIRTUAL TECHS`}
             </text>
             <text
               x={cx}
-              y="302"
+              y="303"
               textAnchor="middle"
-              fontSize="8.5"
+              fontSize="9.5"
               fontWeight="700"
               fill="#475569"
-              fontFamily="ui-monospace, monospace"
+              fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+              style={svgTextStyle}
             >
-              {`FOR ${crew}-TECH CREW (1.96x)`}
+              {isAr
+                ? `لطاقم ${crew} فني (1.96x)`
+                : `FOR ${crew}-TECH CREW (1.96x)`}
             </text>
           </g>
 
@@ -362,9 +386,10 @@ export default function PlanningWrenchTimeStripVisual({
             fontSize="10"
             fontWeight="800"
             fill="#be123c"
-            fontFamily="ui-monospace, monospace"
+            fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+            style={svgTextStyle}
           >
-            UNPLANNED (28%)
+            {isAr ? 'عشوائي (28%)' : 'UNPLANNED (28%)'}
           </text>
           <text
             x={rightX + colW / 2}
@@ -373,9 +398,10 @@ export default function PlanningWrenchTimeStripVisual({
             fontSize="10"
             fontWeight="800"
             fill="#047857"
-            fontFamily="ui-monospace, monospace"
+            fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+            style={svgTextStyle}
           >
-            PLANNED RTS (55%)
+            {isAr ? 'مخطط RTS (55%)' : 'PLANNED RTS (55%)'}
           </text>
 
           {/* Sankey connecting ribbons */}
@@ -430,12 +456,13 @@ export default function PlanningWrenchTimeStripVisual({
                     x={leftX + colW / 2}
                     y={L.y + L.h / 2 + 3.5}
                     textAnchor="middle"
-                    fontSize="8.8"
+                    fontSize="9.5"
                     fontWeight="800"
                     fill="#ffffff"
-                    fontFamily="ui-monospace, monospace"
+                    fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+                    style={svgTextStyle}
                   >
-                    {L.unplannedMin} min
+                    {isAr ? `${L.unplannedMin} د` : `${L.unplannedMin} min`}
                   </text>
                 )}
               </g>
@@ -467,24 +494,27 @@ export default function PlanningWrenchTimeStripVisual({
                     x={rightX + colW / 2}
                     y={R.y + R.h / 2 + 3.5}
                     textAnchor="middle"
-                    fontSize="8.8"
+                    fontSize="9.5"
                     fontWeight="800"
                     fill="#ffffff"
-                    fontFamily="ui-monospace, monospace"
+                    fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+                    style={svgTextStyle}
                   >
-                    {R.plannedMin} min
+                    {isAr ? `${R.plannedMin} د` : `${R.plannedMin} min`}
                   </text>
                 )}
                 {/* Right-side clean hairline labels */}
                 <text
-                  x={rightX + colW + 8}
+                  x={rightX + colW + 55}
                   y={R.y + R.h / 2 + 3}
-                  fontSize="7.4"
+                  textAnchor="middle"
+                  fontSize="9.5"
                   fontWeight={isAct ? '900' : '700'}
                   fill={isAct ? '#0f172a' : '#475569'}
-                  fontFamily="ui-monospace, monospace"
+                  fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+                  style={svgTextStyle}
                 >
-                  {R.shortEn}
+                  {isAr ? R.shortAr : R.shortEn}
                 </text>
               </g>
             );
@@ -492,23 +522,26 @@ export default function PlanningWrenchTimeStripVisual({
 
           {/* Bottom thin editorial delta line */}
           <line
-            x1="248"
-            y1="306"
-            x2="666"
-            y2="306"
+            x1="246"
+            y1="304"
+            x2="650"
+            y2="304"
             stroke="#cbd5e1"
             strokeWidth="1"
           />
           <text
-            x="457"
+            x="448"
             y="319"
             textAnchor="middle"
-            fontSize="9"
+            fontSize="9.5"
             fontWeight="800"
             fill="#334155"
-            fontFamily="ui-monospace, monospace"
+            fontFamily={isAr ? 'inherit' : 'ui-monospace, monospace'}
+            style={svgTextStyle}
           >
-            {`${active.shortEn}: ${active.unplannedMin}m → ${active.plannedMin}m (${active.plannedMin - active.unplannedMin >= 0 ? '+' : ''}${active.plannedMin - active.unplannedMin}m / TECH / DAY)`}
+            {isAr
+              ? `${active.shortAr}: من ${active.unplannedMin} إلى ${active.plannedMin} د (${active.plannedMin - active.unplannedMin >= 0 ? '+' : ''}${active.plannedMin - active.unplannedMin} د / فني / يوم)`
+              : `${active.shortEn}: ${active.unplannedMin}m → ${active.plannedMin}m (${active.plannedMin - active.unplannedMin >= 0 ? '+' : ''}${active.plannedMin - active.unplannedMin}m / TECH / DAY)`}
           </text>
         </svg>
       </div>

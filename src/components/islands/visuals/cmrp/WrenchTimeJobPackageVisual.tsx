@@ -239,11 +239,11 @@ export default function WrenchTimeJobPackageVisual({
               stroke="#0284c7"
               strokeWidth="1.4"
             />
-            <rect width="118" height="14" fill="#0284c7" />
+            <rect width="118" height="16" fill="#0284c7" />
             <text
               x="8"
-              y="10.5"
-              fontSize="7.5"
+              y="11.8"
+              fontSize="9.5"
               fontWeight="800"
               fill="#ffffff"
               fontFamily="ui-monospace, monospace"
@@ -363,12 +363,12 @@ export default function WrenchTimeJobPackageVisual({
                 stroke="#94a3b8"
                 strokeWidth="1"
               />
-              <rect x="18" y="6" width="44" height="14" rx="2" fill="#be123c" />
+              <rect x="15" y="5" width="50" height="16" rx="2" fill="#be123c" />
               <text
                 x="40"
-                y="16"
+                y="16.2"
                 textAnchor="middle"
-                fontSize="7"
+                fontSize="9.5"
                 fontWeight="800"
                 fill="#ffffff"
                 fontFamily="ui-monospace, monospace"
@@ -511,14 +511,14 @@ export default function WrenchTimeJobPackageVisual({
               </text>
               <text
                 x="0"
-                y="12"
+                y="13"
                 textAnchor="middle"
-                fontSize="8"
+                fontSize="9.5"
                 fontWeight="700"
                 fill="#b91c1c"
                 fontFamily="ui-monospace, monospace"
               >
-                POACHED NIGHT SHIFT
+                POACHED
               </text>
             </g>
           )}
@@ -603,10 +603,10 @@ export default function WrenchTimeJobPackageVisual({
               ))}
               {/* Calibration sticker */}
               <rect
-                x="36"
-                y="88"
-                width="24"
-                height="10"
+                x="30"
+                y="84"
+                width="36"
+                height="14"
                 rx="2"
                 fill="#fbbf24"
                 stroke="#92400e"
@@ -614,9 +614,9 @@ export default function WrenchTimeJobPackageVisual({
               />
               <text
                 x="48"
-                y="95.5"
+                y="94.5"
                 textAnchor="middle"
-                fontSize="5.6"
+                fontSize="9.5"
                 fontWeight="900"
                 fill="#0f172a"
                 fontFamily="ui-monospace, monospace"
@@ -642,7 +642,7 @@ export default function WrenchTimeJobPackageVisual({
                 x="40"
                 y="66"
                 textAnchor="middle"
-                fontSize="8"
+                fontSize="9.5"
                 fontWeight="800"
                 fill="#991b1b"
                 fontFamily="ui-monospace, monospace"
@@ -651,9 +651,9 @@ export default function WrenchTimeJobPackageVisual({
               </text>
               <text
                 x="40"
-                y="79"
+                y="80"
                 textAnchor="middle"
-                fontSize="8"
+                fontSize="9.5"
                 fontWeight="800"
                 fill="#991b1b"
                 fontFamily="ui-monospace, monospace"
@@ -666,7 +666,7 @@ export default function WrenchTimeJobPackageVisual({
           {/* Hairline editorial callout leaders outside the tray (clean drafting-plate style) */}
           <g
             fontFamily="ui-monospace, monospace"
-            fontSize="9.2"
+            fontSize="9.5"
             fontWeight="800"
             fill="#1e293b"
           >
@@ -734,7 +734,7 @@ export default function WrenchTimeJobPackageVisual({
             <text x="668" y="96" fill={planned ? '#0f766e' : '#991b1b'}>
               04. TORQUE
             </text>
-            <text x="668" y="109" fill="#475569" fontSize="8">
+            <text x="668" y="110" fill="#475569" fontSize="9.5">
               {planned ? 'CAL. OK' : 'MISSING'}
             </text>
           </g>

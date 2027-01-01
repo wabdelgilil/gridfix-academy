@@ -130,7 +130,7 @@ function BrakeDisc3DSvg({
 
   return (
     <svg
-      viewBox="0 0 280 218"
+      viewBox="0 0 280 224"
       className="h-auto w-full max-w-[270px]"
       style={{ direction: 'ltr' }}
       role="img"
@@ -447,9 +447,9 @@ function BrakeDisc3DSvg({
           strokeDasharray="2 2"
         />
         <text
-          x="199"
-          y="159"
-          fontSize="7.6"
+          x="196"
+          y="164"
+          fontSize="9.5"
           fontWeight="700"
           fill={badgeColor}
           fontFamily="monospace"
@@ -462,7 +462,7 @@ function BrakeDisc3DSvg({
       <text
         x="14"
         y="17"
-        fontSize="8.2"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
@@ -470,10 +470,10 @@ function BrakeDisc3DSvg({
         VENTED ROTOR
       </text>
       <rect
-        x="184"
-        y="6"
-        width="82"
-        height="16"
+        x="170"
+        y="5"
+        width="96"
+        height="18"
         rx="4"
         fill={badgeBg}
         stroke={badgeColor}
@@ -481,10 +481,10 @@ function BrakeDisc3DSvg({
         strokeWidth="0.9"
       />
       <text
-        x="225"
-        y="16.8"
+        x="218"
+        y="17.5"
         textAnchor="middle"
-        fontSize="7.4"
+        fontSize="9.5"
         fontWeight="700"
         fill={badgeColor}
         fontFamily="monospace"
@@ -496,18 +496,18 @@ function BrakeDisc3DSvg({
       <text
         x={barX}
         y="188"
-        fontSize="7.3"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
       >
-        LIFE η: {eta.toLocaleString()}h
+        η: {eta.toLocaleString()}h
       </text>
       <text
         x={barX + barW}
         y="188"
         textAnchor="end"
-        fontSize="7.3"
+        fontSize="9.5"
         fontWeight="700"
         fill="#5eead4"
         fontFamily="monospace"
@@ -567,19 +567,19 @@ function BrakeDisc3DSvg({
       />
       <text
         x={barX}
-        y="212"
-        fontSize="6.8"
-        fill="#64748b"
+        y="217"
+        fontSize="9.5"
+        fill="#94a3b8"
         fontFamily="monospace"
       >
         0h
       </text>
       <text
         x={barX + barW}
-        y="212"
+        y="217"
         textAnchor="end"
-        fontSize="6.8"
-        fill="#64748b"
+        fontSize="9.5"
+        fill="#94a3b8"
         fontFamily="monospace"
       >
         10,000h
@@ -647,7 +647,7 @@ function BallBearing3DSvg({
 
   return (
     <svg
-      viewBox="0 0 280 218"
+      viewBox="0 0 280 224"
       className="h-auto w-full max-w-[270px]"
       style={{ direction: 'ltr' }}
       role="img"
@@ -934,7 +934,7 @@ function BallBearing3DSvg({
       <text
         x="14"
         y="17"
-        fontSize="8"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
@@ -942,10 +942,10 @@ function BallBearing3DSvg({
         BEARING 6208
       </text>
       <rect
-        x="184"
-        y="6"
-        width="82"
-        height="16"
+        x="172"
+        y="5"
+        width="94"
+        height="18"
         rx="4"
         fill={badgeBg}
         stroke={badgeColor}
@@ -953,10 +953,10 @@ function BallBearing3DSvg({
         strokeWidth="0.9"
       />
       <text
-        x="225"
-        y="16.8"
+        x="219"
+        y="17.5"
         textAnchor="middle"
-        fontSize="7.4"
+        fontSize="9.5"
         fontWeight="700"
         fill={badgeColor}
         fontFamily="monospace"
@@ -968,18 +968,18 @@ function BallBearing3DSvg({
       <text
         x={barX}
         y="188"
-        fontSize="7.3"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
       >
-        LIFE η: {eta.toLocaleString()}h
+        η: {eta.toLocaleString()}h
       </text>
       <text
         x={barX + barW}
         y="188"
         textAnchor="end"
-        fontSize="7.3"
+        fontSize="9.5"
         fontWeight="700"
         fill="#5eead4"
         fontFamily="monospace"
@@ -1024,19 +1024,19 @@ function BallBearing3DSvg({
       />
       <text
         x={barX}
-        y="212"
-        fontSize="6.8"
-        fill="#64748b"
+        y="217"
+        fontSize="9.5"
+        fill="#94a3b8"
         fontFamily="monospace"
       >
         0h
       </text>
       <text
         x={barX + barW}
-        y="212"
+        y="217"
         textAnchor="end"
-        fontSize="6.8"
-        fill="#64748b"
+        fontSize="9.5"
+        fill="#94a3b8"
         fontFamily="monospace"
       >
         10,000h
@@ -1074,11 +1074,7 @@ function ControlValve3DSvg({
 
   const lcdBg = isInfant ? '#450a0a' : isRandom ? '#451a03' : '#064e3b';
   const lcdBorder = isInfant ? '#f87171' : isRandom ? '#fbbf24' : '#34d399';
-  const lcdText = isInfant
-    ? 'EARLY FAULT'
-    : isRandom
-      ? 'RANDOM RISK'
-      : 'WEAR-OUT OK';
+  const lcdText = isInfant ? 'FAULT' : isRandom ? 'RANDOM' : 'WEAR-OUT';
   const lcdTextColor = isInfant ? '#fecaca' : isRandom ? '#fde68a' : '#a7f3d0';
 
   const domeStops = isInfant
@@ -1103,7 +1099,7 @@ function ControlValve3DSvg({
 
   return (
     <svg
-      viewBox="0 0 280 218"
+      viewBox="0 0 280 224"
       className="h-auto w-full max-w-[270px]"
       style={{ direction: 'ltr' }}
       role="img"
@@ -1429,10 +1425,10 @@ function ControlValve3DSvg({
         strokeWidth="4"
       />
       <rect
-        x="173"
-        y="61"
-        width="76"
-        height="36"
+        x="171"
+        y="60"
+        width="96"
+        height="40"
         rx="4"
         fill={`url(#${ctrlId})`}
         stroke={lcdBorder}
@@ -1441,20 +1437,20 @@ function ControlValve3DSvg({
       />
       {/* Backlit LCD status screen reacting to beta */}
       <rect
-        x="178"
-        y="67"
-        width="52"
-        height="13"
+        x="176"
+        y="65"
+        width="68"
+        height="16"
         rx="2"
         fill={lcdBg}
         stroke={lcdBorder}
         strokeWidth="0.9"
       />
       <text
-        x="204"
-        y="76"
+        x="210"
+        y="76.5"
         textAnchor="middle"
-        fontSize="5.8"
+        fontSize="9.5"
         fontWeight="700"
         fill={lcdTextColor}
         fontFamily="monospace"
@@ -1463,38 +1459,38 @@ function ControlValve3DSvg({
       </text>
       {/* Pulsing status LED */}
       <circle
-        cx="239"
-        cy="73.5"
+        cx="255"
+        cy="73"
         r="5.5"
         fill={ledPingColor}
         opacity="0.5"
         className={ledPingClass}
       />
       <circle
-        cx="239"
-        cy="73.5"
+        cx="255"
+        cy="73"
         r="3"
         fill={ledCoreColor}
         stroke="#ffffff"
         strokeWidth="0.8"
       />
       <text
-        x="211"
-        y="91"
+        x="219"
+        y="94"
         textAnchor="middle"
-        fontSize="5.8"
+        fontSize="9.5"
         fontWeight="700"
-        fill="#94a3b8"
+        fill="#cbd5e1"
         fontFamily="monospace"
       >
-        4-20mA • η={eta.toLocaleString()}
+        4-20 mA
       </text>
 
       {/* Top label */}
       <text
         x="14"
         y="17"
-        fontSize="8.2"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
@@ -1506,18 +1502,18 @@ function ControlValve3DSvg({
       <text
         x={barX}
         y="188"
-        fontSize="7.3"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
       >
-        LIFE η: {eta.toLocaleString()}h
+        η: {eta.toLocaleString()}h
       </text>
       <text
         x={barX + barW}
         y="188"
         textAnchor="end"
-        fontSize="7.3"
+        fontSize="9.5"
         fontWeight="700"
         fill="#5eead4"
         fontFamily="monospace"
@@ -1562,19 +1558,19 @@ function ControlValve3DSvg({
       />
       <text
         x={barX}
-        y="212"
-        fontSize="6.8"
-        fill="#64748b"
+        y="217"
+        fontSize="9.5"
+        fill="#94a3b8"
         fontFamily="monospace"
       >
         0h
       </text>
       <text
         x={barX + barW}
-        y="212"
+        y="217"
         textAnchor="end"
-        fontSize="6.8"
-        fill="#64748b"
+        fontSize="9.5"
+        fill="#94a3b8"
         fontFamily="monospace"
       >
         10,000h
@@ -1698,7 +1694,7 @@ function FixedEtaColumnsSvg({ uid }: { uid: string }) {
         x="52"
         y="123"
         textAnchor="middle"
-        fontSize="9"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
@@ -1751,7 +1747,7 @@ function FixedEtaColumnsSvg({ uid }: { uid: string }) {
         x="128"
         y="123"
         textAnchor="middle"
-        fontSize="9"
+        fontSize="9.5"
         fontWeight="700"
         fill="#94a3b8"
         fontFamily="monospace"
@@ -2391,7 +2387,7 @@ export default function WeibullEtaSurvivalVisual({
                   x={etaBadgeX + 68}
                   y={etaY + 2}
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="9.5"
                   fill="#fecdd3"
                   fontFamily="monospace"
                 >
