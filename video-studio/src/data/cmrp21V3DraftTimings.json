@@ -1,0 +1,93 @@
+{
+  "lessonId": "lesson-cmrp-2-1",
+  "version": "v3",
+  "status": "draft",
+  "fps": 30,
+  "totalFrames": 21000,
+  "chapters": [
+    {
+      "id": "ch01_hook_triage",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 3300,
+      "subBeats": {
+        "erScene": 165,
+        "plantFlip": 1122,
+        "fourSteps": 1848,
+        "loudestWarn": 2640
+      }
+    },
+    {
+      "id": "ch02_pareto_spares",
+      "mode": "editorial",
+      "startFrame": 3300,
+      "durationFrames": 3000,
+      "subBeats": {
+        "paretoBars": 240,
+        "tierA": 840,
+        "tierB": 1440,
+        "tierC": 1920,
+        "mythRotor": 2400
+      }
+    },
+    {
+      "id": "ch03_risk_matrix_safety",
+      "mode": "editorial",
+      "startFrame": 6300,
+      "durationFrames": 3450,
+      "subBeats": {
+        "riskEq": 276,
+        "fourDims": 966,
+        "psvScene": 1863,
+        "overrideStamp": 2691
+      }
+    },
+    {
+      "id": "ch04_redundancy_rime",
+      "mode": "editorial",
+      "startFrame": 9750,
+      "durationFrames": 3300,
+      "subBeats": {
+        "pidSolo": 264,
+        "pidStandby": 1122,
+        "pumpDrain": 1848,
+        "rimeJump": 2574
+      }
+    },
+    {
+      "id": "ch05_scada_redundancy_lab",
+      "mode": "scada",
+      "startFrame": 13050,
+      "durationFrames": 3600,
+      "subBeats": {
+        "inputs": 288,
+        "soloCase": 1008,
+        "onePlusOne": 1872,
+        "nPlusOne": 2808
+      }
+    },
+    {
+      "id": "ch06_exam_challenge",
+      "mode": "editorial",
+      "startFrame": 16650,
+      "durationFrames": 2700,
+      "subBeats": {
+        "options": 540,
+        "countdown": 1080,
+        "reveal": 1350,
+        "traps": 1944
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "mode": "editorial",
+      "startFrame": 19350,
+      "durationFrames": 1650,
+      "subBeats": {
+        "pillars": 198,
+        "bridgeNext": 858,
+        "ctaPlatform": 1188
+      }
+    }
+  ]
+}

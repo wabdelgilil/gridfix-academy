@@ -5,18 +5,18 @@ station: station-cmrp-6
 number: "6.2"
 title: "بطاقة الأداء المتوازن (BSC) ومؤشرات Leading vs Lagging"
 titleEn: "Balanced Scorecard & Reliability KPIs (MTBF, MTTR, Avail)"
-minutes: 40
+minutes: 45
 order: 2
 objectives:
-  - "أن يشرح المتعلم أبعاد بطاقة الأداء المتوازن (BSC) الأربعة لكابلان ونورتون."
-  - "أن يفرق بين المؤشرات القيادية (Leading) والمؤشرات التأخيرية (Lagging) ويوظف كلاً منهما."
-  - "أن يحسب متوسط الوقت بين الأعطال (MTBF) ومتوسط وقت الإصلاح (MTTR) والإتاحة التشغيلية."
-  - "أن يشخص التناقض بين الالتزام الوقائي المرتفع والأعطال المتزايدة (التأشير الشكلي)."
+  - "أن يشرح المتعلم أبعاد بطاقة الأداء المتوازن (BSC) الأربعة لكابلان ونورتون وعلاقتها السببية."
+  - "أن يميّز بدقة بين المؤشرات القيادية (Leading) والتأخيرية (Lagging) ويوظف كل نوع في قرارات الصيانة."
+  - "أن يحسب متوسط الوقت بين الأعطال (MTBF) ومتوسط زمن الإصلاح (MTTR) والإتاحة الذاتية والتشغيلية."
+  - "أن يشخّص تناقض الالتزام الوقائي المرتفع مع تصاعد الأعطال (التأشير الشكلي) وارتفاع زمن الإصلاح."
 objectivesEn:
-  - "Explain the four Balanced Scorecard (BSC) perspectives of Kaplan and Norton."
-  - "Distinguish leading from lagging indicators and use each correctly."
-  - "Calculate MTBF, MTTR, and operational availability."
-  - "Diagnose high PM compliance paired with rising failures (pencil whipping)."
+  - "Explain the four Balanced Scorecard (BSC) perspectives of Kaplan and Norton and their causal linkage."
+  - "Distinguish leading from lagging indicators and apply each correctly in maintenance decisions."
+  - "Calculate MTBF, MTTR, inherent availability (Ai), and operational availability (Ao)."
+  - "Diagnose high PM compliance paired with rising breakdowns (pencil whipping) and MTTR spikes."
 hasTool: true
 toolName: "محاكي بطاقة الأداء"
 toolNameEn: "Balanced Scorecard Simulator"
@@ -40,6 +40,9 @@ import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import BalancedScorecard from '../../../components/islands/tools/cmrp/BalancedScorecard.tsx';
 import LeadingLaggingGaugeVisual from '../../../components/islands/visuals/cmrp/LeadingLaggingGaugeVisual.tsx';
 import BscMtbfVisual from '../../../components/islands/visuals/cmrp/BscMtbfVisual.tsx';
+import MtbfMttrTimelineVisual from '../../../components/islands/visuals/cmrp/MtbfMttrTimelineVisual.tsx';
+import PencilWhippingRadarVisual from '../../../components/islands/visuals/cmrp/PencilWhippingRadarVisual.tsx';
+import KpiDominoChainVisual from '../../../components/islands/visuals/cmrp/KpiDominoChainVisual.tsx';
 import { quizCmrp62 } from '../../../data/quiz/cmrp/quiz-cmrp-6-2';
 
 <LangSection lang="ar">
@@ -48,97 +51,270 @@ import { quizCmrp62 } from '../../../data/quiz/cmrp/quiz-cmrp-6-2';
   variant="start"
   lang="ar"
   stepLabel="STEP 19 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 6.1"
-  headline="مستحيل تسوق عربية وإنت باصص في المراية الخلفية بس!"
-  body="اللي بيحاسب مدير الصيانة على «كام صرفت الشهر اللي فات؟» بس بيبص في المراية الخلفية. في درس النهارده هنوازن الأبعاد الأربعة في بطاقة الأداء المتوازن (BSC)، ونكشف لغز «التأشير الشكلي» (Pencil Whipping)!"
-  question="لو الالتزام بالصيانة الوقائية 98% ممتاز، لكن الأعطال المفاجئة في نفس الوقت بتزيد... إيه اللي بيحصل في الخفاء؟"
+  eyebrow="أين نقف من القصة؟ — نواصل من درس 6.1 (ISO 55000)"
+  headline="لا يمكن قيادة سيارة للأمام والعيون معلّقة بالمرآة الخلفية وحدها"
+  body="في الدرس السابق وضعنا سياسة إدارة الأصول ومحاذاة الأهداف مع استراتيجية المؤسسة وفق معيار ISO 55000. اليوم نحوّل تلك الاستراتيجية إلى لوحة قيادة حقيقية تقيس المسار لا الماضي وحده، وتكشف الأرقام المخادعة قبل أن تتحول إلى أعطال باهظة."
+  question="إذا أظهر تقرير الصيانة التزاماً وقائياً قدره 98% بينما تتصاعد الأعطال المفاجئة في الشهر نفسه، فأين يختبئ الخلل الحقيقي؟"
 />
 
-## 1. قبل المصنع: تابلوه العربية vs المراية الخلفية!
+## 1. الزجاج الأمامي مقابل المرآة الخلفية: المؤشرات القيادية والتأخيرية
 
-بدّل بين **تشبيه العربية** و**جوه المصنع** وشوف الفرق في 5 ثوانٍ:
+تصوّر مهندساً يقود سيارته على طريق سريع ليلاً وهو ينظر طوال الرحلة إلى المرآة الخلفية فقط. ستخبره المرآة بدقة متناهية كم كيلومتراً قطع، وكم مرة انحرف عن المسار في الدقيقة الماضية، لكنها لن تنبّهه أبداً إلى منحنى حاد أو حاجز إسمنتي ينتظره بعد مئة متر. في إدارة الصيانة والموثوقية، تقع كثير من المصانع في الفخ نفسه تماماً حين تقيس أداء فريقها بعدد ساعات التوقف غير المخططة أو الفاتورة الشهرية أو عدد الحوادث فقط.
+
+هذه المقاييس تُسمّى <TermDecoder client:load lang="ar" term="Lagging KPI" fullName="Lagging Indicator" plain="مؤشر يقيس نتيجة حدثت بالفعل في الماضي ولا يمكن تغييرها بأثر رجعي." analogy="المرآة الخلفية في السيارة: توثّق ما فات فقط." />؛ فهي ضرورية لمراجعة الصدق والمساءلة أمام القيادة العليا، لكنها لا تخبر المشرف أو المخطّط بما ينبغي فعله صباح الغد في الورشة. في المقابل، هناك <TermDecoder client:load lang="ar" term="Leading KPI" fullName="Leading Indicator" plain="مؤشر يقيس مدخلات وأفعالاً نتحكم فيها اليوم قبل وقوع العطل أو التوقف." analogy="الزجاج الأمامي وعدادات الوقود والحرارة: تمكّنك من التصرف قبل التوقف." />. وفق منهجية جمعية محترفي الصيانة والموثوقية (SMRP)، العلاقة بين الاثنين علاقة سبب بنتيجة: القيادة الجيدة اليوم هي التي تصنع نتيجة ممتازة في الشهر القادم.
 
 <LeadingLaggingGaugeVisual client:visible lang="ar" />
 
-## 2. بطاقة الأداء المتوازن (<TermDecoder client:load lang="ar" term="BSC" fullName="Balanced Scorecard" plain="إطار من 4 أبعاد بيمنع التركيز على المال بس: تعلم ونمو ← عمليات داخلية ← عملاء ← نتائج مالية." analogy="زي شهادة صحة كاملة بتقيس القلب والضغط والسكر مش الوزن لوحده." />)
+الخطر الأكبر في الاعتماد على مؤشر تأخيري وحيد لا يقتصر على ضعف الرؤية المبكرة، بل يمتد إلى تشويه السلوك البشري. حين يرتبط تقييم مدير الصيانة أو مكافأة الفريق بساعات التوقف وحدها، ينشأ دافع صامت لإخفاء التوقفات الصغيرة، أو تسجيل العطل كفترة انتظار إنتاجي، أو تأجيل الصيانات الوقائية الضرورية حتى لا تظهر أرقام التوقف في تقرير الربع الحالي. النتيجة الحتمية هي تراكم الدَّين الفني حتى تنفجر المعدة الحرجة بعطل طويل ومكلف.
 
-<Infographic
-  title="الأبعاد الأربعة لبطاقة الأداء المتوازن (BSC)"
-  cols={4}
-  items={[
-    { title: 'المالي (Financial)', detail: 'بمَ يبدو الأمر للمساهمين؟ تكلفة الصيانة كنسبة من ERV.', icon: '💰', color: 'sky' },
-    { title: 'العملاء (Customer)', detail: 'الإتاحة التشغيلية والتلبية في الموعد للإنتاج.', icon: '🤝', color: 'teal' },
-    { title: 'العمليات الداخلية', detail: 'الالتزام بالجدول الأسبوعي ونسبة العمل الاستباقي.', icon: '⚙️', color: 'brand' },
-    { title: 'التعلم والنمو', detail: 'قدرات الغد: التدريب ومصفوفة الجدارات.', icon: '📚', color: 'rose' },
-  ]}
-  caption="العلاقة سببية من الأسفل للأعلى: حسّن القيادي (التدريب والتخطيط) تتحسن النتائج المالية تلقائياً."
-/>
+### قانون جودهارت وتصميم حزمة مؤشرات متكاملة
+
+تُعبّر قاعدة شهيرة في علم الإدارة عن هذه الظاهرة بقولها: «حين يتحول مقياس رقمي إلى هدف وحيد للمحاسبة، يفقد قدرته كمقياس صادق». في أرض المصنع تتجلى هذه المخاطر في صور يومية مألوفة لكل مهندس صيانة:
+
+- **تلاعب التصنيف:** قد يسجّل فريق الوردية عطل مضخة التغذية على أنه «انتظار خامة» أو «ضبط تشغيلي» لحماية مؤشر التوقف غير المخطط من الصعود في التقرير الشهري.
+- **إخفاء التوقفات المتكررة القصيرة:** يتجاهل المشغلون توقفات مدتها عشر دقائق يعيدون تشغيلها بأنفسهم، فتختفي من سجل CMMS بينما تلتهم هذه التوقفات ساعات إنتاج كاملة وتنذر بعطل جذري قادم.
+- **تجميد الصيانة الوقائية:** عند اشتداد الضغط الإنتاجي لإغلاق الشهر بأقل تكلفة ظاهرة، تُرحّل أوامر الصيانة الوقائية وتُلغى فحوصات الزيت والاهتزاز، فيتحسن الرقم المالي لشهر واحد وتتهيأ الأرضية لسلسلة أعطال مكلفة في الربع التالي.
+
+لذلك توصي منهجية SMRP بإدارة كل هدف تشغيلي عبر زوج متكامل من المؤشرات: مؤشر قيادي يراقب جودة الفعل اليومي، ومؤشر تأخيري يتحقق من صحة النتيجة الفعلية. بهذا التوازن يصبح إخفاء المشاكل عديم الجدوى لأن كل رقم يختبر صدق الرقم الآخر.
 
 <Comparison
-  title="مؤشرات قيادية أم تأخيرية؟"
+  title="مقارنة سريعة: مؤشرات قيادية أم تأخيرية؟"
   sides={[
     {
       label: 'تأخيرية (Lagging)',
       color: 'rose',
-      items: ['نتائج بعد وقوعها (مرآة خلفية)', 'ساعات التوقف غير المخططة', 'التكلفة الإجمالية والحوادث', 'MTTR و MTBF'],
+      items: [
+        'ساعات التوقف غير المخططة وتكرار الأعطال',
+        'تكلفة الصيانة الإجمالية كنسبة من ERV',
+        'معدل الحوادث القابلة للتسجيل (TRIR)',
+        'MTBF و MTTR والإتاحة التشغيلية الفعلية',
+      ],
     },
     {
       label: 'قيادية (Leading)',
       color: 'teal',
-      items: ['مدخلات نتحكم بها اليوم (عداد السرعة والوقود)', 'الالتزام بالصيانة الوقائية', 'مسارات الفحص التنبؤي (PdM)', 'التدريب ونسبة تجهيز القطع (Kitting)'],
+      items: [
+        'الالتزام بالجدول الأسبوعي (Schedule Compliance)',
+        'نسبة إنجاز مسارات المراقبة المشروطة (CBM/PdM)',
+        'نسبة أوامر الشغل المجهزة مسبقاً بالقطع (Kitting)',
+        'ساعات التدريب وتغطية مصفوفة الجدارات',
+      ],
     },
   ]}
-  caption="القيادي مدخل يُدار؛ التأخيري نتيجة تُروى."
+  caption="القاعدة التشغيلية: المؤشر القيادي يُدار يومياً في الميدان؛ والمؤشر التأخيري يُقرأ للتحقق من صدق الأثر."
 />
 
-## 3. مراجعة سريعة على حسابات الموثوقية
-
-وحدة مجدولة **1000 ساعة**، توقفت **4 مرات** بإجمالي **20 ساعة**:
-- التشغيل الصافي = `1000 − 20 = 980` ساعة.
-- `MTBF = 980 ÷ 4 = 245` ساعة.
-- `MTTR = 20 ÷ 4 = 5` ساعات.
-- `الإتاحة = 245 ÷ (245 + 5) = 98.0%`.
-
-<BscMtbfVisual client:visible lang="ar" />
-
-<QuickCheck
-  client:load
-  lang="ar"
-  question="فخ الامتحان الأشهر: الالتزام الوقائي 98% (قيادي رائع!) لكن الأعطال المفاجئة عمالة تنفجر وتزيد (تأخيري كارثي!). تشخيصك إيه؟"
-  hint="فكر: هل الفحص بيتعمل بجد على المعدة ولا مجرد علامة صح على الورق؟"
-  options={[
-    {
-      label: 'نضاعف عدد مهام الصيانة الوقائية الحالية فوراً.',
-      isCorrect: false,
-      feedback: 'مضاعفة مهام غلط أو غير مبنية على RCM هتزود التدخل البشري وتضاعف الأعطال!',
-    },
-    {
-      label: 'ظاهرة التأشير الشكلي (Pencil Whipping) أو مهام PM غير مبنية على RCM.',
-      isCorrect: true,
-      feedback: 'ممتاز! إغلاق ورقي بدون فحص حقيقي أو مهام في غير محلها هما التفسير الوحيد للتناقض ده.',
-    },
-  ]}
-/>
-
-<Callout type="warn">
-**تشخيص ارتفاع MTTR:** لما يطول وقت الإصلاح، المشكلة مش متانة المعدة — المشكلة **سرعة الاستجابة** (انتظار قطع، غياب حزم عمل، نقص أدوات وتدريب). العلاج: تجهيز القطع مسبقاً (Kitting) والتخطيط، مش شراء ماكينة جديدة!
+<Callout type="myth">
+**خرافة شائعة:** يعتقد بعض المديرين أن المؤشرات القيادية وحدها تكفي ويمكن الاستغناء عن المؤشرات التأخيرية. الحقيقة الهندسية أن المؤشر القيادي بلا مرآة تأخيرية يتحول إلى نشاط شكلي معزول عن الواقع؛ فقد تجد مصنعاً يفخر بالتزام وقائي مرتفع بينما تنهار إتاحته التشغيلية لأن المهام نفسها غير مناسبة.
 </Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="لو زمن الإصلاح (MTTR) ارتفع من 3 ساعات إلى 9 ساعات رغم إن عدد الأعطال ثابت... تعالج إيه؟"
-  hint="MTTR يقيس قابلية الصيانة وسرعة الاستجابة!"
+  question="اقترح مجلس الإدارة اعتماد مؤشر «ساعات التوقف غير المخططة» مقياساً وحيداً لصرف مكافأة فريق الصيانة. ما التوجيه الهندسي الأصح؟"
+  hint="ساعات التوقف تصف ما حدث في الشهر الماضي ولا تميّز بين أسباب الصيانة وأخطاء التشغيل."
   options={[
     {
-      label: 'توفير القطع المسبق (Kitting)، حزم العمل (SOP)، الأدوات والتدريب.',
-      isCorrect: true,
-      feedback: 'صح! ده يقلص وقت الانتظار ويرجع MTTR لمستواه الصحي.',
+      label: 'الموافقة لأن ساعات التوقف هي الرقم الوحيد الذي يهم قسم الإنتاج.',
+      isCorrect: false,
+      feedback: 'مؤشر تأخيري وحيد يدفع لإخفاء التوقفات وتأجيل الإصلاحات الحرجة ولا يعالج جذور العطل.',
     },
     {
-      label: 'إلغاء إجراءات السلامة LOTO لتسريع الفنيين.',
+      label: 'موازنة المؤشر التأخيري بمؤشرات قيادية مثل الالتزام بالجدول وجودة التخطيط ومسارات CBM.',
+      isCorrect: true,
+      feedback: 'صحيح تماماً! التوازن يضمن إدارة المدخلات اليومية ويجعل التحسن في الإتاحة نتيجة طبيعية ومستدامة.',
+    },
+  ]}
+/>
+
+## 2. بطاقة الأداء المتوازن لكابلان ونورتون (BSC)
+
+في مطلع التسعينيات، لاحظ روبرت كابلان وديفيد نورتون (Kaplan & Norton) أن المؤسسات التي تقود نفسها بالتقارير المالية وحدها تتصرف كمن يدير مصنعاً بميزانية ربع سنوية عمياء: قد تخفّض مصروف الصيانة والتدريب فتقفز الأرباح هذا الربع، ثم تدفع أضعاف ذلك في العام التالي بسبب الأعطال وتسرّب الكفاءات. من هنا جاءت <TermDecoder client:load lang="ar" term="BSC" fullName="Balanced Scorecard" plain="إطار استراتيجي يربط أربعة أبعاد متكاملة (التعلم والنمو، العمليات الداخلية، العملاء، والمالي) في علاقة سبب ونتيجة." analogy="طاولة بأربع أرجل متساوية: تقصير رجل واحدة يميل السطح كله فوراً." />.
+
+جمال هذا الإطار في قطاع الصيانة أنه يربط لغة الورشة بلغة مجلس الإدارة دون تعارض. فالفنيون والمهندسون يعملون يومياً على القاعدة (التعلم والنمو والعمليات الداخلية)، فينعكس ذلك تلقائياً على رضا العميل الداخلي أي قسم الإنتاج والإتاحة التشغيلية، ويُترجم في القمة إلى نتيجة مالية مستدامة تقاس عادة بتكلفة الصيانة كنسبة من القيمة الاستبدالية المقدّرة للأصول (ERV). هذه العلاقة التصاعدية هي ما يمنع صراعات الميزانية العقيمة.
+
+<BscMtbfVisual client:visible lang="ar" />
+
+<Infographic
+  title="الأبعاد الأربعة لبطاقة الأداء المتوازن (BSC) في إدارة الصيانة"
+  cols={4}
+  items={[
+    { title: 'المالي (Financial)', detail: 'كيف نبدو للمساهمين؟ تكلفة الصيانة كنسبة من ERV وحماية عائد الأصول.', color: 'amber' },
+    { title: 'العملاء والإنتاج', detail: 'كيف يرانا التشغيل؟ الإتاحة التشغيلية والوفاء بمواعيد التسليم والجودة.', color: 'sky' },
+    { title: 'العمليات الداخلية', detail: 'أين يجب أن نتفوق؟ الالتزام بالجدول الأسبوعي ونسبة العمل الاستباقي.', color: 'teal' },
+    { title: 'التعلم والنمو', detail: 'كيف نبني قدرات الغد؟ ساعات التدريب وتغطية مصفوفة الجدارات الفنية.', color: 'violet' },
+  ]}
+  caption="تتحرك القوة سببياً من التعلم والنمو نحو العمليات الداخلية ثم العملاء وصولاً إلى الاستقرار المالي."
+/>
+
+من الأخطاء الشائعة عند تطبيق بطاقة الأداء في المصانع التعامل مع «بعد العملاء» وكأنه يخص المشتري الخارجي في السوق فقط. في هندسة الموثوقية، قسم الإنتاج والعمليات هو العميل الداخلي المباشر لقسم الصيانة. رضا هذا العميل لا يُقاس بالاستبيانات الشكلية بل بمؤشرات موضوعية: هل الخط جاهز عند طلب التشغيل؟ وهل أوامر الشغل الحرجة تُغلق في الموعد المتفق عليه؟ وهل جودة الإصلاح تمنع تكرار العطل نفسه بعد يومين؟
+
+كذلك فإن إلغاء «بعد التعلم والنمو» بحجة غياب العائد المالي الفوري خلال الربع الحالي هو أحد أسرع الطرق لانهيار المنظومة. فتقنيات الفحص التنبؤي الحديثة، وقواعد المحاذاة الليزرية، ومنهجيات تحليل الأسباب الجذرية (RCA) تفشل تماماً إذا تُركت بين أيدي فرق غير مدرّبة. عندما تتآكل هذه الرجل، يظهر الأثر سريعاً على شكل وفيات رضع بعد العمرات وارتفاع في أزمنة الإصلاح.
+
+### خريطة مرجعية مختصرة لبطاقة أداء قسم الصيانة
+
+| البُعد الاستراتيجي | مؤشر قيادي (Leading) | مؤشر تأخيري (Lagging) | صاحب المسؤولية المباشر |
+| :--- | :--- | :--- | :--- |
+| المالي (Financial) | نسبة دقة تقدير ساعات ومواد خطة العمل | تكلفة الصيانة كنسبة من ERV | مدير الصيانة والمخطّط المالي |
+| العملاء والإنتاج | الالتزام بتسليم الخط بعد الإيقاف المخطط | الإتاحة التشغيلية والتوقف غير المخطط | مدير الصيانة ومدير الإنتاج |
+| العمليات الداخلية | الالتزام بالجدول الأسبوعي ونسبة التجهيز Kitting | نسبة العمل الطارئ والتكراري | مخطّط ومجدول الصيانة |
+| التعلم والنمو | ساعات التدريب التطبيقي المنفذة | تغطية مصفوفة الجدارات وخفض أخطاء التركيب | المشرف ومهندس الموثوقية |
+
+هذا الجدول المرجعي البسيط يُظهر للمديرين أن كل هدف مالي في القمة يستند إلى سلوك قابل للقياس والتحسين في القاعدة. فإذا ارتفعت تكلفة الصيانة كنسبة من ERV، لا يبدأ النقاش بقرار خفض عشوائي للميزانية، بل بالرجوع إلى نسبة التجهيز ودقة التخطيط وتدريب الفنيين.
+
+<Callout type="tip">
+**قاعدة ربط الأبعاد الأربعة:** لا تضع أكثر من ثلاثة إلى خمسة مؤشرات محورية لكل بُعد. الإفراط في المؤشرات يشتّت الفريق ويحول الاجتماعات الشهرية إلى استعراض جداول جامدة بدل اتخاذ قرارات تحسين حقيقية.
+</Callout>
+
+<BalancedScorecard client:load lang="ar" />
+
+## 3. سلسلة الدومينو السببية: لماذا لا تنجح مطاردة الرقم النهائي؟
+
+يميل التنفيذيون أحياناً إلى القفز مباشرة إلى النتيجة النهائية: تخفيض التكلفة بنسبة معينة أو الوصول إلى إتاحة عالمية قدرها 98% مع صفر حوادث. لكن الأهداف النهائية وحدها لا تتحرك بالتمني أو التوجيه الإداري المباشر، لأنها تقف في آخر سلسلة من الأسباب التشغيلية المترابطة.
+
+تصوّر خمس قطع دومينو متتالية على طاولة التخطيط: الأولى هي جودة خطة العمل وحزمة الإصلاح، الثانية هي الالتزام بالجدول الأسبوعي، الثالثة هي تنفيذ الفحص التنبؤي والوقائي في موعده، الرابعة هي انخفاض الأعطال المفاجئة، والخامسة هي الربح والسلامة. عندما تضرب القطعة الأولى بانتظام وتخطيط سليم، تنتقل الطاقة تلقائياً عبر الوسط حتى تُحقق القطعة الخامسة بأقل جهد وأعلى موثوقية. أما إذا أزلت القطعة الأولى وحاولت تحريك الخامسة بالضغط الإداري وحده، فلن تتحرك السلسلة قيد أنملة.
+
+<KpiDominoChainVisual client:visible lang="ar" />
+
+هذه السلسلة تفسّر أيضاً لماذا يؤكد ديفيد سميث في أدبيات هندسة الموثوقية وإدارة المخاطر (David Smith) أن الموثوقية لا تُفتَّش على المعدة بعد تعطلها، بل تُبنى عبر جودة الإجراءات وتوافر البيانات واتساق التنفيذ. فالفارق بين مصنع يُطفئ الحرائق ومصنع هادئ مستقر لا يكمن في عدد ساعات العمل الإضافي، بل في التركيز اليومي الصبور على القطع الثلاث الأولى.
+
+### إيقاع المراجعة الثلاثي لربط الورشة بالإدارة العليا
+
+حتى لا تبقى بطاقة الأداء مجرد لوحة جميلة معلّقة على جدار قاعة الاجتماعات، يحتاج المصنع إلى ثلاث مستويات زمنية متدرجة لمراجعة المؤشرات:
+
+- **الوقفة اليومية في الورشة (Leading):** عشر دقائق في بداية الوردية تراجع فقط جاهزية قطع الغيار، وتصاريح العمل، والمسارات التنبؤية المقررة اليوم، وأي عوائق فورية تمنع الفني من بدء العمل في موعده.
+- **الاجتماع الأسبوعي للتخطيط والجدولة (Leading + Operational):** يجمع المخطّط والمشرف والإنتاج لمراجعة نسبة الالتزام بالجدول الأسبوعي، وجودة حزم العمل الجاهزة للأسبوع القادم، وتصنيف الأعطال التكرارية التي تحتاج تحليل أسباب جذرية.
+- **المراجعة الشهرية للقيادة العليا (BSC + Lagging):** تستعرض الصورة المتوازنة كاملةً لربط مؤشرات MTBF و MTTR والإتاحة والتكلفة كنسبة من ERV بالتحركات الاستراتيجية للربع القادم دون الغرق في تفاصيل أمر شغل فردي.
+
+هذا الفصل الزمني يمنح كل مستوى إداري الرقم الذي يملك صلاحية التأثير فيه فعلياً، ويحمي اجتماعات القيادة من التحول إلى لوم متبادل حول حوادث الأمس.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في بطاقة الأداء المتوازن لمصنع أسمنت، جرى إلغاء ميزانية التدريب السنوية لتوفير السيولة مع الإبقاء على هدف الإتاحة التشغيلية كما هو. ما الأثر المتوقع بعد 6 إلى 12 شهراً؟"
+  hint="تذكّر اتجاه السلسلة السببية من القاعدة (التعلم والنمو) صعوداً نحو الإتاحة والمالية."
+  options={[
+    {
+      label: 'يتحسن البعد المالي بشكل دائم لأن رواتب ومصاريف التدريب انخفضت.',
       isCorrect: false,
-      feedback: 'خطأ قاتل! لا مساومة أبداً على السلامة.',
+      feedback: 'الوفر مؤقت للغاية؛ تراجع المهارات يرفع الأخطاء البشرية ويُطيل أزمنة الإصلاح.',
+    },
+    {
+      label: 'تتدهور جودة العمليات الداخلية ثم ترتفع أعطال ما بعد الإصلاح وتهبط الإتاحة والتكلفة الكلية تسوء.',
+      isCorrect: true,
+      feedback: 'دقيق! إضعاف التعلم والنمو يكسر الحلقة الأولى ويهدم الأبعاد الثلاثة الأعلى تباعاً.',
+    },
+  ]}
+/>
+
+## 4. حسابات الموثوقية وقابلية الصيانة والإتاحة (MTBF, MTTR, Ai, Ao)
+
+بعد فهم الإطار الاستراتيجي، ننتقل إلى الأرقام اليومية التي لا يخلو منها امتحان CMRP. يعتمد مهندس الموثوقية على ثلاثة مؤشرات مترابطة لفصل «جودة المعدة» عن «سرعة استجابة الفريق». المؤشر الأول هو <TermDecoder client:load lang="ar" term="MTBF" fullName="Mean Time Between Failures" plain="متوسط ساعات التشغيل الصافية التي تقطعها معدة قابلة للإصلاح بين كل عطلين متتاليين." analogy="المسافة المقطوعة بين عطلين متتاليين في رحلة واحدة." />، وهو مقياس **الموثوقية**. أما للأصول التي لا تُصلَح وتُستبدَل بالكامل مثل بعض المصابيح أو الشرائح الإلكترونية، فيُستخدم مؤشر MTTF (متوسط الزمن حتى الفشل).
+
+المؤشر الثاني هو <TermDecoder client:load lang="ar" term="MTTR" fullName="Mean Time To Repair" plain="متوسط الزمن الفعلي لإصلاح المعدة وإعادتها للعمل الآمن عند وقوع عطل." analogy="مدة التوقف داخل الورشة لإصلاح السيارة وإخراجها للطريق." />، وهو مقياس **قابلية الصيانة وسرعة الاستجابة**. ولا يقتصر على مهارة الفني، بل يتأثر بتوفر أدوات الرفع وسهولة الوصول للمحمل وتجهيز قطع الغيار وحزم العمل القياسية.
+
+<MtbfMttrTimelineVisual client:visible lang="ar" />
+
+المعادلات القياسية وفق تعريفات SMRP واضحة ومباشرة:
+
+- ساعات التشغيل الصافية: `Uptime = Scheduled Time − Downtime`
+- متوسط الوقت بين الأعطال: `MTBF = Uptime ÷ Number of Failures`
+- متوسط زمن الإصلاح الفعلي: `MTTR = Total Repair Time ÷ Number of Failures`
+- الإتاحة الذاتية: `Ai = MTBF ÷ (MTBF + MTTR)`
+
+لنحل معاً المثال القياسي الأكثر تكراراً في اختبارات الاعتماد: وحدة صناعية مجدولة للعمل `1,000` ساعة. خلال هذه الفترة تعرّضت لأربعة أعطال طارئة استغرقت أزمنة إصلاح قدرها `5` ساعات، و`3` ساعات، و`8` ساعات، و`4` ساعات على التوالي.
+
+1. نحسب إجمالي زمن التوقف: `5 + 3 + 8 + 4 = 20` ساعة.
+2. نحسب ساعات التشغيل الصافية بطرح التوقف من الزمن المجدول: `1,000 − 20 = 980` ساعة.
+3. نحسب `MTBF`: `980 ÷ 4 = 245` ساعة.
+4. نحسب `MTTR`: `20 ÷ 4 = 5.0` ساعات.
+5. نحسب الإتاحة الذاتية `Ai`: `245 ÷ (245 + 5) = 245 ÷ 250 = 0.980 = 98.0%`.
+
+<Callout type="example">
+**فخ حسابي دقيق في الامتحان:** يقع كثير من الممتحنين في خطأ قسمة الزمن المجدول الإجمالي (`1,000`) مباشرة على عدد الأعطال (`4`) فيحصلون على `250` ساعة بدلاً من `245`. المعيار الصحيح يطرح ساعات التوقف أولاً لأن المعدة لا تكون في حالة تشغيل موثوق أثناء إصلاحها.
+</Callout>
+
+### الفرق الجوهري بين الإتاحة الذاتية (Ai) والإتاحة التشغيلية (Ao)
+
+في أرض المصنع الحقيقية، نادراً ما يبدأ الفني الإصلاح في اللحظة نفسها التي تتوقف فيها المضخة. هناك زمن تبريد، وانتظار لتصريح العمل، وبحث عن قطعة غيار في المخزن، وتأخير لوجستي أو إداري يُعرف باسم <TermDecoder client:load lang="ar" term="ALDT" fullName="Administrative & Logistics Delay Time" plain="إجمالي زمن الانتظار الإداري واللوجستي للقطع والتصاريح والموافقات قبل بدء الإصلاح الفعلي." analogy="الوقت الذي تقضيه منتظراً وصول قطعة الغيار قبل أن يبدأ الميكانيكي عمله." />.
+
+لذلك نميّز بين **الإتاحة الذاتية** (`Ai`) التي تفترض توافر كل القطع والأفراد فوراً وتقيس التصميم والإصلاح الصافي فقط، و**الإتاحة التشغيلية** (`Ao`) التي تعكس واقع الإنتاج الكامل باستخدام متوسط إجمالي التوقف `MDT = MTTR + ALDT`:
+
+- الإتاحة التشغيلية: `Ao = MTBM ÷ (MTBM + MDT)`
+
+لهذا السبب تكون الإتاحة التشغيلية دائماً أقل من أو مساوية للإتاحة الذاتية (`Ao ≤ Ai`). فلو كانت لمضخة حرجة `MTBF = 500` ساعة و`MTTR = 4` ساعات، فإن `Ai = 500 ÷ 504 = 99.2%`. لكن إذا كان متوسط انتظار القطع والتصاريح يبلغ `16` ساعة في كل عطل، فإن `MDT = 4 + 16 = 20` ساعة، فتهبط الإتاحة التشغيلية `Ao` إلى `500 ÷ 520 = 96.2%` — أي خسارة ثلاث نقاط مئوية كاملة لأسباب لوجستية بحتة لا علاقة لها بمتانة المضخة!
+
+### مثال تطبيقي ثانٍ: أيهما أسرع عائداً — رفع MTBF أم خفض MTTR؟
+
+تأمّل ضاغط هواء حرج يعمل بمتوسط `MTBF = 500` ساعة ومتوسط إصلاح `MTTR = 25` ساعة، مما يعطي إتاحة ذاتية قدرها `500 ÷ 525 = 95.24%`. أمام مدير الصيانة خياران لتحسين الإتاحة بميزانية محدودة:
+
+- **الخيار الأول (رفع MTBF بنسبة 50%):** إجراء تعديل تصميمي مكلف يرفع `MTBF` من `500` إلى `750` ساعة مع بقاء `MTTR = 25` ساعة. النتيجة الجديدة: `750 ÷ (750 + 25) = 96.77%` — تحسّن قدره `1.53` نقطة مئوية فقط.
+- **الخيار الثاني (خفض MTTR إلى النصف):** تطوير حزم العمل القياسية وتجهيز القطع مسبقاً والأدوات الخاصة دون شراء معدة جديدة، فينخفض `MTTR` من `25` إلى `12.5` ساعة مع بقاء `MTBF = 500` ساعة. النتيجة الجديدة: `500 ÷ (500 + 12.5) = 97.56%` — تحسّن قدره `2.32` نقطة مئوية بأقل تكلفة!
+
+أما حين يدمج المصنع المسارين معاً (`MTBF = 750` و`MTTR = 12.5`) فتقفز الإتاحة إلى `750 ÷ 762.5 = 98.36%` متجاوزة عتبة المستوى العالمي. هذا الحساب يثبت قاعدة ذهبية في قرارات الاستثمار: ابدأ بخفض زمن الإصلاح والانتظار بوصفه المكسب الأسرع والأرخص، ثم واصل رفع الموثوقية لتثبيت التميّز على المدى الطويل.
+
+<Callout type="warn">
+**تشخيص ارتفاع MTTR:** حين يتضاعف `MTTR` من ساعتين إلى ثماني ساعات بينما يظل `MTBF` ثابتاً، لا تبحث عن شراء ماكينة جديدة. المشكلة تكمن في قابلية الصيانة وسرعة الاستجابة: انتظار القطع، غياب حزم العمل (SOPs)، نقص الأدوات المتخصصة، أو ضعف التدريب. تذكّر دائماً أن اختصار خطوات العزل الآمن (`LOTO`) لتسريع `MTTR` مخالفة خطيرة غير مقبولة.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ارتفع متوسط زمن الإصلاح (MTTR) للكسارة الرئيسية من 3 ساعات إلى 9 ساعات رغم بقاء عدد الأعطال ثابتاً. ما خطوة التحسين الأولى الأعلى أثراً؟"
+  hint="ثبات MTBF يعني أن متانة الكسارة نفسها لم تتغير، والفجوة في تجهيز الاستجابة."
+  options={[
+    {
+      label: 'تطوير حزم العمل وتجهيز قطع الغيار مسبقاً (Kitting) وتوفير الأدوات والتدريب اللازم.',
+      isCorrect: true,
+      feedback: 'أحسنت! هذا يعالج مباشرة زمن الانتظار والارتباك أثناء الإصلاح دون مخاطرة بالسلامة.',
+    },
+    {
+      label: 'تجاوز إجراءات العزل الآمن LOTO لتوفير ساعة من زمن التوقف.',
+      isCorrect: false,
+      feedback: 'خطأ قاتل؛ لا تُضحّى السلامة مطلقاً من أجل تحسين مؤشر رقمي.',
+    },
+  ]}
+/>
+
+## 5. لغز التأشير الشكلي (Pencil Whipping): التزام 98% مع انفجار الأعطال
+
+هذا هو أشهر سيناريو تشخيصي يتكرر في اختبارات CMRP ومراجعات المصانع الواقعية: يقف مدير الصيانة واثقاً أمام الإدارة حاملاً تقريراً يفيد بأن نسبة الالتزام بجدول الصيانة الوقائية (<TermDecoder client:load lang="ar" term="PM Compliance" fullName="Preventive Maintenance Compliance" plain="نسبة أوامر الصيانة الوقائية المكتملة في موعدها المحدد ضمن هامش زمني قياسي." analogy="نسبة مواعيد الفحص الطبي التي تم تسجيلها في الموعد المقرر." />) بلغت `98%`، بينما ترتجف خطوط الإنتاج فعلياً تحت وطأة الأعطال المفاجئة المتزايدة.
+
+كيف يبدو المؤشر القيادي ممتازاً بينما يصرخ المؤشر التأخيري بالانهيار؟ التفسير الهندسي محصور عادة في سببين رئيسيين:
+
+1. **ظاهرة <TermDecoder client:load lang="ar" term="Pencil Whipping" fullName="Pencil Whipping" plain="إغلاق أوامر الصيانة الوقائية ورقياً بعلامات صح سريعة ومتطابقة دون فحص ميداني حقيقي." analogy="توقيع الطبيب على ورقة الفحص بكلمة «سليم» دون لمس السماعة أو قياس الضغط." />:** يتعرض الفني لضغط رقمي لإغلاق البطاقة قبل نهاية الوردية أو يفتقر للوقت والأدوات، فيملأ جميع الخانات بإجابة واحدة نمطية خلال ثلاثين ثانية في مكتبه، بينما تتآكل المحامل وتشتعل الحرارة في الميدان.
+2. **مهام صيانة وقائية غير مبنية على RCM:** حتى لو نفّذ الفني المهمة بأمانة كاملة، فقد تكون المهمة نفسها عشوائية أو متطفلة لا تعالج أنماط الفشل الفعلية. فكّ وإعادة تركيب مضخة سليمة بتكرار مبالغ فيه يُدخل أخطاء بشرية جديدة ويرفع معدل «وفيات الرضع» (Infant Mortality) بدلاً من حماية الأصل.
+
+<PencilWhippingRadarVisual client:visible lang="ar" />
+
+العلاج الصحيح لهذا التناقض لا يكون بمضاعفة عدد المهام الوقائية أبداً، لأن مضاعفة مهمة خاطئة تعني مضاعفة الضرر والتكلفة. بدلاً من ذلك، يعيد مهندس الموثوقية تصميم بطاقات الفحص بحيث تستبدل خانة «نعم / لا» بقراءات رقمية قابلة للتدقيق (قيمة اهتزاز بوحدة `mm/s`، درجة حرارة، ضغط، أو مستوى زيت)، ثم يُخضع قائمة المهام لمراجعة سريعة بمفاهيم RCM لإلغاء المهام غير المجدية. كذلك تساعد الزيارات الميدانية الهادئة للمشرف ومقارنة زمن التنفيذ المسجّل مع الزمن القياسي الواقعي في كشف الإغلاقات الشكلية ومعالجة أسبابها في جذور التخطيط لا بالعقاب.
+
+### بروتوكول عملي من أربع خطوات لكشف التأشير الشكلي وعلاجه
+
+1. **مقارنة الزمن المسجّل بالزمن الواقعي:** إذا كان مسار فحص ست مضخات يحتاج فعلياً خمساً وأربعين دقيقة لكن النظام يُظهر إغلاقه في ثلاث دقائق بعلامات متطابقة، فهذه إشارة واضحة على إغلاق مكتبي شكلي يحتاج إلى مراجعة الأسباب التشغيلية وراءه.
+2. **استبدال الخانات الثنائية بحدود قياس رقمية:** بدلاً من عبارة «تأكد أن المحمل بحالة جيدة»، تُكتب تعليمة محددة مثل «سجّل قيمة الاهتزاز بوحدة `mm/s` وقارنها بحد الإنذار `4.5 mm/s`». الرقم الفعلي يُجبر الفاحص على استخدام الأداة وقراءة المعدة.
+3. **تدقيق ميداني عشوائي داعم:** يرافق المشرف أو مهندس الموثوقية الفني في جولة واحدة شهرياً بأسلوب تعاوني لفهم العوائق الحقيقية: هل الإضاءة ضعيفة؟ هل الوصول للمحمل صعب؟ هل بطاقة العمل أطول من الزمن المتاح؟
+4. **تنقية خطة PM وإلغاء الحشو:** تُراجع المهام الوقائية التي لم تكشف أي عيب لسنوات متتالية وتُزال المهام المتطفلة غير المبررة بمفاهيم RCM، حتى يتفرغ الفني لإتقان الفحوصات القادرة فعلاً على منع الأعطال الحرجة.
+
+<Callout type="tip">
+**القاعدة الذهبية لتصميم مؤشرات الصيانة:** لا تقارن جودة المصنع بجمال رقم واحد معزول. ابحث دائماً عن الاتساق بين ثلاث طبقات معاً: جودة التنفيذ الفعلي في الميدان، والالتزام بالمؤشر القيادي، واستقرار المؤشر التأخيري (MTBF و MTTR والتكلفة).
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="حقق مصنع التزاماً وقائياً قدره 98% لثلاثة أشهر متتالية، لكن أعطال المضخات المفاجئة تضاعفت خلال الفترة نفسها. ما التشخيص الأول والأكثر منطقية؟"
+  hint="فكّر في التباين بين الورق والواقع على أرض المصنع."
+  options={[
+    {
+      label: 'مضاعفة تكرار المهام الوقائية الحالية لتصبح أسبوعية بدل شهرية.',
+      isCorrect: false,
+      feedback: 'مضاعفة مهام غير مدروسة أو شكلية ترفع التدخل البشري وتزيد الأعطال المبكرة.',
+    },
+    {
+      label: 'وجود تأشير شكلي (Pencil Whipping) أو مهام وقائية لا تستهدف أنماط الفشل الفعلية.',
+      isCorrect: true,
+      feedback: 'بالضبط! هذا هو التشخيص المعتمد في CMRP، ويجب التحقق الميداني واستبدال التأشيرات بقراءات كمية مبنية على RCM.',
     },
   ]}
 />
@@ -151,98 +327,275 @@ import { quizCmrp62 } from '../../../data/quiz/cmrp/quiz-cmrp-6-2';
   variant="start"
   lang="en"
   stepLabel="STEP 19 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Continuing from 6.1"
-  headline="You can never drive forward staring only into the rearview mirror!"
-  body="Lesson 6.2 balances four perspectives with BSC and exposes the classic pencil-whipping paradox."
-  question="PM compliance is 98% — yet breakdowns keep soaring! What is happening behind the clipboard?"
+  eyebrow="Where We Are in the Story — Continuing from 6.1 (ISO 55000)"
+  headline="You cannot drive forward with your eyes locked solely on the rearview mirror"
+  body="In Lesson 6.1 we aligned asset policy and objectives with corporate strategy under ISO 55000. Today we convert that strategy into a balanced measurement system that steers active execution while exposing deceptive paper numbers before they turn into expensive failures."
+  question="If a plant proudly reports 98% PM compliance while surprise breakdowns keep accelerating in the same month, where is the real defect hiding?"
 />
 
-## 1. Car dashboard vs plant KPIs
+## 1. Windshield vs. Rearview Mirror: Leading and Lagging Indicators
+
+Picture driving down a highway at night while staring strictly into the rearview mirror. The mirror faithfully reports how many kilometers you traveled and where you drifted a minute ago, yet it offers zero warning of a sharp curve or barrier one hundred meters ahead. Industrial plants fall into this exact trap whenever they judge maintenance exclusively by monthly unplanned downtime, total spend, or incident counts.
+
+Such metrics are called <TermDecoder client:load lang="en" term="Lagging KPI" fullName="Lagging Indicator" plain="A metric that reports an outcome that has already occurred and cannot be altered retroactively." analogy="The car’s rearview mirror: it accurately documents what is already behind you." />. They remain vital for accountability and governance, yet they never tell a planner or supervisor what concrete action to take tomorrow morning. By contrast, a <TermDecoder client:load lang="en" term="Leading KPI" fullName="Leading Indicator" plain="A metric tracking controllable inputs and habits performed today before a breakdown happens." analogy="The windshield and dashboard gauges: they let you act before stalling." /> steers the future. Under SMRP metrics guidance, the relationship is strictly causal: strong leading discipline today creates healthy lagging performance next month.
 
 <LeadingLaggingGaugeVisual client:visible lang="en" />
 
-## 2. <TermDecoder client:load lang="en" term="BSC" fullName="Balanced Scorecard" plain="4 linked perspectives: Learning & Growth → Internal Processes → Customer → Financial." analogy="A full health checkup rather than checking weight alone." />
+The danger of relying on a single lagging metric goes beyond poor early visibility—it actively warps human behavior. When bonuses and performance reviews hinge solely on downtime hours, subtle pressure builds to hide micro-stops, reclassify equipment trips as operational delays, or defer essential preventive jobs to keep the quarterly report looking calm. Technical debt silently compounds until a critical asset fails catastrophically.
 
-<Infographic
-  title="The four Balanced Scorecard (BSC) perspectives"
-  cols={4}
-  items={[
-    { title: 'Financial', detail: 'Maintenance cost as % of ERV.', icon: '💰', color: 'sky' },
-    { title: 'Customer', detail: 'Operational availability & on-time service.', icon: '🤝', color: 'teal' },
-    { title: 'Internal processes', detail: 'Schedule compliance & proactive share.', icon: '⚙️', color: 'brand' },
-    { title: 'Learning and growth', detail: 'Training hours & competency coverage.', icon: '📚', color: 'rose' },
-  ]}
-  caption="Manage leading inputs to lift lagging outcomes."
-/>
+### Goodhart’s Law and Balanced Metric Pairs
+
+A well-known management principle captures this risk bluntly: when a single measure becomes a high-stakes target, it ceases to be a reliable measure. On industrial floors, this gaming behavior takes familiar forms:
+
+- **Reclassification drift:** Shift crews log a feed-pump failure as "waiting on feedstock" or "operating adjustment" to keep unplanned maintenance downtime artificially low on the monthly slide.
+- **Hidden micro-stops:** Operators reset ten-minute trips repeatedly without opening CMMS work orders, erasing chronic failure warnings from historical logs while quietly burning hours of throughput.
+- **Deferred preventive maintenance:** Under quarter-end budget pressure, oil checks and vibration routes get pushed aside so short-term financial reports look tidy—setting up major failures next quarter.
+
+SMRP guidance resolves this distortion by pairing every outcome with a controllable driver: one leading KPI tracking daily execution quality alongside one lagging KPI confirming real-world impact. When paired together, gaming either side quickly exposes itself.
 
 <Comparison
-  title="Leading or lagging?"
+  title="Quick Distinction: Leading or Lagging?"
   sides={[
-    { label: 'Lagging', color: 'rose', items: ['Rearview mirror results', 'Unplanned downtime', 'Total cost & incidents', 'MTTR & MTBF'] },
-    { label: 'Leading', color: 'teal', items: ['Dashboard inputs managed today', 'PM compliance', 'PdM route completion', 'Training & kitting rate'] },
+    {
+      label: 'Lagging Indicators',
+      color: 'rose',
+      items: [
+        'Unplanned downtime hours and failure counts',
+        'Total maintenance cost as % of ERV',
+        'Total recordable incident rate (TRIR)',
+        'MTBF, MTTR, and operational availability',
+      ],
+    },
+    {
+      label: 'Leading Indicators',
+      color: 'teal',
+      items: [
+        'Weekly schedule compliance',
+        'Condition monitoring (CBM/PdM) route completion',
+        'Pre-staged job package kitting rate',
+        'Training hours and competency matrix coverage',
+      ],
+    },
   ]}
-  caption="Never evaluate solely on a single lagging metric."
+  caption="Operational rule: manage leading inputs every day; read lagging outcomes to verify real-world impact."
 />
+
+<Callout type="myth">
+**Common myth:** Some leaders assume leading indicators alone make lagging indicators obsolete. In reality, leading numbers detached from lagging verification turn into hollow bureaucracy—a site can celebrate high PM compliance while asset availability steadily erodes because the underlying tasks miss the true failure modes.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="The executive board proposes using 'Unplanned Downtime Hours' as the sole KPI determining maintenance management bonuses. What is the soundest engineering response?"
+  hint="Downtime records last month’s outcome and blends maintenance performance with operating discipline."
+  options={[
+    {
+      label: 'Accept it because downtime hours are the only result operations cares about.',
+      isCorrect: false,
+      feedback: 'A lone lagging metric encourages hidden stops and deferred repairs without guiding root-cause prevention.',
+    },
+    {
+      label: 'Balance the lagging outcome with leading KPIs such as schedule compliance, planning quality, and CBM completion.',
+      isCorrect: true,
+      feedback: 'Exactly right! Pairing inputs with outcomes directs daily work and sustains long-term reliability gains.',
+    },
+  ]}
+/>
+
+## 2. Kaplan & Norton’s Balanced Scorecard (BSC)
+
+In the early 1990s, Robert Kaplan and David Norton observed that organizations steering exclusively by financial statements act like plants run on quarterly blinders: cutting maintenance and training boosts short-term profit today, only to trigger surging failures and talent loss next year. Their answer was the <TermDecoder client:load lang="en" term="BSC" fullName="Balanced Scorecard" plain="A strategic framework linking four perspectives (Learning & Growth, Internal Processes, Customer, and Financial) in a cause-and-effect chain." analogy="A four-legged table: shortening even one leg tilts the entire surface immediately." />.
+
+The elegance of BSC inside maintenance lies in translating shop-floor reality into boardroom language without conflict. Technicians and engineers invest daily in the foundation (Learning & Growth and Internal Processes), which lifts service quality for the internal customer (Production availability), ultimately delivering sustainable Financial stewardship measured as maintenance cost as a percentage of Estimated Replacement Value (ERV).
 
 <BscMtbfVisual client:visible lang="en" />
 
+<Infographic
+  title="The Four Balanced Scorecard (BSC) Perspectives in Maintenance"
+  cols={4}
+  items={[
+    { title: 'Financial', detail: 'How do we look to shareholders? Cost as % of ERV and return on assets.', color: 'amber' },
+    { title: 'Customer / Ops', detail: 'How does Production view us? Operational availability and on-time service.', color: 'sky' },
+    { title: 'Internal Processes', detail: 'Where must we excel? Weekly schedule compliance and proactive work share.', color: 'teal' },
+    { title: 'Learning & Growth', detail: 'How do we build tomorrow? Training hours and competency matrix coverage.', color: 'violet' },
+  ]}
+  caption="Value flows upward causally: Learning & Growth powers Internal Processes, which satisfy Customers and protect Financial outcomes."
+/>
+
+A frequent misconception is treating the Customer perspective as relevant only to external retail buyers. Inside reliability engineering, Production and Operations are maintenance’s direct internal customers. Their satisfaction is measured objectively: is the line ready when scheduled, are critical work orders closed on time, and does repair quality prevent repeat failures days later?
+
+Similarly, cutting the Learning & Growth perspective because training lacks an immediate quarterly payback is one of the fastest ways to erode reliability. Modern condition monitoring, precision laser alignment, and structured root-cause analysis (RCA) fail rapidly in under-trained hands. Once that leg weakens, infant mortality after overhauls and repair durations climb fast.
+
+### Concise Maintenance Balanced Scorecard Reference
+
+| Strategic Perspective | Leading Indicator | Lagging Indicator | Primary Owner |
+| :--- | :--- | :--- | :--- |
+| Financial | Job plan labor and material estimate accuracy | Maintenance cost as % of ERV | Maintenance Manager & Finance |
+| Customer / Operations | On-time handback after scheduled outages | Operational availability & unplanned stops | Maintenance & Production Managers |
+| Internal Processes | Weekly schedule compliance & kitting rate | Emergency & rework work ratio | Maintenance Planner & Scheduler |
+| Learning & Growth | Completed hands-on training hours | Skills matrix coverage & rework defects | Supervisor & Reliability Engineer |
+
+This compact reference makes executive governance actionable. Whenever maintenance cost as % of ERV creeps upward, leadership does not default to blind budget cuts; it examines planning accuracy, kitting readiness, and workforce capability upstream.
+
+<Callout type="tip">
+**Metric discipline rule:** Limit each BSC perspective to roughly three to five core indicators. Flooding scorecards with dozens of metrics distracts teams and turns reviews into static spreadsheet recitations rather than focused improvement decisions.
+</Callout>
+
+<BalancedScorecard client:load lang="en" />
+
+## 3. The Causal Domino Chain: Why Chasing the Final Number Fails
+
+Executives are understandably tempted to push directly on end-state targets: trim cost by a fixed share, hit 98% world-class availability, or maintain zero injuries. Yet outcome targets never move by command alone because they stand at the far end of a physical sequence of daily habits.
+
+Visualize five dominoes lined up across a planning table: good job planning, weekly schedule compliance, on-time CBM and PM execution, fewer breakdowns, and finally profit and safety. Tipping the first domino reliably transfers momentum cleanly through the entire chain to unlock the fifth. Pull the first domino away and try to yank the fifth into place through pressure alone, and the middle dominoes stay stubbornly frozen.
+
+<KpiDominoChainVisual client:visible lang="en" />
+
+This mirrors David Smith’s reliability engineering principle: reliability is never inspected into equipment after it fails—it is built upstream through sound procedures, clean data, and consistent execution. The gap between a reactive firefighting plant and a calm high-performing site is rarely overtime hours; it is steady daily focus on the first three dominoes.
+
+### Three-Tier Review Cadence Linking Floor to Boardroom
+
+To keep the Balanced Scorecard alive instead of framed on a conference-room wall, effective sites run three distinct review rhythms matched to authority:
+
+- **Daily shop-floor huddle (Leading):** A ten-minute start-of-shift standup verifying staged parts, work permits, today’s scheduled CBM routes, and immediate blockers that keep technicians from starting smoothly.
+- **Weekly planning & scheduling review (Leading + Operational):** Planner, supervisor, and production verify weekly schedule compliance, next week’s ready-to-schedule job packages, and repeat offenders requiring root-cause investigation.
+- **Monthly executive review (BSC + Lagging):** Senior leadership examines the balanced scorecard linking MTBF, MTTR, availability, and cost as % of ERV to quarterly priorities without micromanaging individual work orders.
+
+Separating these three cadences hands every level the metric it can actually influence and shields executive meetings from becoming backward-looking blame sessions.
+
 <QuickCheck
   client:load
   lang="en"
-  question="98% PM compliance yet rising breakdowns — diagnosis?"
-  hint="Think Pencil Whipping or bad PM tasks!"
+  question="A cement plant cancels its annual technical training budget to free short-term cash while keeping the availability target unchanged. What outcome is most likely over the next 6 to 12 months?"
+  hint="Trace the upward causal chain starting from Learning & Growth."
   options={[
     {
-      label: 'Double the existing PMs immediately.',
+      label: 'Financial performance permanently improves because training costs stayed lower.',
       isCorrect: false,
-      feedback: 'Doubling wrong tasks only drives more infant mortality!',
+      feedback: 'The cash saving is short-lived; declining skill drives rework, human error, and longer repairs.',
     },
     {
-      label: 'Pencil whipping (paper sign-off) or PMs not grounded in RCM.',
+      label: 'Internal execution degrades, post-repair failures climb, availability drops, and total cost worsens.',
       isCorrect: true,
-      feedback: 'Spot on!',
+      feedback: 'Correct! Weakening Learning & Growth breaks the base link and undermines all three upper perspectives.',
     },
   ]}
 />
 
+## 4. Reliability, Maintainability & Availability Math (MTBF, MTTR, Ai, Ao)
+
+With the strategic framework in place, we turn to the core quantitative equations tested heavily on the CMRP exam. Reliability engineers rely on three linked measures to separate asset robustness from maintenance response speed. The first is <TermDecoder client:load lang="en" term="MTBF" fullName="Mean Time Between Failures" plain="The average net operating hours a repairable asset runs between consecutive failures." analogy="The highway distance covered between two consecutive breakdowns." />, measuring **reliability**. For non-repairable items that are discarded upon failure—such as lamps or sealed electronic modules—engineers use MTTF (Mean Time To Failure).
+
+The second metric is <TermDecoder client:load lang="en" term="MTTR" fullName="Mean Time To Repair" plain="The average hands-on time required to restore a failed asset to safe operating condition." analogy="The time a car spends inside the service bay before returning to the road." />, measuring **maintainability and response readiness**. It reflects far more than technician skill, capturing lifting gear access, clear SOPs, tool readiness, and staged spare parts.
+
+<MtbfMttrTimelineVisual client:visible lang="en" />
+
+Standard SMRP definitions yield four clean equations:
+
+- Net operating uptime: `Uptime = Scheduled Time − Downtime`
+- Mean time between failures: `MTBF = Uptime ÷ Number of Failures`
+- Mean time to repair: `MTTR = Total Repair Time ÷ Number of Failures`
+- Inherent availability: `Ai = MTBF ÷ (MTBF + MTTR)`
+
+Let us solve the classic benchmark example: an industrial unit scheduled for `1,000` hours suffers `4` emergency failures lasting `5`, `3`, `8`, and `4` hours respectively.
+
+1. Total downtime: `5 + 3 + 8 + 4 = 20` hours.
+2. Net operating uptime (subtracting downtime first): `1,000 − 20 = 980` hours.
+3. Calculate `MTBF`: `980 ÷ 4 = 245` hours.
+4. Calculate `MTTR`: `20 ÷ 4 = 5.0` hours.
+5. Calculate inherent availability `Ai`: `245 ÷ (245 + 5) = 245 ÷ 250 = 0.980 = 98.0%`.
+
+<Callout type="example">
+**Common exam arithmetic trap:** Candidates frequently divide gross scheduled time (`1,000`) directly by `4` failures, landing on `250` hours instead of `245`. Always subtract downtime hours first—an asset under repair is not accumulating reliable run time.
+</Callout>
+
+### Inherent Availability (Ai) vs. Operational Availability (Ao)
+
+On an active plant floor, repairs rarely begin the exact second an asset trips. Cooling time, work permits, spare-part picking, and approvals introduce administrative and logistics delay known as <TermDecoder client:load lang="en" term="ALDT" fullName="Administrative & Logistics Delay Time" plain="All waiting time for permits, approvals, spares, and mobilization before active repair starts." analogy="The hours spent waiting for a replacement part to arrive before the mechanic can start." />.
+
+Engineers therefore distinguish **inherent availability** (`Ai`), which assumes zero delays and evaluates pure design plus hands-on repair, from **operational availability** (`Ao`), which captures total mean downtime `MDT = MTTR + ALDT`:
+
+- Operational availability: `Ao = MTBM ÷ (MTBM + MDT)`
+
+Consequently, operational availability is always less than or equal to inherent availability (`Ao ≤ Ai`). Suppose a critical pump shows `MTBF = 500` hours and `MTTR = 4` hours, yielding `Ai = 500 ÷ 504 = 99.2%`. If parts and permit delays (`ALDT`) average `16` hours per event, then `MDT = 20` hours and `Ao` drops to `500 ÷ 520 = 96.2%`—a three-point loss caused entirely by logistics rather than pump metallurgy.
+
+### Second Worked Example: MTBF Growth vs. MTTR Reduction
+
+Consider a critical compressor running at `MTBF = 500` hours and `MTTR = 25` hours, giving an inherent availability of `500 ÷ 525 = 95.24%`. With a constrained budget, the reliability manager compares two levers:
+
+- **Option A (Boost MTBF by 50%):** A costly engineering redesign pushes `MTBF` from `500` to `750` hours while `MTTR` remains `25` hours. New inherent availability: `750 ÷ (750 + 25) = 96.77%`—a gain of `1.53` percentage points.
+- **Option B (Cut MTTR in half):** Better job packages, pre-staged spares, and proper tooling slice `MTTR` from `25` to `12.5` hours while `MTBF` stays `500` hours. New inherent availability: `500 ÷ (500 + 12.5) = 97.56%`—a gain of `2.32` percentage points at far lower cost.
+
+Combining both levers (`MTBF = 750`, `MTTR = 12.5`) lifts `Ai` to `750 ÷ 762.5 = 98.36%`, clearing the 98% world-class threshold. The practical lesson is crystal clear: slash repair and delay time first for the fastest return, then build long-term reliability gains on top.
+
+<Callout type="warn">
+**Diagnosing rising MTTR:** When `MTTR` jumps from 2 hours to 8 hours while `MTBF` holds steady, replacing the machine is the wrong fix. Target response readiness instead: pre-stage spares (kitting), improve SOP job packages, resolve tooling gaps, and train crews. Never bypass lockout/tagout (`LOTO`) to shave time off `MTTR`.
+</Callout>
+
 <QuickCheck
   client:load
   lang="en"
-  question="MTTR tripled from 3h to 9h while failure count stayed flat. Best fix?"
-  hint="MTTR measures maintainability & readiness."
+  question="A main crusher’s MTTR jumped from 3 hours to 9 hours while its failure count remained constant. Which improvement delivers the highest safe return?"
+  hint="Stable MTBF means inherent asset durability did not change; the bottleneck is response readiness."
   options={[
     {
-      label: 'Improve parts kitting, job packages, tools, and training.',
+      label: 'Strengthen job packages, pre-stage spare parts (kitting), improve tooling, and train technicians.',
       isCorrect: true,
-      feedback: 'Correct!',
+      feedback: 'Spot on! These actions cut waiting and rework time without compromising worker safety.',
     },
     {
-      label: 'Bypass LOTO to work faster.',
+      label: 'Shorten LOTO energy isolation steps to save one hour per stoppage.',
       isCorrect: false,
-      feedback: 'Unacceptable safety violation!',
+      feedback: 'Fatal safety violation—human life is never traded to improve a metric.',
+    },
+  ]}
+/>
+
+## 5. The Pencil-Whipping Paradox: 98% PM Compliance with Rising Breakdowns
+
+Few diagnostic scenarios appear more often on the CMRP exam than this contradiction: maintenance proudly displays a <TermDecoder client:load lang="en" term="PM Compliance" fullName="Preventive Maintenance Compliance" plain="The percentage of scheduled preventive work orders completed within the defined compliance window." analogy="The share of routine medical checkups stamped as completed on schedule." /> score of `98%`, yet emergency breakdowns across the same plant climb sharply month after month.
+
+How can a leading indicator glow green while the lagging reality turns bright red? Two root causes account for almost every real-world case:
+
+1. **<TermDecoder client:load lang="en" term="Pencil Whipping" fullName="Pencil Whipping" plain="Rapidly signing off PM checklists as 'OK' on paper without performing genuine field inspection." analogy="Stamping every box on a health form 'Healthy' without using a stethoscope." />:** Facing schedule pressure, scarce tools, or unrealistic task counts, technicians check off identical green ticks from the breakroom in thirty seconds while bearing vibration spikes past alarm limits in the field.
+2. **Non-value-added PMs lacking RCM grounding:** Even performed honestly, poorly targeted intrusive PMs fail to address actual failure modes. Repeatedly opening healthy equipment introduces human-induced assembly errors and drives up infant mortality instead of preventing failures.
+
+<PencilWhippingRadarVisual client:visible lang="en" />
+
+The engineering cure is never doubling the existing PM count—doubling a flawed task merely doubles risk and cost. Instead, reliability engineers replace binary yes/no boxes with auditable quantitative readings (vibration in `mm/s`, temperature, pressure, oil cleanliness), review task lists with RCM logic to remove non-value-added work, and conduct supportive field spot-checks comparing logged durations against realistic wrench time.
+
+### A Four-Step Field Protocol to Detect and Cure Pencil Whipping
+
+1. **Compare logged time against realistic duration:** If a six-pump inspection route genuinely takes forty-five minutes yet closes in three minutes with identical checkmarks, treat that timestamp pattern as a signal of office-desk sign-off rather than reliable coverage.
+2. **Replace checkboxes with numeric thresholds:** Trade vague instructions like "check bearing condition" for measurable prompts such as "record overall vibration in `mm/s` and flag readings above `4.5 mm/s`." Quantitative fields require real tool engagement.
+3. **Run supportive random field sampling:** Join one technician route per month collaboratively to uncover real obstacles—poor lighting, obstructed access, missing gauges, or unrealistic task bundles packed into a short shift window.
+4. **Prune non-value-added PM clutter:** Review tasks that have uncovered zero defects over consecutive years and remove intrusive tasks lacking RCM justification, freeing skilled hands to execute high-value checks thoroughly.
+
+<Callout type="tip">
+**Golden rule of KPI design:** Never trust a single isolated green score. Look constantly for alignment across three layers together: genuine field execution quality, leading discipline metrics, and stable lagging outcomes (MTBF, MTTR, and cost).
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A plant logged 98% PM compliance for three straight months, yet unplanned pump failures doubled. What is the most probable first diagnosis?"
+  hint="Examine the gap between paper sign-offs and physical reality."
+  options={[
+    {
+      label: 'Double existing PM frequencies immediately from monthly to weekly.',
+      isCorrect: false,
+      feedback: 'Multiplying misaligned or rushed PM tasks adds human error and accelerates infant failures.',
+    },
+    {
+      label: 'Pencil whipping (paper sign-offs) or PM tasks not aligned with actual RCM failure modes.',
+      isCorrect: true,
+      feedback: 'Correct! That is the classic CMRP diagnosis—verify field quality and convert checkboxes into numeric readings.',
     },
   ]}
 />
 
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: محاكي بطاقة الأداء
-
-حرك منزلقات الأبعاد الأربعة ولاحظ متوسط التوازن والبعد الأضعف، وتذكر أن تحسين القيادي في الأسفل هو ما يرفع النتائج التأخيرية في الأعلى.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: Balanced Scorecard Simulator
-
-Move the sliders of the four perspectives and watch the balance average and the weakest perspective.
-
-</LangSection>
-
-<BalancedScorecard client:load />
 
 <LangSection lang="ar">
 
@@ -260,17 +613,17 @@ Move the sliders of the four perspectives and watch the balance average and the 
 
 <LangSection lang="ar">
 
-## راجع ما تعلمته
+## اختبر فهمك: سيناريوهات CMRP
 
-أسئلة سيناريو على نقد المؤشر الواحد، وحساب MTBF و MTTR والإتاحة، وتوزيع أبعاد البطاقة، وتشخيص التأشير الشكلي وارتفاع زمن الإصلاح.
+ستة سيناريوهات عملية ثنائية اللغة تغطي نقد المؤشر الواحد، وحساب `MTBF` و`MTTR` والإتاحة الذاتية، وتصميم بطاقة الأداء المتوازن، وتشخيص التأشير الشكلي، ومعالجة ارتفاع زمن الإصلاح، وفجوة الإتاحة التشغيلية `Ao` مقابل الذاتية `Ai`.
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Review what you learned
+## Test Your Understanding: CMRP Scenarios
 
-Scenario questions on BSC, MTBF/MTTR/Availability, pencil whipping, and rising MTTR.
+Six bilingual practical scenarios covering single-KPI critique, `MTBF`/`MTTR`/`Ai` calculation, Balanced Scorecard design, pencil-whipping diagnosis, rising MTTR intervention, and operational vs. inherent availability (`Ao` vs `Ai`).
 
 </LangSection>
 
@@ -278,40 +631,42 @@ Scenario questions on BSC, MTBF/MTTR/Availability, pencil whipping, and rising M
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **BSC** أربعة أبعاد متوازنة: مالي، عملاء، عمليات داخلية، تعلم ونمو — تربطها علاقة سببية من القيادي إلى التأخيري.
-- **القيادي** مدخلات تُدار اليوم (الالتزام الوقائي، التدريب، التجهيز)؛ **التأخيري** نتائج حدثت ولا تتغير رجعياً (التوقف، التكلفة).
-- **MTBF** = التشغيل ÷ الأعطال، **MTTR** = الإصلاح ÷ مراته، **الإتاحة** = MTBF ÷ (MTBF + MTTR) — والمثال القياسي 245 ساعة و5 ساعات و98.0%.
-- **التأشير الشكلي** ومهام غير مبنية على RCM يفسران التزاماً مرتفعاً مع أعطال متزايدة؛ وارتفاع MTTR يعالج بالقطع والحزم والتدريب.
+- **القيادي مقابل التأخيري:** المؤشر القيادي يدير الأفعال اليومية عبر الزجاج الأمامي؛ والتأخيري يتحقق من صدق النتيجة في المرآة الخلفية.
+- **بطاقة الأداء المتوازن (BSC):** أربعة أبعاد مترابطة سببياً من الأسفل للأعلى: التعلم والنمو ← العمليات الداخلية ← العملاء والإنتاج ← المالي.
+- **حسابات الموثوقية والإتاحة:** في المثال القياسي (`1,000` ساعة مجدولة، `4` أعطال بإجمالي `20` ساعة) تكون ساعات التشغيل `980`، و`MTBF = 245` ساعة، و`MTTR = 5.0` ساعات، و`Ai = 98.0%`.
+- **الإتاحة التشغيلية مقابل الذاتية:** انتظار القطع والتصاريح (`ALDT`) يصنع الفجوة بين `Ai` و`Ao`؛ لذلك `Ao ≤ Ai` دائماً.
+- **التأشير الشكلي وارتفاع MTTR:** التزام وقائي مرتفع مع أعطال متصاعدة يكشف التأشير الشكلي أو ضعف ربط المهام بـ RCM؛ بينما ارتفاع `MTTR` يعالج بتجهيز القطع وحزم العمل والتدريب دون المساس بـ `LOTO`.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 6.3"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="باقي أهم مسؤولية على كتفك: حماية الأرواح قبل أي تغيير في المصنع!"
-  body="الدرس الجاي (6.3 — السلامة وإدارة التغيير MOC) بيشرح هرم السيطرة على المخاطر، مبدأ ALARP، ولماذا تركيب صمام بديل «بنفس القطر» قد يسبب كارثة!"
+  eyebrow="الخطوة التالية في القصة"
+  headline="الأولوية العليا قبل أي قرار فني: حماية الأرواح وإدارة التغيير بأمان"
+  body="الدرس القادم (6.3 — المخاطر والسلامة وإدارة التغيير MOC) يتناول هرم السيطرة على المخاطر، ومبدأ ALARP، ولماذا قد يقود استبدال صمام «بنفس القطر» دون دراسة MOC إلى حادث كارثي."
 />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Summary
+## Lesson Summary
 
-- **BSC:** 4 balanced perspectives.
-- **Leading** drives **Lagging**.
-- **MTBF = 245h, MTTR = 5h, Avail = 98.0%** in the worked example.
-- **Pencil whipping** explains high PM% + rising failures.
+- **Leading vs. Lagging:** Leading KPIs steer controllable daily work through the windshield; lagging KPIs verify past outcomes in the rearview mirror.
+- **Balanced Scorecard (BSC):** Four causally linked perspectives rising upward: Learning & Growth → Internal Processes → Customer / Operations → Financial.
+- **Reliability & Availability Math:** For `1,000` scheduled hours with `4` failures totaling `20` hours, uptime is `980` hrs, `MTBF = 245` hrs, `MTTR = 5.0` hrs, and `Ai = 98.0%`.
+- **Inherent vs. Operational Availability:** Parts and permit delays (`ALDT`) drive the gap between `Ai` and `Ao`, so `Ao ≤ Ai` always holds.
+- **Pencil Whipping & MTTR Spikes:** High PM compliance alongside rising failures reveals paper sign-offs or misaligned PMs; rising `MTTR` is solved via kitting, job packages, and training—never by skipping `LOTO`.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 6.3"
   eyebrow="Next Step in the Story"
-  headline="One last crucial pillar before the final mock exam: keeping lives safe!"
-  body="Lesson 6.3 covers the Hierarchy of Controls, ALARP, LOTO, and Management of Change (MOC)!"
+  headline="The highest duty before every technical decision: protecting lives and managing change safely"
+  body="Lesson 6.3 explores the Hierarchy of Controls, ALARP, and why swapping a valve 'of the same diameter' without Management of Change (MOC) can trigger disaster."
 />
 
 </LangSection>

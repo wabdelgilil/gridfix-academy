@@ -5,257 +5,312 @@ export const quizCmrp62: QuizBank = {
   questions: [
     {
       scenario:
-        'في الاجتماع الشهري لإدارة العمليات، اشتكى مدير الإنتاج من زيادة معدل التوقفات غير المخططة في خط التعبئة للشهر الثالث على التوالي، واقترح مجلس الإدارة اعتماد مؤشر "ساعات التوقف غير المخططة (Unplanned Downtime)" كمؤشر الأداء الوحيد لتقييم مدير الصيانة ومكافآته.',
+        'في الاجتماع الشهري لإدارة العمليات، اشتكى مدير الإنتاج من ارتفاع ساعات التوقف غير المخططة في خط التعبئة للشهر الثالث على التوالي، واقترح مجلس الإدارة اعتماد مؤشر «ساعات التوقف غير المخططة» مقياساً وحيداً لتقييم مدير الصيانة وصرف مكافآته.',
       scenarioEn:
-        'In the monthly operations management meeting, the production manager complained about rising unplanned downtime on the packaging line for the third consecutive month, and the board proposed adopting "Unplanned Downtime Hours" as the sole performance indicator to evaluate the maintenance manager and his bonuses.',
+        'At the monthly operations review, the production manager reported rising unplanned downtime on the packaging line for the third straight month, and the board proposed adopting "Unplanned Downtime Hours" as the sole KPI for evaluating the maintenance manager and bonuses.',
       question:
-        'بصفتك مهندس موثوقية معتمد (CMRP)، ما هو النقد العلمي السليم لهذا القرار وفقاً لمبادئ بطاقة الأداء المتوازن (BSC) ومنهجية SMRP؟',
+        'بصفتك مهندس موثوقية معتمداً (CMRP)، ما النقد الهندسي السليم لهذا القرار وفق مبادئ بطاقة الأداء المتوازن (BSC) ومؤشرات SMRP؟',
       questionEn:
-        'As a certified reliability engineer (CMRP), what is the sound scientific criticism of this decision per Balanced Scorecard (BSC) principles and SMRP methodology?',
-      difficulty: 'متوسط',
+        'As a certified CMRP, what is the sound engineering critique of this decision under Balanced Scorecard (BSC) and SMRP metrics principles?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'القرار صائب تماماً لأن ساعات التوقف هي النتيجة التي تهم الإنتاج فقط ويجب أن يتحمل مسؤوليتها فريق الصيانة وحده.',
+          text: 'القرار صائب تماماً لأن ساعات التوقف هي النتيجة الوحيدة التي تهم الإنتاج ويجب أن يتحملها قسم الصيانة بمفرده.',
           textEn:
-            'The decision is perfectly correct because downtime hours are the only result that matters to production, and the maintenance team alone must bear responsibility for them.',
+            'The decision is completely right because downtime hours are the only metric operations cares about and maintenance must own it alone.',
           isCorrect: false,
           explanation:
-            'الاعتماد على مؤشر واحد تأخيري يتجاهل العوامل المشتركة كأخطاء التشغيل وجودة المواد الخام.',
+            'الاعتماد على مؤشر تأخيري واحد يتجاهل مسؤولية التشغيل وجودة الخامات وبيئة العمل المشتركة.',
           explanationEn:
-            'Relying on a single lagging indicator ignores shared factors such as operating errors and raw material quality.',
+            'Relying on a single lagging metric ignores shared operational drivers such as operator errors and raw material quality.',
         },
         {
-          text: 'ساعات التوقف هي مؤشر تأخيري (Lagging Indicator) يعكس نتيجة ما حدث في الماضي ولا يقدم أي توجيه استباقي لمنع التوقفات؛ والاعتماد عليه بمفرده يدفع الفريق لإخفاء التوقفات أو تأجيل الصيانات الضرورية. يجب موازنة المؤشر بمؤشرات قيادية (Leading Indicators) مثل نسبة إنجاز التفتيش المبكر وجودة التخطيط.',
+          text: 'ساعات التوقف مؤشر تأخيري (Lagging) يصف ما مضى ولا يوجّه السلوك اليومي؛ ويجب موازنته بمؤشرات قيادية (Leading) مثل الالتزام بالجدول الأسبوعي وإنجاز مسارات الفحص التنبؤي وتجهيز حزم العمل.',
           textEn:
-            'Downtime hours are a lagging indicator reflecting a past outcome and offering no proactive direction to prevent stoppages; relying on it alone pushes the team to hide downtime or postpone necessary maintenance. The indicator must be balanced with leading indicators such as early inspection completion rate and planning quality.',
+            'Downtime is a lagging indicator describing past outcomes without steering daily action; it must be balanced with leading indicators such as schedule compliance, CBM route completion, and job package kitting.',
           isCorrect: true,
           explanation:
-            'الركيزة الأولى لـ SMRP تؤكد أن المؤشرات التأخيرية (Lagging) تقيس ما حدث ولا يمكن إدارتها مباشرة. لإدارة المستقبل يجب تتبع المؤشرات القيادية (Leading) كالتزام الـ PM والتفتيش بالموجات فوق الصوتية وتحليل الاهتزازات، لأن تحسين المؤشر القيادي هو ما يحسن المؤشر التأخيري حتمياً.',
+            'وفق إطار كابلان ونورتون ومعايير SMRP، المؤشرات التأخيرية تقيس النتائج بعد وقوعها ولا يمكن إدارتها رجعياً، بينما المؤشرات القيادية هي المدخلات القابلة للضبط اليومي التي تحسّن النتائج لاحقاً.',
           explanationEn:
-            'The first SMRP pillar confirms that lagging indicators measure what happened and cannot be managed directly. To manage the future, leading indicators such as PM compliance, ultrasonic inspection, and vibration analysis must be tracked, because improving the leading indicator is what inevitably improves the lagging one.',
+            'Per Kaplan & Norton and SMRP metrics guidance, lagging KPIs report past outcomes that cannot be retroactively changed, whereas leading KPIs measure controllable daily inputs that drive future reliability.',
         },
         {
-          text: 'يجب استبدال ساعات التوقف بمؤشر تكلفة قطع الغيار فقط لتسهيل الحسابات المحاسبية.',
+          text: 'يجب استبدال ساعات التوقف بتكلفة قطع الغيار وحدها لتسهيل المتابعة المحاسبية.',
           textEn:
-            'Downtime hours should be replaced by a spare parts cost indicator alone to simplify accounting calculations.',
+            'Replace downtime hours with spare parts cost alone to simplify accounting reviews.',
           isCorrect: false,
           explanation:
-            'تكلفة قطع الغيار بمفردها أيضاً مؤشر تأخيري لا يحل مشكلة توقف الخطوط.',
+            'تكلفة قطع الغيار وحدها أيضاً مؤشر تأخيري، بل قد يشجّع على تأجيل الإصلاحات الضرورية.',
           explanationEn:
-            'Spare parts cost alone is also a lagging indicator and does not solve the line stoppage problem.',
+            'Spare parts cost alone is another lagging metric and risks incentivizing deferred repairs.',
         },
         {
-          text: 'الرفض لأن مدير الصيانة لا يجب أن يحاسب على أي مؤشرات أداء مرتبطة بالإنتاج.',
+          text: 'يرفض المقترح لأن الصيانة لا تُقاس بأي مؤشرات لها علاقة بإنتاجية الخطوط.',
           textEn:
-            'Reject it because the maintenance manager should not be held accountable for any production-related performance indicators.',
+            'Reject the proposal because maintenance should never be measured against production line performance.',
           isCorrect: false,
           explanation:
-            'الصيانة والإنتاج شركاء في تحقيق إتاحة الخط ورعاية الأصول.',
+            'قسم العمليات هو العميل الداخلي الأساسي لإدارة الصيانة، والإتاحة التشغيلية مسؤولية مشتركة.',
           explanationEn:
-            'Maintenance and production are partners in achieving line availability and asset care.',
+            'Operations is maintenance’s primary internal customer, and line availability is a shared partnership goal.',
         },
       ],
     },
     {
       scenario:
-        'محرك ضاغط رئيسي في محطة بتروكيماويات يعمل على مدار الساعة. خلال فترة تشغيلية مدتها 1000 ساعة عمل، تعرض الضاغط لـ 4 أعطال طارئة، واستغرقت عمليات الإصلاح وإعادة التشغيل أزمنة: 5 ساعات، 3 ساعات، 8 ساعات، و 4 ساعات على التوالي.',
+        'ضاغط هواء رئيسي في محطة صناعية مجدول للعمل 1,000 ساعة. خلال هذه الفترة تعرّض لـ 4 أعطال طارئة، واستغرقت عمليات الإصلاح وإعادة التشغيل: 5 ساعات و3 ساعات و8 ساعات و4 ساعات على التوالي.',
       scenarioEn:
-        'A main compressor motor in a petrochemical station runs around the clock. Over an operating period of 1000 working hours, the compressor suffered 4 emergency failures, and the repair and restart operations took: 5 hours, 3 hours, 8 hours, and 4 hours respectively.',
+        'A main industrial air compressor is scheduled to run 1,000 hours. During this window it experienced 4 emergency failures with repair and restart durations of 5, 3, 8, and 4 hours respectively.',
       question:
-        'ما هي قيم (MTBF) و (MTTR) والإتاحة التشغيلية التقريبية لهذا الضاغط؟',
+        'ما قيم كل من MTBF و MTTR والإتاحة الذاتية (Ai) التقريبية لهذا الضاغط؟',
       questionEn:
-        'What are the (MTBF), (MTTR), and approximate operational availability values for this compressor?',
+        'What are the approximate MTBF, MTTR, and inherent availability (Ai) values for this compressor?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'MTBF = 245 ساعة | MTTR = 5 ساعات | الإتاحة = 98.0%',
-          textEn: 'MTBF = 245 hours | MTTR = 5 hours | Availability = 98.0%',
+          text: 'MTBF = 245 ساعة | MTTR = 5.0 ساعات | Ai = 98.0%',
+          textEn: 'MTBF = 245 hrs | MTTR = 5.0 hrs | Ai = 98.0%',
           isCorrect: true,
           explanation:
-            'الحساب الهندسي الدقيق:\n1. إجمالي زمن التوقف = 5 + 3 + 8 + 4 = 20 ساعة.\n2. ساعات التشغيل الفعلية = 1000 - 20 = 980 ساعة (طبقاً لمعادلة SMRP: Operating Hours / Failures = 980 / 4 = 245 ساعة).\n3. متوسط وقت الإصلاح MTTR = 20 / 4 = 5 ساعات.\n4. الإتاحة = MTBF / (MTBF + MTTR) = 245 / (245 + 5) = 98.0%.',
+            'إجمالي التوقف = 5 + 3 + 8 + 4 = 20 ساعة. ساعات التشغيل الصافية = 1,000 − 20 = 980 ساعة. إذن MTBF = 980 ÷ 4 = 245 ساعة، و MTTR = 20 ÷ 4 = 5.0 ساعات، و Ai = 245 ÷ (245 + 5) = 98.0%.',
           explanationEn:
-            'The precise engineering calculation:\n1. Total downtime = 5 + 3 + 8 + 4 = 20 hours.\n2. Actual operating hours = 1000 - 20 = 980 hours (per the SMRP formula: Operating Hours / Failures = 980 / 4 = 245 hours).\n3. MTTR = 20 / 4 = 5 hours.\n4. Availability = MTBF / (MTBF + MTTR) = 245 / (245 + 5) = 98.0%.',
+            'Total downtime = 5 + 3 + 8 + 4 = 20 hrs. Net uptime = 1,000 − 20 = 980 hrs. Thus MTBF = 980 ÷ 4 = 245 hrs, MTTR = 20 ÷ 4 = 5.0 hrs, and Ai = 245 ÷ (245 + 5) = 98.0%.',
         },
         {
-          text: 'MTBF = 500 ساعة | MTTR = 20 ساعة | الإتاحة = 96.1%',
-          textEn: 'MTBF = 500 hours | MTTR = 20 hours | Availability = 96.1%',
+          text: 'MTBF = 250 ساعة | MTTR = 5.0 ساعات | Ai = 98.04%',
+          textEn: 'MTBF = 250 hrs | MTTR = 5.0 hrs | Ai = 98.04%',
           isCorrect: false,
-          explanation: 'قسمة غير صحيحة لساعات العمل أو عدد الأعطال.',
+          explanation:
+            'هذا خطأ شائع ينتج عن قسمة 1,000 ساعة المجدولة مباشرة على 4 دون طرح ساعات التوقف العشرين أولاً.',
           explanationEn:
-            'Incorrect division of operating hours or failure count.',
+            'This common exam trap divides gross scheduled time (1,000 hrs) by 4 instead of subtracting the 20 downtime hours first.',
         },
         {
-          text: 'MTBF = 1000 ساعة | MTTR = 4 ساعات | الإتاحة = 99.6%',
-          textEn: 'MTBF = 1000 hours | MTTR = 4 hours | Availability = 99.6%',
+          text: 'MTBF = 490 ساعة | MTTR = 20 ساعة | Ai = 96.1%',
+          textEn: 'MTBF = 490 hrs | MTTR = 20 hrs | Ai = 96.1%',
           isCorrect: false,
-          explanation: 'إهمال عدد التوقفات وتوزيع ساعات الإصلاح.',
+          explanation:
+            'خطأ في القسمة: جرى قسمة التشغيل على 2 بدلاً من 4، ولم يُقسّم إجمالي الإصلاح على عدد الأعطال.',
           explanationEn:
-            'Ignoring the number of stoppages and the distribution of repair hours.',
+            'Arithmetic error: uptime was divided by 2 instead of 4, and total repair time was not divided by failure count.',
         },
         {
-          text: 'MTBF = 40 ساعة | MTTR = 10 ساعات | الإتاحة = 80.0%',
-          textEn: 'MTBF = 40 hours | MTTR = 10 hours | Availability = 80.0%',
+          text: 'MTBF = 980 ساعة | MTTR = 4.0 ساعات | Ai = 99.6%',
+          textEn: 'MTBF = 980 hrs | MTTR = 4.0 hrs | Ai = 99.6%',
           isCorrect: false,
-          explanation: 'أرقام بعيدة تماماً عن بيانات التشغيل المعطاة.',
+          explanation:
+            'تم تجاهل عدد الأعطال عند حساب MTBF ووضع عدد الأعطال مكان متوسط زمن الإصلاح.',
           explanationEn:
-            'Figures completely far from the given operating data.',
+            'Failure count was ignored in MTBF and mistakenly substituted for average repair duration.',
         },
       ],
     },
     {
       scenario:
-        'ترغب شركة تعدين في تصميم "بطاقة أداء متوازن (BSC)" لإدارة الصيانة والموثوقية لتتوافق مع استراتيجية الشركة العامة، وتطلب تصنيف الأهداف والمؤشرات في أبعادها الأربعة الصحيحة.',
+        'تُعدّ شركة تعدين بطاقة أداء متوازن (BSC) لإدارة الصيانة والموثوقية بحيث ترتبط مباشرة بأهداف الشركة الاستراتيجية، وتريد توزيع مؤشرات الأداء بدقة داخل الأبعاد الأربعة.',
       scenarioEn:
-        'A mining company wants to design a "Balanced Scorecard (BSC)" for its maintenance and reliability management aligned with the overall company strategy, and asks to classify goals and indicators into their correct four perspectives.',
-      question:
-        'أي من التوزيعات التالية يمثل التطبيق المتوازن والمطابق لمعايير كابلان ونورتون و SMRP؟',
+        'A mining company is designing a Balanced Scorecard (BSC) for its maintenance and reliability department aligned with corporate strategy, and needs to assign KPIs accurately across all four perspectives.',
+      question: 'أي توزيع يطابق إطار كابلان ونورتون ومنهجية SMRP؟',
       questionEn:
-        'Which of the following allocations represents the balanced application matching Kaplan and Norton and SMRP standards?',
+        'Which KPI allocation accurately reflects Kaplan & Norton and SMRP methodology?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'المالي: تكلفة الصيانة كنسبة من ERV | العمليات الداخلية: نسبة الالتزام بالجدول الأسبوعي ونسبة العمل الاستباقي | العملاء: معدل تلبية طلبيات الإنتاج والإتاحة | التعلم والنمو: ساعات تدريب الفنيين ونسبة تغطية مصفوفة الجدارات.',
+          text: 'المالي: التكلفة كنسبة من ERV | العملاء: الإتاحة وتلبية طلبات الإنتاج | العمليات الداخلية: الالتزام بالجدول ونسبة العمل الاستباقي | التعلم والنمو: ساعات التدريب ومصفوفة الجدارات.',
           textEn:
-            'Financial: maintenance cost as a % of ERV | Internal processes: weekly schedule compliance rate and proactive work ratio | Customer: production order fulfillment rate and availability | Learning and growth: technician training hours and competency matrix coverage rate.',
+            'Financial: cost as % of ERV | Customer: availability & order fulfillment | Internal processes: schedule compliance & proactive ratio | Learning & growth: training hours & skills matrix coverage.',
           isCorrect: true,
           explanation:
-            'هذا هو التوزيع القياسي المتكامل لـ BSC:\n1. المالي (Financial): ضبط النفقات كنسبة من ERV وعائد الأصول.\n2. العمليات الداخلية (Internal): جودة التخطيط وجدولة 100% ورعاية الأصول.\n3. العملاء (Customer): الإنتاج هو عميل الصيانة، والإتاحة والجودة تعكس رضاهم.\n4. التعلم والنمو (Learning & Growth): الاستثمار في كفاءة وتدريب الكوادر البشرية.',
+            'التوزيع سليم ومترابط سببياً: تدريب الكوادر (التعلم والنمو) يحسّن جودة العمليات الداخلية، فترتفع الإتاحة لعملاء الإنتاج، فتتحسن الكفاءة المالية كنسبة من قيمة الاستبدال المقدرة (ERV).',
           explanationEn:
-            "This is the standard integrated BSC allocation:\n1. Financial: controlling expenses as a % of ERV and asset return.\n2. Internal processes: planning quality, 100% scheduling, and asset care.\n3. Customer: production is maintenance's customer, and availability and quality reflect their satisfaction.\n4. Learning & Growth: investing in the competence and training of the workforce.",
+            'This allocation preserves the causal chain: stronger capabilities (Learning & Growth) elevate Internal Processes, boosting Availability for internal customers (Operations), which sustainably improves Financial performance (% ERV).',
         },
         {
-          text: 'وضع جميع المؤشرات المالية في بعد العمليات الداخلية وترك البعد المالي فارغاً للتبسيط.',
+          text: 'وضع جميع مؤشرات التكلفة داخل بعد العمليات الداخلية وترك البعد المالي فارغاً.',
           textEn:
-            'Place all financial indicators in the internal processes perspective and leave the financial perspective empty for simplicity.',
-          isCorrect: false,
-          explanation: 'يخل بمبدأ التوازن بين أبعاد المؤسسة الأربعة.',
-          explanationEn:
-            'This violates the balance principle among the four organizational perspectives.',
-        },
-        {
-          text: 'اعتبار بعد العملاء يخص فقط زبائن السوبرماركت ولا علاقة للصيانة به.',
-          textEn:
-            'Considering the customer perspective concerns only supermarket shoppers and has no relation to maintenance.',
+            'Place all cost metrics inside Internal Processes and leave the Financial perspective empty.',
           isCorrect: false,
           explanation:
-            'في بيئة الصيانة، قسم العمليات/الإنتاج والمبيعات هم العملاء الداخليون المستفيدون من إتاحة الأصول.',
+            'يخل بالتوازن ويحرم القيادة العليا من رؤية العائد المالي على إدارة الأصول.',
           explanationEn:
-            'In the maintenance context, the operations/production and sales departments are the internal customers who benefit from asset availability.',
+            'Breaks the four-perspective balance and hides financial stewardship from executives.',
         },
         {
-          text: 'إلغاء بعد التعلم والنمو لعدم وجود عائد مالي مباشر للتدريب في المدى القصير.',
+          text: 'قصر بعد العملاء على المستهلك النهائي فقط وإخراج قسم الإنتاج منه.',
           textEn:
-            'Cancel the learning and growth perspective because training has no direct financial return in the short term.',
+            'Limit the Customer perspective strictly to external buyers and exclude Production.',
           isCorrect: false,
           explanation:
-            'إلغاء التعلم والنمو يؤدي إلى تقادم المهارات وتكرار الأخطاء وانهيار المنظومة مستقبلاً.',
+            'قسم الإنتاج والعمليات هو العميل الداخلي المباشر لخدمات الصيانة والموثوقية.',
           explanationEn:
-            'Cancelling learning and growth leads to skills obsolescence, repeated errors, and the future collapse of the system.',
+            'Production and operations serve as maintenance’s direct internal customer.',
+        },
+        {
+          text: 'إلغاء بعد التعلم والنمو لأن التدريب لا يحقق عائداً فورياً في ميزانية الربع الحالي.',
+          textEn:
+            'Eliminate Learning & Growth because training shows no immediate return in the current quarter.',
+          isCorrect: false,
+          explanation:
+            'قطع التدريب هو أسرع طريق لارتفاع الأخطاء البشرية ووفيات الرضع وتراجع الأبعاد الثلاثة الأخرى.',
+          explanationEn:
+            'Cutting training accelerates human error, infant mortality, and decay across the other three perspectives.',
         },
       ],
     },
     {
       scenario:
-        'سجلت إحدى الشركات مؤشر التزام بجدول الصيانة الوقائية (PM Schedule Compliance) بنسبة 98% (مؤشر قيادي ممتاز)، ولكن في المقابل ارتفع معدل التوقفات الطارئة للماكينات بشكل غير مسبوق في نفس الشهر (مؤشر تأخيري سيئ).',
+        'سجّل مصنع غذائي التزاماً بجدول الصيانة الوقائية (PM Compliance) بنسبة 98% لثلاثة أشهر متتالية، لكن عدد الأعطال المفاجئة وتوقفات خطوط التعبئة ارتفع في الفترة نفسها بنسبة ملحوظة.',
       scenarioEn:
-        'A company recorded a PM Schedule Compliance of 98% (an excellent leading indicator), but conversely the machine emergency stoppage rate rose unprecedentedly in the same month (a bad lagging indicator).',
-      question:
-        'بصفتك مستشار CMRP، ما هو التشخيص الهندسي الأكثر احتمالاً لهذا التناقض الصارخ؟',
+        'A food plant reported 98% PM schedule compliance for three consecutive months, yet emergency breakdowns and packaging line stoppages rose sharply over the same period.',
+      question: 'ما التشخيص الهندسي الأرجح لهذا التناقض الكلاسيكي؟',
       questionEn:
-        'As a CMRP consultant, what is the most probable engineering diagnosis of this striking contradiction?',
+        'What is the most likely engineering diagnosis of this classic contradiction?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'المؤشر التأخيري خاطئ ولا ينبغي النظر إليه طالما أن الفريق ملتزم بنسبة 98%.',
+          text: 'بيانات الأعطال مبالغ فيها طالما أن نسبة الالتزام بالصيانة الوقائية ممتازة.',
           textEn:
-            'The lagging indicator is wrong and should not be looked at as long as the team is 98% compliant.',
+            'The breakdown logs must be exaggerated since PM compliance looks excellent.',
           isCorrect: false,
           explanation:
-            'المؤشر التأخيري هو الواقع الملموس على أرض المصنع ولا يمكن تكذيبه.',
+            'ساعات التوقف الفعلية على الخط تمثّل الواقع التشغيلي الملموس ولا يجوز تجاهلها.',
           explanationEn:
-            'The lagging indicator is the tangible reality on the plant floor and cannot be disproven.',
+            'Actual line downtime reflects operational reality and must never be dismissed to protect a paper KPI.',
         },
         {
-          text: 'الفنيون يمارسون ظاهرة "التأشير السريع الشكلي (Pencil Whipping)" أو أن مهام الصيانة الوقائية الحالية غير ملائمة لأنماط الفشل الفعلية (Non-value added PMs)؛ حيث يتم إغلاق أوامر الشغل ورقياً دون فحص فني دقيق أو استبدال قطع لا علاقة لها بأسباب الانهيار.',
+          text: 'ظاهرة التأشير الشكلي السريع (Pencil Whipping) أو وجود مهام PM غير مبنية على RCM لا تعالج أنماط الفشل الحقيقية وتُدخل أعطالاً بشرية.',
           textEn:
-            'Technicians practice "Pencil Whipping" or the current PM tasks are not suited to the actual failure modes (Non-value added PMs); work orders are closed on paper without precise technical inspection or replace parts unrelated to the breakdown causes.',
+            'Pencil whipping (rapid paper sign-offs without real inspection) or PM tasks not grounded in RCM that fail to address true failure modes and introduce human error.',
           isCorrect: true,
           explanation:
-            'هذا سيناريو كلاسيكي شهير في امتحان CMRP. عندما يكون المؤشر القيادي (Leading) ممتازاً والمؤشر التأخيري (Lagging) سيئاً، فهذا يدل على: 1. غياب جودة التنفيذ (Pencil Whipping)، أو 2. أن خطة الـ PM تفتقد لتحليل RCM/FMEA وبالتالي تنفذ مهام وقائية لا تمنع أسباب الفشل الحقيقية وتسبب أعطال الرضع المبكرة.',
+            'هذا أشهر فخ تشخيصي في امتحان CMRP: مؤشر قيادي مرتفع جداً مع مؤشر تأخيري متدهور يفضح ضعف جودة التنفيذ (تأشير شكلي) أو عدم ملاءمة محتوى خطط الصيانة الوقائية.',
           explanationEn:
-            'This is a famous classic scenario in the CMRP exam. When the leading indicator is excellent and the lagging one is bad, it indicates: 1. a lack of execution quality (Pencil Whipping), or 2. the PM plan lacks RCM/FMEA analysis and therefore performs preventive tasks that do not prevent the real failure causes and cause early infant failures.',
+            'This is the signature CMRP diagnostic paradox: near-perfect leading compliance coupled with deteriorating lagging reliability exposes either superficial paper sign-offs or misaligned PM content.',
         },
         {
-          text: 'السبب هو استخدام زيوت تشحيم أصلية ومطابقة للمواصفات.',
-          textEn:
-            'The cause is using genuine lubricants matching the specifications.',
-          isCorrect: false,
-          explanation: 'الزيوت المطابقة تحمي الأصول ولا تسبب أعطالاً مفاجئة.',
-          explanationEn:
-            'Matching lubricants protect assets and do not cause sudden failures.',
-        },
-        {
-          text: 'الحل الفوري هو مضاعفة تكرار الصيانة الوقائية إلى مرتين أسبوعياً لزيادة الالتزام.',
-          textEn:
-            'The immediate solution is doubling preventive maintenance frequency to twice a week to raise compliance.',
+          text: 'استخدام زيوت تشحيم مطابقة لمواصفات الشركة المصنّعة.',
+          textEn: 'Using genuine lubricants that meet OEM specifications.',
           isCorrect: false,
           explanation:
-            'مضاعفة مهام خاطئة تزيد التدخل البشري وتضاعف الأعطال (Infant Mortality).',
+            'الزيوت المطابقة تقلل التآكل ولا تتسبب في ارتفاع الأعطال المفاجئة.',
           explanationEn:
-            'Multiplying wrong tasks increases human intervention and doubles failures (Infant Mortality).',
+            'Specification-grade lubricants reduce wear and do not drive rising breakdowns.',
+        },
+        {
+          text: 'مضاعفة تكرار المهام الوقائية الحالية فوراً دون مراجعة محتواها.',
+          textEn:
+            'Double the frequency of the current PM tasks immediately without reviewing their content.',
+          isCorrect: false,
+          explanation:
+            'تكرار مهام خاطئة يزيد التدخل البشري ويضاعف الأعطال المبكرة (Infant Mortality).',
+          explanationEn:
+            'Multiplying ineffective intrusive PMs increases human-induced failures and infant mortality.',
         },
       ],
     },
     {
       scenario:
-        'في مراجعة سنوية لمصنع أسمنت، تبيّن أن متوسط وقت الإصلاح (MTTR) للكسارة الرئيسية ارتفع من ساعتين إلى 8.5 ساعات، بينما ظل معدل تكرار الأعطال (MTBF) ثابتاً.',
+        'في المراجعة السنوية لمصنع أسمنت، قفز متوسط زمن الإصلاح (MTTR) للكسارة الرئيسية من 2.0 ساعة إلى 8.5 ساعات، بينما بقي متوسط الوقت بين الأعطال (MTBF) مستقراً تقريباً.',
       scenarioEn:
-        'In an annual review of a cement plant, it was found that the Mean Time to Repair (MTTR) of the main crusher rose from 2 hours to 8.5 hours, while the failure frequency rate (MTBF) remained constant.',
+        'During an annual cement plant review, the main crusher’s MTTR climbed from 2.0 hours to 8.5 hours while its MTBF stayed essentially unchanged.',
       question:
-        'ما هي مجالات التحسين ذات الأولوية القصوى لمعالجة هذا الارتفاع الحاد في MTTR؟',
+        'أي حزمة إجراءات تمتلك الأولوية القصوى لمعالجة هذا التدهور في MTTR؟',
       questionEn:
-        'What are the highest-priority improvement areas to address this sharp MTTR rise?',
-      difficulty: 'متوسط',
+        'Which bundle of actions holds top priority to reverse this MTTR spike?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'تغيير تصميم الكسارة وشراء ماكينة جديدة كلياً بالمليارات.',
+          text: 'استبدال الكسارة بالكامل بأخرى جديدة من مورد مختلف.',
           textEn:
-            'Change the crusher design and buy a completely new machine for billions.',
+            'Replace the entire crusher with a new unit from a different OEM.',
           isCorrect: false,
           explanation:
-            'حل مفرط وغير مبرر طالما أن المشكلة تكمن في زمن الإصلاح وليس في متانة الأصل.',
+            'استثمار رأسمالي مفرط وغير مبرر؛ لأن ثبات MTBF يثبت أن متانة المعدة لم تتغير.',
           explanationEn:
-            'An excessive and unjustified solution as long as the problem lies in repair time, not asset robustness.',
+            'Unjustified capital expenditure; flat MTBF confirms inherent reliability did not degrade.',
         },
         {
-          text: 'تحسين حزم العمل المخططة (Job Packages)، وتوفير وتجهيز قطع الغيار في المستودع (Kitting)، ومراجعة سهولة الوصول للمعدة (Maintainability)، وتدريب الفنيين على أدوات الفك والتركيب السريع لتسريع عملية الإصلاح.',
+          text: 'تطوير حزم العمل (Job Packages) وتجهيز قطع الغيار مسبقاً (Kitting) ومراجعة سهولة الوصول للمعدة وتدريب الفنيين على أدوات الفك والتركيب.',
           textEn:
-            'Improve planned job packages, provide and pre-stage spare parts in the warehouse (Kitting), review equipment accessibility (Maintainability), and train technicians on quick disassembly and assembly tools to speed up the repair process.',
+            'Upgrade planned job packages, pre-stage spare parts (kitting), improve maintainability access, and train technicians on disassembly/reassembly tooling.',
           isCorrect: true,
           explanation:
-            'مؤشر MTTR يقيس "قابلية الصيانة وسرعة الاستجابة". أسباب ارتفاع MTTR دائماً ترجع إلى: 1. انتظار قطع الغيار غير المتوفرة، 2. غياب إجراءات العمل القياسية (SOPs) وحزم العمل المجهزة، 3. نقص أدوات الرفع والتفكيك، 4. نقص تدريب الكادر الفني. معالجة هذه العناصر تضغط زمن الإصلاح إلى الحد الأدنى.',
+            'مؤشر MTTR يقيس قابلية الصيانة وسرعة الاستجابة؛ وارتفاعه يرتبط عادة بانتظار القطع وغياب إجراءات العمل القياسية ونقص الأدوات والمهارة.',
           explanationEn:
-            'MTTR measures "maintainability and response speed". The causes of a rising MTTR always trace back to: 1. waiting for unavailable spare parts, 2. the absence of Standard Operating Procedures (SOPs) and prepared job packages, 3. a lack of lifting and disassembly tools, 4. a lack of technical staff training. Addressing these elements compresses repair time to a minimum.',
+            'MTTR measures maintainability and response readiness; spikes normally stem from parts delays, missing job packages/SOPs, tooling gaps, and skills shortages.',
         },
         {
-          text: 'إلغاء إجراءات السلامة وعزل الطاقة (LOTO) لتقليل زمن الإصلاح بمقدار ساعة.',
+          text: 'اختصار خطوات العزل الآمن للطاقة (LOTO) لتوفير ساعة من زمن الإصلاح.',
           textEn:
-            'Cancel safety procedures and energy isolation (LOTO) to reduce repair time by one hour.',
+            'Shorten energy isolation (LOTO) steps to shave one hour off repair time.',
           isCorrect: false,
           explanation:
-            'مخالفة قاتلة ومحظورة تعرض حياة الفنيين للخطر وتدمر بيئة العمل.',
+            'مخالفة سلامة جسيمة وغير مقبولة؛ لا يجوز المساومة على حياة الفنيين لرفع مؤشر رقمي.',
           explanationEn:
-            "A fatal prohibited violation that endangers technicians' lives and destroys the work environment.",
+            'A severe, unacceptable safety violation; human life is never traded for a KPI score.',
         },
         {
-          text: 'معاقبة طاقم الوردية الليلية وخصم رواتبهم لإجبارهم على الإسراع.',
+          text: 'فرض خصومات مالية على طاقم الوردية الليلية لإجبارهم على إنهاء العمل بسرعة أكبر.',
           textEn:
-            'Punish the night shift crew and deduct their salaries to force them to hurry.',
+            'Apply pay deductions to the night crew to push them to finish repairs faster.',
           isCorrect: false,
           explanation:
-            'العقاب لا يحل المشكلات الهيكلية في توفر القطع والتخطيط السليم.',
+            'الضغط العقابي يشجّع على الإصلاحات المؤقتة ويخفي الأعطال دون حل جذور الانتظار.',
           explanationEn:
-            'Punishment does not solve the structural problems of parts availability and proper planning.',
+            'Punitive pressure encourages rushed workarounds and underreporting without fixing logistics or planning.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'مضخة مركزية حرجة لها MTBF = 500 ساعة و MTTR = 4 ساعات (إصلاح فعلي بالموقع). لكن عند مراجعة سجلات المخازن تبيّن أن متوسط انتظار قطع الغيار والتصاريح (ALDT) يبلغ 16 ساعة في كل عطل.',
+      scenarioEn:
+        'A critical centrifugal pump has MTBF = 500 hours and hands-on repair time MTTR = 4 hours. Warehouse and permit logs, however, reveal an average logistics and administrative delay (ALDT) of 16 hours per event.',
+      question:
+        'قارن بين الإتاحة الذاتية (Ai) والإتاحة التشغيلية (Ao) لهذه المضخة وحدد الإجراء الأعلى أثراً.',
+      questionEn:
+        'Compare the pump’s inherent availability (Ai) and operational availability (Ao), and identify the highest-impact lever.',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'Ai = 99.2% بينما Ao = 96.2% تقريباً؛ وأعلى أثر يأتي من تقليص انتظار القطع والتصاريح (ALDT) لا من تغيير تصميم المضخة.',
+          textEn:
+            'Ai ≈ 99.2% while Ao ≈ 96.2%; the highest-impact lever is slashing parts and permit delays (ALDT), not redesigning the pump.',
+          isCorrect: true,
+          explanation:
+            'الإتاحة الذاتية Ai = 500 ÷ (500 + 4) = 99.21%. أما الإتاحة التشغيلية فتحسب إجمالي التوقف MDT = 4 + 16 = 20 ساعة، فتصبح Ao = 500 ÷ (500 + 20) = 96.15%. الفجوة البالغة 3% سببها لوجستي وإداري بالكامل.',
+          explanationEn:
+            'Inherent availability Ai = 500 ÷ (500 + 4) = 99.21%. Operational availability includes full mean downtime MDT = 4 + 16 = 20 hrs, giving Ao = 500 ÷ (500 + 20) = 96.15%. The entire 3% gap is logistics and permit delay.',
+        },
+        {
+          text: 'Ai = Ao = 99.2% لأن انتظار قطع الغيار لا يُحتسب ضمن إتاحة التشغيل الفعلية.',
+          textEn:
+            'Ai = Ao = 99.2% because waiting for spare parts does not count against operational availability.',
+          isCorrect: false,
+          explanation:
+            'المصنع يخسر الإنتاج أثناء انتظار القطع؛ لذلك تحسب Ao إجمالي زمن التوقف الحقيقي (MDT) وليس زمن الإصلاح فقط.',
+          explanationEn:
+            'Production is lost while waiting for parts; Ao captures full Mean Downtime (MDT), not wrench time alone.',
+        },
+        {
+          text: 'Ai = 96.2% بينما Ao = 99.2% لأن التصاريح تحمي المعدة وترفع جاهزيتها.',
+          textEn:
+            'Ai = 96.2% while Ao = 99.2% because permits protect the asset and raise operational readiness.',
+          isCorrect: false,
+          explanation:
+            'الإتاحة التشغيلية تكون دائماً أقل من أو مساوية للإتاحة الذاتية (Ao ≤ Ai) وليست أعلى منها.',
+          explanationEn:
+            'Operational availability is always less than or equal to inherent availability (Ao ≤ Ai), never higher.',
+        },
+        {
+          text: 'يجب رفع MTBF إلى 1,500 ساعة قبل البحث في أسباب انتظار القطع لمدّة 16 ساعة.',
+          textEn:
+            'Triple MTBF to 1,500 hours first before investigating the 16-hour parts delay.',
+          isCorrect: false,
+          explanation:
+            'الاستثمار الهندسي المكلف لتقليل عدد الأعطال دون إزالة 16 ساعة تأخير يضيّع أسرع مكسب متاح.',
+          explanationEn:
+            'Heavy engineering redesign while ignoring a 16-hour administrative delay leaves the quickest gain on the table.',
         },
       ],
     },

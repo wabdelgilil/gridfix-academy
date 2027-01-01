@@ -5,207 +5,312 @@ export const quizCmrp63: QuizBank = {
   questions: [
     {
       scenario:
-        'في مصنع كيماويات، اقترح فني صيانة متمرس استبدال صمام كروي (Ball Valve) تالف على خط أمونيا بصمام فراشة (Butterfly Valve) متوفر فوراً في المستودع بنفس القطر، لتجنب انتظار توريد الصمام الأصلي وتشغيل الخط دون تأخير.',
+        'في مصنع كيماويات، اقترح فني صيانة متمرس استبدال صمام كروي (Ball Valve) تالف على خط أمونيا بضغط PN40 بصمام فراشة (Butterfly Valve) متوفر فوراً في المستودع بنفس القطر الاسمي (PN10 / EPDM)، لتجنب انتظار التوريد.',
       scenarioEn:
-        'In a chemical plant, an experienced maintenance technician proposed replacing a failed ball valve on an ammonia line with a butterfly valve immediately available in the warehouse with the same diameter, to avoid waiting for the original valve delivery and to run the line without delay.',
+        'In a chemical plant, an experienced technician proposed replacing a failed PN40 ball valve on an ammonia line with an available same-diameter PN10 EPDM butterfly valve to avoid delivery delays.',
       question:
-        'بصفتك مهندس اعتمادية معتمد (CMRP)، ما هو الإجراء الإلزامي الذي يفرضه نظام إدارة التغيير (MOC) قبل اتخاذ هذا القرار؟',
+        'بصفتك مهندس اعتمادية معتمد (CMRP)، ما هو الإجراء الإلزامي الذي يفرضه نظام إدارة التغيير (MOC)؟',
       questionEn:
-        'As a certified reliability engineer (CMRP), what mandatory procedure does the Management of Change (MOC) system require before making this decision?',
+        'As a CMRP reliability engineer, what mandatory action does Management of Change (MOC) require?',
       difficulty: 'متوسط',
       options: [
         {
           text: 'الموافقة فوراً لتقليل زمن التوقف MTTR لأن الصمامين لهما نفس القطر الاسمي.',
           textEn:
-            'Approve immediately to reduce MTTR downtime because the two valves have the same nominal diameter.',
+            'Approve immediately to cut MTTR because both valves share the same nominal diameter.',
           isCorrect: false,
           explanation:
-            'تغيير نوع الصمام دون دراسة هندسية يغير خصائص التدفق ومقاومة الضغط والتسريب ويسبب كوارث تسريب غازات سامة.',
+            'تساوي القطر لا يعني التطابق الهندسي؛ اختلاف نوع الصمام ومعدل الضغط ومانع التسرب قد يؤدي لتسريب غاز سام.',
           explanationEn:
-            'Changing the valve type without engineering study changes the flow characteristics, pressure resistance, and leakage, and causes toxic gas leak disasters.',
+            'Matching diameter never guarantees equivalence; valve type, rating, and seat elastomer mismatches cause toxic leaks.',
         },
         {
-          text: 'تطبيق إجراءات نظام إدارة التغيير (MOC) رسمياً: إخضاع المقترح لدراسة هندسية ومراجعة توافق المواد مع غاز الأمونيا، وتقييم مخاطر السلامة والضغط، والحصول على موافقة مهندس العمليات وإدارة السلامة، وتحديث وثائق P&ID قبل الشروع في التركيب.',
+          text: 'إيقاف التركيب وفتح دورة MOC كاملة تشمل دراسة توافق المواد، تقييم مخاطر السلامة والضغط، اعتماد العمليات والسلامة، وتحديث P&ID قبل التنفيذ.',
           textEn:
-            'Formally apply the Management of Change (MOC) procedures: subject the proposal to an engineering study and a materials compatibility review with ammonia, assess safety and pressure risks, obtain approval from the process engineer and safety department, and update the P&ID documents before starting installation.',
+            'Stop installation and execute a full MOC cycle covering material compatibility, pressure/safety risk review, approvals, and P&ID updates.',
           isCorrect: true,
           explanation:
-            'الاستبدال ليس من فئة (Replacement in Kind) لأن نوع الصمام مختلف. وفقاً لـ OSHA PSM ومعايير CMRP، أي تعديل على التصميم أو المواد يستوجب فتح طلب MOC وتقييم مخاطر السلامة وتحديث الوثائق الهندسية وتدريب الفنيين والتشغيل.',
+            'الاستبدال ليس مطابقاً للأصل (Not RIK). وفقاً لـ OSHA PSM (29 CFR 1910.119) وإرشادات CCPS، أي اختلاف في الخامة أو النوع أو التصميم يفرض دورة MOC كاملة.',
           explanationEn:
-            'The replacement is not a Replacement in Kind because the valve type differs. Per OSHA PSM and CMRP standards, any modification to design or materials requires opening an MOC request, assessing safety risks, updating engineering documents, and training technicians and operations.',
+            'This is not Replacement in Kind (RIK). Per OSHA PSM (29 CFR 1910.119) and CCPS guidelines, any design or material deviation requires full MOC.',
         },
         {
-          text: 'رفض الصمام وطلب شراء صمام جديد من الصين دون أي فحص.',
+          text: 'تركيب الصمام تجريبياً لمدة أسبوع مع مراقبته بصرياً لاكتشاف أي تسريب.',
           textEn:
-            'Reject the valve and request buying a new valve from China without any inspection.',
+            'Install the valve as a one-week trial while monitoring visually for leaks.',
           isCorrect: false,
           explanation:
-            'لا يتعلق القرار بجهة الشراء بل باتباع معايير التصميم ونظام MOC.',
+            'مخاطرة قاتلة في خطوط الأمونيا السامة ولا تغني عن المراجعة الهندسية المسبقة.',
           explanationEn:
-            'The decision is not about the purchasing source but about following design standards and the MOC system.',
+            'Unacceptable exposure on toxic ammonia service that bypasses pre-startup engineering review.',
         },
         {
-          text: 'تركيب الصمام تجريبياً ومراقبته بالعين المجردة لمدة أسبوع لمعرفة هل يسرب أم لا.',
+          text: 'الاكتفاء بتغيير المورد وطلب الصمام نفسه من شركة أرخص دون دراسة.',
           textEn:
-            'Install the valve experimentally and watch it with the naked eye for a week to see whether it leaks or not.',
+            'Simply order the same butterfly valve from a lower-cost supplier without review.',
           isCorrect: false,
-          explanation: 'مخاطرة انتحارية في خطوط الغازات السامة والخطرة.',
-          explanationEn: 'A suicidal risk on toxic and hazardous gas lines.',
+          explanation:
+            'المشكلة ليست في جهة الشراء بل في عدم مطابقة التصميم الأصلي وغياب مراجعة MOC.',
+          explanationEn:
+            'The defect is the design mismatch and bypassed MOC, not the procurement vendor.',
         },
       ],
     },
     {
       scenario:
-        'يعاني فنيو الصيانة من استنشاق أبخرة مذيبات كيميائية خطرة أثناء تنظيف حوامل المحامل الميكانيكية في ورشة المصنع. طالبت إدارة السلامة بحل المشكلة، واقترح المشرف توزيع أقنعة تنفس (Respirators) كحل أول.',
+        'يعاني فنيو الصيانة من استنشاق أبخرة مذيبات كيميائية خطرة أثناء تنظيف حوامل المحامل. اقترح المشرف توزيع أقنعة تنفس (Respirators) كحل نهائي وأسرع.',
       scenarioEn:
-        'Maintenance technicians suffer from inhaling hazardous chemical solvent vapors while cleaning mechanical bearing housings in the plant workshop. The safety department demanded a solution, and the supervisor proposed handing out respirators as a first solution.',
+        'Maintenance technicians inhale hazardous chemical solvent vapors while cleaning bearing housings. The supervisor suggests issuing respirators as the fastest permanent fix.',
       question:
-        'وفقاً لـ "تسلسل السيطرة على المخاطر (Hierarchy of Controls)" المعتمد في SMRP و ISO 45001، ما هو الترتيب الهندسي الصحيح لمعالجة هذا الخطر؟',
+        'وفقاً لتسلسل السيطرة على المخاطر (Hierarchy of Controls) في ISO 45001، ما هو الترتيب الهندسي الصحيح؟',
       questionEn:
-        'Per the Hierarchy of Controls adopted in SMRP and ISO 45001, what is the correct engineering order to address this hazard?',
-      difficulty: 'متوسط',
+        'Per the ISO 45001 Hierarchy of Controls, what is the correct engineering approach?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'توزيع أقنعة التنفس (PPE) هو الحل الأكثر فاعلية دائماً لأنه الأرخص تكلفة.',
+          text: 'توزيع مهمات الوقاية الشخصية (PPE) كأفضل حل لأنها الأقل تكلفة.',
           textEn:
-            'Handing out respirators (PPE) is always the most effective solution because it is the cheapest.',
+            'Issue PPE as the primary fix because it carries the lowest upfront cost.',
           isCorrect: false,
           explanation:
-            'مهمات الوقاية الشخصية (PPE) تقع في أدنى درجات سلم الفاعلية وهي خط الدفاع الأخير والأضعف.',
+            'مهمات الوقاية الشخصية (PPE) هي أضعف مستوى في الهرم وخط الدفاع الأخير فقط.',
           explanationEn:
-            'Personal Protective Equipment (PPE) sits at the lowest rung of the effectiveness ladder and is the last, weakest line of defense.',
+            'PPE sits at the bottom of the hierarchy and is strictly the last, weakest line of defense.',
         },
         {
-          text: 'البحث أولاً عن إمكانية استبدال المذيب الكيميائي السام بمنظف مائي حيوي غير سام (Substitution)، أو تركيب كابينة تهوية وشفط ميكانيكية مغلقة (Engineering Control)، ولا يُلجأ لمهمات الوقاية الشخصية (PPE) إلا كخط دفاع أخير أو مؤقت.',
+          text: 'البدء بالاستبدال بمنظف مائي غير سام أو التحكم الهندسي بكابينة شفط مغلقة، وجعل PPE حلاً مؤقتاً وأخيراً.',
           textEn:
-            'First seek replacing the toxic chemical solvent with a non-toxic bio water-based cleaner (Substitution), or installing an enclosed mechanical ventilation and extraction booth (Engineering Control), and resort to PPE only as a last or temporary line of defense.',
+            'Prioritize substitution with a non-toxic water-based cleaner or enclosed extraction engineering controls, using PPE only as a last resort.',
           isCorrect: true,
           explanation:
-            'تسلسل السيطرة على المخاطر (Hierarchy of Controls) يفرض البدء بالأكثر فاعلية: 1. الإزالة (Elimination)، 2. الاستبدال (Substitution)، 3. التحكم الهندسي (Engineering Controls مثل الشفاطات)، 4. التحكم الإداري (تقليل ساعات التعرض)، 5. معدات الوقاية الشخصية (PPE). في الصيانة، الحل الهندسي والاستبدال يحميان الكادر بشكل دائم.',
+            'يبدأ الهرم من الأقوى للأضعف: إزالة ← استبدال ← تحكم هندسي ← تحكم إداري ← PPE.',
           explanationEn:
-            'The Hierarchy of Controls requires starting with the most effective: 1. Elimination, 2. Substitution, 3. Engineering Controls (such as exhaust hoods), 4. Administrative Controls (reducing exposure hours), 5. Personal Protective Equipment (PPE). In maintenance, engineering solutions and substitution protect the workforce permanently.',
+            'The hierarchy orders effectiveness top-down: Elimination → Substitution → Engineering → Administrative → PPE.',
         },
         {
-          text: 'إلغاء عملية تنظيف المحامل تماماً وتركيبها بأوساخها لتفادي الخطر.',
+          text: 'إلغاء تنظيف المحامل نهائياً وتركيبها متسخة لتجنب الأبخرة.',
           textEn:
-            'Cancel the bearing cleaning process entirely and install them with their dirt to avoid the hazard.',
+            'Stop cleaning bearing housings altogether and install them contaminated.',
           isCorrect: false,
-          explanation: 'تدمير فوري للأصول وظاهرة وفيات الرضع.',
+          explanation:
+            'يؤدي ذلك لفشل مبكر (Infant Mortality) دون معالجة جذر الخطر.',
           explanationEn:
-            'Immediate asset destruction and the infant mortality phenomenon.',
+            'Induces infant-mortality bearing failures without engineering out the hazard.',
         },
         {
-          text: 'زيادة رواتب الفنيين كبدل مخاطر واستمرار الوضع كما هو.',
+          text: 'صرف بدل مخاطر مالي للفنيين مع إبقاء التعرض للأبخرة كما هو.',
           textEn:
-            "Raise technicians' salaries as a hazard allowance and keep the situation as is.",
+            'Pay a hazard stipend to technicians while leaving vapor exposure unchanged.',
           isCorrect: false,
-          explanation: 'التعويض المالي لا يحمي صحة وأرواح العاملين.',
+          explanation:
+            'التعويض المالي ليس وسيلة تحكم في المخاطر ولا يحمي صحة العاملين.',
           explanationEn:
-            "Financial compensation does not protect workers' health and lives.",
+            'Financial compensation does not eliminate or control physical exposure.',
         },
       ],
     },
     {
       scenario:
-        'أثناء تحليل RCM لمضخة وقود غازية تغذي توربينة توليد كهرباء، وجد الفريق أن احتمال فشل مانع التسرب (Mechanical Seal) منخفض (يحدث مرة كل 5 سنوات)، ولكن في حال حدوثه سيتسرب الغاز مسبباً انفجاراً وحريقاً هائلاً (عواقب كارثية).',
+        'في تحليل RCM لمضخة وقود غازية تغذي توربينة توليد، تبين أن احتمال فشل مانع التسرب الميكانيكي منخفض (مرة كل 5 سنوات)، لكن عواقبه عند الحدوث هي انفجار وحريق كارثي.',
       scenarioEn:
-        'During an RCM analysis of a gas fuel pump feeding a power generation turbine, the team found that the probability of mechanical seal failure is low (occurs once every 5 years), but if it occurs the gas will leak causing an explosion and a huge fire (catastrophic consequences).',
-      question:
-        'كيف تصنف مصفوفة تقييم المخاطر (Risk Matrix) هذا الخطر، وما هو الإجراء الملزم لمهندس الموثوقية؟',
+        'An RCM study on a turbine gas-fuel pump shows mechanical seal failure is unlikely (once every 5 years), yet failure triggers a catastrophic fire and explosion.',
+      question: 'كيف يصنف مبدأ ALARP هذا الخطر، وما القرار الملزم؟',
       questionEn:
-        'How does the Risk Matrix classify this hazard, and what is the mandatory action for the reliability engineer?',
-      difficulty: 'متوسط',
+        'How does ALARP classify this risk, and what is the mandatory decision?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'خطر غير مقبول ذو عواقب كارثية؛ يستلزم تطبيق تحكم هندسي صارم مثل مانع تسرب مزدوج مع نظام سائل حاجز مراقب بالحساسات ومفتاح إيقاف طوارئ فوري وتفتيش دوري بالموجات فوق الصوتية وكاميرات الغاز البصرية (OGI).',
+          text: 'يقع في المنطقة غير المقبولة (Intolerable)؛ يجب تطبيق تحكم هندسي مستقل مثل مانع تسرب مزدوج بحساسات وكاميرات كشف غاز وإيقاف طوارئ.',
           textEn:
-            'An unacceptable risk with catastrophic consequences; it requires strict engineering control such as a double seal with a barrier fluid system monitored by sensors, an immediate emergency shutdown switch, periodic ultrasonic inspection, and optical gas imaging (OGI) cameras.',
+            'Intolerable region; requires independent engineering safeguards such as dual seals with barrier monitoring, gas detection, and ESD.',
           isCorrect: true,
           explanation:
-            'في مصفوفة المخاطر، حتى لو كانت الاحتمالية منخفضة، فإن العواقب الكارثية على الأرواح والسلامة والبيئة تضع الخطر في المنطقة الحمراء (High / Critical Risk). معايير SAE JA1011 و SMRP توجب ألا يتم قبول الخطر أبداً، وتلزم بإضافة وسائط أمان هندسية وصيانة تنبؤية كاشفة لتفادي الكارثة.',
+            'العواقب الكارثية على الأرواح تضع الخطر في المنطقة الحمراء مهما قل احتماله، ويُحظر قبوله أو تشغيله حتى الانهيار.',
           explanationEn:
-            'In the risk matrix, even if the likelihood is low, catastrophic consequences to lives, safety, and the environment place the risk in the red zone (High / Critical Risk). SAE JA1011 and SMRP standards require that the risk never be accepted, and mandate adding engineering safety means and detective predictive maintenance to avoid the catastrophe.',
+            'Catastrophic safety consequences place the risk in the red intolerable zone regardless of low frequency.',
         },
         {
-          text: 'بما أن الاحتمال يحدث مرة كل 5 سنوات، يتم تجاهل العطل وتشغيل المعدة حتى الانهيار التام (Run-to-Failure).',
+          text: 'بما أن الاحتمال منخفض (كل 5 سنوات)، يُسمح بتشغيل المضخة حتى الانهيار (RTF).',
           textEn:
-            'Since the probability occurs once every 5 years, the failure is ignored and the equipment is run until complete collapse (Run-to-Failure).',
+            'Because likelihood is low, running to failure (RTF) is permitted.',
           isCorrect: false,
           explanation:
-            'استراتيجية كارثية محظورة عندما تمس عواقب الفشل السلامة والبيئة.',
+            'التشغيل حتى الانهيار محظور قطعاً مع عواقب السلامة والبيئة الكارثية.',
           explanationEn:
-            'A catastrophic strategy prohibited when failure consequences touch safety and the environment.',
+            'Run-to-Failure is strictly prohibited for catastrophic safety or environmental consequences.',
         },
         {
-          text: 'شراء طفاية حريق يدوية ووضعها بجانب المضخة فقط.',
+          text: 'وضع طفاية حريق يدوية بجوار المضخة يكفي لتحقيق مبدأ ALARP.',
           textEn:
-            'Buy a manual fire extinguisher and place it next to the pump only.',
+            'Placing a portable extinguisher next to the pump satisfies ALARP.',
           isCorrect: false,
-          explanation: 'إجراء غير كافٍ إطلاقاً لمنع الانفجار وتسريب الغاز.',
+          explanation:
+            'وسيلة إطفاء يدوية لا تتناسب أبداً مع شدة انفجار غازي ولا تخفض الاحتمال.',
           explanationEn:
-            'Completely insufficient action to prevent the explosion and gas leak.',
+            'A handheld extinguisher is grossly inadequate against a pressurized gas explosion.',
         },
         {
-          text: 'تكليف فني بالوقوف بجوار المضخة على مدار 24 ساعة يومياً.',
+          text: 'الاعتماد على فني يراقب المضخة بالعين طوال الوردية.',
           textEn:
-            'Assign a technician to stand next to the pump 24 hours a day.',
+            'Assign an operator to watch the pump continuously during each shift.',
           isCorrect: false,
-          explanation: 'إجراء غير منطقي ويعرض حياة الفني للخطر المباشر.',
+          explanation: 'يعرّض العنصر البشري لخطر مباشر ولا يمنع وقوع الانفجار.',
           explanationEn:
-            "An illogical action exposing the technician's life to direct danger.",
+            'Exposes personnel to direct blast risk without preventing the failure.',
         },
       ],
     },
     {
       scenario:
-        'توفي فني صيانة كهربائية بصعقة تيار أثناء فحص لوحة توزيع جهد متوسط (11kV)، حيث تبين في التحقيق أن الفني اعتمد على كلام زميله شفهياً بأن القاطع مفصول، ولم يقم بتطبيق قفل عزل الطاقة (Lockout/Tagout - LOTO) بنفسه.',
+        'أثناء فحص لوحة جهد متوسط (11kV)، اعتمد فني على تأكيد زميله شفهياً عبر الهاتف بأن القاطع مفصول، ولم يضع قفله الشخصي ولم يختبر انعدام الجهد، فوقع حادث صعق كهربائي.',
       scenarioEn:
-        "An electrical maintenance technician died from electrocution while inspecting a medium-voltage (11kV) distribution panel; the investigation showed the technician relied on a colleague's verbal assurance that the breaker was disconnected and did not apply the Lockout/Tagout (LOTO) energy isolation lock himself.",
+        'During an 11kV switchgear inspection, a technician relied on a phone confirmation that the breaker was open, skipped his personal lock, and did not test for zero voltage, resulting in electrocution.',
       question:
-        'بصفتك مدير الموثوقية والصيانة، ما هو الدرس النظامي الأساسي لمنع تكرار هذه المأساة وفقاً لقواعد SMRP للسلامة المؤسسية؟',
+        'أي قاعدة من قواعد عزل الطاقة (LOTO) تعالج الخلل النظامي لمنع تكرار الحادث؟',
       questionEn:
-        'As the reliability and maintenance manager, what is the fundamental systemic lesson to prevent repeating this tragedy per SMRP institutional safety rules?',
+        'Which systemic LOTO rule directly eliminates this failure mode?',
+      difficulty: 'سهل',
+      options: [
+        {
+          text: 'إلغاء صيانة اللوحات الكهربائية نهائياً داخل المصنع.',
+          textEn:
+            'Eliminate all electrical switchgear maintenance permanently.',
+          isCorrect: false,
+          explanation:
+            'حل غير واقعي يعطل المصنع ويزيد احتمالية الأعطال الكارثية.',
+          explanationEn:
+            'Operationally impossible and degrades reliability into catastrophic outages.',
+        },
+        {
+          text: 'قاعدة «قفل شخصي لكل فني» + تفريغ الطاقة الكامنة + اختبار انعدام الجهد (Test before Touch) وربطها بتصريح العمل (PTW).',
+          textEn:
+            'One Person One Lock + bleed stored energy + Test before Touch tied to an active Permit to Work (PTW).',
+          isCorrect: true,
+          explanation:
+            'التواصل الشفهي لا يُعد عزلاً. الإلزام الفردي بالقفل والاختبار الميداني يكسر سلسلة الحادث فوراً.',
+          explanationEn:
+            'Verbal assurance is never isolation. Personal locks and zero-energy verification break the incident chain.',
+        },
+        {
+          text: 'توزيع قفازات قماشية إضافية للفنيين عند العمل على 11kV.',
+          textEn: 'Issue extra cloth gloves for work near 11kV panels.',
+          isCorrect: false,
+          explanation: 'القفازات القماشية لا توفر أي عزل للجهد المتوسط.',
+          explanationEn:
+            'Cloth gloves provide zero dielectric protection at 11kV.',
+        },
+        {
+          text: 'الاكتفاء بمعاقبة المتصل شفهياً وإغلاق التحقيق.',
+          textEn: 'Discipline the caller verbally and close the investigation.',
+          isCorrect: false,
+          explanation:
+            'لوم الأفراد دون إصلاح نظام LOTO يبقي الثغرة النظامية قائمة.',
+          explanationEn:
+            'Blaming individuals leaves the systemic LOTO gap open for the next crew.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'في مصنع أغذية، تم تغيير منطق التحكم في برنامج PLC لرفع سرعة خط التعبئة بنسبة 15% دون تحديث إجراءات الطوارئ أو تدريب المشغلين.',
+      scenarioEn:
+        'In a food plant, PLC control logic was modified to boost packaging line speed by 15% without updating emergency stops or training operators.',
+      question:
+        'هل يخضع تعديل البرمجيات (PLC Logic) لنظام إدارة التغيير (MOC)؟',
+      questionEn:
+        'Does modifying PLC control logic fall under Management of Change (MOC)?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'منع العمل على لوحات الكهرباء نهائياً في المصنع مستقبلاً.',
+          text: 'لا، لأن التغيير برمجي فقط ولا يشمل استبدال أي قطعة ميكانيكية.',
           textEn:
-            'Permanently prohibit work on electrical panels in the plant in the future.',
+            'No, because it is purely software with no mechanical hardware swapped.',
           isCorrect: false,
           explanation:
-            'حل مستحيل تشغيلياً؛ المصانع تحتاج للصيانة الكهربائية الدورية.',
+            'خطأ شائع في الامتحان؛ تعديلات البرمجيات وأنظمة التحكم تغيّر سلوك الطاقة والسرعة وتُعد تغييراً خاضعاً لـ MOC.',
           explanationEn:
-            'An operationally impossible solution; plants need periodic electrical maintenance.',
+            'Common exam trap: control-logic edits alter energy and speed envelopes and strictly require MOC.',
         },
         {
-          text: 'تطبيق سياسة "صفر تهاون" مع إجراءات عزل الطاقة (LOTO) وقاعدة "قفل لكل فرد (One Person, One Lock)" واختبار انعدام الجهد (Try Step / Zero Energy State) قبل لمس المعدة، مع ربط إغلاق أمر الشغل بتصريح العمل الساخن/الكهربائي المعتمد.',
+          text: 'نعم، لأن نظام MOC يشمل التغييرات الهندسية والتشغيلية والبرمجية والضبطية وأي تعديل يمس حدود التشغيل الآمنة.',
           textEn:
-            'Apply a "zero tolerance" policy with LOTO energy isolation procedures and the "One Person, One Lock" rule and zero-voltage test (Try Step / Zero Energy State) before touching the equipment, tying work order closure to the approved hot/electrical work permit.',
+            'Yes — MOC governs mechanical, operational, procedural, and control-logic changes affecting safe operating limits.',
           isCorrect: true,
           explanation:
-            'إجراءات عزل الطاقة LOTO ليست مجرد إرشادات بل هي شريعة هندسية ملزمة: 1. قفل شخصي لكل فني يعمل بيده، 2. تفريغ الطاقة المخزنة واختبار انعدام الجهد (Test before Touch)، 3. تصريح عمل إلكتروني/ورقي معتمد (PTW). التحول الثقافي الصارم يمنع الاعتماد على التواصل الشفهي غير الموثق.',
+            'وفق إرشادات CCPS و OSHA PSM، أي تغيير في نقاط الضبط (Setpoints) أو منطق التحكم (PLC/SIS) يستلزم مراجعة MOC وتدريب وتحديث وثائق.',
           explanationEn:
-            'LOTO energy isolation procedures are not mere guidelines but binding engineering law: 1. a personal lock for every technician who works by hand, 2. draining stored energy and the zero-voltage test (Test before Touch), 3. an approved electronic/paper work permit (PTW). A strict cultural shift prevents relying on undocumented verbal communication.',
+            'Per CCPS and OSHA PSM, setpoint or PLC/SIS logic changes demand formal MOC review, training, and doc updates.',
         },
         {
-          text: 'تزويد الفنيين بقفازات قماشية إضافية لتقليل الصدمة الكهربائية.',
-          textEn:
-            'Provide technicians with extra cloth gloves to reduce the electric shock.',
+          text: 'فقط إذا تجاوزت الزيادة في السرعة 50%.',
+          textEn: 'Only if the speed increase exceeds 50%.',
           isCorrect: false,
           explanation:
-            'القفازات القماشية لا تعزل الجهد الكهربائي العالي (11kV).',
+            'لا توجد نسبة سماح عشوائية؛ أي تجاوز لحدود التصميم الآمنة يتطلب MOC.',
           explanationEn:
-            'Cloth gloves do not insulate high electrical voltage (11kV).',
+            'There is no arbitrary percentage exemption when altering design envelopes.',
         },
         {
-          text: 'معاقبة الزميل الذي قال إنه مفصول وإغلاق ملف القضية.',
+          text: 'يُكتفى بإرسال بريد إلكتروني للمشرف بعد التشغيل بأسبوع.',
           textEn:
-            'Punish the colleague who said it was disconnected and close the case file.',
+            'Sending a follow-up email a week after startup is sufficient.',
+          isCorrect: false,
+          explanation: 'المراجعة والاعتماد في MOC إلزامية قبل التنفيذ لا بعده.',
+          explanationEn:
+            'MOC authorization is mandatory prior to implementation, never retroactively.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'أظهر تحقيق حادث جسيم (وفق نموذج الجبن السويسري لـ James Reason) أن ثلاث طبقات كانت متهاونة: أُجّل تفتيش صمام الأمان، وأُصدر تصريح عمل ورقي شكلي دون JSA ميداني، وأُلغيت مراجعة MOC لتعديل مؤقت.',
+      scenarioEn:
+        'A major incident investigation using James Reason’s Swiss Cheese model found three weak barriers: deferred safety-valve PM, a rubber-stamped PTW without field JSA, and a skipped MOC on a temporary bypass.',
+      question:
+        'ما الاستنتاج الأساسي الذي يعبر عن جوهر نموذج الجبن السويسري في إدارة المخاطر؟',
+      questionEn:
+        'What core lesson does the Swiss Cheese model highlight for risk management?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'الكارثة تقع دائماً بسبب خطأ فني واحد فقط، ويكفي فصل آخر شخص لمس المعدة.',
+          textEn:
+            'Disasters always stem from a single operator mistake, fixed by firing that person.',
           isCorrect: false,
           explanation:
-            'العقاب الفردي دون معالجة الخلل النظامي في إجراءات LOTO يضمن تكرار الحادث مع شخص آخر.',
+            'يرفض النموذج تفسير «الخطأ الفردي المنفرد»؛ الحوادث الكبرى نتيجة اصطفاف ثغرات نظامية متعددة.',
           explanationEn:
-            'Individual punishment without fixing the systemic defect in LOTO procedures guarantees the incident repeats with someone else.',
+            'Reason rejects single-point blame; major incidents occur when multiple systemic holes align.',
+        },
+        {
+          text: 'تقع الحوادث حين تصطف الثقوب الكامنة في عدة حواجز دفاعية مستقلة معاً؛ وإغلاق أي حاجز منها يكسر مسار الخطر ويمنع الكارثة.',
+          textEn:
+            'Incidents occur when latent holes across independent barriers align; strengthening or closing any barrier breaks the failure path.',
+          isCorrect: true,
+          explanation:
+            'صيانة الحواجز المستقلة (MOC + PM + PTW/JSA + LOTO) تمنع اصطفاف الثغرات وتحول دون تحول الخطأ الصغير إلى حادث جسيم.',
+          explanationEn:
+            'Maintaining independent barriers (MOC, PM, PTW/JSA, LOTO) prevents aligned latent failures.',
+        },
+        {
+          text: 'الاعتماد على PPE عالية الجودة وحده يغني عن بقية الطبقات الثلاث.',
+          textEn:
+            'Upgrading PPE quality alone replaces the need for the other three layers.',
+          isCorrect: false,
+          explanation:
+            'PPE أضعف خط دفاع ولا يمكنها تعويض غياب MOC والصيانة الوقائية والتصاريح.',
+          explanationEn:
+            'PPE is the weakest layer and cannot compensate for missing MOC, PM, or PTW controls.',
+        },
+        {
+          text: 'التعديلات المؤقتة لا تحتاج إلى مراجعة ما دامت ستستمر أقل من شهر.',
+          textEn:
+            'Temporary bypasses require no review if they last under one month.',
+          isCorrect: false,
+          explanation:
+            'كما أثبتت كارثة Flixborough، التعديلات المؤقتة غير المراجعة هي سبب رئيسي للكوارث.',
+          explanationEn:
+            'Temporary unreviewed bypasses (e.g., Flixborough) are among the deadliest causes of major accidents.',
         },
       ],
     },

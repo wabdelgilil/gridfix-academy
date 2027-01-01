@@ -16,6 +16,9 @@ import lessonCmrp45Deck from './visual-decks/cmrp/lesson-cmrp-4-5.json';
 import lessonCmrp51Deck from './visual-decks/cmrp/lesson-cmrp-5-1.json';
 import lessonCmrp52Deck from './visual-decks/cmrp/lesson-cmrp-5-2.json';
 import lessonCmrp53Deck from './visual-decks/cmrp/lesson-cmrp-5-3.json';
+import lessonCmrp61Deck from './visual-decks/cmrp/lesson-cmrp-6-1.json';
+import lessonCmrp62Deck from './visual-decks/cmrp/lesson-cmrp-6-2.json';
+import lessonCmrp63Deck from './visual-decks/cmrp/lesson-cmrp-6-3.json';
 
 const visualDecksMap: Record<string, VisualDeckData> = {
   'lesson-cmrp-1-1': lessonCmrp11Deck as VisualDeckData,
@@ -35,6 +38,9 @@ const visualDecksMap: Record<string, VisualDeckData> = {
   'lesson-cmrp-5-1': lessonCmrp51Deck as VisualDeckData,
   'lesson-cmrp-5-2': lessonCmrp52Deck as VisualDeckData,
   'lesson-cmrp-5-3': lessonCmrp53Deck as VisualDeckData,
+  'lesson-cmrp-6-1': lessonCmrp61Deck as VisualDeckData,
+  'lesson-cmrp-6-2': lessonCmrp62Deck as VisualDeckData,
+  'lesson-cmrp-6-3': lessonCmrp63Deck as VisualDeckData,
 };
 
 export function getVisualDeck(lessonId: string): VisualDeckData | null {

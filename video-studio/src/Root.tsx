@@ -257,11 +257,104 @@ import { Cmrp42V3Masterclass } from './lessons/cmrp-4-2-v3/Cmrp42V3Masterclass';
 import { ShortCmrp42V3 } from './lessons/cmrp-4-2-v3/ShortCmrp42V3';
 import { ThumbnailCmrp42V3 } from './lessons/cmrp-4-2-v3/ThumbnailCmrp42V3';
 import draftTimings42V3 from './data/cmrp42V3DraftTimings.json';
+import { Cmrp23V3Masterclass } from './lessons/cmrp-2-3-v3/Cmrp23V3Masterclass';
+import { ShortCmrp23V3 } from './lessons/cmrp-2-3-v3/ShortCmrp23V3';
+import { ThumbnailCmrp23V3 } from './lessons/cmrp-2-3-v3/ThumbnailCmrp23V3';
+import draftTimings23V3 from './data/cmrp23V3DraftTimings.json';
+import { Cmrp22V3Masterclass } from './lessons/cmrp-2-2-v3/Cmrp22V3Masterclass';
+import { ShortCmrp22V3 } from './lessons/cmrp-2-2-v3/ShortCmrp22V3';
+import { ThumbnailCmrp22V3 } from './lessons/cmrp-2-2-v3/ThumbnailCmrp22V3';
+import draftTimings22V3 from './data/cmrp22V3DraftTimings.json';
+import { Cmrp21V3Masterclass } from './lessons/cmrp-2-1-v3/Cmrp21V3Masterclass';
+import { ShortCmrp21V3 } from './lessons/cmrp-2-1-v3/ShortCmrp21V3';
+import { ThumbnailCmrp21V3 } from './lessons/cmrp-2-1-v3/ThumbnailCmrp21V3';
+import draftTimings21V3 from './data/cmrp21V3DraftTimings.json';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="CMRP-V3-Benchmark">
+        <Folder name="CMRP-2-1-V3">
+          <Composition
+            id="Cmrp21V3Masterclass"
+            component={Cmrp21V3Masterclass}
+            durationInFrames={draftTimings21V3.totalFrames}
+            fps={draftTimings21V3.fps}
+            width={1920}
+            height={1080}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Composition
+            id="ShortCmrp21V3"
+            component={ShortCmrp21V3}
+            durationInFrames={1350}
+            fps={30}
+            width={1080}
+            height={1920}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Still
+            id="ThumbnailCmrp21V3"
+            component={ThumbnailCmrp21V3}
+            width={1280}
+            height={720}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+        </Folder>
+        <Folder name="CMRP-2-2-V3">
+          <Composition
+            id="Cmrp22V3Masterclass"
+            component={Cmrp22V3Masterclass}
+            durationInFrames={draftTimings22V3.totalFrames}
+            fps={draftTimings22V3.fps}
+            width={1920}
+            height={1080}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Composition
+            id="ShortCmrp22V3"
+            component={ShortCmrp22V3}
+            durationInFrames={1350}
+            fps={30}
+            width={1080}
+            height={1920}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Still
+            id="ThumbnailCmrp22V3"
+            component={ThumbnailCmrp22V3}
+            width={1280}
+            height={720}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+        </Folder>
+        <Folder name="CMRP-2-3-V3">
+          <Composition
+            id="Cmrp23V3Masterclass"
+            component={Cmrp23V3Masterclass}
+            durationInFrames={draftTimings23V3.totalFrames}
+            fps={draftTimings23V3.fps}
+            width={1920}
+            height={1080}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Composition
+            id="ShortCmrp23V3"
+            component={ShortCmrp23V3}
+            durationInFrames={1350}
+            fps={30}
+            width={1080}
+            height={1920}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Still
+            id="ThumbnailCmrp23V3"
+            component={ThumbnailCmrp23V3}
+            width={1280}
+            height={720}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+        </Folder>
         <Folder name="CMRP-4-2-V3">
           <Composition
             id="Cmrp42V3Masterclass"

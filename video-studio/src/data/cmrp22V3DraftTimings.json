@@ -1,0 +1,97 @@
+{
+  "lessonId": "lesson-cmrp-2-2",
+  "version": "v3",
+  "status": "draft",
+  "fps": 30,
+  "totalFrames": 20550,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 2850,
+      "subBeats": {
+        "kitchenScene": 120,
+        "plantFlip": 1020,
+        "threeTypes": 1600,
+        "equipFocus": 2220
+      }
+    },
+    {
+      "id": "ch02_anatomy",
+      "mode": "editorial",
+      "startFrame": 2850,
+      "durationFrames": 3000,
+      "subBeats": {
+        "blameWarn": 240,
+        "causeStep": 840,
+        "modeStep": 1350,
+        "effectsCascade": 1860,
+        "examFix": 2520
+      }
+    },
+    {
+      "id": "ch03_rpn_trap",
+      "mode": "editorial",
+      "startFrame": 5850,
+      "durationFrames": 3450,
+      "subBeats": {
+        "sodFormula": 270,
+        "detReverse": 860,
+        "equalTrap": 1450,
+        "boilerVsLeak": 2140,
+        "fourFlaws": 2760
+      }
+    },
+    {
+      "id": "ch04_ap_fmeca",
+      "mode": "editorial",
+      "startFrame": 9300,
+      "durationFrames": 3300,
+      "subBeats": {
+        "apShift": 260,
+        "apMatrix": 825,
+        "nitroExample": 1485,
+        "fmecaDiff": 2046,
+        "cmWorked": 2610
+      }
+    },
+    {
+      "id": "ch05_scada_lab",
+      "mode": "scada",
+      "startFrame": 12600,
+      "durationFrames": 3600,
+      "subBeats": {
+        "pumpTable": 360,
+        "boilerGauge": 1080,
+        "stageBaseline": 1730,
+        "stageDetect": 2230,
+        "stageOccur": 2736,
+        "stageRedesign": 3204
+      }
+    },
+    {
+      "id": "ch06_exam_challenge",
+      "mode": "editorial",
+      "startFrame": 16200,
+      "durationFrames": 2700,
+      "subBeats": {
+        "options": 594,
+        "countdown": 1134,
+        "reveal": 1458,
+        "traps": 1944
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "mode": "editorial",
+      "startFrame": 18900,
+      "durationFrames": 1650,
+      "subBeats": {
+        "pillars": 198,
+        "bridgeNext": 858,
+        "ctaPlatform": 1188
+      }
+    }
+  ]
+}

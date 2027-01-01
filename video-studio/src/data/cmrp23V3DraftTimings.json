@@ -1,0 +1,96 @@
+{
+  "lessonId": "lesson-cmrp-2-3",
+  "version": "v3",
+  "status": "draft",
+  "fps": 30,
+  "totalFrames": 21600,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 3000,
+      "subBeats": {
+        "homeScene": 150,
+        "plantShift": 960,
+        "contextDuel": 1560,
+        "rcmReveal": 2280,
+        "mythStamp": 2670
+      }
+    },
+    {
+      "id": "ch02_seven_questions",
+      "mode": "editorial",
+      "startFrame": 3000,
+      "durationFrames": 3450,
+      "subBeats": {
+        "standardGate": 270,
+        "q1q2": 820,
+        "q3q4": 1520,
+        "q5": 2140,
+        "q6q7": 2690
+      }
+    },
+    {
+      "id": "ch03_hidden_safety",
+      "mode": "editorial",
+      "startFrame": 6450,
+      "durationFrames": 3300,
+      "subBeats": {
+        "normalDuty": 390,
+        "injectFault": 1120,
+        "multipleFailure": 1850,
+        "fftRescue": 2570,
+        "gensetLink": 2970
+      }
+    },
+    {
+      "id": "ch04_decision_tree",
+      "mode": "editorial",
+      "startFrame": 9750,
+      "durationFrames": 3300,
+      "subBeats": {
+        "proactiveRow": 460,
+        "defaultRow": 1120,
+        "treeWalk": 1780,
+        "patternBars": 2570
+      }
+    },
+    {
+      "id": "ch05_ffi_scada",
+      "mode": "scada",
+      "startFrame": 13050,
+      "durationFrames": 3900,
+      "subBeats": {
+        "timelineHalf": 540,
+        "formulaBoard": 1320,
+        "prvCalc": 2100,
+        "compareBars": 2880,
+        "exactNote": 3470
+      }
+    },
+    {
+      "id": "ch06_exam_challenge",
+      "mode": "editorial",
+      "startFrame": 16950,
+      "durationFrames": 3000,
+      "subBeats": {
+        "options": 660,
+        "countdown": 1260,
+        "reveal": 1560,
+        "traps": 2160
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "mode": "editorial",
+      "startFrame": 19950,
+      "durationFrames": 1650,
+      "subBeats": {
+        "pillars": 200,
+        "bridgeNext": 860,
+        "ctaPlatform": 1190
+      }
+    }
+  ]
+}

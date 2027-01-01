@@ -5,209 +5,316 @@ export const quizCmrp61: QuizBank = {
   questions: [
     {
       scenario:
-        'في مراجعة الميزانية السنوية، أبلغ المدير المالي (CFO) مدير الصيانة بقرار خفض ميزانية الصيانة بنسبة 25% فوراً لتوفير النقدية، قائلاً: "قسم الصيانة هو مجرد مركز تكلفة يستنزف أرباح الشركة ولا يقدم أي إيرادات ملموسة".',
+        'في مراجعة الميزانية السنوية، أبلغ المدير المالي (CFO) مدير الصيانة بقرار خفض ميزانية الصيانة بنسبة 25% فوراً لتوفير النقدية، قائلاً: «قسم الصيانة مجرد مركز تكلفة يستنزف أرباح الشركة».',
       scenarioEn:
-        'In the annual budget review, the CFO informed the maintenance manager of a decision to cut the maintenance budget by 25% immediately to save cash, saying: "The maintenance department is just a cost center draining the company\'s profits and delivering no tangible revenue".',
+        'During the annual budget review, the CFO announced an immediate 25% cut to maintenance funding to conserve cash, arguing that maintenance is merely a cost center draining corporate profit.',
       question:
-        'بصفتك مهندس اعتمادية معتمد (CMRP)، كيف تصيغ خطة إدارة الأصول الاستراتيجية (SAMP) للدفاع عن الميزانية وفقاً لفلسفة SMRP ومعيار ISO 55000؟',
+        'بصفتك مهندس اعتمادية معتمد (CMRP)، كيف تصيغ الدفاع الاستراتيجي عن الميزانية وفقاً لفلسفة SMRP ومعيار ISO 55000؟',
       questionEn:
-        'As a certified reliability engineer (CMRP), how do you formulate the Strategic Asset Management Plan (SAMP) to defend the budget per SMRP philosophy and ISO 55000?',
+        'As a CMRP, how should you frame the strategic budget defense in line with SMRP principles and ISO 55000?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'الموافقة على الخفض فوراً وخفض كميات الزيوت والشحوم ووقف تدريب الفنيين لتفادي الصدام مع المدير المالي.',
+          text: 'الموافقة الفورية على الخفض وتقليص الزيوت والتدريب لتجنب الخلاف مع الإدارة المالية.',
           textEn:
-            'Agree to the cut immediately and reduce lubricant and grease quantities and stop technician training to avoid clashing with the CFO.',
+            'Accept the cut immediately and slash lubrication and technician training to avoid friction with Finance.',
           isCorrect: false,
           explanation:
-            'الخفض العشوائي يؤدي إلى انهيار الأصول خلال أشهر ويرفع تكاليف الطوارئ أضعافاً.',
+            'الخفض العشوائي في المهام الاستباقية يرفع الأعطال الطارئة لاحقاً ويضاعف الإنفاق الإجمالي.',
           explanationEn:
-            'Arbitrary cuts lead to asset collapse within months and multiply emergency costs.',
+            'Cutting proactive tasks triggers cascading failures and drives emergency spend far higher later.',
         },
         {
-          text: 'ربط ميزانية الصيانة بالقيمة المالية والأرباح المحققة: إيضاح أن كل دولار ينفق على الصيانة الاستباقية يضمن إتاحة خط الإنتاج لتحقيق أرباح مبيعات بملايين الدولارات، وتبيان أن خفض الميزانية بنسبة 25% سيزيد التوقفات غير المخططة بنسبة 40% ويكبد الشركة خسائر تفوق بكثير الوفر الشكلي الصغير.',
+          text: 'ربط الميزانية بالقيمة المالية والمخاطر: توضيح أن الصيانة الاستباقية تحمي إتاحة الإنتاج والإيرادات، وأن الخفض بنسبة 25% سيزيد التوقفات غير المخططة ويكبّد الشركة خسائر تفوق الوفر الشكلي.',
           textEn:
-            'Link the maintenance budget to financial value and realized profits: clarify that every dollar spent on proactive maintenance ensures production line availability to earn millions in sales profits, and show that cutting the budget by 25% will raise unplanned downtime by 40% and cost the company losses far exceeding the small cosmetic saving.',
+            'Link funding directly to financial value and risk exposure: demonstrate how proactive work protects production availability and revenue, and quantify how a 25% cut elevates unplanned downtime losses far above the apparent saving.',
           isCorrect: true,
           explanation:
-            'الركيزة الأولى لامتحان CMRP (إدارة الأعمال والإدارة العليا) تركز على تحويل الصيانة من "Cost Center" إلى "Value Driver". المدير المالي يتحدث لغة الأرقام والربحية؛ لذا يجب تقديم مصفوفة تربط الإنفاق على استراتيجيات الصيانة بمعدل العائد وتكلفة الفرصة البديلة للتوقفات غير المخططة، تماشياً مع معيار ISO 55000.',
+            'تؤكد الركيزة الأولى في CMRP ومعيار ISO 55000 تحويل الصيانة من مركز تكلفة (Cost Center) إلى محرك قيمة (Value Driver) عبر ترجمة القرارات الهندسية إلى عائد ومخاطر بلغة المدير المالي.',
           explanationEn:
-            'The first CMRP exam pillar (business management and senior management) focuses on shifting maintenance from a "Cost Center" to a "Value Driver". The CFO speaks the language of numbers and profitability; so a matrix must be presented linking spending on maintenance strategies to the return rate and the opportunity cost of unplanned downtime, in line with ISO 55000.',
+            'CMRP Pillar 1 and ISO 55000 center on moving maintenance from a cost center to a value driver by translating reliability decisions into revenue protection, risk, and return on capital.',
         },
         {
-          text: 'إخبار المدير المالي بأن الصيانة شأن هندسي بحت لا يحق للإدارة المالية التدخل فيه أو مناقشته.',
+          text: 'الرد بأن الصيانة شأن هندسي بحت لا يحق للإدارة المالية مناقشة بنوده.',
           textEn:
-            'Tell the CFO that maintenance is a purely engineering matter that the financial department has no right to intervene in or discuss.',
+            'Respond that maintenance is purely technical and Finance lacks authority to review its line items.',
           isCorrect: false,
           explanation:
-            'هذا الانفصال والتعالي الإداري هو السبب وراء عزل قسم الصيانة وخفض ميزانياته.',
+            'عزل الصيانة عن لغة المال يعزّز صورتها كمركز تكلفة غامض ويسهّل استهداف ميزانيتها.',
           explanationEn:
-            'This administrative separation and arrogance is the cause behind isolating the maintenance department and cutting its budgets.',
+            'Isolating maintenance from business language reinforces the perception of an opaque cost center.',
         },
         {
-          text: 'طلب شراء أحدث البرمجيات والأنظمة دون تقديم أي مبرر اقتصادي أو دراسة جدوى استثمارية.',
+          text: 'طلب اعتماد برمجيات متقدمة جديدة دون تقديم دراسة جدوى أو عائد استثمار.',
           textEn:
-            'Request buying the latest software and systems without providing any economic justification or investment feasibility study.',
+            'Request funding for new software tools without presenting a business case or return on investment.',
           isCorrect: false,
           explanation:
-            'شراء التكنولوجيا دون تبرير مالي يعزز فكرة أن الصيانة تهدر أموال الشركة دون عائد.',
+            'أي طلب استثماري يفتقر لتبرير مالي واضح يضعف مصداقية قسم الصيانة أمام المجلس.',
           explanationEn:
-            'Buying technology without financial justification reinforces the idea that maintenance wastes company money without return.',
+            'Unjustified technology requests weaken maintenance credibility during executive capital reviews.',
         },
       ],
     },
     {
       scenario:
-        'طرحت شركة أدوية مناقصة لشراء خط تعبئة جديد. تقدم موردان: المورد (أ) عرض ماكينة بسعر شراء 500,000 دولار، وتكلفة صيانة سنوية متوقعة 120,000 دولار. المورد (ب) عرض ماكينة ذات تصميم فائق الاعتمادية وسهل الصيانة بسعر 800,000 دولار، ولكن تكلفة صيانتها وقطع غيارها السنوية 30,000 دولار فقط. العمر الافتراضي المتوقع للخطين 10 سنوات.',
+        'طرحت شركة أدوية مناقصة لخط تعبئة عمره الافتراضي 10 سنوات: عرض (أ) بسعر شراء 500,000 دولار وصيانة سنوية 120,000 دولار. عرض (ب) بسعر شراء 800,000 دولار وصيانة سنوية 30,000 دولار.',
       scenarioEn:
-        'A pharmaceutical company tendered for a new packaging line. Two suppliers bid: Supplier (A) offered a machine at a purchase price of $500,000 with an expected annual maintenance cost of $120,000. Supplier (B) offered a highly reliable, easy-to-maintain machine at $800,000, but its annual maintenance and spare parts cost is only $30,000. The expected service life of both lines is 10 years.',
+        'A pharmaceutical plant tendered a packaging line with a 10-year service life. Supplier A quoted $500,000 upfront plus $120,000/yr in maintenance. Supplier B quoted $800,000 upfront plus $30,000/yr in maintenance.',
       question:
-        'بناءً على تحليل تكلفة دورة الحياة (Life Cycle Cost - LCC)، أي الخيارين يحقق القيمة المالية الأكبر للشركة وبفارق كم؟',
+        'بناءً على تحليل تكلفة دورة الحياة (LCC)، أي عرض يحقق أعلى قيمة مالية وما مقدار الوفر الصافي؟',
       questionEn:
-        'Based on Life Cycle Cost (LCC) analysis, which option delivers the greater financial value to the company and by what difference?',
-      difficulty: 'متوسط',
+        'Based on Life Cycle Cost (LCC) analysis, which option yields greater financial value and by how much?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'الخيار (ب) هو الأوفر؛ لأن تكلفة دورة حياته الإجمالية هي 1,100,000 دولار مقابل 1,700,000 دولار للخيار (أ)، محققاً وفراً صافياً قدره 600,000 دولار رغم ارتفاع سعر شرائه الأولي.',
+          text: 'العرض (ب)؛ إذ تبلغ دورة حياته 1,100,000 دولار مقابل 1,700,000 دولار للعرض (أ)، محققاً وفراً صافياً قدره 600,000 دولار.',
           textEn:
-            'Option (B) is cheaper; its total life cycle cost is $1,100,000 versus $1,700,000 for option (A), achieving a net saving of $600,000 despite its higher initial purchase price.',
+            'Option B; its total LCC is $1,100,000 versus $1,700,000 for Option A, delivering a net saving of $600,000.',
           isCorrect: true,
           explanation:
-            'حساب LCC الدقيق عبر 10 سنوات:\nالماكينة أ: 500,000 + (10 × 120,000) = 1,700,000 دولار.\nالماكينة ب: 800,000 + (10 × 30,000) = 1,100,000 دولار.\nالخيار (ب) يوفر 600,000 دولار بالكامل! هذا هو جوهر SMRP في أن تكلفة الشراء المبدئية (CapEx) لا تشكل سوى جزء بسيط من تكلفة الأصل الحقيقية (OpEx).',
+            'المعادلة: LCC(A) = 500,000 + (10 × 120,000) = 1,700,000 دولار. LCC(B) = 800,000 + (10 × 30,000) = 1,100,000 دولار. الفارق 600,000 دولار لصالح الخيار (ب) ونقطة التعادل عند السنة 3.33.',
           explanationEn:
-            "The precise LCC calculation over 10 years:\nMachine A: 500,000 + (10 × 120,000) = $1,700,000.\nMachine B: 800,000 + (10 × 30,000) = $1,100,000.\nOption (B) saves $600,000 in full! This is the essence of SMRP: the initial purchase cost (CapEx) is only a small part of the asset's real cost (OpEx).",
+            'LCC(A) = $500,000 + (10 × $120,000) = $1,700,000. LCC(B) = $800,000 + (10 × $30,000) = $1,100,000. Option B saves $600,000 net and breaks even at year 3.33.',
         },
         {
-          text: 'الخيار (أ) هو الأفضل دائماً؛ لأن قسم المشتريات يجب أن يختار دائماً العرض الأقل سعراً في المناقصة لتوفير سيولة فورية 300 ألف دولار.',
+          text: 'العرض (أ)؛ لأن المشتريات يجب أن تفضّل دوماً السعر الأولي الأقل لتوفير 300,000 دولار فوراً.',
           textEn:
-            'Option (A) is always best; procurement must always pick the lowest-priced bid in the tender to save $300,000 in immediate cash.',
+            'Option A; procurement should always choose the lowest bid price to preserve $300,000 upfront.',
           isCorrect: false,
           explanation:
-            'اختيار العرض الأرخص شراءً هو الفخ القاتل الذي يكبّد المصانع ملايين الدولارات في التشغيل والصيانة الرديئة لاحقاً.',
+            'هذا هو فخ السعر الأرخص؛ التوفير الأولي يتلاشى بعد 3.3 سنوات فقط ويبدأ النزيف التشغيلي.',
           explanationEn:
-            'Picking the cheapest-to-buy offer is the deadly trap that costs plants millions in poor operation and maintenance later.',
+            'This is the lowest-bid trap; the upfront saving disappears in 3.3 years and turns into chronic operating drain.',
         },
         {
-          text: 'الخياران متساويان تماماً لأن تكلفة التشغيل لا علاقة لها بجودة التصميم والاعتمادية.',
+          text: 'العرضان متساويان تماماً لأن التكاليف السنوية تقع ضمن الميزانية التشغيلية المنفصلة.',
           textEn:
-            'The two options are completely equal because operating cost has nothing to do with design quality and reliability.',
-          isCorrect: false,
-          explanation: 'حسابات LCC تثبت وجود فارق ضخم يبلغ 600 ألف دولار.',
-          explanationEn:
-            'LCC calculations prove a huge difference of $600,000.',
-        },
-        {
-          text: 'إلغاء المناقصة بالكامل واستئجار عمال يدويين لتعبئة الأدوية باليد.',
-          textEn:
-            'Cancel the tender entirely and hire manual workers to fill the medicines by hand.',
+            'Both bids are equal because annual maintenance falls inside a separate operating budget.',
           isCorrect: false,
           explanation:
-            'خيار غير واقعي وغير اقتصادي في الصناعات الدوائية الحديثة.',
+            'الفصل المحاسبي بين CapEx وOpEx لا يغيّر من إجمالي النقد الذي تدفعه الشركة عبر عمر الأصل.',
           explanationEn:
-            'An unrealistic and uneconomic option in modern pharmaceutical industries.',
+            'Splitting budgets between CapEx and OpEx never reduces the total cash the enterprise pays.',
+        },
+        {
+          text: 'لا يمكن المفاضلة لأن عمر الخطين متساوٍ ولا يوجد اختلاف في الطاقة الإنتاجية.',
+          textEn:
+            'Comparison is impossible when service life and nameplate throughput are identical.',
+          isCorrect: false,
+          explanation:
+            'تساوي العمر والإنتاجية يجعل المقارنة عبر LCC أكثر وضوحاً وحسماً بالمال.',
+          explanationEn:
+            'Identical service life and capacity actually make LCC comparison direct and decisive.',
         },
       ],
     },
     {
       scenario:
-        'تبلغ قيمة الاستبدال الإجمالية التقديرية (Estimated Replacement Value - ERV) لمصنع بتروكيماويات 500 مليون دولار. في نهاية العام، بلغت نفقات الصيانة الإجمالية (شاملة العمالة والمواد والمقاولين) 40 مليون دولار.',
+        'تبلغ القيمة الاستبدالية التقديرية (ERV) لمصنع بتروكيماويات 500 مليون دولار. بنهاية السنة المالية، بلغت نفقات الصيانة الكلية (عمالة ومواد ومقاولين) 40 مليون دولار.',
       scenarioEn:
-        'The total Estimated Replacement Value (ERV) of a petrochemical plant is $500 million. At year end, total maintenance expenses (including labor, materials, and contractors) reached $40 million.',
+        'A petrochemical facility has an Estimated Replacement Value (ERV) of $500 million. Annual total maintenance expenditure (labor, materials, and contractors) reached $40 million.',
       question:
-        'وفقاً لمقاييس ومؤشرات SMRP المعتمدة، ما هي نسبة تكلفة الصيانة إلى قيمة الأصل الاستبدالية (Maintenance Cost % of ERV)، وكيف تقيّم هذا الأداء مقارنة بالمعدلات العالمية (World-Class)؟',
+        'وفق معيار SMRP Metric 5.1.1، كم تبلغ نسبة تكلفة الصيانة إلى ERV وكيف يُصنَّف هذا الأداء؟',
       questionEn:
-        'Per the adopted SMRP metrics and indicators, what is the Maintenance Cost % of ERV, and how do you rate this performance against world-class benchmarks?',
-      difficulty: 'متوسط',
+        'According to SMRP Metric 5.1.1, what is the Maintenance Cost as a % of ERV, and how is this performance classified?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'النسبة تبلغ 8%؛ وهي نسبة مرتفعة جداً وتدل على ثقافة رد فعل مفرطة وهدر مالي، حيث تتراوح المعدلات العالمية الممتازة (World-Class) بين 2% إلى 3% فقط من قيمة ERV.',
+          text: 'النسبة 8.0%؛ وهي نسبة مرتفعة جداً تعكس بيئة تفاعلية وهدر مالي كبير مقارنة بالمعدل العالمي (2% إلى 3%).',
           textEn:
-            'The ratio is 8%; very high, indicating an over-reactive culture and financial waste, given that world-class benchmarks range between only 2% and 3% of ERV.',
+            '8.0%; a severely elevated ratio indicating reactive firefighting and waste versus the 2%–3% world-class benchmark.',
           isCorrect: true,
           explanation:
-            'القانون القياسي المعتمد لـ SMRP Metric 5.1.1:\nMaintenance Cost as a % of RAV/ERV = (Total Maintenance Cost / Total Plant ERV) × 100\n= (40M / 500M) × 100 = 8%.\nالمعدل العالمي للشركات الرائدة يتراوح بين 2% و 3% كحد أقصى. نسبة 8% تعني أن المصنع ينفق نحو 3 إلى 4 أضعاف المعدل العالمي بسبب الأعطال المتكررة وكثرة قطع الغيار الطارئة والعمل الإضافي.',
+            '(40M ÷ 500M) × 100 = 8.0%. المعدل العالمي للريادة في SMRP يتراوح بين 2% و3% من ERV؛ لذا فإن 8% تعني إنفاقاً يبلغ نحو ثلاثة أضعاف المستوى العالمي.',
           explanationEn:
-            'The standard formula for SMRP Metric 5.1.1:\nMaintenance Cost as a % of RAV/ERV = (Total Maintenance Cost / Total Plant ERV) × 100\n= (40M / 500M) × 100 = 8%.\nThe world-class rate for leading companies ranges between 2% and 3% at most. An 8% ratio means the plant spends about 3 to 4 times the world-class rate due to recurring failures, excessive expedited spares, and overtime.',
+            '($40M / $500M) × 100 = 8.0%. SMRP top-quartile benchmark is 2%–3% of ERV, placing 8% at roughly three times world-class spend.',
         },
         {
-          text: 'النسبة هي 12.5% وتعتبر مثالية وممتازة وتدل على أن المصنع يولي الصيانة اهتماماً فائقاً.',
+          text: 'النسبة 12.5%؛ وهي مؤشر صحي يثبت حرص المصنع على إبقاء أصوله بأفضل حالة.',
           textEn:
-            'The ratio is 12.5% and is considered ideal and excellent, showing the plant gives maintenance outstanding attention.',
+            '12.5%; a healthy ratio proving management invests generously in asset care.',
           isCorrect: false,
           explanation:
-            'حساب رياضي خاطئ، والإنفاق المفرط ليس دليلاً على الكفاءة بل على كثرة الكوارث.',
+            'الناتج الحسابي غير صحيح (تم عكس البسط والمقام)، كما أن ارتفاع النسبة لا يعني كفاءة الصيانة.',
           explanationEn:
-            'A wrong mathematical calculation, and excessive spending is not evidence of efficiency but of numerous disasters.',
+            'The ratio is inverted mathematically, and higher maintenance spend does not signify asset health.',
         },
         {
-          text: 'النسبة تبلغ 0.8% وهي أفضل نسبة مسجلة في العالم.',
-          textEn:
-            'The ratio is 0.8% and it is the best ratio ever recorded in the world.',
-          isCorrect: false,
-          explanation: 'خطأ حسابي (النسبة هي 8% وليست 0.8%).',
-          explanationEn: 'A calculation error (the ratio is 8%, not 0.8%).',
-        },
-        {
-          text: 'مؤشر ERV لا علاقة له بالصيانة ولا يعترف به في اختبار CMRP.',
-          textEn:
-            'The ERV indicator has no relation to maintenance and is not recognized in the CMRP exam.',
+          text: 'النسبة 0.8%؛ وهي أفضل قيمة مسجلة عالمياً.',
+          textEn: '0.8%; an industry-leading record benchmark.',
           isCorrect: false,
           explanation:
-            'مؤشر الصيانة كنسبة من ERV هو أحد أشهر مؤشرات SMRP وأكثرها وروداً في أسئلة الامتحان.',
+            'خطأ في موضع الفاصلة العشرية؛ القيمة الصحيحة 8.0% وليست 0.8%.',
           explanationEn:
-            'Maintenance as a % of ERV is one of the most famous SMRP indicators and one of the most frequent in exam questions.',
+            'Decimal placement error; $40M / $500M equals 8.0%, not 0.8%.',
+        },
+        {
+          text: 'المؤشر غير صالح لأن SMRP لا تعتمد ERV كمرجع للمقارنة بين المصانع.',
+          textEn:
+            'The metric is invalid because SMRP does not recognize ERV for cross-plant benchmarking.',
+          isCorrect: false,
+          explanation:
+            'نسبة تكلفة الصيانة إلى RAV/ERV من الركائز الأساسية في دليل مقاييس SMRP.',
+          explanationEn:
+            'Maintenance Cost as a % of RAV/ERV is one of the cornerstone benchmarks in the SMRP Metrics Guide.',
         },
       ],
     },
     {
       scenario:
-        'صاغ مهندس الصيانة هدفاً لقسمه للعام القادم نصه: "نسعى جاهدين لتحسين أداء قسم الصيانة وإرضاء إدارة الإنتاج بأقصى ما نستطيع". رفض مدير الاعتمادية (CMRP) هذا الهدف وطلب إعادة صياغته.',
+        'في مصنع أغذية مشابه تبلغ قيمته الاستبدالية (ERV) 200 مليون دولار، تفاخر مدير الموقع بأن تكلفة الصيانة السنوية انخفضت إلى 1.8 مليون دولار فقط (0.9% من ERV)، بينما ارتفعت شكاوى التآكل وتأجلت عمرتان رئيسيتان.',
       scenarioEn:
-        'A maintenance engineer drafted a goal for his department for the coming year: "We strive to improve maintenance department performance and satisfy production management as much as we can". The reliability manager (CMRP) rejected this goal and asked to rewrite it.',
+        'At a comparable food plant with a $200 million ERV, the site manager boasted that annual maintenance spend dropped to $1.8 million (0.9% of ERV), even as corrosion findings climbed and two major overhauls were deferred.',
       question:
-        'ما هو العيب الرئيسي في هذا الهدف وفقاً لمعايير الأهداف الذكية (SMART Objectives)، وكيف تكون صياغته الهندسية الاحترافية السليمة؟',
+        'ما التشخيص الهندسي الأدق لقراءة مؤشر 0.9% من ERV في هذه الحالة؟',
       questionEn:
-        'What is the main defect in this goal per SMART Objectives criteria, and what is its proper professional engineering wording?',
+        'What is the most accurate reliability diagnosis of this 0.9% of ERV reading?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'أداء استثنائي يتفوق على المستوى العالمي (2%–3%) ويجب تثبيت الميزانية عند هذا المستوى.',
+          textEn:
+            'Exceptional performance beating world-class (2%–3%); lock funding permanently at this level.',
+          isCorrect: false,
+          explanation:
+            'الهبوط دون 1.5% مع تراكم التأجيلات ليس ريادة بل استنزاف لرأس المال المادي.',
+          explanationEn:
+            'Falling below 1.5% alongside growing backlogs signals capital consumption rather than excellence.',
+        },
+        {
+          text: 'فخ تأجيل الصيانة (Deferred Maintenance): خفض الإنفاق بشكل مصطنع بتجويع الأصول سيؤدي لاحقاً إلى أعطال جسيمة وتكلفة استعادة مضاعفة.',
+          textEn:
+            'Deferred-maintenance trap: artificially suppressing spend by starving assets accelerates degradation and triggers much costlier catch-up failures later.',
+          isCorrect: true,
+          explanation:
+            'مؤشر % من ERV يعمل كـ«نطاق أمثل» لا كسباق نحو الصفر. النزول تحت 1.5% مع ارتفاع المتأخرات يكشف تآكل حالة الأصول وتأجيل التكلفة لسنوات قادمة بأسعار أعلى.',
+          explanationEn:
+            'Maintenance % of ERV is a healthy operating band, not a race to zero. Spending below 1.5% while deferring overhauls liquidates asset health for short-term earnings.',
+        },
+        {
+          text: 'دليل على أن القيمة الاستبدالية ERV محسوبة بأقل من قيمتها الحقيقية.',
+          textEn: 'Proof that the plant ERV has been underestimated.',
+          isCorrect: false,
+          explanation:
+            'انخفاض النسبة يعني بسطاً صغيراً أو مقاماً مضخماً؛ تضخيم ERV هو ما يخفض النسبة وليس العكس.',
+          explanationEn:
+            'Underestimating the denominator (ERV) would artificially raise the percentage, not lower it.',
+        },
+        {
+          text: 'إشارة لضرورة التحول الكامل إلى التشغيل حتى العطل (RTF) لكل الأصول الحرجة.',
+          textEn:
+            'A signal to switch all critical assets immediately to run-to-failure (RTF).',
+          isCorrect: false,
+          explanation:
+            'تطبيق RTF على الأصول الحرجة يرفع مخاطر السلامة والتوقف الكلي الكارثي.',
+          explanationEn:
+            'Applying deliberate RTF to critical equipment elevates safety and catastrophic outage risk.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'أثناء إعداد وثيقة SAMP لمجمع صناعي، اكتشفت لجنة المراجعة وجود أهداف مجلس إدارة واضحة للنمو ورسوم أوامر شغل يومية دقيقة في الورشة، لكن لا توجد سياسة أصول أو خطة SAMP تربط بينهما.',
+      scenarioEn:
+        'During an ISO 55000 audit of an industrial complex, reviewers found clear boardroom growth objectives and detailed daily shop-floor work orders, but no documented asset policy or SAMP linking them.',
+      question:
+        'ما الخلل الجوهري وفق معيار ISO 55000 وما الأثر المباشر المتوقع؟',
+      questionEn:
+        'What core ISO 55000 gap exists, and what is its direct operational consequence?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'الهدف عام وفضفاض وغير قابل للقياس وخالٍ من إطار زمني (ليس SMART)؛ والصياغة السليمة: "خفض نسبة ساعات التوقف غير المخطط لخط التعبئة 1 من 6% إلى أقل من 2.5% بنهاية الربع الرابع من عام 2026".',
+          text: 'لا يوجد خلل ما دامت أوامر الشغل اليومية مكتوبة بوضوح للفنيين.',
           textEn:
-            'The goal is generic, vague, unmeasurable, and has no time frame (not SMART); the proper wording: "reduce the unplanned downtime hours ratio on packaging line 1 from 6% to below 2.5% by the end of Q4 2026".',
+            'No gap exists as long as daily work orders are clearly written for technicians.',
+          isCorrect: false,
+          explanation:
+            'جودة تنفيذ أمر شغل لا تضمن أنه يخدم الأصول الأعلى حرجية أو أهداف الشركة.',
+          explanationEn:
+            'Executing work orders neatly does not guarantee effort targets the highest-value business priorities.',
+        },
+        {
+          text: 'انقطاع «خط الرؤية» (Line of Sight): تتصرف الفرق في جزر منعزلة فتُنفَّذ مهام وميزانيات لا تساند الأولويات الاستراتيجية للمؤسسة.',
+          textEn:
+            'A broken Line of Sight: departments operate in silos, funding and executing tasks that do not advance corporate strategic objectives.',
           isCorrect: true,
           explanation:
-            'الأهداف الاستراتيجية في معايير SMRP و ISO 55000 يجب أن تكون SMART:\n1. Specific: حدد خط التعبئة 1.\n2. Measurable: من 6% إلى 2.5%.\n3. Achievable & Relevant: التوقف غير المخطط يؤثر مباشرة على الإنتاجية.\n4. Time-bound: بنهاية الربع الرابع 2026.\nالعبارات الإنشائية مثل "نسعى جاهدين ونبذل قصارى جهدنا" لا مكان لها في الإدارة الهندسية المحترفة.',
+            'يطلب معيار ISO 55000 سلسلة اتساق متصلة تبدأ من أهداف المؤسسة ← سياسة الأصول ← SAMP ← خطط إدارة الأصول (AMPs) ← أوامر الشغل اليومية.',
           explanationEn:
-            'Strategic goals in SMRP and ISO 55000 standards must be SMART:\n1. Specific: identify packaging line 1.\n2. Measurable: from 6% to 2.5%.\n3. Achievable & Relevant: unplanned downtime directly affects productivity.\n4. Time-bound: by the end of Q4 2026.\nRhetorical phrases like "we strive hard and do our best" have no place in professional engineering management.',
+            'ISO 55000 mandates an unbroken chain from organizational goals → asset policy → SAMP → AMPs → daily work execution.',
         },
         {
-          text: 'الهدف ممتاز جداً ولا يحتاج لأي تعديل لأن إرضاء الإنتاج هو المطلب الوحيد.',
+          text: 'مجرد نقص شكلي في توقيعات الموارد البشرية ولا يؤثر على الإنفاق.',
           textEn:
-            'The goal is excellent and needs no adjustment because satisfying production is the only requirement.',
-          isCorrect: false,
-          explanation: 'الهدف الفضفاض يستحيل قياسه أو محاسبة المسؤولين عنه.',
-          explanationEn:
-            'A vague goal is impossible to measure or hold anyone accountable for.',
-        },
-        {
-          text: 'العيب الوحيد هو عدم كتابة الهدف باللغة الإنجليزية.',
-          textEn:
-            'The only defect is that the goal was not written in English.',
+            'A minor HR sign-off formality with no financial consequence.',
           isCorrect: false,
           explanation:
-            'اللغة ليست المشكلة؛ الخلل في غياب الأرقام والزمن والمستهدف القياسي.',
+            'انفصال الخطة الاستراتيجية عن التنفيذ هو سبب رئيسي لتوجيه الموارد نحو أصول غير حرجة.',
           explanationEn:
-            'Language is not the problem; the defect lies in the absence of numbers, time, and a measurable target.',
+            'Disconnection between strategy and execution routinely diverts scarce labor and spares to low-impact assets.',
         },
         {
-          text: 'يجب إلغاء كافة أهداف الصيانة لأن الأعطال قدرية ولا يمكن التنبؤ بها إطلاقاً.',
+          text: 'المشكلة تُحلّ بشراء نظام CMMS جديد دون صياغة وثيقة SAMP.',
           textEn:
-            'All maintenance goals should be cancelled because failures are fate and cannot be predicted at all.',
+            'Installing a newer CMMS resolves the gap without authoring a SAMP.',
           isCorrect: false,
           explanation:
-            'هذا هو جوهر الفكر التفاعلي القديم الذي تكافحه منهجية الموثوقية الحديثة.',
+            'البرمجية أداة تنفيذية ولا تصنع استراتيجية أو أولويات استثمارية بذاتها.',
           explanationEn:
-            'This is the essence of the old reactive thinking that modern reliability methodology fights.',
+            'Software executes decisions; it cannot invent corporate strategy or capital alignment on its own.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'كتب مشرف الصيانة هدفاً سنوياً لفريقه: «نسعى جاهدين لتحسين أداء قسم الصيانة وإرضاء إدارة الإنتاج بأقصى طاقتنا». رفضه مدير الاعتمادية وطلب إعادة صياغته.',
+      scenarioEn:
+        'A maintenance supervisor submitted an annual goal: "We strive to improve department performance and satisfy production as much as possible." The reliability manager rejected it for revision.',
+      question: 'أي صياغة بديلة تحقق جميع معايير SMART الخمسة بدقة هندسية؟',
+      questionEn:
+        'Which rewritten objective fully satisfies all five SMART criteria?',
+      difficulty: 'متوسط',
+      options: [
+        {
+          text: '«تقليص الأعطال في كامل المصنع بصورة كبيرة وسريعة هذا العام».',
+          textEn:
+            '"Dramatically reduce equipment breakdowns across the entire plant soon."',
+          isCorrect: false,
+          explanation:
+            'عبارة فضفاضة بلا أصل محدد وبلا رقم قياسي وبلا تاريخ إغلاق واضح.',
+          explanationEn:
+            'Still vague: lacks a specific asset scope, numerical baseline/target, and firm deadline.',
+        },
+        {
+          text: '«خفض نسبة التوقف غير المخطط لخط التعبئة 1 من 6% إلى أقل من 2.5% بنهاية الربع الرابع من عام 2026».',
+          textEn:
+            '"Reduce unplanned downtime on Packaging Line 1 from 6% to below 2.5% by the end of Q4 2026."',
+          isCorrect: true,
+          explanation:
+            'تحقق جميع العناصر: محدد (خط التعبئة 1)، قابل للقياس (من 6% إلى 2.5%)، واقعي ومرتبط بإنتاجية المصنع، ومؤقت بزمن واضح (نهاية الربع الرابع 2026).',
+          explanationEn:
+            'Satisfies every ring: Specific (Line 1), Measurable (6% to <2.5%), Achievable & Relevant (throughput protection), and Time-bound (Q4 2026).',
+        },
+        {
+          text: '«الوصول إلى صفر أعطال نهائياً في جميع معدات المصنع خلال أسبوعين».',
+          textEn:
+            '"Achieve zero failures permanently across every plant asset within two weeks."',
+          isCorrect: false,
+          explanation:
+            'الهدف يفتقر لعنصر الواقعية والقابلية للتحقيق (Achievable) مما يحبط الفريق ويفقده الثقة.',
+          explanationEn:
+            'Fails the Achievable criterion, eroding team credibility and operational trust.',
+        },
+        {
+          text: '«رفع عدد أوامر الشغل المكتوبة على خط التعبئة 1 بنسبة 200%».',
+          textEn:
+            '"Increase total written work orders on Packaging Line 1 by 200%."',
+          isCorrect: false,
+          explanation:
+            'قياس كثرة الأوراق لا يرتبط بقيمة حقيقية أو خفض التوقف (يضعف عنصر الصلة Relevant).',
+          explanationEn:
+            'Counting paperwork fails the Relevant criterion because it does not guarantee improved uptime.',
         },
       ],
     },

@@ -38,6 +38,10 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import MocRiskTool from '../../../components/islands/tools/cmrp/MocRiskTool.tsx';
 import HierarchyControlsMocVisual from '../../../components/islands/visuals/cmrp/HierarchyControlsMocVisual.tsx';
+import AlarpCarrotTriangleVisual from '../../../components/islands/visuals/cmrp/AlarpCarrotTriangleVisual.tsx';
+import RikVsMocGateVisual from '../../../components/islands/visuals/cmrp/RikVsMocGateVisual.tsx';
+import LotoPadlockSequenceVisual from '../../../components/islands/visuals/cmrp/LotoPadlockSequenceVisual.tsx';
+import SwissCheeseBarrierVisual from '../../../components/islands/visuals/cmrp/SwissCheeseBarrierVisual.tsx';
 import { quizCmrp63 } from '../../../data/quiz/cmrp/quiz-cmrp-6-3';
 
 <LangSection lang="ar">
@@ -46,83 +50,250 @@ import { quizCmrp63 } from '../../../data/quiz/cmrp/quiz-cmrp-6-3';
   variant="start"
   lang="ar"
   stepLabel="STEP 20 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — ختام المحطة السادسة"
-  headline="الأمان مش كمامة في آخر لحظة — ده قرار هندسي قبل أي تغيير في المصنع!"
-  body="أخطر كوارث الصناعة بدأت بتعديل بسيط بحسن نية! في الدرس الأخير من المحتوى العلمي (6.3)، هنتعلم نحارب الخطر من قمة الهرم، وإمتى نفتح دورة MOC، وقواعد عزل الطاقة الصارمة LOTO."
-  question="لو محبس غاز باظ في بيتك، هل ينفع تركّب محبس مية «بنفس القطر بالظبط» وتقول شغّال؟ وليه؟"
+  eyebrow="أين نقف في القصة؟ — ختام المحطة السادسة"
+  headline="السلامة ليست كمامة في اللحظة الأخيرة — بل قرار هندسي قبل أي تعديل في المصنع!"
+  body="بعد أن بنينا في الدرس 6.2 لوحة القيادة المتوازنة (Balanced Scorecard) وربطنا موثوقية المعدات بالأهداف الاستراتيجية، نصل الآن إلى الجدار الذي يحمي كل ذلك: إدارة مخاطر السلامة والصحة والبيئة (EHS)، ونظام إدارة التغيير (MOC)، وعزل الطاقة (LOTO). في الصناعة الحقيقية، معظم الكوارث الكبرى لم تبدأ بقرار متهور، بل بتعديل ميداني بسيط بحسن نية لتوفير بضع ساعات توقف."
+  question="إذا تلف محبس غاز طبيعي في منزلك، هل تقبل تركيب محبس مياه «بنفس القطر بالضبط» وتقول إن الوصلة أُغلقت وانتهت المشكلة؟ وماذا سيحدث عند أول ارتفاع في الضغط؟"
 />
 
-## 1. هرم السيطرة على المخاطر (ابدأ من القمة لا القاع!)
+## 1. مدخل واقعي: لماذا تسقط المصانع رغم وفرة الخوذات واللافتات؟
 
-- **1. الإزالة (Elimination):** نلغي الخطر أصلاً (تنظيف الخزان بروبوت بدل دخول بشر).
-- **2. الاستبدال (Substitution):** مادة آمنة بدل السامة.
-- **3. التحكم الهندسي:** حاجز فيزيائي، كابينة شفط، أو قفل متشابك.
-- **4. التحكم الإداري:** تصاريح عمل وتدريب وتدوير.
-- **5. مهمات الوقاية الشخصية (<TermDecoder client:load lang="ar" term="PPE" fullName="Personal Protective Equipment" plain="الخوذة والنظارة والكمامة — خط الدفاع الأخير والأضعف، لأنها ما بتشيلش الخطر نفسه، بس بتخفف الإصابة!" analogy="زي شماسة وقت المطر بدل ما تصلّح سقف البيت." />):** آخر حل مؤقت فقط!
+يتصور كثير من المديرين المبتدئين أن السلامة المهنية تعني توزيع خوذات جديدة، وتعليق لافتات صفراء في الممرات، وإلقاء محاضرة سريعة كل صباح. لكن هندسة الاعتمادية ومعيار **ISO 45001** وإرشادات **CCPS** تنطلق من حقيقة مختلفة تماماً: الأنظمة الآمنة لا تُبنى على الأمل في عدم نسيان الإنسان، بل على **تصميم هندسي يمنع وصول الخطر إلى الإنسان أصلاً**.
 
-<Callout type="warn">
-**مفهوم خاطئ:** "توزيع كمامات أرخص وأسرع حل للأبخرة السامة." — ابدأ من قمة الهرم (إزالة / استبدال / تحكم هندسي).
+تخيل معي سقف منزل يتسرب منه ماء المطر داخل غرفة المعيشة. هناك شخصان يتعاملان مع المشكلة. الأول يشتري مظلة لكل فرد في الأسرة ويلزمهم برفعها داخل الغرفة، ثم يعلق لافتة تقول «احذر الانزلاق». أما الثاني فيصعد إلى السطح ويصلح الشق الخرساني أو يغير نظام تصريف المياه بالكامل. الأول يعيش على أمل أن لا يسقط أحدهم المظلة، والثاني أزال السبب الجذري من أساسه.
+
+في مصانع البتروكيماويات والطاقة والأسمنت والأغذية، تتكرر هذه القصة يومياً: أبخرة مذيبات في ورشة المحامل، ضوضاء ضاغط هواء تتجاوز الحدود الآمنة، صمامات غاز مضغوطة، وأماكن محصورة تحتاج إلى تنظيف. مهندس الاعتمادية المحترف لا يبحث عن أرخص أداة حماية شخصية، بل يبدأ فوراً من **أعلى هرم السيطرة على المخاطر**، ولا ينزل درجة واحدة إلا بعد إثبات استحالة الدرجة الأعلى هندسياً أو عملياً.
+
+<Callout type="myth">
+**خرافة شائعة:** «شراء أقنعة تنفس وسدادات أذن أسرع وأوفر طريقة لإدارة المخاطر.» في الواقع، تكلفة مهمات الوقاية الشخصية تتكرر كل شهر، لكنها تترك الخطر الأصلي حياً داخل الورشة. أول لحظة يخلع فيها الفني الكمامة أو يترك القناع غير محكم، يصبح مكشوفاً بالكامل للإصابة أو الاختناق.
 </Callout>
 
-## 2. مبدأ <TermDecoder client:load lang="ar" term="ALARP" fullName="As Low As Reasonably Practicable" plain="تخفيض الخطر المتوسط لأقل درجة ممكنة عملياً — لكن أي خطر قاتل (حرج أحمر) مرفوض تماماً مهما قلّ احتماله!" analogy="لو احتمال انفجار الغاز قليل لكنه قاتل، ما ينفعش تقبل بيه." />
+## 2. هرم السيطرة على المخاطر (Hierarchy of Controls)
 
-## 3. نظام إدارة التغيير (<TermDecoder client:load lang="ar" term="MOC" fullName="Management of Change" plain="إجراء إجباري قبل أي تغيير في خامة أو نوع صمام أو برمجة أو مسار، عشان نراجع سلامته وتوافقه قبل ما تحصل كارثة!" analogy="ممنوع تغيّر محبس غاز بمحبس مية حتى لو نفس المقاس." />)
+يُرتب معيار **ISO 45001** وسائل التعامل مع المخاطر في هرم مقلوب من خمس طبقات متدرجة في القوة والاستدامة. كلما اتجهنا إلى القمة العريضة زادت الحماية لأنها تعالج مصدر الخطر نفسه، وتقلّ الحاجة إلى انضباط الإنسان اللحظي. وكلما نزلنا نحو الرأس المدبب في الأسفل، أصبحت الحماية هشة وتعتمد كلياً على عدم وقوع أي خطأ بشري.
 
-- **استبدال مطابق للأصل (<TermDecoder client:load lang="ar" term="RIK" fullName="Replacement in Kind" plain="تركيب قطعة مطابقة 100% للتصميم الأصلي في الخامة والضغط والمقاس والقدرة — مش محتاجة MOC." analogy="تغيير لمبة 60 وات بنفس النوع والمقاس بالظبط." />):** أمر شغل عادي.
-- **أي اختلاف في النوع/الخامة/السعة/البرمجة:** **دورة MOC كاملة إلزامية!**
+1. **الإزالة (Elimination):** أعلى وأقوى طبقة على الإطلاق، وتعني حذف الخطر بالكامل من العملية. مثال مصنعي: استخدام روبوت تنظيف عن بُعد أو منظومات غسيل آلي لتنظيف خزان وقود بدلاً من إنزال فني داخل مكان محصور (Confined Space)، أو إلغاء استخدام مادة سامة من مرحلة تجهيز السطح بالكامل. عند إزالة الخطر يصبح احتمال وقوع الحادث صفراً عملياً.
+2. **الاستبدال (Substitution):** إذا تعذرت إزالة النشاط نفسه، نستبدل المادة أو المعدة الخطرة بأخرى أقل خطورة تؤدي نفس الوظيفة الهندسية. مثال عملي: استبدال المذيبات الكيميائية المتطايرة السامة المستخدمة في تنظيف حوامل المحامل داخل ورشة الصيانة بمنظف مائي حيوي غير سام، أو التحول من بخار عالي الضغط إلى هواء منخفض الضغط في مهام التنظيف العام.
+3. **التحكم الهندسي (Engineering Controls):** عندما تبقى المادة أو الطاقة الخطرة موجودة، نعزلها فيزيائياً عن الإنسان بحواجز مادية لا تحتاج إلى موافقة العامل في كل لحظة. أمثلة واضحة: تركيب كابينة شفط مغلقة فوق حوض المذيبات، إضافة كاتم صوت وغرفة عزل صوتي حول ضاغط هواء مزعج، أو تركيب واقيات ميكانيكية متشابكة (Interlocked Guards) تفصل المحرك آلياً بمجرد فتح غطاء الكوبلنج.
+4. **التحكم الإداري (Administrative Controls):** طبقة تنظيمية توجه سلوك الناس عبر القواعد والإجراءات، مثل تصاريح العمل، تحليل سلامة العمل، تدوير الفنيين لتقليل مدة التعرض للضوضاء أو الحرارة، لوحات التحذير، وجولات التدريب الدورية. قوتها متوسطة لأنها تنهار إذا أخطأ العامل أو استعجل المشرف تحت ضغط الإنتاج.
+5. **مهمات الوقاية الشخصية (<TermDecoder client:load lang="ar" term="PPE" fullName="Personal Protective Equipment" plain="معدات تُلبس على الجسم مثل الخوذة والنظارة والكمامة وسدادات الأذن — خط الدفاع الأخير والأضعف لأنها لا تزيل الخطر بل تخفف أثره فقط عند وقوع التلامس." analogy="مثل حمل مظلة داخل غرفة سقفها مثقوب بدل إصلاح السقف نفسه." />):** أضعف طبقة وأكثرها اعتماداً على السلوك البشري، ولا تُعتمد أبداً كحل وحيد أو دائم إذا كانت الطبقات الأعلى ممكنة.
+
+<HierarchyControlsMocVisual client:visible lang="ar" />
+
+لاحظ في الهرم المقلوب أن مساحة **الإزالة** هي الأوسع لأنها تستوعب أكبر قدر من الوقاية الدائمة، بينما **PPE** لا تشكل سوى نقطة ضيقة في القاع. في امتحان **CMRP**، حين يُعرض عليك سؤال يصف ضجيجاً عالياً أو أبخرة كيميائية ويطرح أربعة خيارات، ابحث دائماً عن **أعلى طبقة عملية** مذكورة في الخيارات: الاستبدال أو التحكم الهندسي يغلبان دوماً توزيع السدادات أو الكمامات أو زيادة بدل المخاطر.
+
+**مثال تطبيقي من ورشة ضواغط الهواء:** داخل قاعة ميكانيكية مغلقة، يتعرض الفنيون لضوضاء ضاغط هواء مرتفعة أثناء الجولات اليومية. يبدأ الحل الهندسي الصحيح من أعلى طبقة عملية: نقل الضاغط إلى غرفة خارجية معزولة صوتياً أو تغليفه بكابينة كاتمة للصوت (تحكم هندسي)، ثم تنظيم جداول دخول قصيرة للفحص اليومي وتقليل زمن البقاء داخل القاعة (تحكم إداري)، وأخيراً إلزام كل من يدخل الغرفة بارتداء سدادات أذن معتمدة ومتوافقة مع تردد الضوضاء (PPE). أما توزيع السدادات وحده كأول خطوة فيترك مصدر الضجيج قائماً ويحمّل العامل مسؤولية الحماية الكاملة بمفرده.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في ورشة إصلاح المحامل، يشكو الفنيون من أبخرة مذيب عضوي سام أثناء التنظيف. أي قرار يمثل أعلى طبقة عملية صحيحة في هرم السيطرة على المخاطر؟"
+  hint="تذكر الترتيب: إزالة ← استبدال ← تحكم هندسي ← تحكم إداري ← PPE."
+  options={[
+    {
+      label: 'صرف كمامات فحم نشط لكل فني مع تعليق ملصق تحذيري على الجدار.',
+      isCorrect: false,
+      feedback: 'هذا يجمع بين PPE والتحكم الإداري فقط، وهما أدنى مستويين في الهرم بينما يظل الخطر السام موجوداً.',
+    },
+    {
+      label: 'استبدال المذيب السام بمنظف مائي حيوي غير سام، أو تركيب كابينة شفط مغلقة للأبخرة.',
+      isCorrect: true,
+      feedback: 'اختيار هندسي سليم: الاستبدال والتحكم الهندسي يعالجان مصدر الخطر قبل الوصول إلى العامل.',
+    },
+    {
+      label: 'زيادة بدل المخاطر الشهري للفنيين مقابل استمرار استخدام المذيب نفسه.',
+      isCorrect: false,
+      feedback: 'التعويض المالي لا ينتمي لهرم السيطرة على المخاطر ولا يمنع تضرر صحة الفنيين.',
+    },
+  ]}
+/>
+
+## 3. تقييم المخاطر ومبدأ ALARP: لماذا لا يكفي انخفاض الاحتمال وحده؟
+
+قبل أن تقرر أي طبقة حماية تناسب معدة معينة، لا بد من قياس حجم الخطر بأسلوب هندسي موضوعي. المعادلة المعيارية في مصفوفات المخاطر الصناعية (5×5) بسيطة وواضحة:
+
+`Risk Score = Likelihood (1–5) × Severity (1–5)`
+
+حيث يقيس **الاحتمال (Likelihood)** تكرار وقوع الحدث من `1` (نادر جداً) إلى `5` (شبه مؤكد)، وتقيس **شدة العواقب (Severity)** فداحة النتيجة على الأرواح أو البيئة أو الأصول من `1` (طفيفة) إلى `5` (كارثية قد تسبب وفيات أو انفجاراً واسعاً).
+
+لكن الفخ الذي يقع فيه كثير من المهندسين الجدد هو معاملة الأرقام كحساب أعمى دون النظر إلى **شدة العواقب**. إذا ضربت احتمالاً منخفضاً `1` في شدة كارثية `5` تحصل على ناتج عددي `5`. لو اكتفيت بالرقم فقط لظننت أن الخطر أخضر مقبول! بينما القاعدة المعتمدة في أنظمة السلامة العملية و**SAE JA1011** و**SMRP** تؤكد أن **العواقب الكارثية على الأرواح والبيئة (Severity = 5) غير مقبولة أبداً مهما قلّ احتمال حدوثها**.
+
+هنا يظهر نموذج المثلث المقلوب الكلاسيكي لهيئة السلامة البريطانية (HSE) المعروف بمبدأ <TermDecoder client:load lang="ar" term="ALARP" fullName="As Low As Reasonably Practicable" plain="أدنى مستوى ممكن عملياً ومعقولاً — في المنطقة الوسطى بين الخطر المرفوض تماماً والخطر الضئيل جداً، يُلزم المهندس بخفض الخطر حتى تصبح تكلفة التخفيض الإضافي غير متناسبة بشكل صارخ مع الفائدة الأمنية." analogy="تخيل تركيب صمامات أمان مزدوجة وحساسات غاز في محطة وقود، مقابل تغليف كل خزان بدرع خرساني سمكه عشرة أمتار لا يضيف حماية تتناسب مع تكلفته الهائلة." />.
+
+<AlarpCarrotTriangleVisual client:visible lang="ar" />
+
+يقسم مثلث **ALARP** المخاطر إلى ثلاث مناطق واضحة:
+
+- **المنطقة غير المقبولة (أحمر — القمة العريضة):** تشمل الدرجات العالية `15–25` إضافة إلى **أي حادث شدته `5`** على الأرواح أو البيئة. لا مجال هنا للمساومة المالية؛ يجب إيقاف النشاط أو إضافة حواجز هندسية مستقلة فوراً قبل تشغيل المعدة.
+- **منطقة ALARP (عنبر — الوسط):** تشمل المخاطر المتوسطة `8–14`. يمكن القبول بتشغيل الأصل فقط بعد إثبات أن جميع إجراءات التخفيض العملية طُبقت، وأن تكلفة أي تعديل إضافي أصبحت **غير متناسبة بشكل صارخ (Grossly Disproportionate)** مقارنة بالفائدة المحققة في السلامة.
+- **المنطقة المقبولة على نطاق واسع (أخضر — القاع الضيق):** تشمل الدرجات `1–7` دون عواقب كارثية. هذه مخاطر متبقية ضئيلة تُدار بالصيانة الوقائية الاعتيادية والمراقبة الدورية.
+
+### مثال محلول بالأرقام: مقارنة ثلاث حالات على مصفوفة ALARP
+
+لنتأمل ثلاث حالات واقعية من مصنع بتروكيماويات لنرى كيف يتغير القرار الهندسي حسب درجة الخطر وشدة العواقب معاً:
+
+- **الحالة الأولى — تسرب بخار من محبس عادي بعيد عن الممرات:** احتمال حدوثه `2` وشدته `2`، فتكون النتيجة `2 × 2 = 4 / 25`. يقع هذا الخطر في **المنطقة الخضراء المقبولة على نطاق واسع**، ويُعالج ضمن مسار الصيانة الوقائية الدورية ومتابعة مؤشرات التسريب أثناء الجولات المعتادة دون توقف طارئ.
+- **الحالة الثانية — اهتزاز متزايد في محمل مروحة تبريد رئيسية غير حرجة للأرواح:** احتمال تدهوره خلال الدورة `3` وشدته التشغيلية `4`، فتكون النتيجة `3 × 4 = 12 / 25`. يقع هذا الخطر في **منطقة ALARP العنبرية**، ولا يُترك بلا خطة: تُفعّل مراقبة الاهتزازات الدورية (CBM)، ويُجهز أمر عمل مجدول لاستبدال المحمل مع تطبيق تحليل سلامة العمل (JSA) وعزل الطاقة قبل الانهيار.
+- **الحالة الثالثة — احتمال تسرب غاز وقود من مانع تسرب ميكانيكي على توربينة:** احتمال حدوثه `1` (مرة كل عدة سنوات) لكن شدته `5` (انفجار وحريق كارثي). رغم أن حاصل الضرب `1 × 5 = 5` يبدو صغيراً حسابياً، فإن قاعدة **شدة 5 تتجاوز الرقم العددي** وتضعه فوراً في **المنطقة الحمراء غير المقبولة**. هنا تُفرض حواجز هندسية مستقلة مثل مانع تسرب مزدوج بسائل حاجز مراقب بالحساسات وكاميرات كشف الغاز ونظام إيقاف الطوارئ.
+
+<Callout type="warn">
+**فخ امتحان CMRP:** عندما يُسألك عن تسرب غاز وقود من مانع تسرب ميكانيكي احتماله «مرة كل خمس سنوات» لكن نتيجته «انفجار وحريق هائل»، لا تختر أبداً خيار التشغيل حتى العطل (RTF) بحجة ندرة الحدوث. العاقبة الكارثية تدفع الخطر إلى المنطقة الحمراء غير المقبولة وتفرض تحكماً هندسياً صارماً مثل مانع تسرب مزدوج بسائل حاجز مراقب بالحساسات وكاميرات كشف الغاز.
+</Callout>
+
+## 4. نظام إدارة التغيير (MOC): تشبيه محبس الغاز ودرس Flixborough
+
+في عام 1974 وقعت كارثة **Flixborough** الشهيرة في مصنع كيماويات ببريطانيا إثر تركيب وصلة التفاف مؤقتة (Temporary Bypass Pipe) بين مفاعلين بعد ظهور شرخ في أحد المفاعلات. نُفذ التعديل بسرعة لإعادة الإنتاج دون حسابات هندسية كاملة لمتطلبات التمدد الحراري والإجهاد الميكانيكي ودون مراجعة رسمية لإدارة التغيير. عند ارتفاع الضغط، انهارت الوصلة المؤقتة وتسربت سحابة بخار قابلة للاشتعال أدت إلى انفجار هائل وتدمير المصنع وسقوط عشرات الضحايا.
+
+منذ ذلك الدرس القاسي، أصبحت إدارة التغيير — <TermDecoder client:load lang="ar" term="MOC" fullName="Management of Change" plain="نظام رقابة هندسي إلزامي يدرس ويعتمد أي تعديل غير مطابق للأصل قبل تنفيذه، سواء كان في الخامة أو نوع المعدة أو الأبعاد أو ظروف التشغيل أو برمجيات التحكم." analogy="ممنوع استبدال محبس غاز طبيعي بمحبس مياه لمجرد أن كليهما يركب على نفس مقاس الماسورة." /> — ركيزة مركزية في معيار **OSHA PSM (29 CFR 1910.119)** وإرشادات مركز سلامة العمليات الكيميائية (**CCPS**).
+
+المبدأ الذهبي هنا هو التمييز الحاسم بين حالتين فقط:
+
+- **الاستبدال المطابق للأصل (<TermDecoder client:load lang="ar" term="RIK" fullName="Replacement in Kind" plain="استبدال قطعة تالفة بقطعة جديدة مطابقة 100% للمواصفات التصميمية الأصلية في الخامة والنوع ومعدل الضغط والحرارة والأبعاد والقدرة." analogy="تغيير مصباح كهربائي بآخر يحمل نفس الواط والجهد والقاعدة تماماً." />):** لا يحتاج إلى دورة MOC معقدة، ويُنفذ بأمر عمل صيانة عادي.
+- **أي اختلاف مهما بدا صغيراً:** تغيير نوع الصمام من كروي (Ball) إلى فراشة (Butterfly)، أو تغيير مادة مانع التسرب من **PTFE** إلى **EPDM**، أو خفض معدل الضغط من **PN40** إلى **PN10**، أو تعديل منطق تحكم **PLC** لرفع السرعة، أو تركيب وصلة مؤقتة — كلها **تغييرات ليست RIK** وتُلزم بفتح دورة **MOC** كاملة قبل فك أول مسمار.
+
+<RikVsMocGateVisual client:visible lang="ar" />
+
+تخيل مثالاً واقعياً يتكرر كثيراً في خطوط الأمونيا: تلف صمام كروي بضغط **PN40** ومانع تسرب **PTFE**. اقترح فني متمرس تركيب صمام فراشة متوفر فوراً في المخزن «بنفس القطر الاسمي» لكنه مصمم لمياه التبريد بضغط **PN10** وحشوة **EPDM**. هنا، تساوي القطر الاسمي خدعة قاتلة: سلوك التدفق، ومقاومة الأمونيا الكيميائية، وتحمّل الضغط، وإحكام الإغلاق تختلف كلياً. القرار السليم الوحيد هو رفض التركيب الفوري وفتح دورة **MOC** رسمية كاملة.
 
 <FlowChart
   title="شجرة قرار نظام إدارة التغيير (MOC)"
   steps={[
-    { type: 'start', title: 'تغيير مقترح على الأصل', detail: 'قطعة جديدة، أو تعديل هندسي، أو تغيير تشغيلي.', icon: '🔧' },
-    { type: 'decision', title: 'هل يطابق التصميم الأصلي 100%؟', detail: 'استبدال مطابق (Replacement in Kind).', icon: '❓' },
-    { type: 'step', title: 'نعم — أمر عمل عادي', detail: 'لا يحتاج دورة MOC.', icon: '✅' },
-    { type: 'step', title: 'لا — دورة MOC كاملة', detail: 'مراجعة هندسية، تقييم مخاطر، اعتماد، تحديث P&ID وتدريب.', icon: '📋' },
-    { type: 'end', title: 'التنفيذ دون الدورة محظور', detail: 'منع كوارث OSHA 1910.119.', icon: '⚠️' },
+    { type: 'start', title: 'تغيير مقترح على الأصل', detail: 'قطعة بديلة، تعديل ميكانيكي، وصلة مؤقتة، أو تعديل PLC.', icon: '🔧' },
+    { type: 'decision', title: 'هل يطابق التصميم الأصلي 100%؟', detail: 'التحقق من الخامة والنوع والضغط والسعة والبرمجة (RIK).', icon: '❓' },
+    { type: 'step', title: 'نعم — استبدال مطابق (RIK)', detail: 'يُنفذ عبر أمر شغل صيانة عادي دون دورة MOC.', icon: '✅' },
+    { type: 'step', title: 'لا — دورة MOC كاملة إلزامية', detail: 'دراسة هندسية، تقييم مخاطر، اعتماد رسمي، تحديث P&ID، وتدريب.', icon: '📋' },
+    { type: 'end', title: 'مراجعة قبل التشغيل (PSSR)', detail: 'تأكيد الجاهزية الميدانية وسلامة كل الضوابط قبل إطلاق الطاقة.', icon: '⚠️' },
   ]}
-  caption="أي اختلاف يستلزم دورة MOC كاملة قبل التنفيذ."
+  caption="أي اختلاف عن التصميم الأصلي — حتى التعديلات المؤقتة والبرمجية — يمر ببوابة MOC كاملة."
 />
+
+### متى نعتبر التغيير مكتملاً وآمن للتنفيذ؟ (أركان ملف MOC)
+
+وفق إرشادات **CCPS** ومعيار **OSHA PSM (29 CFR 1910.119)**، لا يُعد طلب إدارة التغيير مكتملاً بمجرد موافقة شفهية أو بريد إلكتروني مختصر. يجب أن يغطي ملف التغيير خمسة أركان واضحة قبل إصدار أمر التنفيذ الميداني: الأساس الهندسي للتغيير ولماذا هو ضروري تشغيلياً، وتقييم أثره على السلامة والصحة والبيئة (HAZOP أو What-If أو مراجعة هندسية مناسبة)، وتحديث جميع المخططات والوثائق المرجعية مثل مخططات **P&ID** وقوائم قطع الغيار في نظام **CMMS**، وإثبات تدريب المشغلين والفنيين على إجراءات التشغيل والعزل الجديدة، وأخيراً تحديد مدة صلاحية صريحة وإجراءات إزالة إذا كان التغيير مؤقتاً.
+
+ولا تنتهي دورة **MOC** بالتوقيع الورقي، بل تمر بمحطة حاسمة قبل إعادة التشغيل تسمى مراجعة السلامة قبل بدء التشغيل (<TermDecoder client:load lang="ar" term="PSSR" fullName="Pre-Startup Safety Review" plain="تحقق ميداني أخير يضمن أن التغيير نُفذ كما اعتُمد، وأن مخططات P&ID حُدثت، والفنيين دُرّبوا، ووسائل الحماية جاهزة قبل ضخ أي ضغط أو كهرباء." analogy="مثل قائمة الفحص التي يقرأها الطيار داخل قمرة القيادة قبل الإقلاع مباشرة حتى لو أجريت الصيانة أمس." />).
 
 <QuickCheck
   client:load
   lang="ar"
-  question="صمام كروي (Ball Valve) على خط أمونيا باظ، فاقترح فني تركيب صمام فراشة (Butterfly) «بنفس القطر» لأنه متوفر في المخزن! قرارك إيه؟"
-  hint="هل ده استبدال مطابق 100% (RIK)؟"
+  question="في خط تعبئة غذائي، عدّل مهندس الأتمتة برنامج PLC لرفع سرعة السير بنسبة 15% دون استبدال أي قطعة ميكانيكية. هل يخضع هذا التعديل لنظام MOC؟"
+  hint="هل يشمل نظام MOC تغييرات البرمجيات ونقاط الضبط؟"
   options={[
     {
-      label: 'وافق فوراً عشان نوفر وقت التوقف — نفس القطر!',
+      label: 'لا، لأن النظام البرمجي ليس جزءاً ميكانيكياً ولا يحتاج مراجعة.',
       isCorrect: false,
-      feedback: 'مخاطرة قاتلة! النوع والتدفق ومقاومة الضغط والتسريب مختلفين تماماً!',
+      feedback: 'خطأ شائع! تعديل منطق التحكم أو نقاط الضبط يغير حدود السرعة والطاقة ويخضع صراحةً لنظام MOC.',
     },
     {
-      label: 'ارفض التركيب وافتح دورة MOC كاملة لتقييم التوافق والمخاطر.',
+      label: 'نعم، يجب فتح دورة MOC لتقييم المخاطر وتحديث إجراءات الطوارئ وتدريب المشغلين.',
       isCorrect: true,
-      feedback: 'صح 100%! قاعدة الصمام من أشهر أسئلة امتحان CMRP.',
+      feedback: 'دقيق تماماً. إرشادات CCPS و OSHA PSM تغطي التغييرات الهندسية والتشغيلية والبرمجية والضبطية على حد سواء.',
     },
   ]}
 />
 
-<HierarchyControlsMocVisual client:visible lang="ar" />
+### أداة تطبيقية: تقييم مخاطر التغيير (MOC Risk Assessment)
 
-## 4. قواعد عزل الطاقة الصارمة (<TermDecoder client:load lang="ar" term="LOTO" fullName="Lockout / Tagout" plain="قفل شخصي لكل فني + تفريغ الطاقة الكامنة (هواء، هيدروليك، مكثفات) + التحقق والتجربة قبل اللمس!" analogy="ممنوع تصدّق حد يقولك «اطمن، فصلتلك الكهرباء بالكلام!»." />)
+استخدم الأداة المدمجة أدناه لتقدير درجة الخطر وفق مصفوفة `5 × 5` والتحقق من استيفاء شروط الاعتماد قبل تنفيذ أي تغيير على أرض المصنع.
+
+<MocRiskTool client:load lang="ar" />
+
+<Callout type="tip">
+**قاعدة ذهبية في الصيانة الميدانية:** التعديلات «المؤقتة» هي أكثر ما يخترق المصانع لأنها تُركّب بعقلية «نصلحها لاحقاً» ثم تبقى سنوات دون تحديث للمخططات. عامل أي وصلة أو تجاوز مؤقت كأنه تغيير دائم يحتاج إلى تاريخ انتهاء صلاحية واضح ودورة MOC كاملة.
+</Callout>
+
+## 5. مثلث التنفيذ الآمن: عزل الطاقة (LOTO) وتصريح العمل (PTW) وتحليل (JSA)
+
+حتى لو كانت المعدة مصممة بدقة ومرّت بكل مراجعات **MOC**، تظل لحظة دخول الفني بيديه لإصلاحها هي اللحظة الأكثر حساسية. هنا يعمل ثلاثي التنفيذ الآمن معاً:
+
+- **تحليل سلامة العمل (<TermDecoder client:load lang="ar" term="JSA" fullName="Job Safety Analysis" plain="تفكيك المهمة إلى خطوات عملية متتابعة قبل البدء، وتحديد مخاطر كل خطوة والوسيلة المحددة للسيطرة عليها بمشاركة الفريق الميداني." analogy="مثل رسم خطة اللعب وتوزيع الأدوار على السبورة قبل النزول إلى الملعب." />):** يضمن أن كل فني يعرف أين تكمن الطاقة الخطرة أو مخاطر السقوط أو الانحباس في مهمته المحددة.
+- **تصريح العمل (<TermDecoder client:load lang="ar" term="PTW" fullName="Permit to Work" plain="إذن مكتوب ومعتمد رسمياً يحدد نطاق العمل، والمدة الزمنية، والمعدات المعزولة، وشروط السلامة المطلوبة للأعمال الخطرة مثل العمل الساخن أو الكهربائي أو الأماكن المحصورة." analogy="مثل إذن الإقلاع الرسمي من برج المراقبة للطيار — لا حركة بدونه." />):** يربط الصيانة بالعمليات بحيث لا تُشغّل معدة قيد الإصلاح عن طريق الخطأ.
+- **عزل الطاقة (<TermDecoder client:load lang="ar" term="LOTO" fullName="Lockout / Tagout" plain="إجراء فيزيائي ملزم لفصل كل مصادر الطاقة، ووضع قفل شخصي لكل فني مع بطاقة تعريف، وتفريغ الطاقة الكامنة، والتحقق الميداني من انعدام الطاقة قبل اللمس." analogy="ممنوع تصديق عبارة «اطمئن، فصلت لك الكهرباء» عبر الهاتف." />):** خط الحماية المباشر من الصعق الكهربائي، والانفجار الهيدروليكي، وبدء التشغيل المفاجئ.
+
+<LotoPadlockSequenceVisual client:visible lang="ar" />
+
+تتبع إجراءات **LOTO** المعتمدة ست خطوات متسلسلة لا يُسمح بحذف أي منها:
+
+1. **الإبلاغ (Notify):** إخطار جميع المشغلين والفنيين المتأثرين بأن المعدة ستُخرج من الخدمة.
+2. **الإيقاف الطبيعي (Shutdown):** إطفاء المعدة وفق تسلسل الإيقاف القياسي من لوحة التشغيل.
+3. **العزل (Isolate):** فصل القواطع الكهربائية وإغلاق صمامات التغذية للبُخار والهواء والهيدروليك والكيماويات.
+4. **القفل والبطاقة (Lock & Tag):** تطبيق القاعدة الصارمة **«قفل شخصي لكل فني (One Person, One Lock)»** باستخدام مشبك متعدد الفتحات (Multi-hole Hasp) بحيث لا يمكن إعادة التشغيل ما دام قفل واحد موجوداً.
+5. **تفريغ الطاقة الكامنة (Bleed Stored Energy):** لا يكفي فصل القاطع! يجب تفريغ ضغط الهواء والهيدروليك، وتأريض أو تفريغ المكثفات الكهربائية، وحجز الأجزاء المعلقة أو الزنبركات المضغوطة لمنع ارتدادها.
+6. **التحقق من انعدام الطاقة (Test before Touch / Zero Energy Verification):** استخدام جهاز قياس جهد موثوق وتجربته قبل وبعد القياس للتأكد الميداني من قراءة `0 V` و`0 bar`.
+
+وفي الأعمال متعددة الفرق — مثل صيانة خزان أو توربينة يشارك فيها كهربائي وميكانيكي ومهندس أجهزة دقيقة — يُستخدم **صندوق العزل الجماعي (Group Lockout Box)**. توضع مفاتيح أقفال العزل الرئيسية الصادرة من قسم العمليات داخل الصندوق، ثم يغلق الصندوق بمشبك يضع عليه كل فني من جميع الفرق قفله الشخصي. بهذه الطريقة لا يمكن فتح الصندوق أو استرداد مفاتيح العزل الرئيسي ما دام هناك فني واحد لم يفرغ من عمله بعد، حتى لو انتهى عمل بقية التخصصات قبله بساعات.
+
+<Callout type="warn">
+**انتبه لحالات الورديات المتعددة:** عند انتهاء وردية فني وما زال العمل مستمراً، لا يُترك المفتاح على المنضدة ولا يُزال قفله قبل أن يضع فني الوردية التالية قفله الشخصي مكانه. أي فجوة زمنية ولو لدقائق تعني إمكانية إعادة تشغيل المعدة على فريق آخر.
+</Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="فني كهرباء قالك بالتليفون: «اطمّن، فصلت القاطع على لوحة 11kV، تقدر تلمس وتشتغل!». تتصرف إزاي؟"
-  hint="قاعدة Test before Touch!"
+  question="تلقيت اتصالاً هاتفياً من مشغل لوحة الجهد المتوسط (11kV) يؤكد لك أنه فصل القاطع ويمكنك بدء الفحص الآن لتقليل زمن التوقف. ما هو التصرف الوحيد الآمن؟"
+  hint="تذكر قاعدة قفل لكل فرد وقاعدة Test before Touch."
   options={[
     {
-      label: 'تعتمد على كلامه وتبدأ شغل عشان ما تعطلش الإنتاج.',
+      label: 'البدء فوراً في العمل اعتماداً على ثقتك بخبرة المشغل.',
       isCorrect: false,
-      feedback: 'مخالفة قاتلة! الكلام الشفهي في الكهرباء يودي بحياة الإنسان فوراً.',
+      feedback: 'مخالفة قاتلة! التواصل الشفهي لا يُعد عزلاً أبداً وقد يؤدي إلى صعق مميت.',
     },
     {
-      label: 'تحط قفلك الشخصي، تفرّغ الطاقة الكامنة، وتختبر انعدام الجهد بنفسك قبل اللمس.',
+      label: 'التوجه للقاطع وتثبيت قفلك الشخصي مع بطاقتك، وتفريغ الطاقة الكامنة، واختبار انعدام الجهد بنفسك قبل اللمس.',
       isCorrect: true,
-      feedback: 'ممتاز! قفل لكل فرد + تفريغ الكامن + تجربة قبل اللمس.',
+      feedback: 'صحيح! لا عمل على أي معدة طاقة بدون عزل فيزيائي شخصي وتحقق ميداني من حالة الصفر.',
     },
   ]}
+/>
+
+## 6. نموذج الجبن السويسري (James Reason): كيف نمنع اصطفاف الثغرات؟
+
+في التسعينيات، قدّم الباحث **James Reason** تشبيهاً عبقرياً يفسّر لماذا تقع الحوادث الجسيمة رغم وجود أنظمة سلامة مكتوبة في كل مصنع. تخيل أن كل طبقة دفاع في المصنع شريحة من الجبن السويسري المليء بثقوب صغيرة: **شريحة التصميم/MOC**، و**شريحة الصيانة الوقائية/التفتيش**، و**شريحة تصريح العمل PTW/JSA**، و**شريحة عزل الطاقة LOTO/PPE**.
+
+تظهر الثقوب في هذه الشرائح بسبب نقاط ضعف كامنة (Latent Failures): تأجيل فحص صمام أمان، توقيع تصريح عمل دون جولة ميدانية، تمرير تعديل مؤقت بدون **MOC**، أو تهاون فني في **LOTO**. في الأيام العادية، تمر المخاطر من ثقب في الشريحة الأولى فتصطدم بجدار صلب في الشريحة الثانية وتتوقف دون أن يقع حادث. أما الكارثة فتقع في اللحظة التي **تصطف فيها ثقوب الشرائح الأربع على خط واحد مستقيم** فيخترقها الخطر مباشرة إلى الإصابة أو الانفجار.
+
+<SwissCheeseBarrierVisual client:visible lang="ar" />
+
+أهم درس يقدمه هذا النموذج لمديري الاعتمادية هو أن **لوم آخر فني لمس المعدة لا يمنع الحادث القادم**. الحل الحقيقي هو تصغير الثقوب داخل كل شريحة مستقلة عبر صيانة وقائية منضبطة، وبوابة **MOC** لا تُخترق، وتصاريح عمل ميدانية حقيقية، وثقافة صفر تهاون في **LOTO**. عندها لو حدث خطأ بشري عارض في طبقة ما، تلتقطه الطبقة التالية وتوقف الخطر فوراً.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="وفق نموذج الجبن السويسري لـ James Reason، لماذا يفشل أسلوب «فصل آخر عامل أخطأ» في منع تكرار الحوادث الكبرى؟"
+  hint="هل الحادث الجسيم ناتج عن ثقب واحد أم عن اصطفاف عدة ثغرات نظامية؟"
+  options={[
+    {
+      label: 'لأن الحوادث الكبرى تقع عندما تصطف ثغرات نظامية متعددة عبر حواجز مستقلة، وبقاء تلك الثغرات يضمن تكرار الحادث مع شخص آخر.',
+      isCorrect: true,
+      feedback: 'أحسنت! إصلاح الحواجز النظامية (MOC وPM وPTW وLOTO) هو الذي يكسر مسار الخطر جذرياً.',
+    },
+    {
+      label: 'لأن العمال الجدد يعملون بسرعة أكبر دائماً من العمال القدامى.',
+      isCorrect: false,
+      feedback: 'السرعة وحدها لا تفسر النموذج؛ الجوهر هو وجود ثقوب كامنة في أنظمة الدفاع نفسها.',
+    },
+  ]}
+/>
+
+<Callout type="tip">
+**نظرة شاملة لامتحان CMRP:** اربط هذا الدرس مباشرة بدروسك السابقة: قرارات الصيانة في **RCM** (الدرس 2.3) تعطي الأولوية المطلقة لعواقب السلامة، وإجراءات **RCA** (الدرس 3.3) تكشف الثقوب النظامية في شرائح الجبن السويسري بعد أي حادث، وبطاقة الأداء المتوازن **BSC** (الدرس 6.2) تجعل مؤشرات السلامة الاستباقية (مثل إتمام مراجعات MOC والالتزام بـ LOTO) قيادة يومية لا شعاراً على الجدران.
+</Callout>
+
+## ملخص تنفيذي سريع
+
+- **هرم السيطرة على المخاطر (ISO 45001):** الإزالة ← الاستبدال ← التحكم الهندسي ← التحكم الإداري ← **PPE** (خط الدفاع الأخير والأضعف).
+- **مبدأ ALARP ومعادلة الخطر:** `Risk Score = Likelihood × Severity`. العواقب الكارثية (`Severity = 5`) مرفوضة تماماً في المنطقة الحمراء مهما قل احتمال حدوثها.
+- **إدارة التغيير (MOC):** الاستبدال المطابق 100% (**RIK**) يمر بأمر شغل عادي؛ وأي اختلاف في النوع أو الخامة أو الضغط أو منطق **PLC** أو أي وصلة مؤقتة يستوجب دورة **MOC** كاملة ومراجعة **PSSR** قبل التشغيل.
+- **عزل الطاقة (LOTO):** قفل شخصي لكل فني، تفريغ الطاقة الكامنة، والتحقق الميداني من حالة الصفر (`Test before Touch`) بالتكامل مع **JSA** و**PTW**.
+- **نموذج الجبن السويسري:** الحوادث الكبرى نتيجة اصطفاف ثغرات عبر عدة حواجز مستقلة؛ وإغلاق أي حاجز منها يكسر مسار الخطر.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 7.1 (CAPSTONE)"
+  eyebrow="أهلاً بك عند خط النهاية!"
+  headline="أتممت كامل المحتوى العلمي لكورس CMRP — جاهز لمحاكي الامتحان النهائي؟"
+  body="في الدرس الأخير (7.1)، سنرسم لك استراتيجية إدارة الوقت لـ 110 سؤال في 150 دقيقة، وطريقة استبعاد المشتتات في أسئلة السيناريو، ثم تدخل المحاكي الكامل لتقييم جاهزيتك قبل حجز الاختبار الرسمي."
 />
 
 </LangSection>
@@ -134,88 +305,252 @@ import { quizCmrp63 } from '../../../data/quiz/cmrp/quiz-cmrp-6-3';
   lang="en"
   stepLabel="STEP 20 / 21 • CMRP"
   eyebrow="Where We Are in the Story — End of Station 6"
-  headline="Safety starts at the top of the pyramid — never with a rushed field swap!"
-  body="Lesson 6.3 covers the Hierarchy of Controls, ALARP, MOC, and strict LOTO isolation."
-  question="Would you swap a broken home gas valve for a water valve just because they share the same pipe diameter?"
+  headline="Safety is never a last-minute respirator — it is an engineering decision before any plant change!"
+  body="After connecting reliability directly to strategic goals through the Balanced Scorecard in Lesson 6.2, we reach the foundation that protects everything else: EHS risk management, Management of Change (MOC), and strict energy isolation (LOTO). Major industrial disasters rarely start with reckless intent; they start with small, well-meaning field swaps made to save a few hours of downtime."
+  question="If a natural gas valve fails at home, would you install a water valve simply because it shares the exact same pipe diameter — and what happens on the first pressure surge?"
 />
 
-## 1. Hierarchy of Controls (Elimination → Substitution → Engineering → Admin → <TermDecoder client:load lang="en" term="PPE" fullName="Personal Protective Equipment" plain="Last and weakest line of defense — protects the wearer without removing the hazard." analogy="Holding an umbrella instead of fixing a leaking roof." />)
+## 1. Reality Check: Why Plants Fail Despite Helmets and Warning Signs
 
-## 2. <TermDecoder client:load lang="en" term="ALARP" fullName="As Low As Reasonably Practicable" plain="Lower medium risks as low as practicable; never accept fatal red risks." analogy="Zero tolerance for catastrophic hazards." /> & <TermDecoder client:load lang="en" term="MOC" fullName="Management of Change" plain="Mandatory review before changing materials, valve types, sizes, routes, or control logic." analogy="Never swap valve types blindly." />
+Many new managers assume industrial safety means buying helmets, painting yellow lines, and delivering short morning talks. Reliability engineering, **ISO 45001**, and **CCPS** guidelines take a fundamentally different view: safe systems do not rely on hoping people never forget; they rely on **engineering design that keeps hazards away from people in the first place**.
 
-<FlowChart
-  title="The Management of Change (MOC) decision tree"
-  steps={[
-    { type: 'start', title: 'Proposed change', detail: 'Part, engineering, or operational change.', icon: '🔧' },
-    { type: 'decision', title: '100% match to design?', detail: 'Replacement in Kind (RIK).', icon: '❓' },
-    { type: 'step', title: 'Yes — normal WO', detail: 'No MOC required.', icon: '✅' },
-    { type: 'step', title: 'No — full MOC cycle', detail: 'Review, risk assessment, approvals, P&ID, training.', icon: '📋' },
-    { type: 'end', title: 'Unreviewed change barred', detail: 'Prevents OSHA 1910.119 disasters.', icon: '⚠️' },
-  ]}
-  caption="Any non-identical change needs full MOC."
-/>
+Picture rainwater leaking through a concrete ceiling into a living room. One homeowner hands every family member an umbrella and puts up a wet-floor sign. The other climbs onto the roof, repairs the structural crack, and redesigns the drainage. The first gambles that nobody drops an umbrella; the second removes the hazard permanently.
 
-<QuickCheck
-  client:load
-  lang="en"
-  question="Replace a failed ammonia ball valve with an available butterfly valve 'of the same diameter'?"
-  hint="Is that 100% Replacement in Kind (RIK)?"
-  options={[
-    {
-      label: 'Yes, same diameter saves downtime.',
-      isCorrect: false,
-      feedback: 'Deadly risk — pressure, flow, and sealing differ completely!',
-    },
-    {
-      label: 'Reject and open a full MOC review first.',
-      isCorrect: true,
-      feedback: 'Spot on!',
-    },
-  ]}
-/>
+Inside petrochemical plants, power stations, cement kilns, and food facilities, that exact choice repeats every day: toxic bearing solvents, high-decibel compressors, pressurized ammonia lines, and confined tanks awaiting inspection. A disciplined reliability engineer never starts by shopping for cheaper personal protective equipment. They begin at the **top of the Hierarchy of Controls** and step downward only when higher controls are demonstrably infeasible.
+
+<Callout type="myth">
+**Common Myth:** "Buying respirators and earplugs is the fastest, cheapest way to control exposure." In reality, PPE costs recur month after month while leaving the original hazard fully active. The moment a seal slips or a cartridge saturates, the worker is completely exposed.
+</Callout>
+
+## 2. The Hierarchy of Controls (ISO 45001)
+
+**ISO 45001** organizes risk defenses into a five-tier inverted pyramid ranked by effectiveness and reliability. Higher tiers control the hazard at its source and depend far less on moment-to-moment human compliance. Lower tiers rely heavily on flawless human behavior.
+
+1. **Elimination:** The strongest and most permanent tier — remove the hazard completely from the work process. Plant example: deploying a remote robotic crawler or automated cleaning nozzle inside a fuel tank instead of sending a technician into a confined space, or removing a toxic chemical step entirely.
+2. **Substitution:** When the task itself cannot be removed, replace the hazardous substance or energy source with a safer alternative delivering the same function. Plant example: replacing volatile organic bearing solvents with a non-toxic bio water-based cleaner, or using lower-pressure air tools instead of high-pressure steam cleaning.
+3. **Engineering Controls:** When the hazard remains present, isolate people physically using barriers that operate independently of human memory. Examples include enclosed fume extraction hoods over solvent baths, acoustic enclosures around loud compressors, and interlocked machine guards that trip power the instant a coupling cover opens.
+4. **Administrative Controls:** Procedural rules directing how people interact with hazards — Permits to Work, Job Safety Analysis, crew rotation to shorten noise exposure, warning signage, and refresher training. They offer moderate reliability because fatigue or schedule pressure erodes compliance.
+5. **Personal Protective Equipment (<TermDecoder client:load lang="en" term="PPE" fullName="Personal Protective Equipment" plain="Wearable gear such as hard hats, glasses, respirators, and earplugs — the last and weakest line of defense because it reduces injury severity without removing the hazard." analogy="Holding an umbrella inside a leaking living room instead of fixing the roof." />):** The weakest layer and strictly a temporary or supplemental defense when higher controls cannot fully eliminate residual risk.
 
 <HierarchyControlsMocVisual client:visible lang="en" />
 
-## 3. <TermDecoder client:load lang="en" term="LOTO" fullName="Lockout / Tagout" plain="Personal lock per worker + drain stored energy + Test before Touch." analogy="Never trust a verbal 'I turned it off.'" />
+Notice how **Elimination** occupies the widest area at the top because it delivers the broadest permanent protection, while **PPE** narrows down to a fragile tip. On the **CMRP** exam, whenever a scenario presents high noise or chemical vapors and offers four options, pick the **highest practicable tier** — substitution or engineering isolation always outranks handing out gear or paying hazard allowances.
+
+**Workshop Field Case — Air Compressor Noise:** Inside an enclosed utility room, technicians face high noise from an air compressor during daily rounds. The proper engineering sequence starts near the top: enclose the compressor inside an acoustic cabin or relocate it outside (engineering control), schedule short controlled inspection windows to limit exposure duration (administrative control), and require properly fitted hearing protection for everyone entering the room (PPE). Issuing earplugs alone as the first step leaves the noise source untouched and puts the entire safety burden on human memory.
 
 <QuickCheck
   client:load
   lang="en"
-  question="Someone confirms by phone that an 11kV breaker is open. Next step?"
-  hint="Test before Touch!"
+  question="Technicians in a bearing workshop inhale toxic organic solvent vapors during cleaning. Which action represents the highest practicable tier in the Hierarchy of Controls?"
+  hint="Recall the order: Elimination → Substitution → Engineering → Administrative → PPE."
   options={[
     {
-      label: 'Start working immediately.',
+      label: 'Issue carbon-filter respirators and post warning signs on the workshop wall.',
       isCorrect: false,
-      feedback: 'Fatal violation — never trust verbal confirmation!',
+      feedback: 'That combines PPE and administrative controls — the two weakest tiers — while leaving the toxic hazard unchanged.',
     },
     {
-      label: 'Apply personal lock, drain stored energy, verify zero voltage.',
+      label: 'Substitute the toxic solvent with a non-toxic water-based cleaner or install an enclosed extraction hood.',
       isCorrect: true,
-      feedback: 'Correct!',
+      feedback: 'Correct! Substitution and engineering controls attack the hazard before it ever reaches the worker.',
+    },
+    {
+      label: 'Increase monthly hazard pay while continuing to use the same open solvent bath.',
+      isCorrect: false,
+      feedback: 'Financial pay does not control exposure and plays no role in the Hierarchy of Controls.',
     },
   ]}
 />
 
+## 3. Risk Assessment & ALARP: Why Low Probability Never Excuses Catastrophe
+
+Before choosing controls, quantify risk systematically using the standard 5×5 matrix relationship:
+
+`Risk Score = Likelihood (1–5) × Severity (1–5)`
+
+**Likelihood** ranks occurrence frequency from `1` (rare) to `5` (almost certain), while **Severity** ranks consequence magnitude across people, environment, and assets from `1` (negligible) to `5` (catastrophic fatality or major explosion).
+
+A classic beginner mistake is treating multiplication blindly. Multiplying a rare frequency `1` by catastrophic severity `5` produces a numeric score of `5`. A naive spreadsheet might color that green. Yet **SAE JA1011**, **SMRP**, and international process-safety practice enforce a strict override: **catastrophic safety or environmental consequences (Severity = 5) are unacceptable regardless of how rarely they occur**.
+
+That principle sits at the heart of the classic HSE inverted carrot triangle known as <TermDecoder client:load lang="en" term="ALARP" fullName="As Low As Reasonably Practicable" plain="Reducing medium residual risk until the cost of further reduction is grossly disproportionate to the safety benefit gained — never accepting intolerable catastrophic risks." analogy="Installing dual relief valves and gas detectors at a fuel station makes clear sense; wrapping every tank in ten-meter-thick concrete bunkers does not." />.
+
+<AlarpCarrotTriangleVisual client:visible lang="en" />
+
+The **ALARP** triangle divides every plant risk into three decisive zones:
+
+- **Intolerable Region (Red — Wide Top):** Scores `15–25`, plus **any Severity `5` event**. Work must stop or independent engineering safeguards must be added immediately, regardless of upfront cost.
+- **ALARP Region (Amber — Middle):** Scores `8–14`. Operations may proceed only after proving that all practical controls are deployed and further reduction costs would be **grossly disproportionate** to the added safety gain.
+- **Broadly Acceptable Region (Emerald — Narrow Tip):** Scores `1–7` without catastrophic consequences. Residual risk is negligible and maintained through routine preventive inspections and audits.
+
+### Worked Numerical Examples on the ALARP Matrix
+
+Consider three realistic plant cases showing how severity and likelihood work together to drive engineering decisions:
+
+- **Case 1 — Minor steam-trap weep away from walkways:** Likelihood `2`, Severity `2`, giving `2 × 2 = 4 / 25`. This sits inside the **Broadly Acceptable emerald zone**, managed through routine preventive checks and scheduled tracking without an emergency outage.
+- **Case 2 — Rising bearing vibration on a non-safety-critical cooling fan:** Likelihood `3`, operational Severity `4`, giving `3 × 4 = 12 / 25`. This sits inside the **ALARP amber region**. Operations should not ignore it: deploy condition-based vibration monitoring (CBM), schedule planned replacement, and execute under a documented JSA and LOTO isolation before breakdown.
+- **Case 3 — Potential gas-fuel seal leak on a turbine pump:** Likelihood `1` (rare, once every several years) but Severity `5` (catastrophic fire and explosion). Even though `1 × 5 = 5` looks small numerically, the **Severity 5 override** places it directly inside the **Intolerable red region**. Independent engineered barriers — dual mechanical seals with monitored barrier fluid, optical gas imaging, and emergency shutdown systems — are mandatory.
+
+<Callout type="warn">
+**CMRP Exam Trap:** When a gas-turbine fuel pump seal fails "only once every five years" but triggers a catastrophic fire and explosion, never choose Run-to-Failure (RTF). Catastrophic consequences drive the risk straight into the red intolerable zone and mandate engineered defenses such as dual mechanical seals with monitored barrier fluid, optical gas detection, and emergency shutdown systems.
+</Callout>
+
+## 4. Management of Change (MOC): The Gas Valve Analogy & Flixborough
+
+In 1974, the **Flixborough** disaster devastated a UK chemical plant after a temporary bypass pipe was installed between reactors to keep running while a cracked reactor sat offline. The bypass went into service without full stress analysis, thermal expansion engineering, or formal change review. Under operating pressure the temporary dog-leg failed catastrophically, releasing a vapor cloud that ignited and killed dozens of workers.
+
+Ever since that lesson, Management of Change — <TermDecoder client:load lang="en" term="MOC" fullName="Management of Change" plain="A mandatory engineering review and approval process executed before implementing any non-identical change to equipment, materials, operating limits, temporary bypasses, or control logic." analogy="Never swap a natural gas valve for a water valve merely because both fit the same pipe flange diameter." /> — anchors **OSHA PSM (29 CFR 1910.119)** and **CCPS** process safety guidelines.
+
+Every proposed maintenance or engineering change splits cleanly at one binary gate:
+
+- **Replacement in Kind (<TermDecoder client:load lang="en" term="RIK" fullName="Replacement in Kind" plain="Swapping a failed component with an exact 100% match to original design specs in material, valve type, pressure rating, elastomer, dimensions, and capacity." analogy="Replacing a burnt lightbulb with the exact same wattage, voltage, and base." />):** Executes under a standard Work Order with no full MOC cycle.
+- **Any deviation whatsoever:** Switching a ball valve to a butterfly valve, changing a seat seal from **PTFE** to **EPDM**, dropping rating from **PN40** to **PN10**, editing **PLC** control logic to raise speed, or routing a temporary bypass — **none of these are RIK**, and every single one demands a full **MOC** cycle prior to installation.
+
+<RikVsMocGateVisual client:visible lang="en" />
+
+Consider a recurring ammonia-line scenario: a failed **PN40 / PTFE** ball valve needs replacement. A technician locates a warehouse butterfly valve of the **exact same nominal diameter**, rated **PN10 / EPDM** for cooling water. Matching diameter is a deadly illusion. Flow profile, chemical compatibility with ammonia, pressure containment, and tight shutoff differ completely. Rejecting the swap and triggering a full **MOC** review is the only defensible engineering decision.
+
+<FlowChart
+  title="The Management of Change (MOC) Decision Tree"
+  steps={[
+    { type: 'start', title: 'Proposed plant change', detail: 'Spare part, mechanical mod, temporary bypass, or PLC edit.', icon: '🔧' },
+    { type: 'decision', title: '100% match to original design?', detail: 'Verify material, type, rating, capacity, and logic (RIK).', icon: '❓' },
+    { type: 'step', title: 'Yes — Replacement in Kind (RIK)', detail: 'Execute via standard maintenance Work Order.', icon: '✅' },
+    { type: 'step', title: 'No — Full MOC Cycle Required', detail: 'Engineering study, risk review, approvals, P&ID update, training.', icon: '📋' },
+    { type: 'end', title: 'Pre-Startup Safety Review (PSSR)', detail: 'Verify field readiness and safeguards prior to energizing.', icon: '⚠️' },
+  ]}
+  caption="Any deviation from original design — including temporary bypasses and software edits — requires full MOC."
+/>
+
+### What Makes an MOC Package Complete?
+
+Under **CCPS** guidelines and **OSHA PSM (29 CFR 1910.119)**, verbal sign-off or a brief email never qualifies as a completed change review. A defensible MOC file satisfies five elements before work begins: the technical basis explaining why the change is needed, a structured safety and environmental risk assessment (HAZOP, What-If, or formal engineering review), updates to governing drawings and records including **P&IDs** and **CMMS** spare-part data, documented training for operators and technicians on revised operating and isolation steps, and an explicit expiration date plus removal plan whenever the change is temporary.
+
+An MOC cycle never finishes with signatures in a binder. It closes at a physical field verification gate called Pre-Startup Safety Review (<TermDecoder client:load lang="en" term="PSSR" fullName="Pre-Startup Safety Review" plain="A final on-site checklist verifying construction matches design, P&IDs are updated, crews are trained, and safety interlocks work before introducing pressure or power." analogy="A pilot’s final cockpit checklist immediately before takeoff, even after overnight hangar maintenance." />).
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="On a food packaging line, an automation engineer edits PLC logic to boost conveyor speed by 15% without changing any mechanical hardware. Does this require MOC?"
+  hint="Does MOC cover control logic and operating setpoint changes?"
+  options={[
+    {
+      label: 'No, because software logic involves zero mechanical parts.',
+      isCorrect: false,
+      feedback: 'Common exam trap! Changing control logic or setpoints alters energy and speed limits and strictly requires MOC.',
+    },
+    {
+      label: 'Yes — open a full MOC review to assess risk, update emergency stops, and train operators.',
+      isCorrect: true,
+      feedback: 'Correct. CCPS and OSHA PSM cover mechanical, operational, procedural, and software/control modifications alike.',
+    },
+  ]}
+/>
+
+### Practical Tool: MOC Risk Assessment
+
+Use the integrated matrix below to calculate risk scores on a `5 × 5` scale and confirm change-control readiness before executing any modification.
+
+<MocRiskTool client:load lang="en" />
+
+<Callout type="tip">
+**Field Reliability Rule:** "Temporary" bypasses are among the most dangerous plant changes because they are hung with a promise to fix them next week — then remain untouched for years without updated P&IDs. Treat every temporary modification like a permanent change with an explicit expiration date and full MOC control.
+</Callout>
+
+## 5. Safe Execution Triad: LOTO, Permit to Work (PTW) & JSA
+
+Even well-designed equipment backed by strict **MOC** governance becomes deadly the instant a crew opens panels or flanges. Safe hands-on execution rests on three synchronized controls:
+
+- **Job Safety Analysis (<TermDecoder client:load lang="en" term="JSA" fullName="Job Safety Analysis" plain="Breaking a specific task into sequential steps beforehand, spotting the hazard at each step, and assigning concrete controls with the executing crew." analogy="Drawing the tactical play on a locker-room board before stepping onto the pitch." />):** Ensures every technician recognizes stored energy, pinch points, or confined-space risks before tools touch steel.
+- **Permit to Work (<TermDecoder client:load lang="en" term="PTW" fullName="Permit to Work" plain="A formal written authorization defining scope, time window, isolation points, and required precautions for hazardous work such as hot work, high-voltage electrical, or confined-space entry." analogy="Air traffic control takeoff clearance — no aircraft moves without it." />):** Connects maintenance with operations so equipment under repair cannot be restarted remotely.
+- **Lockout / Tagout (<TermDecoder client:load lang="en" term="LOTO" fullName="Lockout / Tagout" plain="A mandatory physical procedure to isolate every energy source, apply a personal lock and tag per worker, bleed stored energy, and verify zero energy before contact." analogy="Never trust a phone call saying 'don’t worry, I switched the breaker off.'" />):** The direct physical barrier preventing electrocution, hydraulic release, and unexpected startup.
+
+<LotoPadlockSequenceVisual client:visible lang="en" />
+
+Compliant **LOTO** follows six mandatory sequential steps with zero shortcuts:
+
+1. **Notify:** Inform all affected operators and crew before disconnecting any equipment.
+2. **Shutdown:** Execute a normal controlled shutdown through standard operating controls.
+3. **Isolate:** Open electrical disconnects and close every feed valve (steam, gas, air, hydraulic, chemical).
+4. **Lock & Tag:** Enforce **One Person, One Lock** using a multi-hole hasp so equipment cannot be re-energized while even one worker’s lock remains installed.
+5. **Bleed Stored Energy:** Opening a breaker is never enough. Drain pneumatic and hydraulic pressure, discharge or ground capacitors, and block raised loads or compressed springs.
+6. **Verify Zero Energy (Test before Touch):** Verify `0 V` and `0 bar` directly with a live-dead-live tested instrument prior to contact.
+
+When multiple crafts work simultaneously on a major outage — electrical, mechanical, and instrumentation crews inside one tank or turbine — facilities use a **Group Lockout Box**. Operations locks all primary isolation keys inside the steel box, and every individual worker attaches their own personal padlock to the outer hasp. No primary isolation point can ever be re-energized until the final worker finishes and removes their lock.
+
+<Callout type="warn">
+**Shift-Change Hazard:** When a shift ends mid-repair, outgoing workers must never leave keys on a workbench or pull locks before incoming crew members place their personal locks onto the hasp. Even a brief unlocked gap creates an opening for accidental energization.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="An operator calls by phone confirming an 11kV switchgear breaker is open so you can begin inspection immediately. What is the only safe response?"
+  hint="Recall One Person One Lock and Test before Touch."
+  options={[
+    {
+      label: 'Start inspecting right away to minimize downtime.',
+      isCorrect: false,
+      feedback: 'Fatal violation — verbal assurance is never energy isolation.',
+    },
+    {
+      label: 'Apply your own personal lock and tag at the disconnect, bleed stored energy, and verify zero voltage before contact.',
+      isCorrect: true,
+      feedback: 'Exact! Zero hands-on energy work begins without physical isolation and verified zero state.',
+    },
+  ]}
+/>
+
+## 6. James Reason’s Swiss Cheese Model: Stopping Hole Alignment
+
+In the 1990s, psychologist **James Reason** introduced a lasting metaphor explaining why major accidents still strike plants equipped with safety manuals. Visualize each defense layer as a slice of Swiss cheese filled with latent imperfections: **Design / MOC**, **PM / Inspection**, **PTW / JSA**, and **LOTO / PPE**.
+
+Holes form from latent organizational weaknesses: deferred relief-valve PMs, rubber-stamped permits completed without field walkdowns, temporary bypasses skipping **MOC**, or informal **LOTO** habits. On ordinary days a hazard passing through one slice hits solid cheese in the next layer and stops harmlessly. Disasters strike in the exact moment **holes across all four slices align straight through**, allowing the hazard to travel unimpeded into an injury or explosion.
+
+<SwissCheeseBarrierVisual client:visible lang="en" />
+
+The core takeaway for reliability leaders is clear: **blaming the last technician who touched the asset never prevents the next disaster**. Lasting safety shrinks holes across every independent layer simultaneously — disciplined PM/CBM, unbypassed **MOC** gates, real field **JSA/PTW**, and zero-tolerance **LOTO**. When one layer slips briefly, the next slice catches the hazard automatically.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="According to James Reason’s Swiss Cheese model, why does firing the last worker involved fail to prevent future major accidents?"
+  hint="Does catastrophe stem from one isolated mistake or multiple aligned latent gaps?"
+  options={[
+    {
+      label: 'Because major incidents occur when latent holes across independent barriers align; leaving those systemic gaps open guarantees another worker hits the same path.',
+      isCorrect: true,
+      feedback: 'Correct! Strengthening MOC, PM, PTW, and LOTO barriers permanently breaks the accident chain.',
+    },
+    {
+      label: 'Because newly hired technicians always work faster than experienced staff.',
+      isCorrect: false,
+      feedback: 'Individual speed is not the core issue; the model targets systemic weaknesses across defense layers.',
+    },
+  ]}
+/>
+
+<Callout type="tip">
+**CMRP Synthesis:** Tie this lesson directly back to the wider curriculum: **RCM** (Lesson 2.3) prioritizes safety consequences above all economic trade-offs, **RCA** (Lesson 3.3) exposes latent holes across the Swiss cheese slices after failures, and the **Balanced Scorecard** (Lesson 6.2) turns leading safety behaviors (MOC reviews completed, LOTO audits passed) into daily leadership metrics rather than wall slogans.
+</Callout>
+
+## Executive Summary
+
+- **Hierarchy of Controls (ISO 45001):** Elimination → Substitution → Engineering → Administrative → **PPE** (weakest last resort).
+- **ALARP & Risk Equation:** `Risk Score = Likelihood × Severity`. Catastrophic consequences (`Severity = 5`) sit in the intolerable red zone regardless of low frequency.
+- **Management of Change (MOC):** Exact **RIK** matches run on normal Work Orders; any material, valve type, pressure rating, **PLC** logic, or temporary bypass change requires full **MOC** and **PSSR** before startup.
+- **LOTO Execution:** One personal lock per worker, bleed stored energy, and verify zero (`Test before Touch`) synchronized with **JSA** and **PTW**.
+- **Swiss Cheese Model:** Major incidents occur when latent holes align across independent defense layers; closing any barrier breaks the failure path.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 7.1 (CAPSTONE)"
+  eyebrow="Welcome to the Finish Line!"
+  headline="You completed the entire CMRP curriculum — ready for the final exam simulator?"
+  body="Lesson 7.1 gives you the pacing plan for 110 questions in 150 minutes, option-elimination strategy for complex scenarios, and the full live diagnostic exam simulator."
+/>
+
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: أداة تقييم مخاطر MOC
-
-اختر الشدة والاحتمال لترى درجة الخطر ومستواها، ثم ضع علامة على بنود التغيير لتعرف هل أمامك استبدال مطابق أم تعديل معتمد أم تغيير محظور التنفيذ.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: MOC Risk Assessment
-
-Pick severity and likelihood to evaluate risk, then check the change criteria.
-
-</LangSection>
-
-<MocRiskTool client:load />
 
 <LangSection lang="ar">
 
@@ -235,7 +570,7 @@ Pick severity and likelihood to evaluate risk, then check the change criteria.
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على استبدال الصمام، وترتيب هرم السيطرة، وتصنيف خطر التسرب الغازي، ودرس مأساة عزل الطاقة.
+ستة أسئلة سيناريو تغطي هرم السيطرة، ومبدأ ALARP، وبوابة RIK مقابل MOC وتعديلات PLC، وعزل الطاقة LOTO، ونموذج الجبن السويسري.
 
 </LangSection>
 
@@ -243,48 +578,8 @@ Pick severity and likelihood to evaluate risk, then check the change criteria.
 
 ## Review what you learned
 
-Scenario questions on MOC, hierarchy of controls, risk classification, and LOTO.
+Six scenario questions covering the Hierarchy of Controls, ALARP, RIK vs. MOC and PLC logic edits, LOTO isolation, and the Swiss Cheese model.
 
 </LangSection>
 
 <ScenarioQuiz quizId="quiz-cmrp-6-3" questions={quizCmrp63.questions} client:load />
-
-<LangSection lang="ar">
-
-## خلاصة
-
-- **هرم السيطرة** خمسة مستويات من القمة: إزالة، استبدال، تحكم هندسي، تحكم إداري، وقاية شخصية في القاع كخط أخير.
-- **الخطر** = الاحتمال × الشدة؛ والعواقب الكارثية حمراء حرجة مهما انخفض الاحتمال، والمتوسط يدار بمبدأ ALARP.
-- **MOC** يفرق بين المطابق للأصل (بلا دورة) وأي اختلاف في الخامة أو النوع أو البرمجة (دورة كاملة).
-- **LOTO** قفل لكل فرد وتفريغ الكامن والتحقق قبل اللمس.
-
-<StoryBridge
-  variant="next"
-  lang="ar"
-  stepLabel="NEXT: LESSON 7.1 (FINAL)"
-  eyebrow="أهلاً بك في خط النهاية!"
-  headline="خلصت كل المحتوى العلمي لـ CMRP... جاهز تختبر نفسك في محاكي الامتحان النهائي؟"
-  body="الدرس الأخير (7.1) هيديك خطة إدارة الوقت (110 سؤال في 150 دقيقة)، وطريقة الإقصاء، وبعدها تدخل المحاكي الكامل وتطلع بتقرير تشخيصي لنقاط قوتك!"
-/>
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Summary
-
-- **Hierarchy of Controls:** Elimination down to PPE.
-- **ALARP** for medium risk; zero tolerance for catastrophic red risk.
-- **MOC:** RIK = normal WO; any change = full MOC.
-- **LOTO:** personal lock, drain energy, verify zero before touch.
-
-<StoryBridge
-  variant="next"
-  lang="en"
-  stepLabel="NEXT: LESSON 7.1 (FINAL)"
-  eyebrow="Finish Line Ahead!"
-  headline="You completed the entire CMRP curriculum — ready for the final 110-question mock exam?"
-  body="Lesson 7.1 gives you the pacing plan, elimination strategy, and the live diagnostic exam simulator!"
-/>
-
-</LangSection>
