@@ -5,18 +5,18 @@ station: station-cmrp-0
 number: "0.1"
 title: "مرحباً بك في عالم الصيانة والموثوقية (CMRP من الصفر)"
 titleEn: "Welcome to Maintenance & Reliability (CMRP from Zero)"
-minutes: 20
+minutes: 25
 order: 1
 objectives:
-  - "أن يفرّق المتعلم ببساطة بين الصيانة والموثوقية دون أي تعقيد."
-  - "أن يتعرف على خريطة المصنع وكيف ترتبط محطات كورس CMRP الست ببعضها."
-  - "أن يفهم أهم 6 مصطلحات ستتكرر في كل الكورس (مثل CMMS وأمر الشغل وCBM وRCM)."
-  - "أن يتعرف على أسلوب امتحان CMRP وتوزيع ركائز SMRP الخمس."
+  - "أن يفرّق المتعلم بوضوح بين الصيانة التفاعلية والموثوقية الاستباقية باستخدام تشبيهات يومية وأرقام عملية."
+  - "أن يفهم خريطة المصنع الكبرى وكيف تترابط محطات كورس CMRP الست في منظومة واحدة."
+  - "أن يتقن المعنى العملي لأهم المصطلحات المتكررة في الكورس مثل CMMS وأمر الشغل وCBM وRCM وFMEA وOEE."
+  - "أن يستوعب هيكل امتحان CMRP الرسمي وأوزان ركائز SMRP الخمس في الـ 110 أسئلة."
 objectivesEn:
-  - "Distinguish Maintenance from Reliability in plain everyday language."
-  - "Read the plant big picture and see how all six CMRP stations connect."
-  - "Understand the 6 core terms recurring throughout the course (CMMS, Work Order, CBM, RCM, etc.)."
-  - "Know the CMRP exam structure and the 5 SMRP pillar weights."
+  - "Distinguish reactive maintenance from proactive reliability through everyday analogies and numeric examples."
+  - "Read the plant big picture and see how all six CMRP stations connect as one operating system."
+  - "Decode core recurring terms such as CMMS, Work Order, CBM, RCM, FMEA, and OEE in plain language."
+  - "Master the official CMRP exam blueprint and the five SMRP pillar weights across 110 questions."
 hasTool: true
 toolName: "خريطة المصنع التفاعلية"
 toolNameEn: "Interactive Plant Map"
@@ -36,6 +36,10 @@ import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import PlantBigPictureVisual from '../../../components/islands/visuals/cmrp/PlantBigPictureVisual.tsx';
+import MaintVsReliabilityCarVisual from '../../../components/islands/visuals/cmrp/MaintVsReliabilityCarVisual.tsx';
+import SmrpFivePillarsWheelVisual from '../../../components/islands/visuals/cmrp/SmrpFivePillarsWheelVisual.tsx';
+import CmmsJargonDecoderVisual from '../../../components/islands/visuals/cmrp/CmmsJargonDecoderVisual.tsx';
+import CmrpRoadmapJourneyVisual from '../../../components/islands/visuals/cmrp/CmrpRoadmapJourneyVisual.tsx';
 import { quizCmrp01 } from '../../../data/quiz/cmrp/quiz-cmrp-0-1';
 
 <LangSection lang="ar">
@@ -44,125 +48,250 @@ import { quizCmrp01 } from '../../../data/quiz/cmrp/quiz-cmrp-0-1';
   variant="start"
   lang="ar"
   stepLabel="STEP 0 / 21 • STARTER"
-  eyebrow="البداية من الصفر — لا يشترط أي خبرة سابقة!"
-  headline="قبل ما نبدأ أي معادلة أو مصطلح إنجليزي... تعالى نفهم الصورة الكبيرة ببساطة!"
-  body="أغلب كورسات CMRP في السوق بتفترض إنك مهندس صيانة في مصنع بقالك 7 سنين، فتدخل فيك فوراً بكلمات زي CMMS وRCM وWeibull! هنا العكس تماماً: في الـ 10 دقايق الجايين هتبني خريطة ذهنية واضحة وممتعة للمصنع كله، وتخرج عارف كل المصطلحات الأساسية قبل ما تبدأ درس 1.1."
-  question="إيه الفرق بين ميكانيكي شاطر بيصلّح عربيتك بسرعة لما تعطل، وبين نظام بيخلي عربيتك ما تعطلش أصلاً؟"
+  eyebrow="البداية من الصفر — لا يُشترط أي خبرة مصنعية سابقة"
+  headline="قبل أي معادلة أو اختصار إنجليزي... لنبنِ الصورة الكاملة للمصنع بوضوح تام"
+  body="تفترض أغلب دورات CMRP أن المتعلم أمضى سبع سنوات داخل مصنع ثقيل، فتُلقي به فوراً وسط مصطلحات مثل CMMS وRCM وWeibull. هنا نبدأ بالعكس تماماً: نبني خريطة ذهنية صلبة للمصنع بأمثلة يومية وأرقام واقعية، لتدخل الدرس 1.1 وأنت تعرف أين يقف كل مفهوم ولماذا وُجد."
+  question="ما الفرق الحقيقي بين ميكانيكي بارع يصلّح سيارتك بسرعة عند كل عطل، وبين نظام يجعلها تصلك يومياً دون أن تتوقف أصلاً؟"
 />
 
-## 1. قبل المصنع: إيه الفرق بين «الصيانة» و«الموثوقية»؟
+## 1. قبل المصنع: ما الفرق بين «الصيانة» و«الموثوقية»؟
 
-تخيل عندك **عربية** بتوصّلك الشغل كل يوم:
-- لو الكاوتش نزل أو البطارية نامت، وجبت ميكانيكي شاطر صلحها في نص ساعة ← دي **الصيانة (Maintenance)**: إعادة الشيء للعمل بعد ما يتعطل، أو الحفاظ عليه.
-- لكن لو في نظام بيختار أنسب نوع كاوتش، ويقيس ضغطه وحرارة الموتور، ويعرف السبب اللي خلى البطارية تنام كل شهر عشان ما يحصلش تاني ← دي **الموثوقية (Reliability)**: منع العطل أصلاً عشان العربية توصّلك كل يوم بدون مفاجآت!
+تخيل سيارتك اليومية التي تنقلك إلى العمل كل صباح. لو انخفض ضغط الإطار فجأة أو توقفت البطارية على جانب الطريق، ووصل ميكانيكي ماهر أعاد السيارة للعمل خلال ثلاثين دقيقة، فإن ما فعله هنا هو **الصيانة (Maintenance)**؛ أي إعادة الشيء إلى وظيفته بعد وقوع العطل أو الحفاظ عليه ضمن حالته التشغيلية. أما إذا أعدّ لك خبير نظاماً متكاملاً يختار نوع الإطار المناسب للطريق، ويراقب الضغط وحرارة المحرك بانتظام، ويكشف سبب تآكل البطارية الشهري ليزيله من جذوره حتى لا تتعطل السيارة مجدداً، فهذه هي **الموثوقية (Reliability)**؛ أي منع العطل أصلاً كي تؤدي السيارة وظيفتها كل يوم دون مفاجآت.
 
-في شهادة <TermDecoder client:load lang="ar" term="CMRP" fullName="Certified Maintenance & Reliability Professional" plain="شهادة دولية معتمدة من منظمة SMRP بتثبت إنك بتعرف تحافظ على معدات المصنع شغالة بأمان وكفاءة وبأقل تكلفة." analogy="زي رخصة احترافية لإدارة صحة المصنع كله مش بس تصليح المكن." />، إحنا بنتعلّم الاتنين مع بعض — عشان نشتغل بذكاء مش بمجهود مفرط.
+هذا التمييز البسيط هو البوصلة التي تقود كل درس في شهادة <TermDecoder client:load lang="ar" term="CMRP" fullName="Certified Maintenance & Reliability Professional" plain="شهادة دولية معتمدة من منظمة SMRP تثبت قدرتك على إدارة أصول المصنع بكفاءة وأمان وموثوقية عالية وبأقل تكلفة دورة حياة." analogy="رخصة احترافية لإدارة صحة المصنع بالكامل، وليست مجرد مهارة إصلاح الماكينات." />. فالمصنع العالمي لا يكتفي بفريق إصلاح سريع الأداء، بل يبني فوقه نظام موثوقية يقلّص أعداد الأعطال التي يحتاج الفريق إلى إصلاحها من الأساس. الصيانة تعالج النتيجة وتعيد نبض الحياة للماكينة المتوقفة، بينما الموثوقية تعالج السبب الجذري وتحمي استمرارية الإنتاج قبل أن يتوقف الخط دقيقة واحدة.
 
-## 2. خريطة المصنع التفاعلية: محطات الكورس بتركب إزاي؟
+<MaintVsReliabilityCarVisual client:visible lang="ar" />
 
-عشان ما تتوهش وسط الدروس وتحس إن كل درس في وادي، اضغط على الـ 4 مناطق في خريطة المصنع تحت وشوف القصة كلها في شاشة واحدة:
+ولكي تترسخ الصورة بالأرقام، تخيل سائقَين يمتلكان نفس السيارة على مدى اثني عشر شهراً. السائق الأول يعتمد على رد الفعل فقط: لا يفحص شيئاً حتى يسمع صوت احتكاك أو يشاهد دخاناً يتصاعد من غطاء المحرك. خلال عام واحد يتعرض لستة توقفات مفاجئة، يضيع في كل مرة ثلاث ساعات انتظار وإصلاح، ويدفع متوسط `180` دولاراً للمساعدة على الطريق واستبدال القطع المستعجلة، بإجمالي `18` ساعة ضائعة وتكلفة `1,080` دولاراً مع توتر مستمر وخطر حادث على الطريق السريع.
+
+السائق الثاني يتبع منهج موثوقية بسيطاً: أربعة فحوص دورية سريعة خلال العام لتفقد ضغط الإطارات والزيت والحرارة والبطارية، بتكلفة `45` دولاراً لكل فحص. إجمالي تكلفته السنوية يكون `180` دولاراً فقط للفحوص الاستباقية، وحتى لو ظهر عطل طفيف واحد في الشهر العاشر بقيمة `90` دولاراً، يظل إجمالي الإنفاق `270` دولاراً مقارنة بـ `1,080` دولاراً؛ أي وفر قدره `75%` تقريباً في المال، مع اختفاء التوقفات الليلية المفاجئة. داخل المصنع يتضاعف هذا الفارق عشرات المرات لأن توقف خط إنتاج ساعة واحدة قد يساوي آلاف أو عشرات الآلاف من الدولارات من الإنتاج الضائع.
+
+<Callout type="myth">
+**خرافة شائعة: «قسم الصيانة الممتاز هو الذي يركض أسرع لإصلاح الأعطال.»**
+السرعة في الإصلاح ميزة مطلوبة عند الطوارئ، لكنها لا تعني أن المصنع متفوق في الموثوقية. عندما يصفّق مدير مصنع لفريقه لأنه أعاد طلمبة للعمل في ساعتين رغم أنها تتعطل كل أسبوعين، فإنه يكافئ رد الفعل ويهمل السبب الجذري. المصنع الناضج يسأل: لماذا تعطلت الطلمبة أصلاً، وكيف نضمن ألا تتكرر نفس المشكلة العام القادم؟
+</Callout>
+
+## 2. خريطة المصنع الكبرى: كيف تترابط محطات الكورس الست؟
+
+أكبر سبب يجعل المبتدئين يشعرون بالتشتت عند دراسة هندسة الصيانة هو تعلّم المواضيع كجزر منعزلة: درس عن تحليل الاهتزاز، ثم درس عن أوامر الشغل، ثم درس عن الميزانية، دون رؤية الخيط الواحد الذي يربط بينها جميعاً. الحقيقة أن المصنع يعمل كمنظومة واحدة متسلسلة من أربع مناطق مترابطة، كل منطقة تبني على التي قبلها وتسلمها البيانات أو المخرجات:
+
+1. **المنطقة الأولى — المعدة أو الأصل (Stations 1 & 2):** هنا يبدأ كل شيء عند الماكينة نفسها: مضخة، محرك كهربائي، ضاغط هواء، أو غلاية. نتعلم كيف تفشل المعدة فيزيائياً، ولماذا لا ترتبط معظم أعطال المعدات الحديثة بالعمر الزمني وحده، ثم نرسم استراتيجية حمايتها باستخدام المراقبة بالحالة وتحليل أنماط الأعطال.
+2. **المنطقة الثانية — خط الإنتاج (Station 3):** لا تعمل المعدة في فراغ؛ هي حلقة داخل سلسلة إنتاج متصلة. توقف ماكينة صغيرة قد يشل الخط بأكمله إذا كانت تمثّل نقطة الاختناق. في هذه المنطقة ننظر للصورة الأوسع: تدفق الإنتاج، الكفاءة الكلية، واقتلاع الأعطال المزمنة من جذورها.
+3. **المنطقة الثالثة — محرك إدارة العمل ونظام CMMS (Station 4):** هذه هي غرفة العمليات اليومية التي تحوّل النظريات إلى عمل منظم على الأرض. كل بلاغ أو فحص يمر عبر بوابة فرز واضحة، ثم يصبح أمر شغل مخططاً، مجهّزاً بقطع الغيار والعدد، ومجدولاً ضمن أسبوع عمل مستقر، قبل أن يُغلق ببيانات دقيقة تغذي سجل المعدة.
+4. **المنطقة الرابعة — البشر والمال والسلامة (Stations 5 & 6):** حتى أذكى خطة هندسية تسقط إذا اختلطت صلاحيات الفريق، أو غاب التدريب، أو لم يفهم المدير المالي العائد من الاستثمار، أو أُهملت إجراءات السلامة. هذه المنطقة تضمن استدامة النظام وتحويل الموثوقية إلى ثقافة عمل وقيمة مالية ملموسة وحماية كاملة للأرواح.
 
 <PlantBigPictureVisual client:visible lang="ar" />
 
-## 3. الـ 6 مصطلحات اللي هتسمعها في كل حتة (افهمها مرة واحدة وارتاح!)
+لاحظ التسلسل المنطقي لهذه الخريطة: لا يمكنك جدولة أعمال الصيانة بكفاءة إن لم تكن تعرف أي معدات هي الأهم ولماذا تتعطل، ولا يمكنك تبرير ميزانية أجهزة الفحص أمام الإدارة العليا إن لم تمتلك سجلات واضحة داخل نظام إدارة الصيانة وتثبت أثرها على كفاءة خط الإنتاج. كل درس ستدرسه لاحقاً يحتل مربعاً واضحاً داخل هذه المناطق الأربع، مما يمنع أي شعور بالضياع.
 
-بدل ما تتفاجئ بيهم وسط الدروس، اضغط على كل مصطلح منقط تحت واقرأ معناه بالبلدي في سطر واحد:
+والأجمل في هذه المنظومة أن المعلومات لا تسير في اتجاه واحد فقط، بل تعمل كحلقة مغلقة مستمرة:
 
-- **<TermDecoder client:load lang="ar" term="الأصل (Asset)" fullName="Physical Industrial Asset" plain="أي معدة أو ماكينة أو نظام ليه قيمة في المصنع ويساعد في الإنتاج أو السلامة (طلمبة، موتور، غلاية، سير)." analogy="زي العربية أو التلاجة في بيتك — حاجة شغالة بتقدملك خدمة." />:** البطل اللي الكورس كله بيدور حول حمايته.
-- **<TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="برنامج كمبيوتر بيشتغل زي الملف الطبي الإلكتروني لكل معدة: بيتسجل فيه كل عطل، وكل كشف، وكل قطعة غيار اتغيرت، وكل جنيه اتصرف." analogy="زي ملف المريض في المستشفى — من غيره الدكتور مش هيفتكر إنت تعبت كام مرة." />:** ذاكرة المصنع اللي بتخلينا نأخذ قرارات بالأرقام مش بالتخمين.
-- **<TermDecoder client:load lang="ar" term="أمر الشغل (Work Order)" fullName="Work Order (WO)" plain="التذكرة الرسمية المعتمدة اللي بتكلف فريق الصيانة بمهمة محددة جوه الـ CMMS، وبتسجل وقتها وتكلفتها." analogy="زي تذكرة الطلب في المطعم أو أمر العلاج في المستشفى." />:** أي شغل بيتم من غير أمر شغل = شغل ما حصلش في سجلات المصنع!
-- **<TermDecoder client:load lang="ar" term="الصيانة الوقائية (PM)" fullName="Preventive Maintenance" plain="صيانة بنعملها بجدول زمني ثابت (كل شهر أو كل 6 شهور) زي تغيير فلتر أو فحص بسيط — لكنها مش بتناسب كل المعدات." analogy="زي تغيير زيت العربية كل 5,000 كم." />:** مفيدة في أجزاء معينة، وضارة لو عملناها بعشوائية! (وده اللي هتكتشفه في درس 1.1).
-- **<TermDecoder client:load lang="ar" term="المراقبة بالحالة (CBM / PdM)" fullName="Condition-Based / Predictive Maintenance" plain="ما نفكش المعدة إلا لما أجهزة القياس (صوت، اهتزاز، زيت، حرارة) تقول فعلاً إنها بدأت تتعب." analogy="زي تحليل الدم قبل العملية — مش بنفتح بطن المريض كل سنة احتياطي!" />:** أذكى وأرخص طريقة لحماية أغلب المعدات الحديثة.
-- **<TermDecoder client:load lang="ar" term="صيانة الاعتمادية (RCM)" fullName="Reliability-Centered Maintenance" plain="طريقة تفكير منظمة بتسأل: المعدة دي وظيفتها إيه؟ وبتفشل إزاي؟ عشان تختار لكل معدة أنسب تكتيك صيانة يناسبها." analogy="زي ما كل مريض ليه روشتة تناسب حالته مش كل الناس تاخد نفس الدواء." />:** التاج اللي بيجمع كل القرارات الفنية في محطة 2.
+- **من الميدان إلى التخطيط:** يسمع المشغّل صوتاً غير طبيعي أو يرى ارتفاعاً طفيفاً في درجة الحرارة، فيحوّل الملاحظة إلى بلاغ دقيق داخل نظام `CMMS` بدلاً من الاعتماد على الذاكرة.
+- **من التخطيط إلى التنفيذ:** يراجع المخطّط سجل المعدة، يحدد قطع الغيار المطلوبة والأدوات وتصاريح السلامة، ويجهّز حزمة العمل الكاملة قبل موعدها بأيام.
+- **من التنفيذ إلى هندسة الموثوقية:** يغلق الفني أمر الشغل ويسجل ما رآه فعلياً وسبب العطل وساعات العمل المستهلكة، فتتحول هذه الحقائق إلى مادة خام لتحليل الاتجاهات ومنع تكرار المشكلة مستقبلاً.
+- **من هندسة الموثوقية إلى الإدارة العليا:** تُترجم هذه التحسينات إلى انخفاض في التوقفات غير المخططة ووفر مالي واضح ومؤشرات سلامة مستقرة، مما يقنع الإدارة بتمويل أدوات المراقبة والتدريب في العام التالي.
 
-## 4. قلب الكورس: تفاعلي (إطفاء حرائق) vs استباقي (تفكير هندسي)
+عندما تنقطع هذه الحلقة في أي نقطة — مثل فني لا يسجل ملاحظات الإغلاق أو مشرف يتجاهل الجدول الأسبوعي — يضعف أداء المصنع بأكمله مهما بلغت مهارة الأفراد الفردية.
 
-في امتحان CMRP كله، تقريباً كل سؤال سيناريو بيختبر حاجة واحدة: **هل بتفكر بعقلية «إطفاء الحرائق» ولا عقلية «مهندس الموثوقية الاستباقي»؟**
+<QuickCheck
+  client:load
+  lang="ar"
+  question="فريق صيانة يعيد تشغيل طلمبة تتعطل شهرياً في ساعتين فقط بمهارة عالية. كيف نقيّم أداء هذا المصنع بدقة؟"
+  hint="افصل بين سرعة إعادة المعدة للعمل وبين قدرتك على منع تكرار العطل."
+  options={[
+    {
+      label: 'أداء موثوقية ممتاز لأن زمن الإصلاح قصير جداً.',
+      isCorrect: false,
+      feedback: 'قِصَر زمن الإصلاح يعكس سرعة في الصيانة التفاعلية فقط، لكن تكرار التوقف كل شهر يثبت غياب الموثوقية والسبب الجذري لا يزال حياً.',
+    },
+    {
+      label: 'استجابة صيانة سريعة، لكن الموثوقية ضعيفة بسبب تكرار العطل نفسه دون معالجة جذرية.',
+      isCorrect: true,
+      feedback: 'إصابة دقيقة! التمييز بين سرعة الإصلاح ومنع التكرار هو القاعدة الذهنية الأولى التي تتكرر عبر امتحان CMRP بأكمله.',
+    },
+  ]}
+/>
+
+## 3. فك شفرة المصطلحات الأساسية التي ستراها في كل محطة
+
+الرهبة الأولى عند دخول عالم الصيانة الصناعية تأتي غالباً من كثافة الاختصارات الإنجليزية. قد يقرأ المبتدئ جملة واحدة تضم `CMMS` و`WO` و`CBM` و`RCM` فيشعر أنه يقرأ لغة أجنبية معقدة. والحقيقة أن كل اختصار منها يقابل فكرة بسيطة جداً نعرفها جميعاً من حياتنا اليومية في البيت أو المستشفى أو قيادة السيارة.
+
+قبل أن تحفظ أي معادلة أو تفصيل إداري، تعرّف على الصورة الذهنية البسيطة لكل مصطلح من المصطلحات الثمانية المتكررة في الكورس:
+
+- **<TermDecoder client:load lang="ar" term="الأصل (Asset)" fullName="Physical Industrial Asset" plain="أي معدة أو ماكينة أو نظام هندسي يمتلك قيمة للمصنع ويسهم في الإنتاج أو السلامة مثل الطلمبات والمواتير والغلايات والسيور." analogy="مثل الثلاجة أو الغسالة أو السيارة في منزلك: جهاز مادي يؤدي خدمة محددة." />:** هو البطل الذي تدور حوله جميع قرارات الكورس؛ فنحن لا نصون الحديد لذاته، بل نصون الوظيفة التي يقدمها الأصل للمصنع.
+- **<TermDecoder client:load lang="ar" term="CMMS" fullName="Computerized Maintenance Management System" plain="برنامج حاسوبي يعمل كملف طبي إلكتروني لكل معدة؛ يسجّل كل عطل، وكل كشف، وكل قطعة غيار استُهلكت، وكل تكلفة دُفعت." analogy="ملف المريض الإلكتروني في المستشفى؛ بدونه لا يستطيع الطبيب تذكّر التاريخ المرضي ولا وصف علاج صحيح." />:** ذاكرة المصنع المؤسسية التي تنقل الصيانة من التخمين الشفهي إلى القرار القائم على البيانات.
+- **<TermDecoder client:load lang="ar" term="أمر الشغل (Work Order)" fullName="Work Order (WO)" plain="التذكرة الرسمية المعتمدة داخل نظام CMMS التي تصرح لفريق الصيانة بتنفيذ مهمة محددة وتسجّل ساعات العمل والقطع والملاحظات." analogy="تذكرة الطلب الرسمية في مطعم أو أمر العلاج في المستشفى لتنفيذ الإجراء وتوثيق نتيجته." />:** القاعدة الصلبة في إدارة العمل تقول إن أي جهد يُبذل دون أمر شغل موثّق يختفي من سجلات المصنع ويضيع أثره المالي والفني.
+- **<TermDecoder client:load lang="ar" term="الصيانة الوقائية (PM)" fullName="Preventive Maintenance" plain="مهام صيانة مجدولة على فترات زمنية أو عدادات ثابتة مثل تغيير الفلاتر والزيوت أو إجراء فحوص دورية منتظمة." analogy="تغيير زيت محرك السيارة كل خمسة آلاف كيلومتر بانتظام." />:** مفيدة جداً لمكونات التآكل الواضح ولأعمال التزييت والتنظيف، لكنها قد تصبح ضارة ومكلفة لو طُبّقت عشوائياً على معدات أعطالها غير مرتبطة بالعمر.
+- **<TermDecoder client:load lang="ar" term="المراقبة بالحالة (CBM / PdM)" fullName="Condition-Based / Predictive Maintenance" plain="أسلوب ذكي يعتمد على قراءة المؤشرات الفعلية للمعدة مثل الاهتزاز والحرارة وتحليل الزيت والصوت، ولا يسمح بفكها إلا عند ظهور دليل تدهور." analogy="إجراء تحليل دم قبل اتخاذ قرار العملية الجراحية بدلاً من فتح جسم المريض سنوياً احتياطياً." />:** أكثر الأساليب كفاءة لحماية الأصول الحرجة ذات الأعطال العشوائية الحديثة.
+- **<TermDecoder client:load lang="ar" term="صيانة الاعتمادية (RCM)" fullName="Reliability-Centered Maintenance" plain="منهجية هندسية منظمة تحدد وظيفة كل معدة وطرق فشلها وعواقب كل عطل لتختار له أنسب تكتيك صيانة يحمي الوظيفة." analogy="تشخيص الطبيب الدقيق ليصف لكل حالة الدواء المناسب بدلاً من إعطاء جميع المرضى نفس العلاج." />:** الإطار الاستراتيجي الذي يجمع قرارات المحطة الثانية كلها في منظومة قابلة للدفاع أمام الإدارة العليا والجهات الرقابية.
+
+<CmmsJargonDecoderVisual client:visible lang="ar" />
+
+<Callout type="example">
+**مثال واقعي من داخل عنبر الطلمبات:**
+لاحظ فني تشغيل صوتاً خفيفاً مختلفاً في طلمبة مياه التبريد أثناء مروره اليومي. بدلاً من أن يرسل رسالة عابرة على الهاتف وتُنسى، يفتح **بلاغاً** داخل نظام **CMMS**. يراجعه مسؤول الفرز فيحوّله إلى **أمر شغل (WO)** رسمي. يتدخل فريق **المراقبة بالحالة (CBM)** بجهاز الاهتزاز، فيكتشف بداية تلف مبكر في رولمان البلي قبل التوقف بأسابيع. تُجهَّز القطعة والعدد في موعد مجدول بهدوء، وتُغلق التذكرة بتسجيل ساعات العمل والسبب الجذري. هكذا تتحول كل الاختصارات إلى خطوات يومية مترابطة تحمي المصنع.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="نفّذ فني صيانة إصلاحاً سريعاً في مروحة تهوية خلال الوردية الليلية دون فتح أمر شغل في نظام CMMS، بحجة توفير الوقت. ما الخطر الحقيقي وراء هذا التصرف؟"
+  hint="فكّر فيما سيحدث بعد ستة أشهر عندما يراجع مهندس الموثوقية سجل هذه المروحة."
+  options={[
+    {
+      label: 'لا يوجد خطر طالما أن المروحة عادت للعمل فوراً.',
+      isCorrect: false,
+      feedback: 'عودة المروحة للعمل تحل اللحظة الحالية فقط، لكنها تعمي المصنع عن تكرار العطل وتكاليفه الحقيقية.',
+    },
+    {
+      label: 'يختفي العطل وتكلفته من السجل التاريخي، فتبدو المروحة سليمة رغم تكرار مشاكلها.',
+      isCorrect: true,
+      feedback: 'تماماً! دون أمر شغل موثّق، يستحيل حساب معدل الأعطال أو تحديد أكثر المعدات استنزافاً للميزانية والوقت.',
+    },
+  ]}
+/>
+
+## 4. قلب الكورس: العقلية التفاعلية مقابل العقلية الاستباقية
+
+عندما تدرس أسئلة امتحان CMRP ستكتشف بسرعة حقيقة جوهرية: الغالبية العظمى من السيناريوهات تختبر نفس المفصل الفكري تحت أشكال مختلفة. هل يميل قرارك إلى **إطفاء الحرائق (Reactive Firefighting)**، أم إلى **الموثوقية الاستباقية (Proactive Reliability)**؟
+
+في بيئة إطفاء الحرائق، يقضي الفنيون يومهم في سباق مع الأعطال المفاجئة، وتتضخم ساعات العمل الإضافي والشحن الجوي السريع لقطع الغيار، وتتصاعد مخاطر إصابات السلامة لأن العمل يجري دائماً تحت ضغط توقف الإنتاج. أما في البيئة الاستباقية، فإن أكثر من `80%` من العمل يكون مخططاً ومجدولاً مسبقاً، وتبقى الطوارئ دون `20%` (وتهبط في المصانع العالمية النخبة إلى أقل من `5%`). النتيجة لا تقتصر على راحة الفريق، بل تمتد إلى انخفاض تكاليف الصيانة المباشرة بنسب ملموسة، وارتفاع إتاحة خطوط الإنتاج واستقرار جودة المنتج.
 
 <Comparison
-  title="عقليتين في إدارة المصنع: إطفاء الحرائق أم الموثوقية الاستباقية؟"
+  title="عقليتان في إدارة المصنع: إطفاء الحرائق أم الموثوقية الاستباقية؟"
   sides={[
     {
       label: 'تفاعلي — إطفاء حرائق (Reactive)',
       color: 'rose',
       items: [
-        'نستنى الماكينة تقف وبعدين نجري نصلحها',
-        'شغل طوارئ بالليل وعمل إضافي ضخم',
-        'صيانة بالصوت والواتساب من غير تسجيل CMMS',
-        'تكلفة عالية وخطر أكبر على سلامة الفريق',
+        'انتظار توقف الماكينة ثم الركض لإصلاحها تحت ضغط الإنتاج',
+        'اعتماد مفرط على العمل الإضافي الليلي والشحن المستعجل للقطع',
+        'إصلاحات شفهية عبر الهاتف خارج سجلات نظام CMMS',
+        'تكلفة إجمالية مضاعفة وارتفاع خطر الحوادث البشرية',
       ],
     },
     {
       label: 'استباقي — هندسة موثوقية (Proactive)',
       color: 'teal',
       items: [
-        'نراقب الإشارات المبكرة ونمنع العطل قبل ما يقع',
-        'أكثر من 80% من الشغل مخطط ومجدول بهدوء',
-        'كل مهمة موثقة بأمر شغل جوه نظام CMMS',
-        'إنتاجية أعلى وتكلفة أقل وسلامة محمية',
+        'رصد الإنذارات المبكرة ومنع العطل قبل وقوع التوقف المفاجئ',
+        'أكثر من 80% من الأعمال مخططة ومجهّزة ومجدولة بهدوء',
+        'توثيق كل مهمة بساعاتها وقطعها بأمر شغل داخل CMMS',
+        'جاهزية أعلى وتكلفة أقل وسلامة محمية للفريق والمجتمع',
       ],
     },
   ]}
-  caption="كلما احترت في سؤال امتحان CMRP، اختر الإجابة الأقرب للعقلية الاستباقية!"
+  caption="كلما احتار ذهنك بين إجابتين في امتحان CMRP، اختر الإجابة الأقرب للعقلية الاستباقية الموثّقة بالبيانات والسلامة."
 />
 
-<QuickCheck
-  client:load
-  lang="ar"
-  question="فريق صيانة شاطر جداً بيصلّح طلمبة بتعطل كل شهر في ساعتين بس! ده معناه إن المصنع ممتاز في الموثوقية ولا ممتاز في رد الفعل؟"
-  hint="افتكر: الصيانة بتصلّح العطل، الموثوقية بتمنع تكراره!"
-  options={[
-    {
-      label: 'ممتاز في الموثوقية لأنهم بيصلحوها بسرعة.',
-      isCorrect: false,
-      feedback: 'لأ! السرعة في التصليح ممتازة كـ «صيانة تفاعلية»، لكن تكرار العطل كل شهر معناه إن الموثوقية ضعيفة ومفيش تحليل جذري يمنع تكراره.',
-    },
-    {
-      label: 'ممتاز في سرعة الإصلاح، لكن ضعيف في الموثوقية لأنه ما منعش العطل من التكرار.',
-      isCorrect: true,
-      feedback: 'برافو! ده بالظبط المفتاح العقلي اللي هيكسّبك في الكورس كله وفي امتحان CMRP.',
-    },
-  ]}
-/>
+<Callout type="warn">
+**انتبه للفخ الشائع في المبتدئين: العمل الإضافي الدائم ليس علامة بطولة!**
+قد يظن مدير غير متمرس أن استمرار فريق الصيانة في العمل لساعات متأخرة كل أسبوع دليل على الإخلاص والجدية. في معايير إدارة الصيانة العالمية، يُعد العمل الإضافي المزمن عَرَضاً واضحاً لضعف التخطيط وسيطرة الأعطال المفاجئة، وهو يضرب الميزانية مرتين: أجراً مضاعفاً للساعة، وإرهاقاً يرفع احتمال الأخطاء البشرية وإعادة العمل.
+</Callout>
 
-## 5. خريطة امتحان CMRP الرسمي (5 ركائز • 110 سؤال • 150 دقيقة)
+### مثال مصنعي محلول بالأرقام: مصنع «أ» التفاعلي مقابل مصنع «ب» الاستباقي
 
-امتحان CMRP من منظمة <TermDecoder client:load lang="ar" term="SMRP" fullName="Society for Maintenance & Reliability Professionals" plain="الهيئة الدولية الرسمية اللي بتصدر شهادة CMRP وتضع المنهج وأوزان الامتحان." analogy="زي الجهة الرسمية اللي بتحط امتحان رخصة الهندسة." /> ما فيهوش حفظ تواريخ — كله **سيناريوهات عملية** موزعة على 5 ركائز:
+تأمل مصنعين متوسطَي الحجم ينتجان نفس العبوات الغذائية بنفس عدد الفنيين (`12` فنياً) ونفس عدد الماكينات الحرجة (`40` ماكينة):
+
+- **مصنع «أ» (بيئة تفاعلية):** تقع `48` حالة توقف مفاجئ في العام، متوسط كل توقف `3` ساعات (إجمالي `144` ساعة توقف سنوية). إذا كانت ساعة توقف الخط تخسر `2,500` دولار من الإنتاج الضائع، فخسارة الإنتاج وحدها تصل إلى `360,000` دولار سنوياً، يضاف إليها `85,000` دولار ساعات عمل إضافية وشحن مستعجل لقطع الغيار. إجمالي النزيف السنوي: `445,000` دولار مع توتر مستمر بين الإنتاج والصيانة.
+- **مصنع «ب» (بيئة استباقية):** استثمر `45,000` دولار في برنامج مراقبة بالحالة أساسي وتخطيط منضبط لأوامر الشغل داخل نظام `CMMS`. انخفضت التوقفات المفاجئة إلى `10` حالات فقط (`30` ساعة توقف سنوية)، فهبطت خسارة الإنتاج إلى `75,000` دولار، وتقلصت الساعات الإضافية إلى `15,000` دولار. إجمالي التكلفة شامل الاستثمار يكون `135,000` دولار فقط.
+
+الفارق السنوي الصافي بين المصنعين هو وفر قدره `310,000` دولار، أي ما يعادل استرداد الاستثمار خلال أقل من شهرين من بدء التطبيق المنظم. هذه الأرقام الواقعية تفسر لماذا تنفق الشركات العالمية ميزانيات ضخمة لتوظيف مهندسي موثوقية محترفين يحملون عقلية `CMRP`، وليس مجرد فنيين لإصلاح الطوارئ.
+
+## 5. خريطة امتحان CMRP الرسمي: 5 ركائز، 110 أسئلة، 150 دقيقة
+
+تصدر شهادة CMRP عن <TermDecoder client:load lang="ar" term="SMRP" fullName="Society for Maintenance & Reliability Professionals" plain="المنظمة الدولية الرسمية التي تضع معايير وممارسات الصيانة والموثوقية وتدير شهادة CMRP وتحدّد أوزان ركائز الامتحان." analogy="الجهة الرسمية المانحة لرخصة المزاولة الهندسية التي تضع مواصفات الاختبار." />. لا يعتمد الامتحان على حفظ تواريخ أو نصوص قانونية صمّاء، بل يتألف من `110` أسئلة اختيار من متعدد مبنية على مواقف وسيناريوهات مصنعية حقيقية، بزمن كلي قدره `150` دقيقة، أي نحو `82` ثانية في المتوسط لكل سؤال. ومن المهم معرفة أنه لا يوجد خصم على الإجابات الخاطئة، لذلك لا يُترك أي سؤال فارغاً يوم الاختبار.
+
+تُوزَّع الأسئلة الرسمية على خمس ركائز غير متساوية الوزن، وهنا يكمن الذكاء في تخطيط مذاكرتك:
+
+<SmrpFivePillarsWheelVisual client:visible lang="ar" />
+
+كما يظهر بوضوح في الأوزان الرسمية:
+
+- **ركيزة موثوقية المعدات (Pillar 3):** تستحوذ على `33` سؤالاً (`30%`)، وهي أكبر ركيزة في الامتحان بالكامل وتغطيها المحطتان الأولى والثانية.
+- **ركيزة إدارة العمل (Pillar 5):** تستحوذ على `25` سؤالاً (`23%`)، وتمثل ثاني أكبر ركيزة وتغطيها المحطة الرابعة كاملة (من التصفية والتخطيط حتى الجدولة ومؤشرات الأداء).
+- **ركيزة الأعمال والإدارة (Pillar 1):** تضم `22` سؤالاً (`20%`) وتغطيها المحطة السادسة (مواءمة الصيانة مع أهداف الشركة، تكلفة دورة الحياة، السلامة).
+- **ركيزة موثوقية العمليات (Pillar 2):** تضم `16` سؤالاً (`14%`) وتغطيها المحطة الثالثة (الاختناقات، الكفاءة الكلية، والتحليل الجذري).
+- **ركيزة التنظيم والقيادة (Pillar 4):** تضم `14` سؤالاً (`13%`) وتغطيها المحطة الخامسة (الأدوار والمسؤوليات، التدريب، وإدارة التغيير).
 
 <StatGrid
   title="توزيع أسئلة امتحان CMRP الرسمي (110 أسئلة في 150 دقيقة)"
   stats={[
-    { value: '33', label: 'موثوقية المعدات', note: 'المحطة 1 و 2 — أنماط الأعطال، P-F، RCM، ويبول', color: 'brand' },
-    { value: '25', label: 'إدارة العمل', note: 'المحطة 4 — CMMS، التخطيط، الجدولة، Wrench Time', color: 'rose' },
-    { value: '22', label: 'الأعمال والإدارة', note: 'المحطة 6 — ISO 55000، LCC، ERV، BSC، السلامة', color: 'amber' },
-    { value: '16', label: 'موثوقية العمليات', note: 'المحطة 3 — نظرية القيود، OEE، التحليل الجذري', color: 'teal' },
-    { value: '14', label: 'التنظيم والقيادة', note: 'المحطة 5 — RACI، المهارات، إدارة التغيير', color: 'sky' },
+    { value: '33', label: 'موثوقية المعدات', note: '30% — المحطتان 1 و 2', color: 'brand' },
+    { value: '25', label: 'إدارة العمل', note: '23% — المحطة 4', color: 'rose' },
+    { value: '22', label: 'الأعمال والإدارة', note: '20% — المحطة 6', color: 'amber' },
+    { value: '16', label: 'موثوقية العمليات', note: '14% — المحطة 3', color: 'teal' },
+    { value: '14', label: 'التنظيم والقيادة', note: '13% — المحطة 5', color: 'sky' },
   ]}
-  caption="لاحظ إن موثوقية المعدات (33) وإدارة العمل (25) لوحدهم أكتر من نص الامتحان (58 من 110)!"
+  caption="موثوقية المعدات (33) وإدارة العمل (25) تشكلان معاً 58 سؤالاً — أي أكثر من نصف الامتحان (53%)!"
 />
 
 <QuickCheck
   client:load
   lang="ar"
-  question="وأنت بتذاكر، سمعت كلمة «CMMS» أو «RCM» في درس بدري... هل محتاج تقلق إنك مش حافظ تفاصيلهم؟"
-  hint="إحنا بنفتح الصورة الكبيرة دلوقتي، وكل مصطلح ليه محطته الكاملة!"
+  question="مهندس لديه وقت محدود للمذاكرة ويريد التركيز على الثنائي الأعلى وزناً في امتحان CMRP. أي ركيزتين تشكلان معاً أكثر من نصف الـ 110 أسئلة؟"
+  hint="اجمع عدد أسئلة أكبر شريحتين في العجلة أعلاه."
   options={[
     {
-      label: 'آه، لازم أوقف وأحفظهم من دلوقتي بالمعادلات.',
+      label: 'موثوقية العمليات (16) والتنظيم والقيادة (14).',
       isCorrect: false,
-      feedback: 'لأ خالص! هنا يكفيك تفهم معناهم العام بالبلدي، وكل مصطلح له درسه المفصل والرسوم التفاعلية بتاعته في محطته.',
+      feedback: 'مجموعهما 30 سؤالاً فقط (27%)؛ هما ركيزتان أساسيتان لكنهما ليستا نصف الامتحان.',
     },
     {
-      label: 'لأ، يكفيني أعرف الفكرة العامة دلوقتي وكل مصطلح ليه خط خطّته التفاعلية في مكانه.',
+      label: 'موثوقية المعدات (33) وإدارة العمل (25) بمجموع 58 سؤالاً.',
       isCorrect: true,
-      feedback: 'ممتاز! وكمان في كل درس هتلاقي زرار «؟» جنب المصطلحات يفكلك شفرتها فوراً في أي وقت.',
+      feedback: 'أحسنت! هاتان الركيزتان وحدهما تمثلان نحو 53% من إجمالي أسئلة الامتحان الرسمي.',
+    },
+  ]}
+/>
+
+### كيف تدير وقتك داخل قاعة الامتحان دون توتر؟
+
+مع توفر `150` دقيقة لـ `110` أسئلة، يبلغ متوسط الزمن المتاح للسؤال الواحد نحو `82` ثانية فقط. لكن الأسئلة ليست كلها بنفس الطول؛ بعضها مباشر يُحلّ في ثلاثين ثانية، وبعضها يحكي سيناريو من فقرة كاملة يحتاج دقيقتين من التركيز. أنجح طريقة مجرّبة هي تقسيم الامتحان إلى **ثلاث جولات واضحة**:
+
+1. **الجولة الأولى (الإجابات الفورية):** أجب عن كل سؤال واثق منه فوراً (نحو `60%` من الامتحان) وضع علامة مراجعة على الأسئلة التي تحتاج حساباً أو تفكيراً أطول، ولا تقف متجمداً عند سؤال واحد أكثر من دقيقة ونصف.
+2. **الجولة الثانية (الأسئلة المتوسطة):** عد إلى الأسئلة التي علّمتها وحلّلها بهدوء بعد أن تكون قد ضمنت غالبية الدرجات وارتاح ذهنك من ضغط البداية.
+3. **الجولة الثالثة (الحسم الذكي):** في آخر عشر دقائق، راجع أي سؤال متبقٍّ، احذف الخيارين المتطرفين أو التفاعليين بوضوح، واختر الأنسب من الخيارين الباقيين ولا تترك أي مربع فارغاً لأن الامتحان لا يخصم درجات على الإجابة الخاطئة.
+
+<Callout type="example">
+**وصفة قراءة أي سؤال سيناريو في CMRP في ثلاث خطوات:**
+أولاً، استخرج **المشكلة الظاهرة** (توقف متكرر، أو عمل إضافي مرتفع، أو خلاف بين التشغيل والصيانة). ثانياً، اسأل نفسك ما **الخلل النظامي المخفي** خلفها (غياب تخطيط؟ عدم تسجيل داخل `CMMS`؟ اختيار تكتيك صيانة غير مناسب لطبيعة المعدة؟). ثالثاً، اختر الإجابة التي تصلح **النظام والسبب الجذري** مع حماية السلامة، لا الإجابة التي تسكّت المشكلة مؤقتاً أو تلوم الأشخاص.
+</Callout>
+
+## 6. كيف تمشي في رحلة الكورس من الصفر حتى المحاكي النهائي؟
+
+بُنيت هذه الأكاديمية كرحلة تصاعدية متكاملة من `21` درساً عبر ست محطات عملية تنتهي بمحاكي امتحان كامل يحاكي توزيع SMRP الرسمي. كل محطة تجيب عن سؤال جوهري واحد يسلمك تلقائياً إلى السؤال الذي يليه، حتى تخرج من الكورس وفي ذهنك قصة واحدة متماسكة لا معلومات مبعثرة.
+
+<CmrpRoadmapJourneyVisual client:visible lang="ar" />
+
+تبدأ الرحلة هنا عند المحطة التمهيدية لفهم اللغة والصورة الكبيرة، ثم تعبر المحطة الأولى لاكتشاف فيزياء الفشل ومنحنى الإنذار المبكر، وتصعد إلى المحطة الثانية لصياغة استراتيجيات الأصول عبر الحرجية وتحليل أنماط الأعطال وويبول. بعدها تتسع زاوية الرؤية في المحطة الثالثة لترى خط الإنتاج بأكمله، ثم تنغمس في المحطة الرابعة في تفاصيل إدارة العمل اليومية داخل نظام الصيانة. وتكتمل القيادة البشرية في المحطة الخامسة، وتُتَوَّج باللغة المالية والسلامة في المحطة السادسة، قبل أن تختبر جاهزيتك الكاملة أمام `110` سيناريوهات في الدرس `7.1`.
+
+إذا كنت جديداً تماماً على المجال، فلا تشعر بالحرج من وتيرة البداية. خذ وقتك في فهم كل مفهوم بعمق، ولا تنتقل إلى الدرس التالي حتى تستطيع شرح الفكرة الرئيسية لنفسك بجملتين بسيطتين دون الرجوع إلى النص. عندما تنجح في تبسيط المعلومة بهذا الشكل، فهذا دليل قاطع على أنها أصبحت جزءاً من فهمك الهندسي العملي لا مجرد معلومة عابرة.
+
+وإليك توقعاً عملياً لما ستخرجه من كل محطة لتظل رؤيتك واضحة طوال الطريق: في **المحطة الأولى** ستتعلم لماذا لا يفيد تفكيك الماكينات السليمة كل عام وكيف تلتقط الإشارات المبكرة. وفي **المحطة الثانية** ستبني لنفسك قدرة اختيار التكتيك الصحيح لكل معدة بحجة هندسية محكمة. وفي **المحطة الثالثة** ستقرأ خط الإنتاج كمنظومة واحدة وتكتشف الجذر الحقيقي لأي خسارة. وفي **المحطة الرابعة** ستتقن قلب الشغل اليومي: التخطيط والجدولة وزمن المفتاح والتراكم. وفي **المحطتين الخامسة والسادسة** ستتعلم قيادة الناس، وإقناع الإدارة العليا بالأرقام المالية، وحماية سلامة الجميع قبل أي اعتبار آخر.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="وأنت في هذا الدرس الأول، شاهدت إشارات لمصطلحات متقدمة مثل Weibull وRCM وOEE. هل يُفترض بك إتقان معادلاتها قبل الانتقال إلى الدرس 1.1؟"
+  hint="تذكّر أننا نضع الخريطة الآن لا نبني كل غرفة دفعة واحدة."
+  options={[
+    {
+      label: 'نعم، يجب التوقف وحفظ جميع معادلات الكورس قبل المتابعة.',
+      isCorrect: false,
+      feedback: 'لا إطلاقاً! الحفظ المسبق يسبب الإرهاق ويفقدك متعة الفهم المتدرّج.',
+    },
+    {
+      label: 'لا، يكفي استيعاب المعنى العام الآن لأن كل مصطلح له درسه المفصل وأمثلتُه الرقمية في محطته.',
+      isCorrect: true,
+      feedback: 'قرار حكيم! عندما ترى الصورة الكبيرة أولاً، يصبح كل تفصيل جديد في محله الطبيعي تلقائياً.',
     },
   ]}
 />
 
 <Callout type="tip">
-**إزاي تذاكر الكورس ده بأكبر استفادة؟**
-لا تقرأ وتجري! جرّب كل رسمة تفاعلية وحرّك المؤشرات بإيدك، وحلّ «وقفات التفكير السريعة»، واضغط على أي مصطلح تحته خط منقّط. بعدها هتلاقي نفسك فاهم من غير حفظ ممل!
+**منهجية المذاكرة الذهبية عبر الكورس:**
+اقرأ كل تشبيه يومي بتركيز قبل الانتقال إلى الرسم، ثم اربط الفكرة بالمثال المصنعي الرقمي واختبر نفسك في وقفات الفهم السريع واختبار السيناريوهات. هذه الدورة القصيرة تحوّل المعلومات من حفظ مؤقت إلى حدس هندسي دائم يبقى معك في الامتحان وفي المصنع معاً.
 </Callout>
 
 </LangSection>
@@ -173,34 +302,114 @@ import { quizCmrp01 } from '../../../data/quiz/cmrp/quiz-cmrp-0-1';
   variant="start"
   lang="en"
   stepLabel="STEP 0 / 21 • STARTER"
-  eyebrow="Starting from Zero — No Prior Factory Experience Needed!"
-  headline="Before any formula or acronym, let us build the complete picture in plain English!"
-  body="Most CMRP courses assume you have spent 7 years in a heavy plant and immediately throw CMMS, RCM, and Weibull at you. This starter lesson flips that script: in 10 minutes you will see how the entire plant connects and decode the 6 core terms before stepping into Lesson 1.1."
-  question="What is the difference between a great mechanic who fixes your car fast — and a system that keeps it from breaking down in the first place?"
+  eyebrow="Starting from Zero — No Prior Factory Experience Required"
+  headline="Before any formula or acronym, let us build the complete picture of the plant"
+  body="Most CMRP courses assume you have spent seven years on a heavy shop floor and immediately drop CMMS, RCM, and Weibull into the first slide. This course flips that script: we build a clear mental map using everyday analogies and concrete numbers so you step into Lesson 1.1 knowing exactly where every piece fits."
+  question="What separates a skilled mechanic who fixes your car fast at every breakdown from a system that keeps it running every day without stopping in the first place?"
 />
 
 ## 1. Before the factory: Maintenance vs. Reliability
 
-Think of your **daily car**:
-- When the battery dies and a fast mechanic gets it running in 30 minutes → that is **Maintenance** (restoring or preserving the car).
-- Designing a smart checkup routine that picks the right battery and removes the electrical drain so it stops dying every month → that is **Reliability** (preventing failure altogether).
+Picture your daily car taking you to work every morning. If a tire goes flat or the battery dies roadside and a fast mechanic gets you moving again in thirty minutes, that is **Maintenance**: restoring an item to its working function after a breakdown or preserving its operating state. By contrast, if a specialist sets up a simple system that selects the right tires for the road, checks pressure and engine temperature routinely, and removes the hidden electrical drain causing the battery to die every month, that is **Reliability**: preventing failure altogether so the car delivers its function day after day without surprises.
 
-<TermDecoder client:load lang="en" term="CMRP" fullName="Certified Maintenance & Reliability Professional" plain="International credential from SMRP proving you can keep plant assets safe, reliable, and cost-effective." analogy="Like a professional license for running total plant health, not just turning wrenches." /> teaches both working together.
+That single distinction guides every lesson in <TermDecoder client:load lang="en" term="CMRP" fullName="Certified Maintenance & Reliability Professional" plain="International credential issued by SMRP proving you can keep industrial assets safe, reliable, and cost-effective across their full lifecycle." analogy="Like a professional license for running total plant health, not just turning wrenches." />. World-class plants never rely solely on fast repair crews; they build a reliability system above maintenance so far fewer breakdowns occur in the first place. Maintenance heals the symptom after a stop, while reliability removes the root cause before production loses a single minute.
 
-## 2. Interactive Plant Map: how every station fits together
+<MaintVsReliabilityCarVisual client:visible lang="en" />
+
+Numbers make the contrast unmistakable. Imagine two drivers owning identical cars over a twelve-month stretch. Driver A operates purely reactively: nothing is checked until a grinding noise appears or steam rises from the hood. Across one year, six unplanned stops strike, each burning three hours of waiting and roadside work plus `$180` in urgent parts and towing—`18` lost hours and `$1,080` total, alongside constant stress and highway exposure.
+
+Driver B follows a simple reliability routine: four brief scheduled inspections a year covering tire pressure, oil condition, engine temperature, and battery health at `$45` each (`$180` total). Even if one minor surprise occurs in month ten costing `$90`, total annual spending finishes at `$270` versus `$1,080`—roughly `75%` lower cost with zero night-time roadside emergencies. Inside a real manufacturing plant, that ratio multiplies dramatically because one unplanned line outage can erase thousands or tens of thousands of dollars in lost output per hour.
+
+<Callout type="myth">
+**Common Myth: "A great maintenance team is the one that sprints fastest to breakdowns."**
+Repair speed matters during emergencies, yet fast firefighting does not prove strong reliability. When a plant manager applauds a crew for rebuilding a failed pump in two hours every two weeks, the plant is rewarding reaction while tolerating a recurring defect. Mature teams ask why the pump failed in the first place and eliminate the cause permanently.
+</Callout>
+
+## 2. The Plant Big Picture: How all six CMRP stations connect
+
+Beginners often feel overwhelmed in maintenance engineering because topics get taught as disconnected islands—vibration analysis one day, work orders the next, capital budgets the third—without showing the single thread uniting them. In reality, a plant operates as one connected flow across four zones, each feeding the next:
+
+1. **Zone 1 — The Asset / Machine (Stations 1 & 2):** Everything begins at the physical machine itself: a pump, electric motor, compressor, boiler, or conveyor. Here we learn how assets physically fail, why most modern failures are not age-related, and how condition monitoring and structured risk analysis protect critical functions.
+2. **Zone 2 — The Production Line (Station 3):** No machine lives in isolation; every asset sits inside a linked process. One small slow machine can starve the entire line when it acts as the bottleneck. Station 3 zooms out to examine flow, Overall Equipment Effectiveness, and root cause elimination.
+3. **Zone 3 — Work Management & CMMS (Station 4):** This is the daily execution engine converting reliability plans into disciplined shop-floor action. Every defect passes through a formal gate, becomes a planned and kitted Work Order, fits into a steady weekly schedule, and closes with accurate feedback that enriches asset history.
+4. **Zone 4 — People, Finance & Safety (Stations 5 & 6):** Even a brilliant technical plan fails when roles collide, technicians lack targeted training, executives cannot see financial return, or safety barriers weaken. These stations make reliability sustainable in people terms, CFO language, and zero-harm operations.
 
 <PlantBigPictureVisual client:visible lang="en" />
 
-## 3. Six terms you will hear everywhere (decoded once!)
+Notice how naturally the logic flows: you cannot schedule work effectively if you do not know which assets are critical and why they fail; and you cannot justify monitoring investments to leadership without clean CMMS history linking uptime directly to line output. Every future lesson slots neatly into one of these four zones.
 
-- **<TermDecoder client:load lang="en" term="Asset" fullName="Physical Industrial Asset" plain="Any machine or system delivering production or safety value (pump, motor, boiler, conveyor)." analogy="Like the fridge or car in your daily life." />**
-- **<TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="Electronic medical record for every machine tracking faults, parts, work orders, and costs." analogy="Like a hospital patient chart." />**
-- **<TermDecoder client:load lang="en" term="Work Order" fullName="Work Order (WO)" plain="The official approved ticket authorizing maintenance work inside CMMS." analogy="Like a formal treatment order in a hospital." />**
-- **<TermDecoder client:load lang="en" term="PM" fullName="Preventive Maintenance" plain="Scheduled calendar-based maintenance like oil changes or filter swaps." analogy="Servicing your car every 5,000 km." />**
-- **<TermDecoder client:load lang="en" term="CBM / PdM" fullName="Condition-Based / Predictive Maintenance" plain="Intervening only when instruments (sound, vibration, oil, heat) detect real degradation." analogy="Running a blood test instead of doing annual exploratory surgery." />**
-- **<TermDecoder client:load lang="en" term="RCM" fullName="Reliability-Centered Maintenance" plain="Structured framework matching each asset’s function and failure modes to its best tactic." analogy="Prescribing the right medicine for each diagnosis." />**
+Even better, information inside a mature plant never travels in a straight one-way line; it operates as a continuous closed loop:
 
-## 4. Reactive firefighting vs. Proactive reliability
+- **From shop floor to planning:** An operator hears a subtle noise or spots rising temperature and logs a crisp defect notification inside the `CMMS` instead of relying on memory.
+- **From planning to execution:** The planner reviews machine history, identifies required spare parts, tools, and safety permits, and prepares the complete job package days before execution.
+- **From execution to reliability engineering:** The technician closes the Work Order recording what was actually found, failure causes, and exact labor hours—turning field work into raw evidence for trend analysis.
+- **From reliability engineering to leadership:** Verified improvements translate into fewer unplanned stops, measurable dollar savings, and stronger safety performance, justifying next year's monitoring tools and training budget.
+
+Whenever that loop breaks at any single point—such as technicians skipping close-out notes or supervisors bypassing the weekly schedule—overall plant reliability declines regardless of how talented individual workers are.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A skilled crew restores a pump that breaks down every single month in just two hours. How should we judge plant performance?"
+  hint="Separate repair speed from preventing repeat failure."
+  options={[
+    {
+      label: 'Excellent reliability because repair duration is very short.',
+      isCorrect: false,
+      feedback: 'Fast repair proves responsive maintenance only; monthly repeat breakdowns prove weak reliability and an unsolved root cause.',
+    },
+    {
+      label: 'Fast maintenance response, but weak reliability because the same failure keeps recurring.',
+      isCorrect: true,
+      feedback: 'Exact match! Separating repair speed from failure prevention is the first mental habit driving CMRP success.',
+    },
+  ]}
+/>
+
+## 3. Decoding the core acronyms you will meet everywhere
+
+Initial intimidation in industrial maintenance usually comes from acronym overload. Seeing `CMMS`, `WO`, `CBM`, and `RCM` packed into one paragraph makes the field sound harder than it truly is. Every single acronym maps directly to a familiar concept from daily life at home, at a clinic, or on the road.
+
+Before memorizing any formula, anchor each core term to a clear everyday mental picture:
+
+- **<TermDecoder client:load lang="en" term="Asset" fullName="Physical Industrial Asset" plain="Any machine, equipment, or engineered system delivering production or safety value such as pumps, motors, boilers, or conveyors." analogy="Like the fridge, washer, or car at home: a physical item delivering a service." />:** The hero every course decision protects—we maintain assets not for the steel itself, but for the function each asset delivers.
+- **<TermDecoder client:load lang="en" term="CMMS" fullName="Computerized Maintenance Management System" plain="Software acting as an electronic medical record for every machine, logging faults, inspections, spare parts, and exact costs." analogy="A hospital patient chart; without it a doctor cannot recall past visits or prescribe safely." />:** The plant's institutional memory moving decisions from gut feel to hard numbers.
+- **<TermDecoder client:load lang="en" term="Work Order" fullName="Work Order (WO)" plain="The official approved ticket inside CMMS authorizing maintenance work while capturing labor hours, parts used, and failure notes." analogy="An official restaurant ticket or hospital treatment order authorizing action and recording results." />:** The golden rule of work management states that unlogged maintenance never happened in the data.
+- **<TermDecoder client:load lang="en" term="PM" fullName="Preventive Maintenance" plain="Scheduled maintenance performed on fixed calendar intervals or run-hour counters, such as filter swaps, lubrication, and routine checks." analogy="Changing your car's engine oil every 5,000 km on a steady schedule." />:** Essential for clear wear-out items and lubrication, yet wasteful or harmful when applied blindly to random-failure assets.
+- **<TermDecoder client:load lang="en" term="CBM / PdM" fullName="Condition-Based / Predictive Maintenance" plain="Reading real-time health clues—vibration, heat, oil chemistry, and sound—and intervening only when evidence shows degradation." analogy="Running a blood test before surgery instead of performing exploratory surgery every year." />:** The smartest, leanest defense for modern critical equipment.
+- **<TermDecoder client:load lang="en" term="RCM" fullName="Reliability-Centered Maintenance" plain="A structured engineering framework defining each asset's functions, failure modes, and consequences to match every mode with its right tactic." analogy="Diagnosing each patient accurately to prescribe tailored medicine rather than giving everyone the same pill." />:** The strategic crown uniting Station 2 into a defensible maintenance program.
+
+<CmmsJargonDecoderVisual client:visible lang="en" />
+
+<Callout type="example">
+**A real-world story from the pump room:**
+During a routine walkdown, an operator notices a faint humming shift on a cooling-water pump. Instead of sending a quick text message that gets forgotten, the operator submits a **work request** in the **CMMS**. Screening converts it into an official **Work Order (WO)**. A **CBM** analyst checks vibration spectra and spots early bearing wear weeks before seizure. Parts and tools get kitted calmly onto next week's schedule, and the ticket closes with exact hours and failure codes. Every acronym turns into one smooth daily workflow.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A night-shift technician quickly fixes a vibrating ventilation fan without opening a Work Order in CMMS to save time. What is the real danger?"
+  hint="Think six months ahead when a reliability engineer reviews that fan's history."
+  options={[
+    {
+      label: 'No danger at all as long as the fan runs again immediately.',
+      isCorrect: false,
+      feedback: 'Getting the fan running solves tonight only, while blinding the plant to recurring failure patterns and true costs.',
+    },
+    {
+      label: 'The failure and cost vanish from history, making a chronic problem look healthy in the data.',
+      isCorrect: true,
+      feedback: 'Spot on! Without a closed Work Order, failure rates and top bad-actor budgets become impossible to trust.',
+    },
+  ]}
+/>
+
+## 4. Heart of the course: Reactive firefighting vs. Proactive reliability
+
+As you work through CMRP exam scenarios, one core pattern stands out above all else: nearly every question tests whether your judgment leans toward **Reactive Firefighting** or **Proactive Reliability**.
+
+In reactive plants, technicians chase sudden breakdowns all day, overtime and rush freight balloon, and safety exposure climbs because repairs happen under intense production pressure. Proactive plants plan and schedule more than `80%` of their workload calmly in advance, holding emergencies below `20%` (and elite operations push emergency work under `5%`). The payoff goes far beyond calmer shifts: maintenance cost drops significantly while line uptime and product quality stabilize.
 
 <Comparison
   title="Two mindsets: Reactive Firefighting vs. Proactive Reliability"
@@ -209,77 +418,135 @@ Think of your **daily car**:
       label: 'Reactive Firefighting',
       color: 'rose',
       items: [
-        'Wait for machines to break, then rush repairs',
-        'Heavy night emergencies & overtime',
-        'Unlogged phone/WhatsApp repairs outside CMMS',
-        'High cost and elevated safety risk',
+        'Wait for machines to stop, then rush repairs under line pressure',
+        'Heavy night-shift overtime and expedited spare-part freight',
+        'Informal phone repairs logged outside the CMMS database',
+        'Multiplied total cost and elevated worker safety risk',
       ],
     },
     {
       label: 'Proactive Reliability',
       color: 'teal',
       items: [
-        'Catch early warnings and prevent breakdowns',
-        '80%+ of work planned and scheduled calmly',
-        'Every job tracked via Work Order in CMMS',
-        'Lower cost, higher uptime, stronger safety',
+        'Detect early warning clues and prevent breakdowns before stops',
+        '80%+ of maintenance work planned, kitted, and scheduled calmly',
+        'Every task logged with labor and parts via a CMMS Work Order',
+        'Higher uptime, lower cost, and protected crew safety',
       ],
     },
   ]}
-  caption="When unsure on a CMRP exam scenario, lean toward the proactive choice!"
+  caption="Whenever two CMRP options look close, favor the proactive choice backed by data, planning, and safety."
 />
 
-<QuickCheck
-  client:load
-  lang="en"
-  question="A crew fixes a pump that fails every single month in just 2 hours. Strong reliability or fast reaction?"
-  hint="Maintenance fixes fast; Reliability stops repeat failures!"
-  options={[
-    {
-      label: 'Strong reliability because repair time is short.',
-      isCorrect: false,
-      feedback: 'Fast repair shows responsive maintenance, yet monthly repeat breakdowns prove weak reliability!',
-    },
-    {
-      label: 'Fast repair, but weak reliability because failures keep recurring.',
-      isCorrect: true,
-      feedback: 'Spot on! That mental model unlocks the entire CMRP course.',
-    },
-  ]}
-/>
+<Callout type="warn">
+**Beginner trap: Chronic overtime is never a badge of heroics!**
+New managers sometimes view late-night crew hours every week as proof of loyalty and hard work. Under global maintenance standards, sustained overtime is a warning flare of weak planning and runaway emergencies—charging wage premiums while draining technician focus and raising rework and injury risk.
+</Callout>
 
-## 5. Official <TermDecoder client:load lang="en" term="SMRP" fullName="Society for Maintenance & Reliability Professionals" plain="The certifying body behind CMRP and its 5-pillar Body of Knowledge." analogy="The official licensing board setting the exam blueprint." /> Exam Blueprint
+### Worked factory example: Reactive Plant A vs. Proactive Plant B
+
+Consider two mid-sized food packaging plants operating with the exact same headcount (`12` technicians) and critical asset count (`40` key machines):
+
+- **Plant A (Reactive operation):** Suffers `48` unplanned breakdowns per year, averaging `3` hours each (`144` lost production hours annually). At `$2,500` per hour of lost line margin, downtime alone costs `$360,000` per year, plus `$85,000` in emergency overtime and expedited spare-part freight. Total annual drain reaches `$445,000` alongside chronic friction between Operations and Maintenance.
+- **Plant B (Proactive operation):** Invests `$45,000` in foundational condition monitoring and disciplined `CMMS` Work Order planning. Unplanned stops drop to `10` events (`30` hours annually), shrinking lost output to `$75,000` and trimming overtime to `$15,000`. Total annual cost including the program investment lands at just `$135,000`.
+
+The net annual difference is `$310,000` saved—paying back the initial investment in under two months of disciplined execution. Those real numbers explain why global manufacturers compete to hire engineers trained in the `CMRP` mindset rather than crews who only excel at emergency repairs.
+
+## 5. Official CMRP Exam Blueprint: 5 pillars, 110 questions, 150 minutes
+
+The CMRP credential is governed by <TermDecoder client:load lang="en" term="SMRP" fullName="Society for Maintenance & Reliability Professionals" plain="The official global body defining the Maintenance & Reliability Body of Knowledge, issuing CMRP, and setting exam pillar weights." analogy="The official licensing board establishing the exam blueprint and standards." />. Rather than testing trivia or historical dates, the exam presents `110` scenario-based multiple-choice questions over `150` minutes—roughly `82` seconds per question on average. There is no penalty for incorrect guesses, so every question should be answered before time expires.
+
+Those `110` questions span five weighted pillars, guiding exactly where study effort delivers the highest return:
+
+<SmrpFivePillarsWheelVisual client:visible lang="en" />
+
+The exact official distribution across this course is:
+
+- **Pillar 3 — Equipment Reliability:** `33` questions (`30%`), the single largest pillar, covered across Stations 1 and 2.
+- **Pillar 5 — Work Management:** `25` questions (`23%`), the second largest pillar, covered thoroughly across Station 4 (screening, planning, scheduling, and KPIs).
+- **Pillar 1 — Business & Management:** `22` questions (`20%`), covered in Station 6 (ISO 55000 alignment, lifecycle cost, replacement value, and safety).
+- **Pillar 2 — Manufacturing Process Reliability:** `16` questions (`14%`), covered in Station 3 (bottlenecks, OEE losses, and root cause analysis).
+- **Pillar 4 — Organization & Leadership:** `14` questions (`13%`), covered in Station 5 (RACI roles, competency training, and change leadership).
 
 <StatGrid
   title="Official CMRP Exam Distribution (110 Questions in 150 Minutes)"
   stats={[
-    { value: '33', label: 'Equipment Reliability', note: 'Stations 1 & 2', color: 'brand' },
-    { value: '25', label: 'Work Management', note: 'Station 4', color: 'rose' },
-    { value: '22', label: 'Business & Management', note: 'Station 6', color: 'amber' },
-    { value: '16', label: 'Process Reliability', note: 'Station 3', color: 'teal' },
-    { value: '14', label: 'Organization & Leadership', note: 'Station 5', color: 'sky' },
+    { value: '33', label: 'Equipment Reliability', note: '30% — Stations 1 & 2', color: 'brand' },
+    { value: '25', label: 'Work Management', note: '23% — Station 4', color: 'rose' },
+    { value: '22', label: 'Business & Management', note: '20% — Station 6', color: 'amber' },
+    { value: '16', label: 'Process Reliability', note: '14% — Station 3', color: 'teal' },
+    { value: '14', label: 'Organization & Leadership', note: '13% — Station 5', color: 'sky' },
   ]}
-  caption="Equipment Reliability (33) + Work Management (25) represent over half the exam (58 of 110)."
+  caption="Equipment Reliability (33) + Work Management (25) represent 58 questions — over half the exam (53%)!"
 />
 
 <QuickCheck
   client:load
   lang="en"
-  question="When you spot CMMS or RCM mentioned early on, do you need to memorize formulas right away?"
-  hint="Every term has its own dedicated interactive lesson later!"
+  question="An engineer with limited study time wants to focus on the highest-weight pair in the CMRP exam. Which two pillars total more than half of all 110 questions?"
+  hint="Add the two largest segments in the weight wheel above."
   options={[
     {
-      label: 'Yes, pause everything and memorize all math immediately.',
+      label: 'Process Reliability (16) and Organization & Leadership (14).',
       isCorrect: false,
-      feedback: 'No need! Just grasp the big idea now; every concept gets its own step-by-step interactive lab.',
+      feedback: 'Together they total 30 questions (27%)—important pillars, yet far short of half the exam.',
     },
     {
-      label: 'No — knowing the plain meaning now is enough; click the (?) button anytime.',
+      label: 'Equipment Reliability (33) and Work Management (25), totaling 58 questions.',
       isCorrect: true,
-      feedback: 'Exactly right! Enjoy the journey one step at a time.',
+      feedback: 'Well done! Those two pillars alone carry ~53% of the entire CMRP exam blueprint.',
     },
   ]}
 />
+
+### How to pace yourself across the exam room without panic
+
+With `150` minutes for `110` questions, average available time sits near `82` seconds per question. Not every item takes the same effort: some direct scenarios take thirty seconds, while dense paragraphs merit two careful minutes. The most reliable strategy splits the exam into **three focused rounds**:
+
+1. **Round 1 (Immediate wins):** Answer every straightforward question right away (roughly `60%` of the exam), flag tougher calculations or nuanced scenarios for review, and refuse to stall on any single question past ninety seconds.
+2. **Round 2 (Medium scenarios):** Return to your flagged items calmly once the bulk of your score is safely banked and early exam nerves have faded.
+3. **Round 3 (Smart completion):** During the final ten minutes, review remaining items, eliminate clearly reactive or extreme choices, pick the strongest of the remaining options, and leave zero blanks because there is no penalty for guessing.
+
+<Callout type="example">
+**Three-step recipe for reading any CMRP scenario question:**
+First, spot the **visible symptom** (repeat stops, soaring overtime, or friction between Operations and Maintenance). Second, identify the **hidden system gap** underneath it (missing planning? unlogged `CMMS` work? wrong tactic for that asset's failure physics?). Third, select the answer fixing the **system and root cause** while protecting safety—never a quick band-aid or blaming individuals.
+</Callout>
+
+## 6. Walking the complete course trail from 0.1 to 7.1
+
+This academy arranges `21` progressive lessons into six practical stations leading to a full mock exam. Each station answers one central engineering question that naturally opens the next, leaving you with a single unified story instead of scattered facts.
+
+<CmrpRoadmapJourneyVisual client:visible lang="en" />
+
+Your journey starts here with plain language and the big picture, moves into Station 1 for failure physics and early warning curves, and climbs through Station 2 for criticality, FMEA, RCM, and Weibull decisions. Station 3 zooms out to the full production line, Station 4 masters daily CMMS work execution, Station 5 aligns teams and culture, and Station 6 speaks finance and zero-harm safety before Lesson `7.1` tests your readiness across `110` timed scenarios.
+
+If you are brand new to industrial reliability, move at a steady pace and trust the progression. Do not step forward until you can explain each lesson's main takeaway in two plain sentences from memory. Explaining a concept simply is the clearest proof that it has become lasting engineering intuition rather than short-term trivia.
+
+Here is a clear preview of what each station unlocks for you: **Station 1** explains why stripping healthy machines every year can backfire and how early warnings save them. **Station 2** builds your judgment to pick the right maintenance tactic for every asset with hard logic. **Station 3** trains you to read the whole production line and remove true root causes. **Station 4** masters daily shop-floor execution: planning, scheduling, wrench time, and backlog. **Stations 5 and 6** align people, defend maintenance budgets in executive financial terms, and protect lives above every production target.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Seeing terms like Weibull, RCM, and OEE mentioned early on, must you memorize their formulas before moving into Lesson 1.1?"
+  hint="Think of this starter lesson as reading the trail map before starting the hike."
+  options={[
+    {
+      label: 'Yes, stop here and memorize every equation across the course first.',
+      isCorrect: false,
+      feedback: 'No need! Premature memorization creates fatigue and hides the logical flow connecting each topic.',
+    },
+    {
+      label: 'No, grasping the plain idea now is enough—each concept gets its own detailed lesson and worked numbers.',
+      isCorrect: true,
+      feedback: 'Exactly right! Building the map first makes every later formula click effortlessly into place.',
+    },
+  ]}
+/>
+
+<Callout type="tip">
+**The golden study loop for every lesson:**
+Read the everyday analogy first, examine the interactive visuals closely, trace the worked factory example with real numbers, and test your intuition on the quick checks and scenario quiz. That short loop turns formulas into lasting engineering instinct.
+</Callout>
 
 </LangSection>
 
@@ -299,13 +566,13 @@ Think of your **daily car**:
 
 <LangSection lang="ar">
 
-## اختبر فهمك السريع (4 أسئلة سهلة)
+## اختبر فهمك التطبيقي (6 سيناريوهات شاملة)
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Quick Starter Check (4 Easy Questions)
+## Applied Scenario Check (6 Questions)
 
 </LangSection>
 
@@ -313,40 +580,42 @@ Think of your **daily car**:
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **الصيانة** تُصلح وتحافظ، بينما **الموثوقية** تمنع العطل من التكرار.
-- **CMMS** هو الملف الطبي الإلكتروني لكل معدة في المصنع، و**أمر الشغل** هو التذكرة الرسمية بداخله.
-- **خريطة الكورس** تمشي منطقياً: المعدة (1–2) ← خط الإنتاج (3) ← الشغل اليومي و CMMS (4) ← البشر (5) ← المال والسلامة (6) ← المحاكي (7).
-- **الامتحان**: 110 سيناريو في 150 دقيقة، ويكافئ دائماً **العقلية الاستباقية**.
+- **الصيانة** تعيد المعدة للعمل بعد العطل وتحافظ عليها، بينما **الموثوقية** تمنع العطل من التكرار أصلاً.
+- **خريطة المصنع** تترابط في أربع مناطق متسلسلة: المعدة (1–2) ← خط الإنتاج (3) ← نظام CMMS وأوامر الشغل (4) ← البشر والمال والسلامة (5–6).
+- **نظام CMMS** هو الملف الطبي الإلكتروني لكل معدة، و**أمر الشغل (WO)** هو التذكرة الرسمية الوحيدة التي توثق العمل والتكلفة داخله.
+- **امتحان CMRP الرسمي:** `110` أسئلة سيناريو في `150` دقيقة، تشكل فيها **موثوقية المعدات (33 · 30%)** و**إدارة العمل (25 · 23%)** أكثر من نصف الامتحان (`53%`).
+- **القاعدة الذهبية:** كلما احتار ذهنك في الامتحان، اختر الإجابة الأقرب للعقلية الاستباقية الموثّقة بالبيانات والسلامة.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 1.1"
-  eyebrow="أنت الآن جاهز 100% لبداية الكورس!"
-  headline="بعد ما فهمت الخريطة كلها... تعالى نبدأ بأول وأهم مفاجأة في هندسة الصيانة!"
-  body="في الدرس الجاي (1.1 — أنماط الأعطال الستة) هتعرف بالرسوم والتجارب الحية ليه 89% من أعطال المعدات الحديثة مش مرتبطة بالعمر، وإزاي العمرة الدورية غير المدروسة ممكن تبوّظ معدة سليمة!"
+  eyebrow="أنت الآن جاهز بالكامل لبداية المحطة الأولى"
+  headline="بعد أن أصبحت الخريطة واضحة أمامك... لنكتشف أكبر مفاجأة في هندسة الصيانة الحديثة!"
+  body="في الدرس القادم (1.1 — أنماط الأعطال الستة لنولان وهيب) ستكتشف بالأدلة والرسوم لماذا لا ترتبط 89% من أعطال المعدات الحديثة بالعمر الزمني، وكيف يمكن للعمرة الدورية غير المدروسة أن تُعطّل معدة سليمة!"
 />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Summary
+## Lesson Summary
 
-- **Maintenance** restores; **Reliability** prevents repeat failure.
-- **CMMS** is the plant’s electronic medical record; **Work Order** is the official ticket inside it.
-- **Station map:** Asset (1–2) → Process (3) → Daily CMMS Work (4) → People (5) → Finance & EHS (6) → Mock Exam (7).
-- **Exam:** 110 scenarios in 150 minutes rewarding the **proactive mindset**.
+- **Maintenance** restores an asset after failure and preserves it; **Reliability** prevents failures from recurring at the root.
+- **Plant map:** four connected zones flow sequentially — Asset (1–2) → Process Line (3) → CMMS & Work Orders (4) → People, Finance & EHS (5–6).
+- **CMMS** is the plant's electronic medical record; the **Work Order (WO)** is the official ticket logging labor, parts, and cost.
+- **Official CMRP exam:** `110` scenario questions in `150` minutes, where **Equipment Reliability (33 · 30%)** and **Work Management (25 · 23%)** carry over half the blueprint (`53%`).
+- **Golden rule:** when uncertain between exam options, pick the proactive choice anchored in data, planning, and safety.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 1.1"
-  eyebrow="You Are Ready!"
-  headline="Now that the full map is crystal clear, let us uncover the biggest surprise in maintenance engineering!"
-  body="Lesson 1.1 reveals why 89% of modern failures are NOT age-related — and how unnecessary calendar overhauls can break healthy machines!"
+  eyebrow="You Are Ready for Station 1"
+  headline="With the full map crystal clear, let us uncover the biggest surprise in modern maintenance engineering!"
+  body="Lesson 1.1 (Nowlan & Heap's Six Failure Patterns) reveals why 89% of modern failures are NOT age-related—and how blind calendar overhauls can break healthy equipment!"
 />
 
 </LangSection>

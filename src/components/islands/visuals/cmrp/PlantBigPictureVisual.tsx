@@ -268,15 +268,33 @@ export default function PlantBigPictureVisual({
               </linearGradient>
             </defs>
 
-            {/* Connecting Flow Track */}
+            {/* Connecting Flow Track — segments strictly between cards */}
             <line
-              x1="80"
+              x1="144"
               y1="104"
-              x2="520"
+              x2="162"
               y2="104"
-              stroke="#cbd5e1"
-              strokeWidth="4"
-              strokeDasharray="6 6"
+              stroke="#94a3b8"
+              strokeWidth="3"
+              strokeDasharray="4 4"
+            />
+            <line
+              x1="290"
+              y1="104"
+              x2="308"
+              y2="104"
+              stroke="#94a3b8"
+              strokeWidth="3"
+              strokeDasharray="4 4"
+            />
+            <line
+              x1="436"
+              y1="104"
+              x2="454"
+              y2="104"
+              stroke="#94a3b8"
+              strokeWidth="3"
+              strokeDasharray="4 4"
             />
 
             {/* Zone 1: Asset (3D Ribbed Motor + Spiral Centrifugal Pump Skid) */}

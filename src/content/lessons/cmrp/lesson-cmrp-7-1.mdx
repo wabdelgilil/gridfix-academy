@@ -3,18 +3,20 @@ id: lesson-cmrp-7-1
 course: cmrp
 station: station-cmrp-7
 number: "7.1"
-title: "محاكي الامتحان النهائي لـ CMRP"
-titleEn: "Final CMRP Mock Exam Simulator"
+title: "محاكي الامتحان النهائي واستراتيجية النجاح في CMRP"
+titleEn: "Final CMRP Mock Exam Simulator & Exam Strategy"
 minutes: 150
 order: 1
 objectives:
-  - "أن يخوض المتعلم تجربة امتحان كاملة: 110 أسئلة في 150 دقيقة بتوزيع ركائز SMRP الرسمي."
-  - "أن يطبق استراتيجيات الامتحان: الإقصاء، وإدارة الوقت على ثلاث جولات، والعقلية الاستباقية."
-  - "أن يشخص نقاط ضعفه بالركيزة من التقرير النهائي ويبني خطة مراجعة مركزة قبل التسجيل."
+  - "أن يتقن المتعلم توزيع ركائز SMRP الخمس وإدارة وقت الامتحان البالغ 150 دقيقة لـ 110 أسئلة عبر ثلاث جولات منضبطة."
+  - "أن يطبق قمع الإقصاء المنهجي لاستبعاد الخيارات التفاعلية وكلمات التطرف المطلقة ورفع احتمال الإجابة الصحيحة."
+  - "أن يميّز بين عقلية إطفاء الحرائق وعقلية SMRP الاستباقية عند قراءة سيناريوهات الامتحان العملية."
+  - "أن يسترجع المعادلات العشر الأساسية ويحوّل تقرير المحاكي الموزون إلى خطة مراجعة مركزة بأعلى عائد قبل التسجيل."
 objectivesEn:
-  - "Sit a full exam simulation: 110 questions in 150 minutes with the official SMRP pillar distribution."
-  - "Apply exam strategies: elimination, three-round time management, and the proactive mindset."
-  - "Diagnose weak pillars from the final report and build a focused review plan before registering."
+  - "Master the official 5-pillar SMRP blueprint and pace 110 questions across 150 minutes using three structured passes."
+  - "Apply systematic elimination to drop reactive traps and extreme qualifiers while boosting selection odds."
+  - "Distinguish reactive firefighting answers from proactive SMRP reliability thinking across real exam scenarios."
+  - "Recall the ten core CMRP equations and translate mock exam results into a weighted, high-leverage study plan."
 hasTool: true
 toolName: "محاكي الامتحان"
 toolNameEn: "Mock Exam Simulator"
@@ -32,57 +34,202 @@ import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import CmrpMockExam from '../../../components/islands/tools/cmrp/CmrpMockExam.tsx';
 import ExamBlueprintPacingVisual from '../../../components/islands/visuals/cmrp/ExamBlueprintPacingVisual.tsx';
+import ExamEliminationFunnelVisual from '../../../components/islands/visuals/cmrp/ExamEliminationFunnelVisual.tsx';
+import ReactiveVsProactiveLensVisual from '../../../components/islands/visuals/cmrp/ReactiveVsProactiveLensVisual.tsx';
+import ExamFormulaCheatSheetVisual from '../../../components/islands/visuals/cmrp/ExamFormulaCheatSheetVisual.tsx';
+import ExamReadinessCompassVisual from '../../../components/islands/visuals/cmrp/ExamReadinessCompassVisual.tsx';
 
 <LangSection lang="ar">
 
 <StoryBridge
   variant="start"
   lang="ar"
-  stepLabel="STEP 21 / 21 • FINAL"
-  eyebrow="ألف مبروك — وصلت للمحطة الأخيرة!"
-  headline="دلوقتي مش وقت حفظ جديد... وقت اختبار عقليتك كمهندس موثوقية محترف!"
-  body="من أول درس نولان وهيب لحد السلامة وإدارة التغيير (MOC)، إنت لميت الصورة الكاملة! المحاكي ده بيحطك في أجواء الامتحان الحقيقي بالظبط: 110 سؤال سيناريو في 150 دقيقة بتوزيع ركائز SMRP الرسمي."
-  question="لو اتبقى معاك 10 دقايق ولسه 8 أسئلة ما جاوبتش عليهم... تسيبهم فاضيين ولا تخمّن بذكاء؟"
+  stepLabel="STEP 22 / 22 • CAPSTONE"
+  eyebrow="ختام الرحلة من الدرس 6.3 (السلامة و MOC) إلى اختبار الشهادة"
+  headline="من إدارة المخاطر وعزل الطاقة إلى يوم الامتحان الفعلي بثقة كاملة"
+  body="بدأت رحلتنا بأول سؤال في إستراتيجية الأصول، ومررنا بموثوقية العمليات والمعدات، ثم التنظيم والقيادة وإدارة العمل والمشتريات، وصولاً إلى السلامة والصحة والبيئة ونظام إدارة التغيير (MOC) في الدرس السابق. الآن تتجمع كل هذه الخيوط في اختبار واحد يقيس قدرتك على اتخاذ قرار مهندس الموثوقية تحت ضغط الوقت."
+  question="لو تبقّت معك عشر دقائق فقط وأمامك ثمانية أسئلة لم تجب عنها بعد، هل تتركها فارغة تجنباً للخطأ أم تخمّن بذكاء بناءً على العقلية الاستباقية؟"
 />
 
-## 1. قبل الامتحان: استراتيجية الماراثون!
+## 1. ماراثون الـ 150 دقيقة وخريطة ركائز SMRP الرسمية
 
-اللي بيجري ماراثون ما بيبدأش بأقصى سرعة في أول 500 متر عشان ما يقفش! نفس الشيء في الـ **150 دقيقة** بتاعة امتحان CMRP (حوالي **82 ثانية** لكل سؤال):
+كثير من المهندسين أصحاب الخبرة الطويلة يدخلون قاعة امتحان CMRP وهم يتوقعون اختباراً يشبه امتحانات الكلية القائمة على الحفظ وتسميع القوانين. وبعد مرور أول نصف ساعة يكتشفون الحقيقة: امتحان CMRP أقرب إلى سباق ماراثون ذهني طويل منه إلى سباق سرعة قصير. العداء المحترف لا يطلق كامل طاقته في أول كيلومتر حتى لا ينهار في منتصف الطريق، بل يقسّم السباق إلى إيقاعات ثابتة ومراحل واضحة. وفق دليل المرشحين الرسمي (<TermDecoder client:load lang="ar" term="SMRPCO Candidate Guide" fullName="Society for Maintenance & Reliability Professionals Certifying Organization Candidate Guide" plain="المرجع الرسمي الذي يحدد عدد أسئلة امتحان CMRP ومدته وقواعد التسجيل وأوزان الركائز الخمس ونظام التصحيح." analogy="يشبه لائحة البطولة الرسمية التي تحكم زمن المباراة وقواعد احتساب الأهداف." />)، يتكون الامتحان من **110 أسئلة** اختيار من متعدد يجب إنجازها خلال **150 دقيقة**، أي بمتوسط يقارب **82 ثانية** لكل سؤال.
 
-- **110 أسئلة** كلها سيناريوهات عملية — مفيش حفظ مجرد.
-- **التوزيع الرسمي (<TermDecoder client:load lang="ar" term="SMRP Pillars" fullName="SMRP 5 Pillars Blueprint" plain="الركائز الخمس اللي بيتقسم عليها الامتحان: موثوقية المعدات (33)، إدارة العمل (25)، الأعمال والإدارة (22)، موثوقية العمليات (16)، التنظيم والقيادة (14)." analogy="زي خريطة درجات الامتحان عشان تعرف فين أكبر وزن." />).**
-- **مفيش خصم على الخطأ!** السؤال الفاضي = صفر مضمون.
+هذا الإيقاع يعني أن التوقف أربع دقائق أمام سؤال واحد معقد يسرق وقت ثلاثة أسئلة سهلة مضمونة في نهاية الاختبار. الأخطر من ذلك أن البعض يظن خطأً أن الإجابة الخاطئة تخصم درجات، فيترك أسئلة فارغة عند ضيق الوقت. الحقيقة المعتمدة في دليل SMRPCO هي أن **لا يوجد أي خصم على الإجابة الخاطئة**، والدرجة النهائية تُحسب على عدد الإجابات الصحيحة فقط. لذا فإن السؤال الفارغ يساوي صفراً مضموناً، بينما الإجابة المدروسة بعد استبعاد خيار أو خيارين تمنحك فرصة حقيقية لاقتناص نقاط تصنع الفارق بين النجاح والرسوب.
+
+يوزع إطار المعرفة (<TermDecoder client:load lang="ar" term="SMRP BoK" fullName="SMRP Body of Knowledge (5 Pillars)" plain="مجموعة المعارف المعتمدة عالمياً في الصيانة والموثوقية وإدارة الأصول، وتنقسم إلى خمس ركائز مترابطة." analogy="يشبه المنهج الكامل الذي تخرج منه جميع سيناريوهات الامتحان." />) الأسئلة المائة والعشرة بنسب ثابتة واضحة تعكس وزن كل مجال في المصنع الحقيقي:
+
+- **الركيزة الثالثة — موثوقية المعدات (P3):** تمثل أكبر وزن في الامتحان بعدد **33 سؤالاً (30%)**، وتشمل استراتيجيات الصيانة والمراقبة بالحالة وتحليل أنماط الفشل والأسباب الجذرية وحسابات الإتاحة ومعدل الأعطال.
+- **الركيزة الخامسة — إدارة العمل (P5):** تأتي في المرتبة الثانية بعدد **25 سؤالاً (23%)**، وتغطي التخطيط والجدولة وإعداد حزم العمل ونظام أوامر الشغل وإدارة قطع الغيار والمخازن والمقاولين.
+- **الركيزة الأولى — الأعمال والإدارة (P1):** تمثل **22 سؤالاً (20%)**، وتختبر مواءمة الصيانة مع أهداف الشركة وإدارة المخاطر وتكلفة دورة الحياة والميزانيات ومؤشرات الأداء الاستراتيجية.
+- **الركيزة الثانية — موثوقية العمليات (P2):** تمثل **16 سؤالاً (14%)**، وتربط الصيانة بالإنتاج والجودة والفعالية الكلية للمعدات وتوحيد إجراءات التشغيل وتقليل الفواقد.
+- **الركيزة الرابعة — التنظيم والقيادة (P4):** تمثل **14 سؤالاً (13%)**، وتتناول بناء الفرق والتدريب وتحديد الكفاءات وإدارة التغيير الثقافي والتواصل الفعال مع الإدارة العليا.
+
+لاحظ الحقيقة الرقمية المذهلة هنا: الركائز الثلاث الأكبر (**P3 و P5 و P1**) تمثل معاً **80 سؤالاً**، أي نحو **73%** من كامل الامتحان. هذا لا يعني إهمال الركيزتين الأخريين، لكنه يفرض عليك أن توزع جهدك ومراجعتك بوعي استراتيجي قبل يوم الاختبار.
 
 <ExamBlueprintPacingVisual client:visible lang="ar" />
 
-## 2. خطة النجاح في 3 جولات
+السر العملي لإدارة الساعتين والنصف هو تقسيم القاعة إلى ثلاث جولات زمنية منضبطة بدلاً من القراءة الخطية البطيئة من السؤال الأول حتى الأخير (<TermDecoder client:load lang="ar" term="Three-Pass Pacing" fullName="Three-Pass Exam Pacing Strategy" plain="توزيع زمن الامتحان على ثلاث تمريرات متتالية: إجابة فورية للمضمون، ثم حل المسائل المتوسطة، ثم مراجعة المؤجّلة وملء أي فراغ." analogy="مثل جولة الفحص الطبي السريع قبل الدخول في التحاليل التفصيلية." />). في **الجولة الأولى (الدقيقة 0 إلى 60)** تتحرك بسرعة ثابتة للإجابة عن كل سؤال واضح أو مألوف في أقل من دقيقة، وعادة تنجز بهذه الطريقة ما بين 60 و65 سؤالاً. وأي سؤال طويل أو متردد فيه أو يحتاج إلى حساب تضع عليه علامة تأجيل (Flag) وتمضي فوراً دون صراع نفسي.
 
-1. **الإقصاء أولاً:** احذف الإجابتين المستحيلتين (التفكير التفاعلي / المتطرف) ← احتمالك يقفز من **25% إلى 50%**!
-2. **3 جولات زمنية:** الجولة الأولى للفوري فقط (~60%) ← التانية للمتوسطة ← التالتة خمّن الباقي ولا تترك سؤالاً فارغاً.
-3. **العقلية الاستباقية:** لو احترت، اختار إجابة مهندس الموثوقية (المراقبة بالحالة، التخطيط، التحليل الجذري، السلامة) مش عقلية إطفاء الحرائق!
+في **الجولة الثانية (الدقيقة 60 إلى 125)** تكون قد ضمنت قاعدة نفسية صلبة من الأسئلة المجابة، فتتفرغ بهدوء لحل المسائل الحسابية وسيناريوهات الجداول وتحليل الحالات متعددة الأسطر. وفي **الجولة الثالثة (الدقيقة 125 إلى 150)** تراجع الأسئلة التي وضعت عليها علامة التأجيل، وتتحقق من عدم وجود أي سؤال منسي، وتطبق التخمين الذكي على أي سؤال لا تزال متردداً فيه حتى تصل إلى الصفر فراغات.
+
+<Callout type="myth">
+**خرافة شائعة:** «مراجعة جميع الإجابات في آخر نصف ساعة وتغييرها ترفع الدرجة دائماً». الواقع يثبت أن تغيير الإجابة الأولى المدروسة نتيجة القلق أو الإرهاق يوقعك في الفخ في معظم الحالات. لا تغيّر إجابتك السابقة إلا إذا اكتشفت خطأً واضحاً في قراءة السؤال مثل كلمة نفي أو وحدة قياس معكوسة.
+</Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="في سؤال سيناريو طويل متبقي عليه 30 ثانية ومش متأكد 100% من الإجابة. تتصرف إزاي؟"
-  hint="لا خصم على الإجابة الخطأ!"
+  question="في الدقيقة 142 من امتحان CMRP، أنهيت 102 سؤال وتبقت أمامك 8 أسئلة طويلة لم تجب عنها بعد. ما التصرف الأمثل وفق قواعد SMRPCO؟"
+  hint="تذكّر أن نظام التصحيح لا يفرض أي خصم على الإجابات الخاطئة."
   options={[
     {
-      label: 'أسيبه فاضي عشان ما يخصمليش درجات.',
+      label: 'أركز على سؤالين فقط لحلهما بدقة وأترك الستة الباقية فارغة تفادياً للخصم.',
       isCorrect: false,
-      feedback: 'لأ! مفيش خصم على الخطأ في CMRP — السؤال الفاضي صفر مضمون.',
+      feedback: 'غير صحيح! لا يوجد خصم على الخطأ في امتحان CMRP، وترك ستة أسئلة فارغة يضمن لك خسارة ست درجات كاملة دون فرصة.',
     },
     {
-      label: 'أحذف الإجابتين التفاعليتين وأختار الأقرب للعقلية الاستباقية فوراً.',
+      label: 'أقرأ السطر الأخير لكل سؤال وأقصي الخيارات التفاعلية ثم أجيب عن الأسئلة الثمانية كلها قبل انتهاء الوقت.',
       isCorrect: true,
-      feedback: 'ممتاز! كده رفعت فرصتك بذكاء ومش ضيّعت وقت باقي الأسئلة.',
+      feedback: 'اختيار دقيق! الإجابة المصفّاة تمنحك فرصة حقيقية لاقتناص درجات إضافية وتنهي الامتحان بصفر فراغات.',
     },
   ]}
 />
 
-<Callout type="tip">
-**قاعدة الـ 70%:** عتبة الجاهزية هنا 70%. أي ركيزة تحت **50%** ← راجع دروسها كاملة. بين **50% و70%** ← راجع خلاصاتها وأخطاءك. فوق **70%** ← جاهز تماماً!
+## 2. قمع الإقصاء الذكي: كيف تقفز احتمالك من 25% إلى 100%
+
+حين تواجه سؤالاً جديداً بصياغة طويلة، يقع معظم المتدربين في خطأ القراءة السلبية من البداية ثم الحيرة بين الخيارات الأربعة وكأنها متساوية الوزن. في الواقع، السؤال المصمم وفق معايير الاختبارات المهنية يخضع لقانون هندسي بسيط: هناك غالباً خيار واحد غير منطقي أو تفاعلي بوضوح، وخيار ثانٍ يتبنى تعميماً متطرفاً، بينما تنحصر المنافسة الحقيقية بين خيارين فقط. إذا خمنت عشوائياً فاحتمالك لا يتجاوز **25%**، أما بمجرد تشغيل **قمع الإقصاء المنهجي** فإن فرصتك تقفز إلى **50%** ثم تقترب من **100%** عند تطبيق مبادئ الموثوقية.
+
+تبدأ الخطوة الأولى دائماً بقراءة **السطر الأخير من السؤال** قبل قراءة القصة الكاملة. لماذا؟ لأن السطر الأخير يكشف لك العدسة التي يريد الممتحن أن تقرأ بها المعطيات: هل يطلب «الخطوة الأولى»، أم «السبب الجذري»، أم «المؤشر الأكثر فاعلية»، أم «القرار الذي يخفض تكلفة دورة الحياة»؟ أحياناً يحتوي السيناريو على خمسة أسطر من أرقام التشغيل والتكاليف المشتتة، بينما يكشف السؤال الحقيقي أن المطلوب هو قرار سلامة فوري لا علاقة له بالحساب!
+
+بعد ذلك تمر الخيارات الأربعة بثلاثة مرشحات حاسمة:
+
+1. **المرشح الأول — إسقاط الفخ التفاعلي:** أي خيار يقترح معاقبة الفني أو توبيخه أو مضاعفة المخزون عشوائياً أو الاستعانة بشراء طارئ متكرر أو تأجيل الصيانة الحرجة لإرضاء جدول الإنتاج يُحذف فوراً. هذه الإجابات تصف واقع مصنع مأزوم ولا تمثل المعيار المهني الذي تسألك عنه SMRP.
+2. **المرشح الثاني — إسقاط كلمات التطرف المطلقة:** احذر من الكلمات القاطعة (<TermDecoder client:load lang="ar" term="Extreme Qualifiers" fullName="Absolute / Extreme Qualifier Words" plain="ألفاظ تعميم مطلق مثل ALWAYS و NEVER و ONLY و ALL التي تنفي وجود أي استثناء هندسي." analogy="مثل لافتة طريق تفرض السرعة القصوى ذاتها في المطر والضباب والطريق الجاف." />) مثل «دائماً» و«أبداً» و«فقط» و«في جميع الأحوال». هندسة الموثوقية علم قرارات مشروطة بالسياق والحرجية ونمط العطل؛ نادراً ما يكون الحل الصحيح هو استبدال جميع المحامل كل شهر أو رفض الصيانة التشغيلية في جميع الظروف. الاستثناء الوحيد المقبول لهذه القاعدة يتعلق بقواعد السلامة المطلقة مثل عزل الطاقة (LOTO) وعدم تجاوز حدود الحماية الشخصية.
+3. **المرشح الثالث — المطابقة الاستباقية مع SMRP:** بعد بقاء خيارين متقاربين، اسأل نفسك سؤالين حاسمين: أيهما يعالج **الجذر** لا العرض؟ وأيهما يستند إلى **البيانات والسلامة** بدلاً من التخمين أو الاجتهاد الفردي؟
+
+<ExamEliminationFunnelVisual client:visible lang="ar" />
+
+ولكي ترى قوة هذا القمع بالأرقام، تأمل مثالاً مصنعياً تقليدياً: خط تعبئة يعاني من تكرار عطل محمل مضخة تغذية كل ستة أسابيع رغم استبداله. إذا قرأت الخيارات بعين التسرع قد تميل إلى زيادة الشحم أو شراء محامل أغلى. لكن عبر القمع يُحذف فوراً خيار توبيخ الفني (تفاعلي)، ثم يُحذف خيار تبديل جميع محامل المصنع شهرياً بلا استثناء (تطرف مطلق)، ثم يُسقط خيار انتظار توقف الخط الكامل لتنفيذ شراء طارئ (حل جزئي غير استباقي)، فلا يبقى أمامك سوى تفعيل مراقبة الاهتزاز (CBM) وتخطيط الاستبدال مع فحص المحاذاة الليزرية لمعالجة السبب الحقيقي.
+
+<Callout type="example">
+**مثال تطبيقي على خدعة «أول خطوة»:** إذا سألك الامتحان «انخفضت الإتاحة التشغيلية في خط حرج بنسبة 6% خلال آخر ربع سنة، ما الخطوة الأولى التي يجب أن يتخذها مهندس الموثوقية؟» ووجدت بين الخيارات: (أ) شراء جهاز تحليل اهتزاز جديد، (ب) تدريب الفنيين على الصيانة الوقائية، (ج) تحليل سجل الأعطال ومؤشرات الأداء لتحديد أكبر مسببات التوقف (باريتو)، (د) زيادة ساعات العمل الإضافي. الخياران (أ) و(ب) يبدوان مهنيين لكنهما يقفزان إلى الحل قبل التشخيص؛ أما القاعدة الهندسية في SMRP فهي **جمع البيانات وتشخيص الفجوة أولاً** قبل إنفاق أي ريال.
 </Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في سؤال عن إستراتيجية قطع الغيار، وجدت خياراً يقول: «يجب دائماً الاحتفاظ بقطعة غيار كاملة لكل موتور في المصنع لمنع أي توقف». لماذا يُعد هذا الخيار مرشحاً قوياً للإقصاء؟"
+  hint="ابحث عن لفظ التعميم المطلق وأثره المالي في رأس المال العامل."
+  options={[
+    {
+      label: 'لأنه يحتوي على تعميم مطلق («دائماً / لكل موتور») ويتجاهل تصنيف الحرجية وتكلفة الاحتفاظ بالمخزون.',
+      isCorrect: true,
+      feedback: 'إجابة ممتازة! المخزون الهندسي السليم يربط قرار الاحتفاظ بحرجية الأصل وزمن التوريد ومعدل الاستهلاك لا بالتعميم الأعمى.',
+    },
+    {
+      label: 'لأن الموتورات الكهربائية لا تتعطل أبداً ولا تحتاج أي قطع غيار احتياطية.',
+      isCorrect: false,
+      feedback: 'غير صحيح! الموتورات الحرجة قد تتطلب قطعاً احتياطية استراتيجية، لكن ليس كل موتور في المصنع بشكل مطلق.',
+    },
+  ]}
+/>
+
+## 3. عدستا العقلية: عالم المصنع الواقعي مقابل عالم SMRP المثالي
+
+من أكثر أسباب رسوب المهندسين أصحاب الخبرة العشرة أو الخمسة عشر عاماً مفارقة غريبة جداً: أنهم يجيبون عن أسئلة CMRP انطلاقاً من «الطريقة التي نعمل بها في مصنعنا» لا من «الطريقة القياسية التي يفترض أن يعمل بها المصنع العالمي». في مصنع يعاني من ضغط الطلبيات وقلة الميزانية قد تضطر عملياً إلى تأجيل صيانة وقائية أو العمل بنظام رد الفعل السريع لإعادة الخط إلى الدوران. لكن حين يدور هذا التصرف في رأسك أثناء الامتحان فإنه يتحول إلى عدسة مشوهة تُظهر لك الإجابة الخاطئة وكأنها الأكثر واقعية!
+
+تخيل أنك ترتدي نظارة ذات عدستين مختلفتين: **العدسة التفاعلية** و**عدسة SMRP الاستباقية** (<TermDecoder client:load lang="ar" term="Proactive Mindset" fullName="SMRP Proactive Reliability Mindset" plain="إطار التفكير القياسي في الامتحان الذي يضع السلامة أولاً، ويعالج الأسباب الجذرية بالبيانات، ويوازن تكلفة دورة الحياة بدلاً من إطفاء الحرائق." analogy="مثل الفرق بين الطبيب الذي يعالج ارتفاع الحرارة بمسكن فقط وبين الطبيب الذي يشخص الالتهاب ويعالج مصدره." />). كلاهما ينظر إلى نفس المضخة، ونفس ميزانية الصيانة، ونفس طلب رئيس الوردية بتسريع الإنتاج، لكن كل عدسة تصدر حكماً معاكساً تماماً:
+
+- **عند تكرار عطل ميكانيكي:** ترى العدسة التفاعلية أن الحل هو تخزين عدد أكبر من قطع الغيار وتكثيف التغيير الزمني أو لوم الفني. أما العدسة الاستباقية فترى أن العطل المتكرر عرض لمشكلة تصميم أو تركيب أو تشغيل، فتتجه نحو تحليل الأسباب الجذرية (RCA) والمحاذاة الدقيقة والمراقبة بالحالة (CBM).
+- **عند ضغط خفض الميزانية:** تدفعك العدسة التفاعلية نحو تقليص الصيانة الوقائية وشراء أرخص قطع غيار متاحة لإظهار وفر فوري على ورق الربع الحالي. أما العدسة الاستباقية فتتسلح بحساب تكلفة دورة الحياة (LCC) وتثبت للإدارة أن تأجيل الصيانة أو شراء قطعة رديئة يضاعف فواتير الطاقة والتوقفات خلال العام نفسه.
+- **عند تعارض السرعة مع السلامة:** تتهاون العدسة التفاعلية تحت ضغط مدير الإنتاج فتسمح بتخطي خطوة عزل أو تأجيل تصريح عمل لأن الإصلاح «سيستغرق عشر دقائق فقط». أما العدسة الاستباقية فترفع راية التجاوز الإجباري للسلامة (<TermDecoder client:load lang="ar" term="Safety Override" fullName="Non-Negotiable Safety Override Rule" plain="قاعدة حاسمة في هندسة الموثوقية تعطي حماية الأرواح والبيئة أولوية مطلقة تتفوق على الإنتاج والتكلفة والجدول الزمني." analogy="مثل إشارة القطار الحمراء التي لا تُتجاوز حتى لو تأخرت الرحلة." />) وتوقف العمل فوراً حتى يكتمل العزل الآمن وتصريح العمل.
+
+<ReactiveVsProactiveLensVisual client:visible lang="ar" />
+
+القاعدة الذهبية لحل أي سؤال سلوكي أو إداري في الركيزة الأولى والرابعة والخامسة هي أن تقرأ كل خيار ثم تختبره بسؤال واحد: «هل يرضى عن هذا القرار مدير موثوقية محترف يبني مصنعاً مستداماً لعشر سنوات قادمة، أم مدير طوارئ يريد فقط إنهاء ورديته اليوم؟» كلما التزمت بعدسة SMRP الاستباقية، زاد تطابق إجاباتك مع مفتاح التصحيح الرسمي.
+
+<Callout type="warn">
+**فخ التواطؤ مع مدير الإنتاج:** في كثير من سيناريوهات الركيزة الرابعة والخامسة يصور السؤال مدير إنتاج غاضباً يطالب بإلغاء صيانة مجدولة أو تشغيل معدة بحالة خطر لتسليم طلبية عميل مهم. الإجابة الصحيحة لا تكون أبداً بالانصياع الأعمى أو بالصدام الشخصي الفظ، بل بالتمسك الصارم بالسلامة، ثم عرض البيانات والمخاطر والتكلفة بلغة مهنية مشتركة للوصول إلى قرار متوازن.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="طلب رئيس الوردية تجاوز قفل عزل الطاقة (LOTO) لإزالة قطعة عالقة بسرعة لأن العملية تستغرق دقيقتين فقط. ما الإجابة المتوافقة مع عقلية SMRP؟"
+  hint="فكّر في قاعدة أولوية السلامة المطلقة أمام أي ضغط إنتاجي."
+  options={[
+    {
+      label: 'السماح بذلك هذه المرة فقط بشرط وقوف المشرف بجانب مفتاح التشغيل لمراقبته.',
+      isCorrect: false,
+      feedback: 'خطأ قاتل في الامتحان والميدان! المراقبة البشرية لا تحل أبداً محل العزل الفيزيائي المعتمد (LOTO).',
+    },
+    {
+      label: 'رفض التجاوز وإيقاف العمل حتى يُطبّق إجراء العزل الكامل (LOTO) وتُختبر حالة الطاقة الصفرية.',
+      isCorrect: true,
+      feedback: 'صحيح تماماً! السلامة أولوية غير قابلة للتفاوض ولا تُستثنى بسبب قصر زمن المهمة.',
+    },
+  ]}
+/>
+
+## 4. بطاقة الجيب لمعادلات CMRP العشر الأساسية
+
+رغم أن امتحان CMRP يميل إلى السيناريوهات المفاهيمية والإدارية أكثر من المسائل الرياضية المعقدة، فإن الأسئلة الحسابية التي تظهر في الاختبار تُعد من **أسهل الدرجات المضمونة** إذا كنت تستحضر المعادلة الصحيحة وتنتبه إلى فخاخ الوحدات. لا يتطلب الأمر حفظ عشرات الصفحات من الاشتقاقات؛ كل ما تحتاج إليه في قاعة الامتحان هو عشر معادلات مركزية موزعة على أربع محطات مترابطة، ويمكنك مراجعتها كلها في دقيقة واحدة قبل دخول القاعة.
+
+المحطة الأولى هي **المخاطر وتحليل الفشل**: تبدأ بمعادلة الخطر الأساسية `Risk = P × C` التي تضرب الاحتمال في شدة العاقبة، وتنتقل إلى رقم أولوية المخاطر في تحليل أنماط الفشل `RPN = S × O × D`. انتبه هنا إلى الفخ الكلاسيكي: لا تُرتب أولوية المعالجة بناءً على قيمة `RPN` وحدها إذا كان أحد الأنماط يحمل شدة سلامة مرتفعة جداً (`S = 9` أو `10`)؛ فالشدة العالية تستوجب تدخلاً حتى لو كان الاحتمال منخفضاً. وتكتمل المحطة بمعادلة فاصل اختبار أجهزة الحماية الخفية `FFI = 2 × U × MTBF`، حيث تمثل `U` نسبة عدم الإتاحة المسموح بها لوظيفة الحماية.
+
+المحطة الثانية هي **الموثوقية والفاعلية الكلية للمعدات**: ترتكز على متوسط الزمن بين الأعطال `MTBF = Uptime ÷ Failures` للأصول القابلة للإصلاح (تذكّر استخدام ساعات التشغيل الفعلية لا ساعات التقويم)، ومتوسط زمن الإصلاح الفعلي `MTTR = Repair Time ÷ Failures`. ومنهما تستخرج الإتاحة الذاتية `Ai = MTBF ÷ (MTBF + MTTR)`، مع القاعدة الصارمة بأن `Ai` دائماً أكبر من أو تساوي الإتاحة التشغيلية `Ao` لأن الأخيرة تخصم أزمنة انتظار قطع الغيار والتصاريح والإجراءات الإدارية. وفي خط الإنتاج تظهر معادلة الفاعلية الكلية `OEE = A × P × Q`، وهي علاقة ضرب لا جمع؛ فلو حقق خط `90%` في كل مكون فإن الناتج الفعلي هو `72.9%` وليس `90%`! أما المعيار العالمي فيقارب `85%`.
+
+المحطة الثالثة هي **أولوية العمل (RIME)**: تعتمد على ضرب حرجية المعدة في أهمية أمر الشغل وفق الصيغة `RIME = ECR × WCR`. الفائدة الهندسية لهذه المعادلة في الامتحان أنها تنهي صراع «من يصرخ أعلى تُنفَّذ مهمته أولاً»، إذ قد يتفوق أمر شغل متعلق بالسلامة على معدة متوسطة الحرجية على أمر تحسين بسيط على معدة حرجة.
+
+المحطة الرابعة هي **التكلفة والقيمة الاقتصادية**: تضم نسبة تكلفة الصيانة إلى قيمة استبدال الأصول `ERV% = (Annual Maint Cost ÷ RAV) × 100` (حيث يستهدف الأداء العالمي نطاق **2% إلى 3%** في الصناعات الثقيلة)، ومعادلة تكلفة دورة الحياة (<TermDecoder client:load lang="ar" term="LCC" fullName="Life Cycle Cost" plain="إجمالي التكلفة التي يدفعها المصنع لامتلاك وتشغيل وصيانة وتوقف والتخلص من الأصل طوال عمره التشغيلي." analogy="مثل سعر شراء السيارة مقارنة بكل ما تدفعه عليها من وقود وصيانة وتأمين وأعطال لخمسة عشر عاماً." />) التي تُكتب بالصورة `LCC = CapEx + OpEx + Maint + Downtime + Disposal`.
+
+<ExamFormulaCheatSheetVisual client:visible lang="ar" />
+
+لنراجع مثالاً رقمياً سريعاً يجمع بين `MTBF` و `MTTR` و `Ai`: ضاغط هواء صناعي عمل خلال السنة الماضية مدة **4,500 ساعة تشغيل** فعلية، وتعرّض خلالها لثلاثة أعطال مفاجئة استغرق إصلاحها الفعلي مجتمعاً **45 ساعة**. بقسمة زمن التشغيل على عدد الأعطال نحصل على `MTBF = 4,500 ÷ 3 = 1,500 ساعة`. وبقسمة إجمالي زمن الإصلاح الفعلي على عدد الأعطال نحصل على `MTTR = 45 ÷ 3 = 15 ساعة`. بالتالي تكون الإتاحة الذاتية `Ai = 1,500 ÷ (1,500 + 15) = 99.01%`. لو أضاف السؤال أن الضاغط انتظر قطع غيار مدة 30 ساعة أخرى خارج زمن الإصلاح الفعلي، فإن هذه الساعات تُحسب ضمن الإتاحة التشغيلية `Ao` لا ضمن `MTTR`، فتكون `Ao` أقل بوضوح من `99.01%`.
+
+<Callout type="tip">
+**خدعة الساعات التشغيلية مقابل التقويمية:** إذا أعطاك السؤال عدد ساعات السنة الكاملة (8,760 ساعة) ثم ذكر أن المعدة توقفت للصيانة المجدولة 760 ساعة، فاحرص على طرح زمن التوقف قبل حساب `MTBF` إذا طلب معدل فشل التشغيل. تحقق دائماً مما إذا كان السؤال يسأل عن `Ai` أم `Ao` قبل استخدام الآلة الحاسبة.
+</Callout>
+
+## 5. بوصلة الجاهزية وخطة المراجعة الذكية بعد المحاكي
+
+الحصول على درجة واحدة إجمالية في نهاية المحاكي التجريبي لا يكفي وحده لبناء خطة مذاكرة ذكية؛ فالمهندس الذي يحصل على `68%` إجمالاً يحتاج أن يعرف أين تضيع درجاته بالضبط. هنا يتجلى جمال أوزان SMRP: كل نقطة مئوية ترفعها في ركيزة **موثوقية المعدات (P3)** ذات الوزن **30%** تضيف `0.30` إلى مجموعك النهائي، بينما نفس النقطة في ركيزة **التنظيم والقيادة (P4)** ذات الوزن **13%** تضيف `0.13` فقط. بعبارة عملية، رفع درجتك في P3 من `55%` إلى `75%` يضيف وحدها **6 درجات كاملة** إلى نتيجتك الكلية!
+
+لذلك يُقاس العائد الأعلى لأي ساعة مذاكرة (<TermDecoder client:load lang="ar" term="Weighted Leverage" fullName="Weighted Study-Leverage Formula" plain="أولوية مراجعة تُحسب بضرب الفجوة المتبقية للركيزة (100 ناقص درجتك) في وزنها الرسمي داخل الامتحان." analogy="مثل توجيه فريق الإصلاح نحو أكبر تسرب ضغط في الشبكة بدلاً من إضاعة الوقت في ثقب إبرة صغير." />) بمعادلة بسيطة جداً: `(100 − Score) × Weight`. كلما كبر هذا الرقم في ركيزة معينة، وجب أن تبدأ بها مراجعتك قبل غيرها. وتصنّف بوصلة الجاهزية أداءك الموزون إلى ثلاث مناطق واضحة:
+
+- **أقل من 65% (منطقة المراجعة العميقة):** لا تحجز موعد الامتحان الحقيقي الآن. عد مباشرة إلى دروس الركيزة ذات أعلى فجوة موزونة، وأعد فهم المفاهيم والأمثلة المحلولة والأدوات التفاعلية، ثم اختبر نفسك مجدداً بعد أسبوع.
+- **بين 65% و 75% (منطقة القرب والحسم):** أساسك الهندسي قوي لكن لديك ثغرات محددة في صياغة السيناريوهات أو المعادلات. ركّز على مراجعة أخطائك في تقرير المحاكي بدقة، وافهم *لماذا* كان الخيار الصحيح هو الأفضل وليس فقط حفظ الحرف الصحيح.
+- **75% فأعلى (منطقة الجاهزية لحجز الامتحان):** إذا كررت هذه النتيجة بثبات في محاولتين منفصلتين بزمن الامتحان الحقيقي (150 دقيقة دون تشتيت)، فأنت جاهز تماماً لحجز الاختبار الدولي بثقة عالية.
+
+<ExamReadinessCompassVisual client:visible lang="ar" />
+
+<Callout type="tip">
+**الروتين الذهبي لآخر 48 ساعة قبل الامتحان:** توقف عن تعلم موضوعات جديدة تماماً. خصص ساعة واحدة فقط لمراجعة بطاقة المعادلات العشر، وراجع أخطاءك السابقة في الركائز الثلاث الأكبر (P3 و P5 و P1)، ونم جيداً ليلتين متتاليتين. اللياقة الذهنية والتركيز الهادئ في آخر ثلاثين دقيقة من الامتحان تعادلان عشرات الساعات من المذاكرة المتعبة ليلة الاختبار.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="بعد إنهاء المحاكي، حصلت على 60% في ركيزة P3 (وزن 30%) و 60% في ركيزة P4 (وزن 13%). أي الركيزتين يجب أن تبدأ بمراجعتها أولاً ولماذا؟"
+  hint="احسب الفجوة الموزونة = (100 − الدرجة) × وزن الركيزة لكل منهما."
+  options={[
+    {
+      label: 'أبدأ بركيزة P3 لأن فجوتها الموزونة تساوي 12.0 نقطة مقابل 5.2 نقطة فقط في P4.',
+      isCorrect: true,
+      feedback: 'تفكير هندسي سليم! كل ساعة مذاكرة تستثمرها في P3 تحقق أكثر من ضعف العائد في درجتك النهائية مقارنة بـ P4.',
+    },
+    {
+      label: 'أبدأ بركيزة P4 لأن عدد أسئلتها أقل فيسهل إنهاؤها بسرعة.',
+      isCorrect: false,
+      feedback: 'هذا يرفع الشعور بالإنجاز المؤقت لكنه لا يعظّم درجتك الكلية قبل موعد الامتحان.',
+    },
+  ]}
+/>
+
+## أداة اليوم: محاكي الامتحان النهائي
+
+قبل بدء المحاكي، جهّز بيئة هادئة تحاكي يوم الاختبار الفعلي: أغلق إشعارات الهاتف، واحتفظ بورقة وقلم وآلة حاسبة بسيطة بجانبك. يمكنك اختيار جولة سريعة (20 سؤالاً) لإحماء التفكير، أو جولة متوسطة (50 سؤالاً) للتدريب على التحمل، أو المحاكاة الكاملة بتوزيع ركائز SMRP الرسمي لخوض تجربة الامتحان الحقيقي كاملة. يعمل المؤقت تلقائياً بإيقاع 80 ثانية لكل سؤال، ويظهر التقرير التشخيصي المفصل حسب الركائز فور إنهاء الجولة.
 
 </LangSection>
 
@@ -91,61 +238,192 @@ import ExamBlueprintPacingVisual from '../../../components/islands/visuals/cmrp/
 <StoryBridge
   variant="start"
   lang="en"
-  stepLabel="STEP 21 / 21 • FINAL"
-  eyebrow="Congratulations — You Reached the Finish Line!"
-  headline="Test your reliability mindset in a true 110-question, 150-minute simulation!"
-  body="From Nowlan & Heap all the way through MOC and LOTO, you have the full blueprint. Sit the official-ratio mock exam and diagnose any remaining weak pillar."
-  question="With 10 minutes left and 8 questions unanswered — leave them blank or make educated guesses?"
+  stepLabel="STEP 22 / 22 • CAPSTONE"
+  eyebrow="From Lesson 6.3 (EHS & MOC) to Exam Day"
+  headline="Turn twenty-one lessons of reliability engineering into confident exam-day execution"
+  body="Our journey moved from strategic asset management and process reliability through equipment tactics, leadership, work management, supply chain, and EHS with Management of Change (MOC). Now every pillar converges inside one timed simulation built to test how you think like a reliability engineer under real clock pressure."
+  question="With ten minutes remaining and eight questions still unanswered, do you leave them blank to dodge penalties or apply educated elimination?"
 />
 
-## 1. Exam pacing & <TermDecoder client:load lang="en" term="SMRP Pillars" fullName="SMRP 5-Pillar Exam Blueprint" plain="Equipment Reliability (33), Work Management (25), Business & Management (22), Process Reliability (16), Organization & Leadership (14)." analogy="The exam scoreboard showing where the biggest weight sits." />
+## 1. The 150-Minute Marathon & Official SMRP Blueprint
+
+Experienced maintenance engineers often walk into the CMRP testing room expecting a university-style memory quiz. Thirty minutes in, they discover the truth: CMRP plays like a structured mental marathon rather than a sprint. A seasoned runner never burns every reserve in the first kilometer; instead, pace stays deliberate across planned splits. According to the official (<TermDecoder client:load lang="en" term="SMRPCO Candidate Guide" fullName="Society for Maintenance & Reliability Professionals Certifying Organization Candidate Guide" plain="The official handbook defining CMRP question count, duration, scoring policy, pillar weights, and registration rules." analogy="Think of it as the championship rulebook governing clock length and scoring." />), the examination contains **110 multiple-choice questions** delivered across **150 minutes** — roughly **82 seconds** per question.
+
+That pacing math carries an immediate warning: wrestling for four minutes with one dense scenario quietly steals the time budget of three straightforward points waiting near the end. Worse, some candidates mistakenly fear wrong-answer deductions and leave tough items blank. The SMRPCO scoring policy is unambiguous: **there is no penalty for guessing**. Your score reflects only correct responses. A blank item guarantees zero, whereas an educated pick after trimming one or two weak distractors keeps real points in play.
+
+The (<TermDecoder client:load lang="en" term="SMRP BoK" fullName="SMRP Body of Knowledge (5 Pillars)" plain="The globally recognized framework organizing maintenance, reliability, and asset management into five integrated pillars." analogy="The master blueprint from which every exam scenario is drawn." />) distributes all 110 questions across five weighted domains reflecting real plant priorities:
+
+- **Pillar 3 — Equipment Reliability (P3):** The single largest slice at **33 questions (30%)**, covering tactics, condition monitoring, FMEA, root cause analysis, availability, and failure metrics.
+- **Pillar 5 — Work Management (P5):** Second heaviest at **25 questions (23%)**, testing planning, scheduling, job packages, CMMS work orders, storeroom control, and contractor management.
+- **Pillar 1 — Business & Management (P1):** **22 questions (20%)**, linking reliability plans to corporate goals, risk, life-cycle cost, budgeting, and strategic KPIs.
+- **Pillar 2 — Process Reliability (P2):** **16 questions (14%)**, connecting maintenance directly to throughput, quality, OEE, standard operating procedures, and loss elimination.
+- **Pillar 4 — Organization & Leadership (P4):** **14 questions (13%)**, covering team structure, competency development, training, culture change, and executive communication.
+
+Notice the strategic concentration: the top three pillars (**P3, P5, and P1**) account for **80 questions — nearly 73%** of the entire examination. You never ignore P2 or P4, but your study calendar should respect where the heaviest score weight lives.
 
 <ExamBlueprintPacingVisual client:visible lang="en" />
 
-## 2. Three-round pacing & proactive mindset
+The practical way to protect those 150 minutes is disciplined (<TermDecoder client:load lang="en" term="Three-Pass Pacing" fullName="Three-Pass Exam Pacing Strategy" plain="Splitting the exam into three sweeps: instant wins first, calculation/scenario items second, and flagged audit with zero blanks last." analogy="Like a triage round in an ER — handle clear cases immediately before diving into complex charts." />). During **Pass 1 (minutes 0–60)**, move smoothly through every unmistakable question in under one minute each, typically locking in 60 to 65 items. Any long scenario or calculation gets flagged immediately without emotional friction.
 
-- **Round 1:** immediate answers (~60%).
-- **Round 2:** flagged medium questions.
-- **Round 3:** educated guesses — zero blanks!
+During **Pass 2 (minutes 60–125)**, backed by a solid cushion of answered questions, work calmly through math items, ratio problems, and dense multi-paragraph cases. Write every variable and unit down on scratch paper before touching your calculator so you never confuse operating hours with calendar hours. During **Pass 3 (minutes 125–150)**, audit your flagged items carefully, double-check that every question bubble is filled, and make educated proactive guesses anywhere doubt persists. Remember that calm discipline during the final twenty-five minutes protects points you already earned in Pass 1 and captures extra credit from tough items that initially looked intimidating.
+
+<Callout type="myth">
+**Common exam myth:** "Reviewing and changing your answers in the final thirty minutes always lifts your score." In reality, late-stage fatigue often nudges candidates out of a sound first instinct into second-guessing traps. Change an earlier pick only when you spot a concrete misread, such as a missed negative word or an inverted unit.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="No penalty for wrong answers — unsure on a tough scenario with 30 seconds left. Move?"
-  hint="Always eliminate reactive answers first!"
+  question="At minute 142 you have completed 102 questions and 8 lengthy scenarios remain untouched. What is the optimal move under SMRPCO rules?"
+  hint="Remember how incorrect responses are scored on the official exam."
   options={[
     {
-      label: 'Leave it blank to avoid penalties.',
+      label: 'Solve just two carefully and leave the other six blank to avoid wrong-answer penalties.',
       isCorrect: false,
-      feedback: 'Guaranteed zero! There is no guessing penalty.',
+      feedback: 'Incorrect. There is zero guessing penalty on CMRP, so six blanks surrender six guaranteed points.',
     },
     {
-      label: 'Eliminate the two reactive options and pick the proactive choice.',
+      label: 'Read the final sentence of each, drop reactive options, and submit answers for all eight before time expires.',
       isCorrect: true,
-      feedback: 'Spot on!',
+      feedback: 'Exact right move. Filtered guessing preserves upside across all remaining items and finishes with zero blanks.',
     },
   ]}
 />
 
-<Callout type="tip">
-**The 70% readiness rule:** below 50% → redo pillar lessons; 50–70% → review summaries & misses; above 70% → ready for exam day!
+## 2. The 4-Choice Elimination Funnel: Lifting Odds from 25% to 100%
+
+When a long scenario lands on screen, rushed test-takers read passively from word one and then stare at all four options as if they carry equal merit. Professional scenario exams rarely work that way. Typically, one choice reflects blatant reactive firefighting, a second hides an extreme absolute qualifier, and only two options genuinely compete. Guessing blindly yields **25%** odds; engaging systematic **answer elimination** immediately doubles your odds to **50%** and sharpens selection toward **100%**.
+
+Always start by reading the **very last sentence of the stem** before absorbing the narrative. That final line tells you which lens the exam writer expects: Is the question asking for the *first step*, the *root cause*, the *leading indicator*, or the *lowest life-cycle cost decision*? Many stems pack five lines of operating numbers as noise when the real question turns on a safety rule or a diagnostic sequence.
+
+Next, run all four options through three rapid filters:
+
+1. **Drop the Reactive Trap:** Eliminate any choice that blames or punishes technicians, expands spare parts blindly, runs to failure on a critical asset, or defers required PM solely to hit a quarterly shipment target.
+2. **Drop Extreme Qualifiers:** Watch closely for (<TermDecoder client:load lang="en" term="Extreme Qualifiers" fullName="Absolute / Extreme Qualifier Words" plain="All-or-nothing words such as ALWAYS, NEVER, ONLY, and EVERY that ignore engineering context and asset criticality." analogy="Like a road sign enforcing the exact same speed limit in bright sun, dense fog, and black ice." />) like `ALWAYS`, `NEVER`, `ONLY`, or `ALL`. Reliability engineering is conditional on criticality, failure pattern, and risk; absolute bans or monthly blanket replacements almost never win. The rare exception is non-negotiable life safety such as LOTO isolation.
+3. **Match the Proactive SMRP Principle:** Between the remaining two choices, favor the one that attacks the **root cause**, relies on **measured data**, and protects **safety first**.
+
+<ExamEliminationFunnelVisual client:visible lang="en" />
+
+Watch that funnel work on a classic plant vignette: a boiler feed pump bearing fails every six weeks despite scheduled replacement. Blaming the technician drops out at gate one (reactive). Replacing every bearing in the entire plant every single month drops out at gate two (extreme qualifier). Waiting for a total trip to rush an emergency order drops out at gate three (partial firefighting). Only one proactive answer survives: deploy vibration condition monitoring (CBM), plan the swap properly, and verify laser alignment to erase the underlying cause.
+
+<Callout type="example">
+**The "First Step" exam trap:** Suppose a stem says: "Operational availability on a critical line dropped 6% last quarter. What should the reliability engineer do *first*?" Choices include buying vibration analyzers, training mechanics, running Pareto failure analysis on CMMS history, or authorizing overtime. Training and analyzers sound smart, yet SMRP strictly favors **diagnosing with data first** before spending capital or launching broad fixes.
 </Callout>
 
-</LangSection>
+<QuickCheck
+  client:load
+  lang="en"
+  question="A storeroom question offers: 'ALWAYS keep a complete spare motor in stock for every rotating asset to prevent downtime.' Why should you eliminate it immediately?"
+  hint="Look for absolute wording and its capital-allocation consequence."
+  options={[
+    {
+      label: 'It uses an extreme qualifier ("ALWAYS / every") while ignoring criticality, lead time, and carrying cost.',
+      isCorrect: true,
+      feedback: 'Spot on. Strategic sparing balances failure risk, lead time, and working capital rather than blanket stocking.',
+    },
+    {
+      label: 'Because electric motors never fail and should never carry insurance spares.',
+      isCorrect: false,
+      feedback: 'Incorrect. Critical, long-lead motors often justify insurance spares — just not every motor indiscriminately.',
+    },
+  ]}
+/>
 
-<LangSection lang="ar">
+## 3. Two Mindset Lenses: Plant Reality vs. the SMRP Standard
 
-## أداة اليوم: محاكي الامتحان النهائي
+One of the sharpest paradoxes in CMRP history is seeing veterans with fifteen years of plant experience struggle on seemingly basic questions. Why? Because they answer using "how our shop actually survived last Tuesday" instead of "how a world-class reliability organization operates." Under real shipment pressure, a site might temporarily defer PM work or expedite parts overnight. Bringing that survival habit into the testing booth acts like a distorted lens that makes reactive traps look comforting and familiar.
 
-اختر المحاكاة الكاملة (110 أسئلة) للتجربة الواقعية، أو جولة قصيرة للمراجعة. المؤقت يعمل تلقائياً والتقرير يظهر بالنقر على الإنهاء.
+Picture slipping on dual-lens spectacles: the **Reactive Lens** versus the **Proactive Lens** (<TermDecoder client:load lang="en" term="Proactive Mindset" fullName="SMRP Proactive Reliability Mindset" plain="The exam decision standard centered on safety first, root-cause elimination, data-backed action, and total life-cycle value." analogy="Like comparing a doctor who only hands out fever reducers with one who identifies and cures the infection." />). Both lenses look at the exact same plant problem, yet deliver opposite exam verdicts:
 
-</LangSection>
+- **Repeat Mechanical Failure:** The reactive lens buys extra bearings, blames craftsmanship, or packs in more grease. The proactive lens launches RCA, corrects precision alignment, and watches trend curves via CBM.
+- **Budget Cut Pressure:** The reactive lens trims critical PM tasks and buys the cheapest spare part to brighten one quarter's spreadsheet. The proactive lens defends life-cycle cost (LCC), showing how cheap components and skipped PM multiply downtime and energy bills all year.
+- **Production Speed vs. Safety:** The reactive lens bends under schedule heat and waives LOTO "just for ten minutes with a supervisor watching." The proactive lens enforces the (<TermDecoder client:load lang="en" term="Safety Override" fullName="Non-Negotiable Safety Override Rule" plain="The ironclad principle giving human life and environmental protection absolute priority over schedule, output, and cost." analogy="Like a red railway signal that never yields even when the train is running behind schedule." />) and stops work immediately until zero energy is verified.
 
-<LangSection lang="en">
+<ReactiveVsProactiveLensVisual client:visible lang="en" />
 
-## Today's tool: Final Mock Exam Simulator
+Whenever two options feel close in Pillars 1, 4, or 5, run one litmus test: "Would a seasoned reliability leader building a ten-year sustainable operation endorse this, or only a shift firefighter trying to survive until Friday?" Also ask whether the choice strengthens cross-functional alignment between operations, maintenance, procurement, and EHS rather than isolating maintenance inside a silo. Consistently viewing scenarios through the proactive lens aligns your judgment with the official SMRP scoring key and turns ambiguous management wording into clear, defensible engineering decisions.
 
-Choose the full simulation (110 questions) for a realistic experience, or a short round for review. The timer runs automatically and the report appears when you click finish.
+<Callout type="warn">
+**The angry production manager trap:** Several management scenarios feature a frustrated operations lead demanding canceled PMs or bypassed safeguards to rescue a major customer order. Never pick passive compliance or personal confrontation; the winning SMRP option holds firm on safety, then communicates quantified risk and schedule trade-offs in shared business terms.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A shift lead asks to bypass LOTO for two minutes to clear a jammed feeder and hit a shipment deadline. Which choice matches the SMRP mindset?"
+  hint="Recall the hierarchy when schedule pressure collides with energy isolation."
+  options={[
+    {
+      label: 'Permit the quick clear as long as the supervisor stands watch beside the disconnect switch.',
+      isCorrect: false,
+      feedback: 'Dangerous and wrong. Human oversight never substitutes for physical lock-and-tag isolation.',
+    },
+    {
+      label: 'Refuse the bypass and halt work until full LOTO isolation and zero-energy verification are completed.',
+      isCorrect: true,
+      feedback: 'Correct. Safety Override permits zero shortcuts regardless of how brief the task appears.',
+    },
+  ]}
+/>
+
+## 4. Pocket Formula Sheet: Ten Core CMRP Equations
+
+Although CMRP leans heavier on applied judgment than pure calculus, the quantitative items that do appear are among the **easiest guaranteed points** on the exam once you separate numerator from denominator and track units cleanly. Ten foundational equations cover the vast majority of test calculations across four compact stations.
+
+**Station 1 — Risk & FMEA:** Start with `Risk = P × C` (probability times consequence) and `RPN = S × O × D`. Never rank corrective actions by RPN alone when a failure mode carries extreme safety severity (`S = 9` or `10`); high severity demands action even at low occurrence. For hidden protective devices, remember the failure-finding interval `FFI = 2 × U × MTBF`, where `U` represents target unavailability.
+
+**Station 2 — Reliability & OEE:** For repairable assets, `MTBF = Uptime ÷ Failures` uses active operating hours rather than calendar hours, while `MTTR = Repair Time ÷ Failures` captures hands-on repair duration. Inherent availability `Ai = MTBF ÷ (MTBF + MTTR)` is always greater than or equal to operational availability `Ao`, because `Ao` also absorbs spare-parts waits and permit delays. On production lines, `OEE = A × P × Q` multiplies rather than averages: scoring `90%` on each factor yields `72.9%`, not `90%`, while world-class performance hovers near `85%`.
+
+**Station 3 — Work Priority (RIME):** Ranking Index for Maintenance Expenditure multiplies equipment criticality by work class: `RIME = ECR × WCR`. On the exam, this neutralizes "whoever shouts loudest goes first" politics so a safety defect on a Class B asset can legitimately outrank a cosmetic task on Class A equipment.
+
+**Station 4 — Cost & Asset Value:** Track maintenance cost efficiency via `ERV% = (Annual Maint Cost ÷ RAV) × 100` (world-class heavy industry often targets **2% to 3%**). For capital and procurement trade-offs, evaluate (<TermDecoder client:load lang="en" term="LCC" fullName="Life Cycle Cost" plain="The complete ownership bill across acquisition, energy, maintenance, downtime losses, and end-of-life disposal." analogy="Comparing a car's sticker price against fifteen years of fuel, tires, insurance, and breakdowns." />) using `LCC = CapEx + OpEx + Maint + Downtime + Disposal`.
+
+<ExamFormulaCheatSheetVisual client:visible lang="en" />
+
+Work through a fast numerical check uniting `MTBF`, `MTTR`, and `Ai`: an industrial compressor logs **4,500 operating hours** over a year and experiences **3 unplanned failures** requiring **45 hours** of total active repair time. Dividing uptime by failures gives `MTBF = 4,500 ÷ 3 = 1,500 hours`. Dividing active repair time by failures gives `MTTR = 45 ÷ 3 = 15 hours`. Inherent availability becomes `Ai = 1,500 ÷ (1,500 + 15) = 99.01%`. If the prompt also mentions 30 extra hours spent waiting for a replacement valve, that logistics delay reduces `Ao` — never `MTTR` or `Ai`.
+
+<Callout type="tip">
+**Operating hours vs. calendar hours:** Whenever a stem provides a full year of 8,760 calendar hours alongside 760 planned shutdown hours, verify whether it asks for operating reliability (`MTBF`) or operational availability (`Ao`) before entering numbers into your calculator.
+</Callout>
+
+## 5. Readiness Compass & High-Leverage Study Plan
+
+A single headline score at the end of a mock exam tells you *whether* you passed, not *where* to spend your final study week. Pillar weighting changes the math completely: gaining 10 points inside **Equipment Reliability (P3, 30% weight)** lifts your overall score by **3.0 weighted points**, while the same 10-point jump in **Organization & Leadership (P4, 13% weight)** adds only **1.3 points**. Moving P3 from `55%` to `75%` alone rescues **6 full points** on your final exam result!
+
+That is why (<TermDecoder client:load lang="en" term="Weighted Leverage" fullName="Weighted Study-Leverage Formula" plain="Prioritizing study time by multiplying a pillar's remaining gap (100 minus score) by its official SMRP exam weight." analogy="Sending your leak-detection crew to the largest ruptured header before chasing a pinhole drip." />) follows one clean formula: `(100 − Score) × Weight`. Target the pillar carrying the largest remaining leverage first, guided by three clear readiness bands:
+
+- **Below 65% (Needs Deep Review):** Hold off on booking your official seat. Revisit the weak pillar's lessons, redo solved numerical examples and interactive visual tools, then retest in one week.
+- **65% to 75% (Close — Drill Weak Pillars):** Your core knowledge is solid, but subtle wording traps or formulas still leak points. Review every missed mock question and articulate *why* the winning choice outperforms the runner-up.
+- **75% and Above (Ready to Book Exam):** Hold this band consistently across two full timed attempts (150 minutes, zero distractions) and you are ready to schedule the official exam with confidence.
+
+<ExamReadinessCompassVisual client:visible lang="en" />
+
+<Callout type="tip">
+**Final 48-hour routine:** Stop cramming new chapters entirely. Spend one focused hour scanning the ten core equations and reviewing missed questions inside P3, P5, and P1, then prioritize two full nights of sleep. Calm focus during minutes 120 to 150 easily outweighs late-night memorization.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Your mock report shows 60% in P3 (30% weight) and 60% in P4 (13% weight). Which pillar deserves your study hours first?"
+  hint="Compare weighted gap = (100 − score) × pillar weight."
+  options={[
+    {
+      label: 'Target P3 first because its weighted gap equals 12.0 points versus 5.2 points in P4.',
+      isCorrect: true,
+      feedback: 'Exact strategic thinking. Every study hour in P3 delivers more than double the weighted score return of P4.',
+    },
+    {
+      label: 'Target P4 first because it has fewer questions and feels faster to finish.',
+      isCorrect: false,
+      feedback: 'That feels productive quickly, but it leaves far more recoverable exam points on the table.',
+    },
+  ]}
+/>
+
+## Today's Tool: Final Mock Exam Simulator
+
+Create a quiet testing setup mirroring real exam day: silence notifications and keep scratch paper plus a basic calculator beside you. Choose a 20-question sprint to warm up, a 50-question pacing block to build endurance, or the full official-ratio mock exam to test yourself under authentic conditions. The timer tracks 80 seconds per question automatically, and your pillar-by-pillar diagnostic report appears as soon as you finish.
 
 </LangSection>
 
@@ -153,39 +431,42 @@ Choose the full simulation (110 questions) for a realistic experience, or a shor
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الرحلة واستعدادك للانطلاق
 
-- **الامتحان**: 110 سيناريوهات في 150 دقيقة بتوزيع الركائز الرسمي، ولا خصم على الخطأ.
-- **الاستراتيجية**: إقصاء المستحيل، ثم ثلاث جولات زمنية، ثم تخمين الباقي — ولا سؤال فارغ.
-- **العقلية**: الاستباقي ينجح والتفاعلي يرسب؛ اختر إجابة مهندس الموثوقية لا فني الطوارئ.
-- **التقرير**: شخص ضعفك بالركيزة وراجعه بتركيز قبل أن تدفع رسوم التسجيل.
+- **إدارة الماراثون:** 110 أسئلة في 150 دقيقة (~82 ثانية للسؤال) عبر ثلاث جولات زمنية، مع تذكر أن **لا خصم على الإجابة الخاطئة** فلا تترك أي سؤال فارغاً.
+- **قمع الإقصاء:** اقرأ السطر الأخير أولاً، وأسقط الفخ التفاعلي وكلمات التطرف المطلقة (`ALWAYS / NEVER`) لرفع فرصتك من 25% إلى 50% فأكثر.
+- **عدسة SMRP:** السلامة فوق كل ضغط إنتاجي (`Safety Override`)، والأسباب الجذرية (`RCA`) والبيانات وتكلفة دورة الحياة (`LCC`) تتفوق دائماً على إطفاء الحرائق.
+- **بطاقة المعادلات:** أتقن المعادلات العشر الأساسية (`Risk`, `RPN`, `FFI`, `MTBF`, `MTTR`, `Ai`, `OEE`, `RIME`, `ERV%`, `LCC`) وتأكد من التمييز بين الساعات التشغيلية والتقويمية.
+- **بوصلة الجاهزية:** راجع الركيزة ذات أعلى فجوة موزونة أولاً (`P3` تمثل 30%، ثم `P5` بـ 23%، ثم `P1` بـ 20%) ولا تحجز قبل تجاوز **75%** بثبات.
 
 <StoryBridge
   variant="next"
   lang="ar"
-  stepLabel="COURSE COMPLETE • 21 / 21"
-  eyebrow="تمت الرحلة بنجاح!"
-  headline="كل الـ 21 درس بين إيديك الآن — ابدأ المحاكاة وتوكل على الله!"
-  body="بالتوفيق في امتحان CMRP الدولي. لو في أي ركيزة ظهر فيها ضعف في تقريرك، ارجع لها مباشرة وجرّب أدواتها التفاعلية تاني لحد ما تتخطى 70% بثقة تامة!"
+  stepLabel="GRADUATION • 22 / 22 COMPLETE"
+  eyebrow="أتممت كامل مسار CMRP على GridFix Academy"
+  headline="كل ركائز SMRP الخمس وأدواتها ومعادلاتها أصبحت الآن في يدك"
+  body="من تحليل الحرجية وويبول و RIME وتخطيط الأسبوع وحتى LOTO و MOC واليوم في محاكي الامتحان النهائي، بنيت أساس مهندس موثوقية محترف لا يعتمد على الحفظ. انطلق في المحاكي الكامل، واقرأ تقريرك الموزون بعين تحليلية، وعُد لأي ركيزة دون 75% حتى تدخل قاعة الامتحان الدولي وأنت واثق من اجتيازه من المحاولة الأولى."
 />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Summary
+## Capstone Summary & Exam-Day Readiness
 
-- **Exam:** 110 scenarios in 150 minutes, no penalty for guessing.
-- **Strategy:** elimination + 3 pacing rounds + proactive mindset.
-- **Diagnostic report:** target any pillar below 70%.
+- **Marathon Pacing:** 110 questions across 150 minutes (~82 seconds per item) in three disciplined passes — **zero guessing penalty**, so leave zero blanks.
+- **Elimination Funnel:** Read the last sentence first, drop reactive traps and absolute qualifiers (`ALWAYS / NEVER`), and lift selection odds from 25% to 50% and beyond.
+- **SMRP Lens:** Safety Override beats production pressure every time; root cause (`RCA`), condition monitoring (`CBM`), and life-cycle cost (`LCC`) beat firefighting.
+- **Formula Recall:** Master the ten core equations (`Risk`, `RPN`, `FFI`, `MTBF`, `MTTR`, `Ai`, `OEE`, `RIME`, `ERV%`, `LCC`) and separate operating hours from calendar hours.
+- **Readiness Compass:** Close the highest weighted gap first (`P3` = 30%, `P5` = 23%, `P1` = 20%) and aim for **75%+** consistently before booking your official seat.
 
 <StoryBridge
   variant="next"
   lang="en"
-  stepLabel="COURSE COMPLETE • 21 / 21"
-  eyebrow="Journey Complete!"
-  headline="All 21 interactive lessons are behind you — launch your simulation!"
-  body="Best of luck on your CMRP exam. Revisit any pillar under 70% in your diagnostic report until you pass with confidence!"
+  stepLabel="GRADUATION • 22 / 22 COMPLETE"
+  eyebrow="You Completed the Full CMRP Curriculum on GridFix Academy"
+  headline="All five SMRP pillars, live tools, and core equations are now at your fingertips"
+  body="From criticality, Weibull, RIME, and weekly scheduling through LOTO, MOC, and today's full mock simulator, you have built genuine reliability engineering judgment rather than rote memorization. Launch the full simulation, audit your weighted pillar report, sharpen any gap below 75%, and walk into exam day ready to pass on your first attempt."
 />
 
 </LangSection>
