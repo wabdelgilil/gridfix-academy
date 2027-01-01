@@ -221,6 +221,7 @@ export default function PumpCaseStudyVisual({
             <g
               style={{
                 transformOrigin: '185px 182px',
+                transformBox: 'view-box',
                 animation: `spin ${isCbm ? '3.5s' : '1.4s'} linear infinite`,
               }}
             >
@@ -317,6 +318,7 @@ export default function PumpCaseStudyVisual({
               <g
                 style={{
                   transformOrigin: '105px 96px',
+                  transformBox: 'view-box',
                   transform: `rotate(${needleAngle}deg)`,
                   transition: 'transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',
                 }}

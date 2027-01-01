@@ -206,6 +206,7 @@ export default function SixCurvesExplorer() {
             <svg
               viewBox="0 0 240 70"
               className="w-full"
+              style={{ direction: 'ltr' }}
               role="img"
               aria-label={`منحنى النمط ${active.letter}`}
             >
@@ -244,10 +245,17 @@ export default function SixCurvesExplorer() {
                 fontSize="7"
                 fill="#94a3b8"
                 textAnchor="end"
+                style={{ direction: 'rtl', unicodeBidi: 'plaintext' }}
               >
                 الوقت ←
               </text>
-              <text x="12" y="12" fontSize="7" fill="#94a3b8">
+              <text
+                x="12"
+                y="12"
+                fontSize="7"
+                fill="#94a3b8"
+                style={{ direction: 'rtl', unicodeBidi: 'plaintext' }}
+              >
                 احتمالية الفشل ↑
               </text>
             </svg>

@@ -5,18 +5,18 @@ station: station-cmrp-5
 number: "5.1"
 title: "الهيكل التنظيمي ومصفوفة RACI"
 titleEn: "Organizational Structure & RACI Matrix"
-minutes: 30
+minutes: 35
 order: 1
 objectives:
-  - "أن يشرح المتعلم أدوار مصفوفة المسؤوليات (RACI) الأربعة ويطبق قاعدة المساءل الواحد."
-  - "أن يقارن بين الهيكل المركزي واللامركزي والهجين ويحدد الأنسب لمنشأته."
-  - "أن يشرح مفهوم ملكية الأصل المشتركة وعلاقتها بشراكة الصيانة والتشغيل."
-  - "أن يطبق معدل الإشراف الميداني الصحي (6 إلى 8 فنيين للمشرف الواحد)."
+  - "أن يشرح المتعلم أدوار مصفوفة المسؤوليات (RACI) الأربعة ويطبق قاعدة المساءل الواحد مع تجنب الأنماط الثلاثة القاتلة."
+  - "أن يقارن بين الهيكل المركزي واللامركزي والهجين ويحدد الأنسب لحجم ومخاطر منشأته."
+  - "أن يطبق معدل الإشراف الميداني الصحي (6 إلى 8 فنيين للمشرف الواحد وبحد أقصى عملي 10)."
+  - "أن يبني جسراً عملياً للشراكة بين التشغيل والصيانة عبر ملكية الأصل المشتركة والفرق متعددة التخصصات."
 objectivesEn:
-  - "Explain the four RACI roles and apply the single-accountable rule."
-  - "Compare centralized, decentralized, and hybrid maintenance structures."
-  - "Explain shared asset ownership and the Maintenance-Operations partnership."
-  - "Apply the healthy span of control (6 to 8 technicians per supervisor)."
+  - "Explain the four RACI roles, apply the Single Accountable rule, and diagnose the three classic governance anti-patterns."
+  - "Compare centralized, decentralized, and hybrid maintenance structures and select the best fit for plant context."
+  - "Apply the healthy field span of control (6 to 8 technicians per supervisor, practical ceiling of 10)."
+  - "Build an effective Maintenance-Operations partnership using shared asset ownership and cross-functional teams."
 hasTool: true
 toolName: "أداة مصفوفة RACI"
 toolNameEn: "RACI Matrix Tool"
@@ -37,6 +37,10 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import RACIMatrix from '../../../components/islands/tools/cmrp/RACIMatrix.tsx';
 import RaciGovernanceVisual from '../../../components/islands/visuals/cmrp/RaciGovernanceVisual.tsx';
+import RaciSingleABalanceVisual from '../../../components/islands/visuals/cmrp/RaciSingleABalanceVisual.tsx';
+import OrgStructureMorphVisual from '../../../components/islands/visuals/cmrp/OrgStructureMorphVisual.tsx';
+import SpanOfControlVisual from '../../../components/islands/visuals/cmrp/SpanOfControlVisual.tsx';
+import AssetOwnershipBridgeVisual from '../../../components/islands/visuals/cmrp/AssetOwnershipBridgeVisual.tsx';
 import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
 
 <LangSection lang="ar">
@@ -45,80 +49,258 @@ import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
   variant="start"
   lang="ar"
   stepLabel="STEP 15 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — بداية المحطة الخامسة"
-  headline="حتى أحسن برنامج CMMS في العالم بيفشل لو محدش عارف مين المسؤول عن القرار!"
-  body="بعد ما بنينا الهندسة (1–2)، وخط الإنتاج (3)، ونظام الشغل اليومي (4)، جه دور أهم عنصر: الناس! في درس النهارده هنمنع خناقات «دي مش شغلانتي!» بمصفوفة RACI، وهنشوف إيه أحسن هيكل تنظيمي لمصنعك."
-  question="لو في ماتش كورة فيه 2 حراس مرمى بيأمروا الدفاع في نفس اللحظة، أو 30 لاعب تحت مدرب واحد... إيه النتيجة؟"
+  eyebrow="أين نحن في الرحلة؟ — بداية المحطة الخامسة: التنظيم والقيادة"
+  headline="في الدرس السابق 4.5 قِسنا الأداء بمؤشرات KPIs... لكن الأرقام وحدها لا تصلح مصنعاً يتنازع فيه الناس على الصلاحيات!"
+  body="بعد أن بنينا الإستراتيجية (المحطة 1)، وموثوقية التصنيع (المحطة 2)، وموثوقية الأصول (المحطة 3)، وإدارة العمل اليومية من الفرز حتى لوحات المؤشرات (المحطة 4)، وصلنا إلى العمود الفقري لكل منظومة صيانة ناجحة: البشر والحوكمة. في هذا الدرس ننهي عبارة «ليست مسؤوليتي!» عبر مصفوفة RACI، ونفهم كيف نختار الهيكل التنظيمي السليم، ونضبط نطاق الإشراف الميداني، ونحول علاقة التشغيل والصيانة من صراع مزمن إلى شراكة حقيقية."
+  question="تخيل مباراة كرة قدم فيها كابتنان يصرخان بأوامر متعارضة على نفس اللاعب، ومدرب واحد يتابع 20 لاعباً في آن واحد... هل سينجح الفريق ولو امتلك أغلى المعدات وأفضل خطط اللعب؟"
 />
 
-## 1. قبل المصنع: فريق الكورة وصاحب القرار الواحد!
+## 1. قبل أرض المصنع: تشبيه الملعب وقوة مصفوفة RACI
 
-في أي ماتش كورة، ممكن يكون فيه 10 لعيبة بيجروا وينفذوا — بس **كابتن واحد** بيتحاسب على التوجيه! في المصنع، الأداة اللي بترسم الحدود دي بالمسطرة اسمها <TermDecoder client:load lang="ar" term="RACI" fullName="Responsible, Accountable, Consulted, Informed" plain="جدول بسيط بيوضح في كل مهمة: مين ينفذ (R)، مين صاحب القرار الوحيد (A)، مين ناخد رأيه قبلها (C)، ومين نبلغه بعدها (I)." analogy="زي توزيع أدوار المطبخ: واحد بيطبخ، وواحد بس مسؤول عن الطبق النهائي." />.
+لو دخلتَ مصنعاً يعاني من توقفات متكررة رغم امتلاكه نظام CMMS حديثاً وفرق فنيين مهرة، فستكتشف غالباً سبباً خفياً لا يظهر في جداول الأعطال: ضبابية الأدوار. عند كل توقف حرج يبدأ السؤال نفسه في الاجتماع الصباحي: من كان يجب أن يعتمد عزل المعدة؟ من كان عليه أن يحسم كسر الجدول الأسبوعي؟ من كان مطلوباً منه إغلاق أمر الشغل؟ عندما تغيب الإجابة الواضحة يستهلك الفريق طاقته في تبرير المواقف بدلاً من إزالة السبب الجذري للعطل.
+
+التشبيه الأقرب لفهم هذه الفوضى هو ملعب كرة القدم. داخل الملعب يجري عدة لاعبين لتنفيذ الخطة، لكن في لحظة الضغط الحاسمة لا يجوز أن يصرخ كابتنان بتوجيهين متضادين للاعب يحمل الكرة؛ لأن اللاعب سيتردد لثانيتين ثم تسقط الكرة من بين قدميه. هذا تماماً ما يحدث داخل المصنع حين تتداخل صلاحيات الإنتاج والصيانة والمشتريات. والأداة القياسية المعتمدة من معهد إدارة المشاريع PMI وإطار SMRP لرسم هذه الحدود بدقة هي <TermDecoder client:load lang="ar" term="RACI Matrix" fullName="Responsible, Accountable, Consulted, Informed" plain="مصفوفة حوكمة تضع المهام الحرجة في الصفوف والأدوار الوظيفية في الأعمدة، وتحدد لكل تقاطع حرفاً يوضح هل الشخص منفّذ، أم صاحب القرار الوحيد، أم مستشار، أم مبلَّغ بالنتيجة." analogy="مثل خطة لعب مرسومة قبل المباراة توضح من يسدد، ومن القائد الوحيد الذي يوجه الخط، ومن يقدم النصيحة الفنية من الخط الجانبي." />.
 
 <Infographic
-  title="أدوار مصفوفة المسؤوليات RACI"
+  title="أدوار مصفوفة المسؤوليات RACI الأربعة"
   cols={4}
   items={[
-    { title: 'R — المنفذ', detail: 'من يقوم بالعمل الميداني بيده، ويجوز تعدد أصحابه في المهمة.', icon: '🛠️', color: 'brand' },
-    { title: 'A — المساءل', detail: 'شخص واحد فقط يملك القبول أو الرفض النهائي ويحمل المساءلة.', icon: '⚖️', color: 'rose' },
-    { title: 'C — المستشار', detail: 'خبير يؤخذ رأيه باتجاهين قبل القرار أو التنفيذ.', icon: '💡', color: 'sky' },
-    { title: 'I — المبلَّغ', detail: 'من تُشعره النتيجة باتجاه واحد بعد اكتمال المهمة.', icon: '📢', color: 'teal' },
+    { title: 'R — المنفّذ', detail: 'من ينجز العمل الميداني أو المكتبي فعلياً بيده؛ ويجوز وجود أكثر من منفّذ للمهمة الواحدة.', icon: 'R', color: 'sky' },
+    { title: 'A — المساءل', detail: 'شخص واحد فقط يملك صلاحية القبول أو الرفض النهائي ويتحمل المساءلة أمام الإدارة.', icon: 'A', color: 'rose' },
+    { title: 'C — المستشار', detail: 'خبير يُطلب رأيه الفني في تواصل ثنائي الاتجاه قبل اتخاذ القرار أو اعتماد الخطة.', icon: 'C', color: 'amber' },
+    { title: 'I — المبلَّغ', detail: 'طرف يُشعَر بالتقدم أو النتيجة في تواصل أحادي الاتجاه بعد التنفيذ دون إبطاء العمل.', icon: 'I', color: 'teal' },
   ]}
-  caption="لكل مهمة مساءل واحد فقط (قاعدة المساءل الواحد)؛ حرفا A أو أكثر في سطر واحد خطأ فادح في الحوكمة."
+  caption="الفرق الدقيق بين C و I هو اتجاه التواصل: استشارة قبل القرار باتجاهين، مقابل إبلاغ بعد الحدث باتجاه واحد."
 />
 
-<Callout type="warn">
-**قاعدة المساءل الواحد:** لما يكون الجميع مسؤولاً، محدش بيبقى مسؤول فعلياً! حرفين **(A)** في سطر واحد = خطأ فادح في الحوكمة.
+<RaciGovernanceVisual client:visible lang="ar" />
+
+الخلط الشائع في المصانع يقع بين مفهومي المنفّذ والمساءل. المنفّذ قد يكون فنياً ميكانيكياً يستبدل مانع التسرب، أو مخطط صيانة يبني حزمة العمل، أو فريقاً كاملاً من الكهربائيين والميكانيكيين يعملون معاً على عمرة ضاغط. أما <TermDecoder client:load lang="ar" term="Accountable (A)" fullName="Single Final Decision Owner" plain="صاحب السلطة النهائية الوحيد الذي يوقّع على القبول أو الرفض، ويُحاسَب على نجاح المهمة أو فشلها حتى لو لم يحمل المفتاح بيده." analogy="مثل رئيس الطهاة الذي يتذوق كل طبق قبل خروجه للضيوف؛ الطباخ نفّذ (R)، لكن رئيس الطهاة يتحمل النتيجة (A)." /> فهو نقطة الحسم التي تتوقف عندها سلسلة التبرير.
+
+ومن الأخطاء التنظيمية أيضاً إغراق العمود بحروف الاستشارة (C) لكل إدارة في المصنع بدافع المجاملة. كل حرف (C) إضافي يعني توقفاً مؤقتاً للقرار انتظاراً لملاحظات جديدة ومناقشة ثنائية الاتجاه. لذلك يقتصر دور (C) على من يمتلك خبرة فنية تؤثر فعلاً في سلامة القرار، بينما يُوضع بقية المعنيين في خانة <TermDecoder client:load lang="ar" term="Consulted vs Informed" fullName="Two-Way Input vs One-Way Notification" plain="المستشار (C) يتبادل النقاش الفني قبل اعتماد الخطوة، أما المبلَّغ (I) فيصله ملخص واضح بعد التنفيذ ليبقى على اطلاع دون تحويله إلى بوابة تعطيل." analogy="مثل مهندس التربة الذي يُستشار قبل صب الأساسات (C)، ومالك الشقة المجاورة الذي يُبلَّغ بموعد العمل (I)." />.
+
+### كيف تبني مصفوفة RACI دون أن تغرق المصنع في البيروقراطية؟
+
+كثير من إدارات الصيانة تتحمس لمصفوفة RACI ثم تحوّلها إلى ملف ضخم يضم مئة صف من المهام التفصيلية اليومية، فتنتهي المصفوفة في درج المكتب دون أن يقرأها أحد. المنهج العملي الذي تنجح به المصانع عالية الموثوقية يبدأ بالتركيز على **أهم 8 إلى 12 عملية متكررة يظهر فيها الاحتكاك الفعلي** بين الإدارات، مثل اعتماد الجدول الأسبوعي، وكسر الجدول للطوارئ، وتسليم المعدات والعزل، وتخطيط حزم العمل، وطلب قطع الغيار الحرجة، وقيادة تحليل الأسباب الجذرية (RCA)، وإغلاق أوامر الشغل في نظام CMMS.
+
+بعد حصر هذه العمليات تُعقد جلسة عمل واحدة مدتها تسعون دقيقة تجمع مشرفي التشغيل والصيانة والمخطط وممثل السلامة والمخازن. يُملأ كل صف بصراحة كاملة مع التوقف الفوري عند أي صف يتصارع فيه طرفان على حرف (A)؛ لأن ذلك الكشف المبكر هو القيمة الحقيقية للتمرين. وبعد الاتفاق تُنشر المصفوفة في لوحة اجتماع التخطيط الأسبوعي وتُراجع كل ستة أشهر أو عند حدوث تغيير تنظيمي مهم في المصنع.
+
+<Callout type="myth" title="خرافة شائعة: التوقيع الجماعي يرفع الجودة ويحمي القرار">
+كثيراً ما يُقال في الاجتماعات إن وضع اسم مديرين معاً في خانة (A) يضمن تعاوناً أفضل. الواقع الصناعي يثبت العكس تماماً؛ فالمساءلة المشتركة بين شخصين تعني عند أول أزمة أن كل طرف يظن أن الآخر هو المسؤول عن المتابعة. التعاون الحقيقي يُبنى عبر تعيين (C) للمشاركة الفنية قبل القرار مع الإبقاء على (A) واحد فقط يحسم النتيجة.
+</Callout>
+
+## 2. قاعدة المساءل الواحد وميزان الأنماط القاتلة
+
+تنص قاعدة PMI وSMRP الصارمة على معادلة حوكمة بسيطة لكنها صارمة: في كل صف داخل المصفوفة يجب أن يتحقق شرطان معاً: **مساءل واحد فقط (`A = 1`) ومنفّذ واحد على الأقل (`R >= 1`)**. أي خروج عن هذه القاعدة يُنتج أحد الأنماط الثلاثة القاتلة التي تُفشل برامج الصيانة قبل أن تبدأ:
+
+- **صفر مساءل (`Zero A` — مهمة يتيمة):** توجد أيادٍ تعمل ومستشارون يعلقون، لكن لا يوجد شخص واحد يملك سلطة اعتماد النتيجة أو إغلاق النقاش عند الخلاف. النتيجة عملية تظل معلّقة بين الإدارات إلى أجل غير مسمى.
+- **مساءلان فأكثر (`2+ A` — شد حبل على السلطة):** يرفع أكثر من مدير راية القرار في آن واحد. يتوقف المنفّذون حائرين بين أولويات متعارضة، وتتحول مراجعات الأداء إلى مسرح لتبادل الاتهامات.
+- **صفر منفّذ (`Zero R` — لجنة كلام بلا فعل):** مساءل ومستشارون ومبلَّغون كثيرون، لكن لا يوجد اسم واحد يحمل المفتاح الميداني أو يكتب التقرير ويُقفل الأمر في CMMS. تخرج اجتماعات التحسين بتوصيات أنيقة تبقى حبيسة المحاضر.
+
+<RaciSingleABalanceVisual client:visible lang="ar" />
+
+<Callout type="example" title="مثال مصنعي محلول: اعتماد الجدول الأسبوعي وكسر الجدول">
+في مصنع معالجة مياه يعمل على مدار الساعة، أرادت الإدارة إنهاء الجدل الأسبوعي حول موعد إيقاف المضخات الاحتياطية. طُبقت مصفوفة RACI على خمس عمليات رئيسة: في «اعتماد الجدول الأسبوعي»، أُسند دور (A) لمدير التشغيل باعتباره صاحب الأصل الذي يملك تسليم المعدة للإنتاج، ودور (R) لمشرف الصيانة لإعداد التنسيق النهائي، و(C) لمخطط الصيانة، و(I) لمدير المصنع والفنيين. أما في «إعداد حزمة العمل المخططة»، فانتقل دور (R) إلى المخطط ودور (C) إلى الفني الحرفي لإدخال خبرته الميدانية، بينما بقي مشرف الصيانة مساءلاً (A) عن جاهزية الفريق للخطة. خلال ستة أسابيع تلاشت الشكاوى الصباحية حول من سمح بتأجيل المهمة.
+</Callout>
+
+<RACIMatrix client:load lang="ar" />
+
+لاحظ في مصفوفة المختبر أعلاه أن الحرف (A) لا يُثبَّت في عمود مدير المصنع لكل الصفوف. تثبيت جميع حروف (A) عند قمة الهرم يخلق عنق زجاجة إدارياً يبطئ المصنع كله. القاعدة المهنية هي تفويض المساءلة (A) إلى أقرب منصب يملك المعلومة والصلاحية الفعلية لحسم القرار: مشرف التشغيل لاعتماد تسليم الأصول وكسر الجدول، ومشرف الصيانة لإدارة التنفيذ وجودة الإغلاق، ومدير المصنع لقرارات التغيير الكبرى أو جلسات التحليل متعدد التخصصات عالية المخاطر.
+
+ولا يتوقف اختبار الحوكمة عند الأسطر الأفقية وحدها؛ بل يفيد أيضاً قراءة المصفوفة عمودياً لاكتشاف الاختناقات البشرية. إذا رأيت عمود «مشرف الصيانة» مملوءاً بعشرة حروف (A) وثمانية حروف (R)، فهذا مؤشر مباشر على أنه سيختنق تحت عبء القرارات والتوقيعات ولن يجد وقتاً للنزول إلى أرض المصنع. وإذا رأيت عموداً كاملاً مملوءاً بشرطات فارغة أو حرف (I) فقط في جميع العمليات، فاسأل نفسك: هل يشارك هذا الدور فعلاً في سلسلة القيمة؟ المراجعة العمودية والأفقية معاً تحوّل المصفوفة من جدول نظري إلى خريطة توازن حقيقية للطاقة والصلاحيات داخل المنشأة.
+
+كذلك تظهر قوة التفويض الواضح في المواقف الحساسة مثل **تصاريح العمل والعزل (LOTO)** وكسر الجدول الأسبوعي. عندما يطلب مشغل خط إنتاج إيقاف عمل وقائي مجدول لإصلاح تهريب طفيف في معدة أخرى، تحسم مصفوفة RACI الموقف خلال دقائق: يُفحَص الطلب وفق معيار الحرجية والسلامة، ثم يصدر صاحب (A) قراراً موثقاً ومبرراً في CMMS بدلاً من ضغوط هاتفية جانبية لا تترك أثراً ولا تُقاس ضمن مؤشر الالتزام بالجدول.
+
+<Callout type="warn" title="فخ امتحان CMRP: من هو المساءل عن الجدول الأسبوعي؟">
+يركّز اختبار CMRP على التمييز الدقيق بين «مخطط الصيانة» و«صاحب الأصل». المخطط يعدّ حزم العمل ويقترح الجدول، لكنه لا يملك صلاحية إيقاف خط إنتاج يعمل بكامل طاقته. في سؤال الامتحان حول اعتماد الجدول الأسبوعي أو الإذن بكسر الجدول لطوارئ غير حرجة، تكون المساءلة (A) لصاحب التشغيل أو الإنتاج، ما لم يحدد السؤال حالة سلامة وشيكة تتطلب إيقافاً فورياً.
 </Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="في مصفوفة RACI لمهمة «اعتماد الجدول الأسبوعي»، اتكتب حرف (A) تحت مدير الصيانة وحرف (A) كمان تحت مدير الإنتاج. إيه المشكلة؟"
-  hint="افتكر قاعدة المساءل الواحد (Single Accountable)!"
+  question="راجع فريق موثوقية مصفوفة RACI لمبادرة معالجة عطل ضاغط متكرر، فوجد: مدير المصنع (A)، مهندس التشغيل (C)، مهندس الموثوقية (C)، السلامة (C)، والعمليات (I). بعد شهرين لم تُنفَّذ توصية واحدة. ما التشخيص الأدق؟"
+  hint="افحص شرط التنفيذ الأساسي بجانب قاعدة المساءل الواحد!"
   options={[
     {
-      label: 'ممتاز، ده معناه تعاون مشترك بين الاتنين!',
+      label: 'الخطأ وجود مدير المصنع كـ (A) وحيد، ويجب إضافة مديرين آخرين معه.',
       isCorrect: false,
-      feedback: 'لأ! ده معناه لما الجدول يقع، كل واحد هيرمي اللوم على التاني. في كل سطر لازم (A) واحد بس.',
+      feedback: 'وجود مساءل واحد أمر سليم تماماً؛ إضافة مساءلين آخرين تخلق تضارب سلطة ولا تحل غياب التنفيذ.',
     },
     {
-      label: 'خطأ حوكمة فادح — لازم مساءل واحد فقط لكل مهمة.',
+      label: 'الخطأ وقوع نمط «صفر منفّذ» (Zero R)؛ إذ غاب الشخص المكلَّف بتنفيذ التوصيات وإغلاقها فعلياً.',
       isCorrect: true,
-      feedback: 'ممتاز! المساءل (A) شخص واحد بس (والطرف التاني يكون C مستشار أو I مبلّغ).',
+      feedback: 'أحسنت! الحوكمة السليمة تتطلب مساءلاً واحداً (1 A) ومنفّذاً واحداً على الأقل (R).',
+    },
+    {
+      label: 'المشكلة في كثرة حروف (C) التي تمنع قانونياً تنفيذ أي تعديل هندسي.',
+      isCorrect: false,
+      feedback: 'الاستشارة الفنية مهمة في RCA، لكنها لا تغني عن تعيين منفّذ (R) مسؤول عن التنفيذ.',
     },
   ]}
 />
 
-## 2. الهياكل التنظيمية: المركزي vs اللامركزي vs الهجين
+## 3. اختيار الهيكل التنظيمي: المركزي أم اللامركزي أم الهجين؟
 
-- **المركزي:** كل الفنيين في ورشة واحدة (توحيد المهارات والأدوات، لكن استجابة أبطأ).
-- **اللامركزي:** فرق مناطق جنب خطوط الإنتاج (استجابة سريعة، لكن تكرار أدوات ومعايير مختلفة).
-- **الهجين (أفضل ممارسة!):** فرق مناطق سريعة للطوارئ اليومية + تخطيط وموثوقية وورش تخصصية مركزية!
+بعد حسم الأدوار داخل المهام، نحتاج إلى ترتيب الفرق نفسها على خريطة المصنع. لا يوجد هيكل واحد يناسب ورشة صغيرة من 8 فنيين وفي الوقت نفسه مجمعاً بتروكيميائياً يمتد على عدة كيلومترات. تعتمد أدبيات SMRP ثلاثة نماذج رئيسة:
 
-<RaciGovernanceVisual client:visible lang="ar" />
+1. **<TermDecoder client:load lang="ar" term="Centralized Maintenance" fullName="Centralized Functional Structure" plain="تجميع كل الفنيين والتخطيط والورش في مركز واحد يخدم المصنع بأكمله حسب الطلب." analogy="مثل مطعم يجمع كل الطهاة في مطبخ رئيسي واحد يخدم كل الصالات." />:** يتميز بتوحيد المعايير والإجراءات، والاستغلال الأمثل للعدد التخصصية باهظة الثمن مثل أجهزة المحاذاة بالليزر أو تحليل الاهتزازات، وسهولة تعويض الإجازات. عيبه الأساسي يظهر في المنشآت الواسعة، حيث تلتهم رحلات المشي والتنقل من الورشة المركزية إلى الخطوط البعيدة نسبة كبيرة من زمن المفتاح الفعلي.
+2. **<TermDecoder client:load lang="ar" term="Decentralized Maintenance" fullName="Area-Based Maintenance Structure" plain="توزيع فرق الصيانة مباشرة داخل مناطق الإنتاج بحيث يتبع كل فريق منطقته يومياً." analogy="مثل وضع محطة إطفاء صغيرة داخل كل حي سكني للوصول الفوري." />:** يمنح استجابة فائقة السرعة للأعطال اليومية ويمنح الفني معرفة عميقة بحساسية آلات منطقته. لكنه يواجه خطر التحوّل إلى جزر معزولة؛ فتتكرر مخازن العدد الاحتياطية بين المناطق، وتتباين جودة العمل وإجراءات السلامة، وتفقد الإدارة المرونة في نقل الفائض من منطقة هادئة إلى منطقة تشهد توقفاً حرجاً.
+3. **<TermDecoder client:load lang="ar" term="Hybrid Structure" fullName="Core + Area Best-Practice Model" plain="دمج فرق مناطق رشيقة للطوارئ والأعمال اليومية القريبة، مع قلب مركزي يضم التخطيط والجدولة وهندسة الموثوقية وورشة العمرات." analogy="مثل مستشفى يضع فرق إسعاف سريعة في كل قسم، مع مختبر تحاليل وأشعة وجراحة تخصصية مركزية موحدة." />:** توصي معظم المنشآت الناضجة بهذا النموذج لأنه يوازن بين السرعة الميدانية والانضباط الهندسي.
 
-## 3. شراكة التشغيل والصيانة و<TermDecoder client:load lang="ar" term="Span of Control" fullName="Supervisor Span of Control" plain="عدد الفنيين اللي المشرف الميداني الواحد يقدر يشرف عليهم بكفاءة وأمان — الصحي في الصيانة من 6 إلى 8 فنيين (وبحد أقصى 10)." analogy="زي مدرس في فصل: لو معاه 8 طلاب بيتابع الكل، لو معاه 40 بيمضي ورق وبس." />
+<OrgStructureMorphVisual client:visible lang="ar" />
 
-الانتقال من ثقافة «أنا بشغّل وإنت تصلّح» إلى **ملكية الأصل المشتركة** هو اللي بيحمي المصنع.
+| معيار المقارنة | المركزي | اللامركزي (المناطق) | الهجين (الأفضل) |
+| :--- | :--- | :--- | :--- |
+| سرعة الاستجابة للأعطال اليومية | بطيئة في المواقع الواسعة | سريعة جداً داخل المنطقة | سريعة بفضل فرق المناطق |
+| توحيد المعايير وإجراءات العزل | مرتفع وسهل الضبط | معرض للتباين بين المناطق | مرتفع عبر المركز الموحد |
+| تكرار الأدوات والمخزون | منخفض وكفاءة عالية | مرتفع بسبب الجزر المنعزلة | متوازن ومنضبط |
+| عمق التخطيط وهندسة الموثوقية | قوي ومتخصص | ضعيف ومشتت | قوي ومرتبط بالمناطق |
+
+<Callout type="tip" title="متى يكون الهيكل المركزي وحده خياراً منطقياً؟">
+إذا كانت منشأتك مدمجة جغرافياً (مسافة المشي من الورشة إلى أبعد أصل لا تتجاوز دقائق معدودة) وعدد الفنيين محدوداً، فإن الهيكل المركزي يحافظ على كفاءة العمالة والأدوات دون تعقيد إداري غير مبرر. الحاجة إلى التحول نحو النموذج الهجين تتصاعد مع اتساع مساحة المصنع وتعدد خطوط الإنتاج وتنوع المخاطر التشغيلية.
+</Callout>
+
+### كيف تختار وتنفّذ التحول إلى النموذج الهجين بأقل مقاومة؟
+
+لا يتم الانتقال من اللامركزية المعزولة إلى النموذج الهجين بقرار مفاجئ يُلغي فرق المناطق بين ليلة وضحاها؛ لأن ذلك يثير قلق مديري الإنتاج من فقدان سرعة الاستجابة التي اعتادوها. المسار الآمن يبدأ أولاً بتحديد واضح للوظائف التي يجب توحيدها مركزياً: **التخطيط والجدولة، وهندسة الموثوقية (CBM / RCA)، وإدارة قطع الغيار الحرجة، وورشة العمرات التخصصية**. أما فرق الاستجابة اليومية والأعمال الوقائية الروتينية فتبقى متمركزة قرب خطوط الإنتاج التي تعرف تفاصيلها جيداً.
+
+أكبر عقبة في هذا التحول تكون نفسية وإدارية لا هندسية. عندما يرى مشرف المنطقة أن فريق التخطيط أصبح يتبع إدارة مركزية، قد يظن أنه فقد صلاحياته على ترتيب أولويات يومه. هنا يعود دور مصفوفة RACI لتطمئن الجميع: مشرف الإنتاج يظل شريكاً أساسياً ومساءلاً عن تسليم المعدات وإقرار أولويات التشغيل، بينما تتولى الإدارة المركزية ضمان جاهزية حزم العمل وتوحيد جودة التنفيذ ومنع تكرار شراء المعدات التخصصية في كل زاوية من زوايا المصنع. بهذه الصيغة يحصل المصنع على سرعة الفريق المحلي وقوة المعيار الموحّد معاً.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="مشرف صيانة واحد ماسك 30 فني موزعين على 3 مباني. إيه الأثر المتوقع؟"
-  hint="المعدل الصحي 6 إلى 8 فنيين لكل مشرف!"
+  question="مجمع صناعي يضم 3 خطوط إنتاج متباعدة، ويعاني حالياً من تكرار شراء نفس أجهزة الفحص في كل خط واختلاف طرق الإغلاق داخل CMMS. أي هيكل يعالج هذه المشكلة دون إبطاء الاستجابة اليومية؟"
+  hint="تحتاج جمع السرعة القريبة من الخطوط مع مركزية التوحيد والخبرات!"
   options={[
     {
-      label: 'توفير ممتاز في رواتب المشرفين بدون أي تأثير.',
+      label: 'الاستمرار في اللامركزية المعزولة مع رفع ميزانية كل منطقة لشراء أجهزة إضافية.',
       isCorrect: false,
-      feedback: 'غلط! الإشراف بيتحول لتوقيع ورق فقط، فبينهار الأمان وزمن المفتاح وجودة الشغل.',
+      feedback: 'هذا يضاعف الهدر ويعمق تباين المعايير بين الخطوط الثلاثة.',
     },
     {
-      label: 'هبوط حاد في السلامة وجودة التركيب وزمن المفتاح.',
+      label: 'التحول إلى الهيكل الهجين: إبقاء فرق مناطق سريعة وتوحيد التخطيط والموثوقية والعدد الخاصة مركزياً.',
       isCorrect: true,
-      feedback: 'صح! العمل الحرج محتاج مشرف حاضر في الميدان يتحقق من العزل والجودة (6–8 فنيين للمشرف).',
+      feedback: 'اختيار دقيق! يحفظ سرعة الاستجابة الميدانية ويزيل التكرار وتشتت المعايير.',
+    },
+    {
+      label: 'إلغاء جميع فرق المناطق وإلزام كل فني بالمشي كيلومتراً لكل بلاغ بسيط.',
+      isCorrect: false,
+      feedback: 'المركزية الصرفة في موقع متباعد تخفض زمن المفتاح وتبطئ الاستجابة التشغيلية.',
     },
   ]}
+/>
+
+## 4. نطاق الإشراف الميداني: كم فنياً يستطيع المشرف قيادته بأمان؟
+
+حتى لو صممتَ هيكلاً هجيناً أنيقاً ورسمتَ مصفوفة RACI على الجدار، فإن التنفيذ الميداني ينهار عندما يتجاوز <TermDecoder client:load lang="ar" term="Span of Control" fullName="Direct Supervisor-to-Technician Ratio" plain="عدد الفنيين الذين يرفعون تقاريرهم مباشرة إلى مشرف صيانة ميداني واحد؛ والمعدل الصحي في الصيانة الصناعية هو 6 إلى 8 فنيين، وبحد أقصى عملي لا يتجاوز 10." analogy="مثل مدرب في صالة تمرين: يراقب أسلوب التنفيذ الصحيح لسبعة رياضيين بدقة، لكنه عند 20 رياضياً يكتفي بتسجيل الحضور فقط." /> الحدود البشرية الواقعية.
+
+لماذا لا يجوز مقارنة مشرف الصيانة الميداني بمدير مكتب إداري يدير 18 موظفاً يعملون على مكاتب متجاورة؟ لأن عمل الصيانة موزع جغرافياً داخل بيئة صناعية عالية المخاطر. المشرف الفعّال يحتاج إلى زيارة مواقع العمل، والتحقق من سلامة العزل الكهربائي والميكانيكي، وإزالة العوائق أمام الفريق (تأخر تصريح أو قطعة غيار)، ومراجعة جودة الشد والمحاذاة قبل إعادة تشغيل المعدة، وتوجيه الفنيين الجدد عملياً.
+
+<SpanOfControlVisual client:visible lang="ar" />
+
+عندما يتوسع النطاق إلى 15 أو 20 فنياً لكل مشرف، يحدث تحوّل خطير وصامت: ينسحب المشرف تدريجياً من أرض المصنع إلى خلف شاشة الحاسوب لتوقيع أوامر الشغل وإطفاء الشكاوى الهاتفية. هنا تنقطع خطوط المتابعة الميدانية، وتزداد أخطاء إعادة العمل، ويبدأ زمن المفتاح في التراجع رغم أن الشركة تظن أنها «وفّرت» راتب مشرف إضافي.
+
+<Callout type="example" title="مثال حسابي سريع لتخطيط عدد المشرفين">
+افترض أن مصنعاً يضم 42 فنياً ميدانياً يعملون في نوبات ومناطق مختلفة. إذا اعتمدت الإدارة معدل 14 فنياً للمشرف الواحد، فستحتاج إلى 3 مشرفين فقط، لكن كل مشرف سيواجه عبئاً إدارياً يمنعه من المعاينة اليومية لمواقع العمل الحرجة. أما عند تطبيق المعيار الصحي (7 فنيين للمشرف الواحد)، فسيحتاج المصنع إلى 6 مشرفين ميدانيين قادرين على قيادة السلامة والجودة يومياً. الفرق في تكلفة الرواتب يتقلص سريعاً أمام قيمة تفادي توقف واحد غير مخطط أو حادث سلامة جسيم.
+</Callout>
+
+ويؤكد نموذج نظام إنتاج تويوتا في كتاب جيفري لايكر (*The Toyota Way*) أن القادة الميدانيين في الصف الأول يشكّلون حجر الزاوية في اكتشاف الانحرافات مبكراً وتطوير مهارات الفريق في موقع العمل الحقيقي، وهو ما يستحيل تحقيقه عندما يُغرق المشرف بعشرات المرؤوسين المتباعدين.
+
+### العوامل الميدانية التي تحدّد مكانك داخل نطاق 6 إلى 8 فنيين
+
+ليست كل بيئات الصيانة متشابهة؛ فقد ينجح مشرف كفء في إدارة 9 إلى 10 فنيين داخل ورشة نظيفة مدمجة ذات أعمال متكررة روتينية، بينما يصبح 6 فنيين هو السقف الآمن في وحدة بتروكيميائية عالية الخطورة تضم فرقاً متعددة التخصصات وتحتاج تصاريح عمل معقدة ومراقبة صارمة. وتُضبط النسبة الدقيقة وفق أربعة عوامل واقعية:
+
+- **تبعثر المواقع الجغرافية:** كلما اتسعت المسافة بين أماكن العمل، زاد زمن انتقال المشرف للمعاينة الميدانية وانخفض العدد الآمن الذي يستطيع متابعته.
+- **وجود مخطط صيانة متفرغ:** إذا اضطر المشرف للبحث عن القطع وكتابة الخطوات بنفسه، يتآكل وقته الإشرافي سريعاً؛ أما وجود مخطط مستقل فيعيد المشرف إلى الميدان.
+- **نسبة الأعمال الطارئة والتعديلات:** المصانع التي تعيش في حالة إطفاء حرائق مستمر تستهلك طاقة إشرافية مضاعفة مقارنة بالمصانع المنضبطة بالجدول الأسبوعي.
+- **مستوى خبرة الفريق:** الفرق الجديدة أو التي تضم عدداً كبيراً من المقاولين تحتاج توجيهاً ومراقبة جودة أكثر كثافة من الفرق المستقرة ذات الخبرة الطويلة.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مصنع يضم 24 فني صيانة موزعين على منطقتين متجاورتين، والإدارة تريد الحفاظ على نطاق إشراف صحي وفق معيار 6 إلى 8 فنيين للمشرف. كم مشرفاً ميدانياً يحتاج المصنع؟"
+  hint="اقسم عدد الفنيين على النطاق الصحي 6 إلى 8 فنيين للمشرف."
+  options={[
+    {
+      label: 'مشرف واحد فقط يكفي لأن المنطقتين متجاورتان.',
+      isCorrect: false,
+      feedback: 'نسبة 1 إلى 24 تفوق السقف العملي بمرتين ونصف وتقضي على الرقابة الميدانية.',
+    },
+    {
+      label: '3 إلى 4 مشرفين ميدانيين (بمعدل 6 إلى 8 فنيين لكل مشرف).',
+      isCorrect: true,
+      feedback: 'حساب سليم: 24 ÷ 8 = 3 مشرفين كحد أدنى صحي، و24 ÷ 6 = 4 مشرفين لتغطية أوسع.',
+    },
+    {
+      label: '12 مشرفاً بمعدل مشرف واحد لكل فنيين اثنين.',
+      isCorrect: false,
+      feedback: 'هذا يضخم التكلفة الإدارية بلا داعٍ ويصغر النطاق دون الحاجة الميدانية.',
+    },
+  ]}
+/>
+
+## 5. شراكة التشغيل والصيانة: من جدار اللوم إلى ملكية الأصل المشتركة
+
+أخطر شرخ تنظيمي داخل أي منشأة صناعية ليس بين المهندس والفني، بل بين قسمي التشغيل والصيانة. في المصانع التقليدية يعيش القسمان على جزيرتين منفصلتين: التشغيل يُقاس بكمية الإنتاج اليومي فقط ولو على حساب إجهاد المعدة، والصيانة تُحاسَب على خفض الميزانية وتُستدعى فقط بعد وقوع الكارثة. والنتيجة الحتمية عبارة تتكرر في كل أروقة المصنع: «أنا أشغّل، وأنت تصلّح!».
+
+لردم هذه الفجوة توصي معايير SMRP بتبني ثقافة <TermDecoder client:load lang="ar" term="Shared Asset Ownership" fullName="Maintenance & Operations Partnership" plain="إلغاء الحواجز بين التشغيل والصيانة عبر توحيد أهداف القياس (مثل OEE والسلامة) وتقاسم المسؤولية عن صحة الأصل طوال دورة حياته." analogy="مثل فريق قيادة طائرة ومهندسيها الأرضيين؛ لا يهم من يقود ومن يفحص إن كانت سلامة الرحلة هي المقياس الوحيد للجميع." />. وتُفعَّل هذه الشراكة عملياً عبر ركيزتين:
+
+- **الموثوقية بقيادة المشغل (ODR / TPM):** المشغل هو الشخص الذي يرى الآلة ويسمع صوتها ويشم رائحة ارتفاع الحرارة ثماني ساعات يومياً. عند تمكينه من الفحص الأساسي والتنظيف والتشحيم الأولي والإبلاغ المبكر عن أي تغير غير معتاد، يتحول من متفرج إلى خط دفاع أول يحمي الأصل قبل استفحال العطل.
+- **الفرق متعددة التخصصات (Cross-Functional Teams):** عند دراسة نمط عطل حرج عبر FMEA أو تحليل الأسباب الجذرية (RCA)، يجلس مشغل الإنتاج وفني الصيانة ومهندس الموثوقية ومسؤول السلامة حول طاولة واحدة. كل طرف يضيف زاوية رؤية لا يراها الآخر، فيولد الحل النهائي قابلاً للتنفيذ ومقبولاً من الجميع.
+
+<AssetOwnershipBridgeVisual client:visible lang="ar" />
+
+### خطة عملية من ثلاث خطوات لبناء الشراكة خلال أول تسعين يوماً
+
+تتحول الشراكة بين التشغيل والصيانة من شعار في العروض التقديمية إلى واقع ملموس عندما تبدأ المنشأة بخطوات صغيرة قابلة للقياس بدلاً من حملات توعية عامة:
+
+1. **ابدأ بأصل واحد حرج ومتكرر الأعطال:** اختر مضخة أو ناقلاً يزعج المشغلين والصيانة معاً، وشغّل عليه برنامج فحص يومي مشترك يعتمد على ملاحظات حسية واضحة (صوت، حرارة، تسرب، نظافة، ومستوى زيت).
+2. **اجعل الاجتماع الصباحي منصة مشتركة لا محكمة لوم:** اسأل السؤال المزدوج يومياً: هل سلّم التشغيل المعدة للصيانة في الموعد المتفق عليه؟ وهل أنجزت الصيانة الإصلاح ضمن النافذة الزمنية والجودة المطلوبة؟ هذا التوازن يثبت جسر الشراكة فوق نهر الأعطال عملياً.
+3. **احتفل بالأعطال التي مُنعت معاً:** عندما يبلغ مشغل عن بداية اهتزاز غير معتاد في محمل فيتم تغييره في توقف مخطط بسيط قبل تلف العمود، يُكرَّم المشغل وفني الصيانة أمام الفريقين كقصة نجاح واحدة. هكذا يتبدد شعار «أنا أشغّل وأنت تصلّح» ليحل مكانه مبدأ واحد: **نحن نحافظ على موثوقية هذا المصنع معاً**.
+
+### هل يجب دمج إدارتي التشغيل والصيانة تحت مدير واحد لتحقيق الشراكة؟
+
+ليس بالضرورة. بعض الشركات الكبرى تدمج الإدارة الميدانية للمنطقة تحت مدير واحد للتشغيل والصيانة، لكن كثيراً من المصانع العالمية تحقّق شراكة ممتازة مع بقاء القسمين مستقلين تنظيمياً؛ لأن السر الحقيقي ليس في رسم الصناديق على الهيكل، بل في **وحدة مؤشرات الأداء ووضوح مصفوفة RACI وشفافية الاجتماع اليومي**. حين تتقاسم الإدارتان هدف الإتاحة التشغيلية وسلامة الفريق، يذوب الجدار التنظيمي تلقائياً حتى دون دمج إداري.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مصنع أغذية، يشكو مشرف الصيانة من رفض المشغلين إجراء الفحص البصري اليومي ومراقبة مستوى الزيت قائلين إنها «وظيفة الصيانة». ما الخطوة الأذكى لترسيخ شراكة حقيقية؟"
+  hint="فكر في توحيد المؤشرات وبناء خط الدفاع الأول عبر ODR بدل فرض العقوبات."
+  options={[
+    {
+      label: 'إلزام المشغلين بتوقيع تعهدات عقابية مع إبقاء أهداف التشغيل مقاسة بكمية الإنتاج فقط.',
+      isCorrect: false,
+      feedback: 'الأهداف المتعارضة تهزم أي تعهد إداري وتزيد حدة الجدار بين الفريقين.',
+    },
+    {
+      label: 'توحيد مؤشرات الأداء (OEE والسلامة)، وتدريب المشغلين على فحص ODR بسيط على أصل تجريبي واحد، وإشراكهم في فرق RCA.',
+      isCorrect: true,
+      feedback: 'أحسنت! توحيد المقياس وإظهار القيمة العملية على أصل واحد يزيل ثقافة العزلة تدريجياً.',
+    },
+    {
+      label: 'إيقاف التواصل بين القسمين والاكتفاء بإرسال طلبات صيانة ورقية في نهاية كل أسبوع.',
+      isCorrect: false,
+      feedback: 'تأخير البلاغات يضاعف الأعطال الكارثية ويعمّق الفجوة التشغيلية.',
+    },
+  ]}
+/>
+
+## خلاصة الدرس
+
+- **مصفوفة RACI** تنهي ضبابية الأدوار عبر أربعة رموز واضحة: منفّذ (R)، مساءل واحد (A)، مستشار باتجاهين (C)، ومبلَّغ باتجاه واحد (I).
+- **قاعدة الحوكمة الصارمة** تلزم كل سطر بوجود **`1 A` و `≥1 R`** لتفادي المهام اليتيمة وصراع السلطة ولجان الكلام بلا فعل.
+- **الهيكل الهجين** يجمع سرعة استجابة فرق المناطق مع كفاءة التخطيط وهندسة الموثوقية والورش التخصصية المركزية.
+- **نطاق الإشراف الصحي** يتراوح بين **6 إلى 8 فنيين لكل مشرف** (وبحد أقصى عملي 10) لحماية السلامة وجودة التنفيذ وزمن المفتاح.
+- **ملكية الأصل المشتركة** وتوحيد مؤشرات الأداء (OEE والسلامة) وبرامج ODR تحوّل التشغيل والصيانة من جدار اللوم إلى شريكين في الموثوقية.
+
+<StoryBridge
+  variant="next"
+  lang="ar"
+  stepLabel="NEXT: LESSON 5.2"
+  eyebrow="الخطوة التالية في القصة — المهارات والتدريب"
+  headline="رسمنا الهيكل، وحددنا الكابتن الواحد، وضبطنا عدد المشرفين... فهل يملك الفنيون فعلاً المهارة المطلوبة لإنجاز العمل من أول مرة؟"
+  body="في الدرس القادم (5.2 — تحليل الفجوة المهارية والتدريب) نبني مصفوفة الجدارات ذات المستويات الأربعة، ونوجّه ميزانية التدريب إلى المهارة التي تسبب أكبر خسائر التوقف، ونعرف كيف نقيس عائد التدريب الحقيقي وفق نموذج كيركباتريك."
 />
 
 </LangSection>
@@ -129,87 +311,261 @@ import { quizCmrp51 } from '../../../data/quiz/cmrp/quiz-cmrp-5-1';
   variant="start"
   lang="en"
   stepLabel="STEP 15 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Start of Station 5"
-  headline="Even the best CMMS collapses when nobody agrees on who owns which decision!"
-  body="Station 5 focuses on people, governance, and ending turf wars between Operations and Maintenance."
-  question="What happens to a team when two people share final accountability — or one coach supervises 30 players?"
+  eyebrow="Where We Are in the Story — Start of Station 5: Organization & Leadership"
+  headline="In Lesson 4.5 we measured performance with KPIs — yet numbers alone cannot fix a plant where people fight over authority!"
+  body="After building Strategy (Station 1), Manufacturing Reliability (Station 2), Asset Reliability (Station 3), and daily Work Management from triage to dashboards (Station 4), we now reach the backbone of every high-performing maintenance organization: people and governance. This lesson ends 'that is not my job' with the RACI matrix, compares organizational blueprints, sets healthy field span of control, and turns Operations and Maintenance from turf rivals into shared asset owners."
+  question="Imagine a football match where two captains shout opposite orders at the same player while one coach tries to track 20 players at once — can even the best equipment win that game?"
 />
 
-## 1. The <TermDecoder client:load lang="en" term="RACI" fullName="Responsible, Accountable, Consulted, Informed" plain="Matrix assigning who executes (R), single final owner (A), two-way advisor (C), and one-way notified (I)." analogy="A kitchen where one chef signs off every plate." /> matrix
+## 1. Before the Plant Floor: The Pitch Metaphor & RACI Clarity
+
+Walk into a struggling plant that already owns a modern CMMS and skilled craftspeople, and you will often discover a hidden failure mode that never shows up in breakdown logs: role ambiguity. At every morning meeting after an unplanned outage, the same questions repeat. Who had the authority to release the asset? Who owned breaking the weekly schedule? Who was supposed to close the work order properly? Without clear boundaries, teams burn energy defending territory instead of eliminating root causes.
+
+A football pitch makes this instant to picture. Many players run and execute across the field, yet during a critical play two captains cannot shout conflicting orders at the player holding the ball — hesitation drops possession on the spot. The exact same paralysis happens inside a plant when Operations, Maintenance, Procurement, and Safety overlap without explicit decision rights. The standard framework endorsed by PMI and SMRP to draw those boundaries cleanly is the <TermDecoder client:load lang="en" term="RACI Matrix" fullName="Responsible, Accountable, Consulted, Informed" plain="A governance matrix mapping critical plant processes against job roles, marking each intersection as Responsible (doer), Accountable (single final owner), Consulted (two-way advisor), or Informed (one-way update)." analogy="A pre-match playbook clarifying who kicks, which single captain directs the line, and who offers tactical input from the sideline." />.
 
 <Infographic
-  title="The RACI roles"
+  title="The Four RACI Governance Roles"
   cols={4}
   items={[
-    { title: 'R — Responsible', detail: 'Executes the work; multiple allowed.', icon: '🛠️', color: 'brand' },
-    { title: 'A — Accountable', detail: 'ONE single final decision owner.', icon: '⚖️', color: 'rose' },
-    { title: 'C — Consulted', detail: 'Two-way expert input before action.', icon: '💡', color: 'sky' },
-    { title: 'I — Informed', detail: 'One-way update after action.', icon: '📢', color: 'teal' },
+    { title: 'R — Responsible', detail: 'Actually performs the field or desk task; multiple people may share execution in one row.', icon: 'R', color: 'sky' },
+    { title: 'A — Accountable', detail: 'Exactly ONE person who owns final sign-off, veto power, and accountability for the outcome.', icon: 'A', color: 'rose' },
+    { title: 'C — Consulted', detail: 'Subject-matter expert providing two-way input before the decision or plan is finalized.', icon: 'C', color: 'amber' },
+    { title: 'I — Informed', detail: 'Stakeholder receiving one-way progress or completion updates without slowing execution.', icon: 'I', color: 'teal' },
   ]}
-  caption="Single Accountable Rule: never place two As in the same row."
+  caption="The real distinction between C and I is communication direction: two-way input before the call vs. one-way update afterward."
 />
-
-<QuickCheck
-  client:load
-  lang="en"
-  question="Both Maintenance and Production managers hold 'A' on the weekly schedule row. Good teamwork?"
-  hint="Single Accountable rule!"
-  options={[
-    {
-      label: 'Yes, shared power builds teamwork.',
-      isCorrect: false,
-      feedback: 'When everyone is accountable, nobody truly is!',
-    },
-    {
-      label: 'Governance error — strictly one A per task.',
-      isCorrect: true,
-      feedback: 'Correct! Put one A and make the other C or I.',
-    },
-  ]}
-/>
-
-## 2. Hybrid structure & <TermDecoder client:load lang="en" term="Span of Control" fullName="Supervisor Span of Control" plain="Ideal direct reports per maintenance supervisor: 6 to 8 technicians (max 10)." analogy="A teacher mentoring 8 students vs signing papers for 40." />
 
 <RaciGovernanceVisual client:visible lang="en" />
 
+The most common plant misconception blurs Responsible with Accountable. Responsible covers the hands executing the work — a millwright swapping a mechanical seal, a planner assembling a job package, or an entire overhaul crew pulling a compressor rotor. By contrast, <TermDecoder client:load lang="en" term="Accountable (A)" fullName="Single Final Decision Owner" plain="The one individual with final authority to approve or reject the result, answering directly for success or failure even without turning a wrench." analogy="A head chef who inspects every dish before it leaves the pass: the line cook executes (R), while the head chef owns the plate (A)." /> is where the buck stops.
+
+Another quiet trap is sprinkling Consulted (C) across every department out of politeness. Every extra C pauses a decision for two-way review and debate. Reserve C strictly for experts whose knowledge materially protects safety, quality, or feasibility, and place everyone else under <TermDecoder client:load lang="en" term="Consulted vs Informed" fullName="Two-Way Input vs One-Way Notification" plain="Consulted (C) engages in two-way technical dialogue prior to approval; Informed (I) receives a concise one-way notice after action so execution keeps moving." analogy="A geotechnical engineer consulted before pouring a foundation (C) versus neighboring tenants notified of the work schedule (I)." />.
+
+### Rolling Out RACI Without Creating Plant Bureaucracy
+
+Many maintenance leaders embrace RACI enthusiastically and then accidentally build a hundred-row spreadsheet covering every minor chore. Within a month nobody opens it. High-reliability plants start lean: focus strictly on the **8 to 12 recurring, high-friction workflows** where misunderstandings hurt uptime — weekly schedule approval, emergency schedule breaks, equipment handover and isolation, job package planning, critical spares requests, Root Cause Analysis (RCA), and CMMS work-order closure.
+
+Run a single focused 90-minute cross-functional workshop bringing together Operations, Maintenance, Planning, Safety, and Storeroom leads. Populate each row candidly and pause immediately whenever two roles claim (A) — surfacing that conflict early is the real payoff of the exercise. Once agreed, post the matrix right beside the weekly scheduling board and refresh it semi-annually or whenever site structure changes.
+
+<Callout type="myth" title="Common Myth: Putting Two Managers as (A) Protects the Decision">
+Teams often claim that naming two managers as Accountable fosters teamwork. On the plant floor it does the exact opposite: when two people share final ownership, both assume the other is handling follow-up until a failure erupts. Real collaboration comes from assigning C for pre-decision expertise while keeping strictly ONE A to make the final call.
+</Callout>
+
+## 2. The Single Accountable Rule & Three Classic Anti-Patterns
+
+PMI and SMRP governance hinges on one non-negotiable horizontal audit rule for every row in a RACI matrix: **exactly one Accountable (`A = 1`) and at least one Responsible (`R >= 1`)**. Breaking either condition triggers one of three classic anti-patterns that quietly sabotage maintenance programs:
+
+- **Zero A (Orphan Task):** Doers work hard and advisors offer notes, yet nobody holds final authority to resolve deadlocks or accept the finished result. Cross-departmental work stalls in limbo.
+- **Two or More As (Power Tug-of-War):** Multiple heads claim veto authority over the same activity. Executors freeze under competing orders, and failure reviews dissolve into blame-shifting.
+- **Zero R (Talkers Without Doers):** Authority and advisors crowd the room, yet nobody holds the wrench or owns closing the action in CMMS. Well-intentioned meetings produce clean minutes with zero field change.
+
+<RaciSingleABalanceVisual client:visible lang="en" />
+
+<Callout type="example" title="Worked Plant Example: Weekly Schedule Approval vs. Job Package Planning">
+A 24/7 water-treatment plant wanted to end Monday morning arguments over shutting down standby pumps. Applying RACI across five core workflows immediately removed friction. For 'Weekly Schedule Approval', the Operations Supervisor held (A) as the asset owner releasing equipment, the Maintenance Supervisor held (R) for execution commitment, the Planner was (C), and the Plant Manager and craft crew were (I). For 'Job Package Planning', the Planner became (R), craft technicians were (C) to validate real rigging and tooling needs, and the Maintenance Supervisor held (A) for crew readiness. Within six weeks, disputes over who authorized deferrals disappeared.
+</Callout>
+
+<RACIMatrix client:load lang="en" />
+
+Notice how the letter (A) does not stay pinned in the Plant Manager column across every row. Forcing every decision up to the top creates a bottleneck that slows the entire site. Best-practice governance delegates (A) to the closest role that possesses both the operational context and real authority to act: Operations for asset release and schedule breaks, Maintenance for field execution and CMMS closure quality, and the Plant Manager for major risk trade-offs or cross-functional bad-actor governance.
+
+Governance audits should also read the matrix vertically to spot overloaded leaders. If the Maintenance Supervisor column carries ten (A)s and eight (R)s, that individual will drown in approvals and never coach crews on the plant floor. Conversely, if a column holds nothing but blanks or (I)s across every core workflow, ask whether that role genuinely participates in value creation. Checking rows horizontally and columns vertically transforms RACI from theory into a realistic map of workload and authority.
+
+Clear delegation proves its worth under pressure during **permit-to-work / LOTO handovers** and schedule-break requests. When an operator asks to pull a crew off scheduled preventive work to fix a minor leak elsewhere, RACI resolves the request in minutes: criticality and safety are checked, and the single Accountable owner records a justified decision in CMMS rather than applying informal phone pressure that erodes schedule compliance.
+
+<Callout type="warn" title="CMRP Exam Trap: Who Is Accountable for the Weekly Schedule?">
+CMRP exam scenarios routinely test the boundary between the Maintenance Planner and the Asset Owner. A planner builds job packages and drafts the proposed schedule, but lacks authority to halt a running production line. When a question asks who holds (A) for approving the weekly schedule or authorizing a non-life-safety schedule break, the correct owner is Operations/Production — the asset owner.
+</Callout>
+
 <QuickCheck
   client:load
   lang="en"
-  question="One supervisor oversees 30 technicians across 3 buildings. Expected impact?"
-  hint="Ideal ratio is 6–8 techs per supervisor."
+  question="A reliability team reviewed the RACI row for a recurring compressor RCA initiative: Plant Manager (A), Ops Engineer (C), Reliability Engineer (C), Safety (C), Operations (I). Eight weeks later, zero actions were executed. What is the sharpest diagnosis?"
+  hint="Check both halves of the horizontal governance rule: 1 A AND at least 1 R."
   options={[
     {
-      label: 'Great payroll savings with zero downside.',
+      label: 'Having a single Plant Manager as (A) caused the stall; two more managers should share (A).',
       isCorrect: false,
-      feedback: 'Supervision collapses into paperwork — hurting safety and wrench time!',
+      feedback: 'A single (A) is healthy governance; adding more As only creates power tug-of-war.',
     },
     {
-      label: 'Sharp drop in safety, quality, and wrench time.',
+      label: 'The Zero-R anti-pattern: nobody was assigned Responsible (R) to execute and close the recommendations.',
       isCorrect: true,
-      feedback: 'Spot on!',
+      feedback: 'Correct! Healthy governance requires both exactly one (A) and at least one (R) per row.',
+    },
+    {
+      label: 'Having three (C) advisors legally blocks maintenance teams from executing engineering changes.',
+      isCorrect: false,
+      feedback: 'Cross-functional input strengthens RCA, provided a clear (R) turns findings into completed work.',
     },
   ]}
 />
 
+## 3. Choosing the Org Structure: Centralized, Decentralized, or Hybrid?
+
+Once decision roles are clear, the next architectural choice is how maintenance crews physically sit on the plant blueprint. No single layout fits both an eight-technician fabrication shop and a sprawling multi-unit petrochemical complex. SMRP literature recognizes three primary structures:
+
+1. **<TermDecoder client:load lang="en" term="Centralized Maintenance" fullName="Centralized Functional Structure" plain="Housing all technicians, planning, and specialized shops in one central pool serving the entire plant." analogy="A single master kitchen preparing plates for every dining room in the building." />:** Excels at standardizing procedures, maximizing utilization of expensive specialty tooling (laser alignment, vibration analyzers), and backfilling absences. Its weak spot appears in wide facilities where travel time from the central shop erodes wrench time.
+2. **<TermDecoder client:load lang="en" term="Decentralized Maintenance" fullName="Area-Based Maintenance Structure" plain="Embedding dedicated maintenance crews directly inside each production area for immediate local support." analogy="Stationing a dedicated small firehouse inside every neighborhood for rapid arrival." />:** Delivers fast response to daily upsets and builds deep familiarity with local equipment quirks. Left unchecked, however, area teams drift into isolated silos — duplicating tools and spare stock while diverging on safety and workmanship standards.
+3. **<TermDecoder client:load lang="en" term="Hybrid Structure" fullName="Core + Area Best-Practice Model" plain="Combining agile area crews for daily upsets with a central core for planning, scheduling, reliability engineering, and specialized overhaul shops." analogy="A hospital with rapid-response teams inside every ward backed by centralized labs, imaging, and surgical specialists." />:** Most mature industrial sites adopt this model because it captures both local responsiveness and plant-wide standardization.
+
+<OrgStructureMorphVisual client:visible lang="en" />
+
+| Comparison Criterion | Centralized | Decentralized (Area) | Hybrid (Best Practice) |
+| :--- | :--- | :--- | :--- |
+| Daily Breakdown Response | Slow on sprawling sites | Very fast inside each area | Fast via agile area crews |
+| Standard & LOTO Consistency | High and easy to audit | Prone to drift across silos | High via central governance |
+| Tool & Inventory Duplication | Low, high utilization | High across isolated shops | Balanced and controlled |
+| Planning & Reliability Depth | Strong and specialized | Diluted across areas | Strong and centrally linked |
+
+<Callout type="tip" title="When Pure Centralized Still Makes Complete Sense">
+If a facility has a compact footprint (walk time from the main shop to the farthest asset takes only a few minutes) and a modest crew headcount, a centralized shop keeps utilization high without unnecessary management layers. The case for a hybrid model grows as site area, production-line count, and asset criticality expand.
+</Callout>
+
+### Navigating the Transition to Hybrid Without Resistance
+
+Moving from isolated area silos to a hybrid structure rarely succeeds overnight if area managers feel they are losing dedicated headcount. The safest migration starts by clarifying which functions truly belong at the center: **planning and scheduling, reliability engineering (CBM and RCA), critical spare-parts governance, and specialized overhaul shops**. Daily upset response and routine preventive checks remain anchored close to the production lines that value fast local context.
+
+Most friction during restructuring is cultural rather than technical. When an area supervisor sees the planner reporting to a central function, fear of losing daily priority control surfaces quickly. That is where RACI steadies the transition: Operations stays clearly Accountable for releasing equipment and setting operational priorities, while the central core guarantees ready job packages, consistent technical standards, and zero duplicate spending on expensive specialty instruments across plant zones.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A three-line manufacturing complex discovers each line buys duplicate diagnostic tools and closes CMMS work orders differently. Which structure resolves duplication without slowing daily breakdown response?"
+  hint="Blend local speed with centralized standards and specialty resources."
+  options={[
+    {
+      label: 'Keep isolated area silos and raise each line budget to buy even more backup tools.',
+      isCorrect: false,
+      feedback: 'That multiplies waste and deepens inconsistent work standards across lines.',
+    },
+    {
+      label: 'Adopt a hybrid structure: keep agile area crews while centralizing planning, reliability, and specialty shops.',
+      isCorrect: true,
+      feedback: 'Right answer! Hybrid delivers fast floor response while removing duplicate tooling and standards drift.',
+    },
+    {
+      label: 'Eliminate all area teams and force technicians to walk a kilometer for every minor reset.',
+      isCorrect: false,
+      feedback: 'Pure centralization across wide sites drags wrench time down and delays recovery.',
+    },
+  ]}
+/>
+
+## 4. Field Span of Control: How Many Technicians Can One Supervisor Coach Safely?
+
+Even a crisp hybrid blueprint and spotless RACI chart collapse if frontline <TermDecoder client:load lang="en" term="Span of Control" fullName="Direct Supervisor-to-Technician Ratio" plain="The number of technicians reporting directly to one frontline maintenance supervisor. Industrial best practice targets 6 to 8 technicians, with a practical ceiling of 10." analogy="A strength coach on the gym floor: sharp, hands-on form correction for seven athletes, reduced to clipboard attendance at twenty." /> outgrows human attention.
+
+Maintenance supervision cannot be benchmarked against an office manager overseeing 18 analysts sitting side by side. Field work is physically dispersed across hazardous environments. An effective frontline supervisor visits active job sites, verifies energy isolation and LOTO quality, clears permitting or parts roadblocks, inspects precision work before startup, and coaches developing technicians in real time.
+
+<SpanOfControlVisual client:visible lang="en" />
+
+When that ratio stretches to 15 or 20 technicians per supervisor, erosion happens quietly. The supervisor retreats from the shop floor to clear desk approvals and answer phone escalations. Oversight tethers snap, safety and workmanship checks get skipped, rework climbs, and wrench time falls — erasing the illusion of payroll savings from running under-supervised crews.
+
+<Callout type="example" title="Quick Headcount Check for Supervisor Ratios">
+Consider a plant employing 42 field technicians across operating zones. Running at 14 technicians per supervisor requires only 3 supervisors, yet every supervisor is trapped in administrative overload. Sizing at the healthy benchmark of 7 technicians per supervisor requires 6 frontline leaders who can actively coach safety, isolation, and first-time-right execution. Compared against a single major outage or recordable incident, proper supervision pays for itself rapidly.
+</Callout>
+
+As Jeffrey Liker highlights in *The Toyota Way*, capable frontline leaders at the actual point of work are essential for surfacing abnormalities early and developing people continuously — something impossible when supervisors are stretched across dozens of dispersed reports.
+
+### Four Field Factors That Fine-Tune the 6–8 Ratio
+
+Not every maintenance environment carries identical supervisory load. A seasoned leader may comfortably guide 9 to 10 technicians inside a clean, compact shop performing repeatable tasks, whereas 6 technicians may already be the safe ceiling inside a sprawling high-hazard petrochemical unit running multi-craft permits. Four practical factors decide where your team sits inside the healthy band:
+
+- **Geographic dispersion:** Greater walking distance between active job sites lowers the number of meaningful field visits a supervisor can complete each shift.
+- **Dedicated planner support:** When supervisors lack a full-time planner and must chase parts or write job steps themselves, deskwork quickly consumes field coaching hours.
+- **Emergency vs. scheduled ratio:** Reactive firefighting plants burn far more supervisory attention per technician than stable plants executing a locked weekly schedule.
+- **Workforce maturity and contractor mix:** Crews with newer technicians or high contractor turnover require tighter safety verification and hands-on workmanship checks.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A plant has 24 field maintenance technicians across two adjacent production zones. To maintain a healthy 6-to-8 span of control, how many frontline supervisors are required?"
+  hint="Divide total technicians by the healthy 6 to 8 range."
+  options={[
+    {
+      label: 'One supervisor is enough because the two zones sit next to each other.',
+      isCorrect: false,
+      feedback: 'A 1:24 ratio is more than double the healthy ceiling and breaks down field coaching.',
+    },
+    {
+      label: 'Three to four frontline supervisors (6 to 8 technicians each).',
+      isCorrect: true,
+      feedback: 'Exact math: 24 / 8 = 3 minimum healthy supervisors; 24 / 6 = 4 for stronger coverage.',
+    },
+    {
+      label: 'Twelve supervisors at one supervisor for every two technicians.',
+      isCorrect: false,
+      feedback: 'Excessively layered and costly without meaningful safety or coaching benefit.',
+    },
+  ]}
+/>
+
+## 5. The Operations & Maintenance Partnership: Shared Asset Ownership
+
+The deepest structural crack in most plants does not sit between engineer and craftsperson — it sits between Operations and Maintenance. In traditional siloed plants, Operations is rewarded purely for short-term output even while pushing equipment past design limits, while Maintenance is measured on cutting budgets and called only after failure strikes. Both sides repeat the same destructive slogan: "I operate, you fix."
+
+SMRP best practice closes this chasm through <TermDecoder client:load lang="en" term="Shared Asset Ownership" fullName="Maintenance & Operations Partnership" plain="Eliminating departmental silos by aligning both Operations and Maintenance around common goals such as OEE and safety, co-owning asset health across its entire lifecycle." analogy="Cockpit crew and ground engineers: nobody debates whose turn it is to care when flight safety is the single shared scoreboard." />. Two practical bridges keep this partnership standing every shift:
+
+- **Operator Driven Reliability (ODR / TPM):** Operators see, hear, smell, and feel asset changes eight hours every day. Training and empowering them to perform basic cleaning, lubrication, visual rounds, and early defect reporting converts Operations into the first line of defense for reliability.
+- **Cross-Functional Teams:** When investigating chronic bad actors via FMEA or Root Cause Analysis (RCA), operators, craft technicians, reliability engineers, and safety specialists sit at the same table. Combining operating context with maintenance forensics produces fixes that stick on the floor.
+
+<AssetOwnershipBridgeVisual client:visible lang="en" />
+
+### A Practical 90-Day Plan to Lock In the Partnership
+
+Operations-Maintenance partnership moves from slide deck slogan to daily habit when plants start small and measurable rather than launching generic awareness campaigns:
+
+1. **Pilot on one chronic bad-actor asset:** Choose a pump or conveyor frustrating both teams and launch a joint daily visual check covering noise, heat, leaks, cleanliness, and oil level.
+2. **Make the morning huddle a joint scoreboard, not a courtroom:** Ask the paired question every morning: did Operations release scheduled equipment on time, and did Maintenance complete the repair inside the planned window and quality standard?
+3. **Celebrate prevented failures together:** When an operator flags early bearing vibration and Maintenance swaps it during a short planned window before shaft damage hits, recognize both individuals as one shared reliability win. Over time, "I operate, you fix" gives way to a single operating culture: **we keep this plant reliable together**.
+
+### Do You Have to Merge Operations and Maintenance on the Org Chart?
+
+Not necessarily. A few large sites place both field functions under a single area manager, yet many world-class plants achieve deep partnership while keeping both departments structurally independent. The real lever is never redrawing boxes alone — it is **aligned KPIs, transparent RACI handoffs, and balanced daily accountability**. Once both teams share operational availability and safety goals, the silo wall dissolves even without an administrative merger.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="In a food plant, operators refuse basic daily visual checks and oil-level rounds, insisting it is 'Maintenance work.' What is the sharpest first move toward genuine partnership?"
+  hint="Focus on aligned KPIs and a practical ODR pilot rather than disciplinary mandates."
+  options={[
+    {
+      label: 'Force operators to sign disciplinary pledges while keeping Operations rewarded strictly on raw output.',
+      isCorrect: false,
+      feedback: 'Conflicting incentives defeat written mandates and harden the blame wall.',
+    },
+    {
+      label: 'Align KPIs around OEE and safety, pilot simple ODR rounds on one asset, and include operators in joint RCA teams.',
+      isCorrect: true,
+      feedback: 'Spot on! Shared metrics plus visible quick wins on one pilot asset dissolve silos steadily.',
+    },
+    {
+      label: 'Cut floor communication and collect handwritten work requests once per week.',
+      isCorrect: false,
+      feedback: 'Delaying defect reports multiplies catastrophic failures and deepens operational friction.',
+    },
+  ]}
+/>
+
+## Summary
+
+- **RACI** eliminates role ambiguity with four crisp letters: Responsible (R), one Accountable (A), two-way Consulted (C), and one-way Informed (I).
+- **Mandatory Row Audit:** every task row requires **`1 A` and `>=1 R`** to avoid orphan work, power tug-of-war, and committees without doers.
+- **Hybrid Structure** delivers the best balance — fast local area crews paired with centralized planning, reliability, and overhaul expertise.
+- **Healthy Span of Control** stays between **6 and 8 technicians per supervisor** (practical ceiling of 10) to protect safety, quality, and wrench time.
+- **Shared Asset Ownership** backed by aligned KPIs (OEE, safety) and ODR replaces the blame wall between Operations and Maintenance.
+
+<StoryBridge
+  variant="next"
+  lang="en"
+  stepLabel="NEXT: LESSON 5.2"
+  eyebrow="Next Step in the Story — Skills & Training"
+  headline="Roles are clear, the hybrid blueprint is set, and supervisor spans are healthy — now do technicians actually have the skills to execute right the first time?"
+  body="In Lesson 5.2 (Skills Gap Analysis & Training), we build the four-level Competency Matrix, focus training budgets on the exact skills driving downtime, and prove real learning impact with Kirkpatrick evaluation."
+/>
+
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: أداة مصفوفة RACI
-
-اختبر توزيع الأدوار وتحقق من قاعدة المساءل الواحد في مهام الصيانة الحرجة.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: RACI Matrix Tool
-
-Test role assignments and validate the Single Accountable rule across critical tasks.
-
-</LangSection>
-
-<RACIMatrix client:load />
 
 <LangSection lang="ar">
 
@@ -229,7 +585,7 @@ Test role assignments and validate the Single Accountable rule across critical t
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على قاعدة المساءل الواحد وشراكة التشغيل والصيانة ومعدل الإشراف والهيكل الهجين.
+ستة سيناريوهات عملية تقيس إتقانك لقاعدة المساءل الواحد، والأنماط الثلاثة القاتلة في RACI، والهيكل الهجين، ونطاق الإشراف الميداني، وشراكة التشغيل والصيانة.
 
 </LangSection>
 
@@ -237,49 +593,8 @@ Test role assignments and validate the Single Accountable rule across critical t
 
 ## Review what you learned
 
-Scenario questions on the Single Accountable rule, the operations-and-maintenance partnership, span of control, and the hybrid structure.
+Six scenario questions testing the Single Accountable rule, RACI anti-patterns, hybrid structure, span of control, and shared asset ownership.
 
 </LangSection>
 
 <ScenarioQuiz quizId="quiz-cmrp-5-1" questions={quizCmrp51.questions} client:load />
-
-<LangSection lang="ar">
-
-## خلاصة
-
-- **مصفوفة RACI** تحسم الأدوار: منفذ (R) ومساءل واحد (A) ومستشار (C) ومبلَّغ (I).
-- **قاعدة المساءل الواحد** صارمة: حرف (A) واحد لكل مهمة، وتعددها ضياع للمسؤولية.
-- **النموذج الهجين** يجمع سرعة فرق المناطق وكفاءة التخطيط والهندسة المركزيين.
-- **ملكية الأصل المشتركة** والفرق متعددة التخصصات أساس شراكة التشغيل والصيانة.
-- **معدل الإشراف الصحي** من 6 إلى 8 فنيين للمشرف الواحد وبحد أقصى 10.
-
-<StoryBridge
-  variant="next"
-  lang="ar"
-  stepLabel="NEXT: LESSON 5.2"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="وزّعنا الأدوار تمام... بس هل الفنيين معاهم المهارة المطلوبة يعملوا الشغل من أول مرة؟"
-  body="أهلاً بك في درس الفجوة المهارية (5.2)! هنتعلم إزاي نوجّه ميزانية التدريب بالملي من غير دورات عشوائية، ونعرف ليه استبيان السعادة في آخر الدورة مش دليل تعلم!"
-/>
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Summary
-
-- **RACI:** R, ONE A, C, I.
-- **Hybrid structure** blends fast area response with central planning.
-- **Shared asset ownership** unites Ops and Maintenance.
-- **Span of control:** 6–8 techs per supervisor.
-
-<StoryBridge
-  variant="next"
-  lang="en"
-  stepLabel="NEXT: LESSON 5.2"
-  eyebrow="Next Step in the Story"
-  headline="Roles are clear — now do technicians have the skills to execute right first time?"
-  body="Lesson 5.2 introduces Skills Gap Analysis, the 4-level Competency Matrix, and Kirkpatrick evaluation!"
-/>
-
-</LangSection>

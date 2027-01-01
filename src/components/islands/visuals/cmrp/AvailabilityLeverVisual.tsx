@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import RibbedMotorUnitSvg from './RibbedMotorUnitSvg';
 
 interface AvailabilityLeverVisualProps {
   lang?: 'ar' | 'en';
@@ -181,10 +182,10 @@ export default function AvailabilityLeverVisual({
 
       <div className="p-5">
         <div className="grid gap-4 lg:grid-cols-[240px_1fr]">
-          {/* 3D Industrial Air Compressor & Steel-Bezel Availability Gauge */}
+          {/* 3D Industrial Air Compressor (reusing RibbedMotorUnitSvg) & Steel-Bezel Availability Gauge */}
           <div className="flex flex-col items-center justify-between gap-3 rounded-lg border border-[#2a3342] bg-[#131922] p-4 text-slate-100 shadow-inner">
             <div
-              className="flex w-full items-center justify-between font-mono text-[10px] font-bold text-slate-400"
+              className="flex w-full items-center justify-between font-mono text-[10px] font-bold text-slate-300"
               dir="ltr"
             >
               <span>AIR COMP C-301</span>
@@ -193,170 +194,167 @@ export default function AvailabilityLeverVisual({
               </span>
             </div>
 
-            <svg
-              viewBox="0 0 220 130"
-              className="h-auto w-full max-w-[210px]"
-              style={{ direction: 'ltr' }}
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient
-                  id={tankGradId}
-                  x1="0%"
-                  y1="0%"
-                  x2="0%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stopColor={s.accent} />
-                  <stop offset="52%" stopColor={s.accentDark} />
-                  <stop offset="100%" stopColor="#090d14" />
-                </linearGradient>
-                <linearGradient
-                  id={steelGradId}
-                  x1="0%"
-                  y1="0%"
-                  x2="0%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stopColor="#e2e8f0" />
-                  <stop offset="45%" stopColor="#64748b" />
-                  <stop offset="100%" stopColor="#1e293b" />
-                </linearGradient>
-              </defs>
+            <div className="flex w-full flex-col items-center">
+              {/* Reusable 3D ribbed electric motor drive seated on receiver tank saddle */}
+              <div className="relative z-10 -mb-6 flex w-full items-end justify-center">
+                <RibbedMotorUnitSvg
+                  failed={false}
+                  label="Compressor Drive Motor C-301"
+                  className="h-auto w-[148px]"
+                />
+              </div>
 
-              <ellipse
-                cx="110"
-                cy="118"
-                rx="90"
-                ry="8"
-                fill="rgba(0,0,0,0.45)"
-              />
-              {/* Skid legs */}
-              <rect
-                x="44"
-                y="98"
-                width="16"
-                height="18"
-                fill={`url(#${steelGradId})`}
-                stroke="#0f172a"
-                strokeWidth="1.6"
-              />
-              <rect
-                x="160"
-                y="98"
-                width="16"
-                height="18"
-                fill={`url(#${steelGradId})`}
-                stroke="#0f172a"
-                strokeWidth="1.6"
-              />
-              {/* Horizontal receiver tank */}
-              <rect
-                x="26"
-                y="56"
-                width="168"
-                height="48"
-                rx="24"
-                fill={`url(#${tankGradId})`}
-                stroke="#0f172a"
-                strokeWidth="2.2"
-              />
-              {/* Specular highlight band */}
-              <line
-                x1="48"
-                y1="64"
-                x2="172"
-                y2="64"
-                stroke="rgba(255,255,255,0.38)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              {/* Mounting saddle & motor block */}
-              <rect
-                x="62"
-                y="34"
-                width="96"
-                height="24"
-                rx="4"
-                fill={`url(#${steelGradId})`}
-                stroke="#0f172a"
-                strokeWidth="2"
-              />
-              {[42, 48, 54].map((y) => (
-                <line
-                  key={y}
-                  x1="70"
-                  y1={y}
-                  x2="128"
-                  y2={y}
+              <svg
+                viewBox="0 0 220 82"
+                className="h-auto w-full max-w-[210px]"
+                style={{ direction: 'ltr' }}
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient
+                    id={tankGradId}
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor={s.accent} />
+                    <stop offset="52%" stopColor={s.accentDark} />
+                    <stop offset="100%" stopColor="#090d14" />
+                  </linearGradient>
+                  <linearGradient
+                    id={steelGradId}
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#e2e8f0" />
+                    <stop offset="45%" stopColor="#64748b" />
+                    <stop offset="100%" stopColor="#1e293b" />
+                  </linearGradient>
+                </defs>
+
+                <ellipse
+                  cx="110"
+                  cy="74"
+                  rx="90"
+                  ry="7"
+                  fill="rgba(0,0,0,0.45)"
+                />
+                {/* Skid legs */}
+                <rect
+                  x="44"
+                  y="54"
+                  width="16"
+                  height="18"
+                  fill={`url(#${steelGradId})`}
                   stroke="#0f172a"
-                  strokeOpacity="0.45"
+                  strokeWidth="1.6"
+                />
+                <rect
+                  x="160"
+                  y="54"
+                  width="16"
+                  height="18"
+                  fill={`url(#${steelGradId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.6"
+                />
+                {/* Steel mounting saddle deck supporting the ribbed motor feet */}
+                <rect
+                  x="56"
+                  y="10"
+                  width="108"
+                  height="7"
+                  rx="1.5"
+                  fill={`url(#${steelGradId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.4"
+                />
+                {/* Horizontal receiver tank */}
+                <rect
+                  x="26"
+                  y="16"
+                  width="168"
+                  height="44"
+                  rx="22"
+                  fill={`url(#${tankGradId})`}
+                  stroke="#0f172a"
                   strokeWidth="2.2"
                 />
-              ))}
-              {/* Rotating flywheel fan */}
-              <g className={isWorldClass ? 'gf-spin-fast' : 'gf-spin'}>
-                <circle cx="144" cy="46" r="14" fill="none" />
+                {/* Specular highlight band */}
+                <line
+                  x1="48"
+                  y1="23"
+                  x2="172"
+                  y2="23"
+                  stroke="rgba(255,255,255,0.38)"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                />
+                {/* Bolted end weld seam rings */}
+                <line
+                  x1="56"
+                  y1="17"
+                  x2="56"
+                  y2="59"
+                  stroke="#0f172a"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.6"
+                />
+                <line
+                  x1="164"
+                  y1="17"
+                  x2="164"
+                  y2="59"
+                  stroke="#0f172a"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.6"
+                />
+                {/* Discharge flange elbow & status beacon */}
+                <path
+                  d="M 182 10 L 182 20"
+                  stroke={`url(#${steelGradId})`}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
                 <circle
-                  cx="144"
-                  cy="46"
-                  r="13"
-                  fill="#0f172a"
-                  stroke="#cbd5e1"
-                  strokeWidth="2"
+                  cx="182"
+                  cy="10"
+                  r="6"
+                  fill={s.accent}
+                  opacity="0.35"
+                  className={
+                    isWorldClass ? 'gf-beacon-ping' : 'gf-beacon-ping-alert'
+                  }
                 />
-                <line
-                  x1="144"
-                  y1="35"
-                  x2="144"
-                  y2="57"
-                  stroke="#94a3b8"
-                  strokeWidth="3"
-                  strokeLinecap="round"
+                <circle
+                  cx="182"
+                  cy="10"
+                  r="3.2"
+                  fill={s.accent}
+                  stroke="#ffffff"
+                  strokeWidth="1.2"
                 />
-                <line
-                  x1="133"
-                  y1="46"
-                  x2="155"
-                  y2="46"
-                  stroke="#94a3b8"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                <circle cx="144" cy="46" r="3.5" fill={s.accent} />
-              </g>
-              {/* Pressure pipe & beacon */}
-              <path
-                d="M 110 34 L 110 20 L 182 20 L 182 62"
-                fill="none"
-                stroke={`url(#${steelGradId})`}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              <circle
-                cx="62"
-                cy="34"
-                r="7"
-                fill={s.accent}
-                opacity="0.35"
-                className={
-                  isWorldClass ? 'gf-beacon-ping' : 'gf-beacon-ping-alert'
-                }
-              />
-              <circle
-                cx="62"
-                cy="34"
-                r="4"
-                fill={s.accent}
-                stroke="#ffffff"
-                strokeWidth="1.4"
-              />
-            </svg>
+                <text
+                  x="110"
+                  y="42"
+                  textAnchor="middle"
+                  fontSize="9"
+                  fontFamily="monospace"
+                  fontWeight="800"
+                  fill="#ffffff"
+                >
+                  RECEIVER 8 bar
+                </text>
+              </svg>
+            </div>
 
             {/* 3D Brushed-Steel Bezel Availability Dial Gauge */}
             <div className="flex w-full items-center justify-between border-t border-slate-800 pt-3">
               <div>
-                <div className="text-[11px] text-slate-400">
+                <div className="text-[11px] text-slate-300">
                   {isAr ? 'الإتاحة الذاتية (Ai)' : 'Inherent (Ai)'}
                 </div>
                 <div
@@ -420,6 +418,7 @@ export default function AvailabilityLeverVisual({
                   className="motion-reduce:transition-none"
                   style={{
                     transformOrigin: '105px 96px',
+                    transformBox: 'view-box',
                     transform: `rotate(${needleAngle}deg)`,
                     transition:
                       'transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',

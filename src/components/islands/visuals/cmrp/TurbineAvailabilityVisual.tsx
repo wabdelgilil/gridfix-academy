@@ -158,40 +158,40 @@ export default function TurbineAvailabilityVisual({
   const statusColor = isWorldClass ? '#22c55e' : '#f59e0b';
 
   return (
-    <div
+    <figure
       dir={isAr ? 'rtl' : 'ltr'}
-      className="my-8 overflow-hidden rounded-xl border border-slate-700/80 bg-[#0d1218] text-slate-100 shadow-xl"
+      className="my-8 overflow-hidden rounded-xl border border-slate-300 bg-[#EFECE4] text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#131a22] px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 bg-[#E6E2D8] px-5 py-2.5 dark:border-slate-700 dark:bg-slate-800/80">
         <div className="flex items-center gap-2.5">
           <span
             className={`inline-block h-2.5 w-2.5 rounded-full ${
               tab === 'turbine'
                 ? isWorldClass
-                  ? 'bg-emerald-400'
-                  : 'bg-amber-400'
+                  ? 'bg-emerald-500'
+                  : 'bg-amber-500'
                 : betaCase === '0.65'
                   ? 'bg-rose-500'
                   : betaCase === '1.0'
-                    ? 'bg-sky-400'
-                    : 'bg-emerald-400'
+                    ? 'bg-sky-500'
+                    : 'bg-emerald-500'
             }`}
           />
-          <span className="font-mono text-xs tracking-wider text-slate-400">
+          <span className="font-mono text-xs font-bold tracking-wider text-slate-800 dark:text-sky-200">
             {isAr
               ? 'GT-01 TELEMETRY // مختبر ويبول والإتاحة الذاتية'
               : 'GT-01 TELEMETRY // WEIBULL & AVAILABILITY LAB'}
           </span>
         </div>
 
-        <div className="flex rounded-lg border border-slate-700 bg-[#0a0e13] p-0.5 text-xs font-semibold">
+        <div className="flex rounded-lg border border-slate-300 bg-white/80 p-0.5 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900">
           <button
             type="button"
             onClick={() => setTab('turbine')}
-            className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors ${
+            className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors motion-reduce:transition-none ${
               tab === 'turbine'
-                ? 'bg-sky-600 text-white'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-sky-600 text-white shadow-xs'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             {isAr ? '1. التوربينة الغازية (Ai)' : '1. Gas Turbine (Ai)'}
@@ -199,10 +199,10 @@ export default function TurbineAvailabilityVisual({
           <button
             type="button"
             onClick={() => setTab('beta')}
-            className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors ${
+            className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors motion-reduce:transition-none ${
               tab === 'beta'
-                ? 'bg-sky-600 text-white'
-                : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-sky-600 text-white shadow-xs'
+                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             {isAr ? '2. تكتيكات بيتا (β)' : '2. Beta (β) Tactics'}
@@ -214,26 +214,26 @@ export default function TurbineAvailabilityVisual({
         <div className="p-5 sm:p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h4 className="text-base font-bold text-white">
+              <h4 className="text-base font-bold text-slate-900 dark:text-white">
                 {isAr
                   ? 'توربينة غازية (6000 ساعة تشغيل • 3 أعطال): أثر تجهيز حزم العمل (Kitting)'
                   : 'Gas Turbine (6000 Operating Hours • 3 Failures): Impact of Work Kitting'}
               </h4>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
                 {isAr
                   ? 'قارن بين انتظار قطع الغيار أثناء العطل وبين تجهيز حزم العمل مسبقاً لتقليص MTTR.'
                   : 'Compare waiting for spares during a breakdown vs pre-kitting work packages to slash MTTR.'}
               </p>
             </div>
 
-            <div className="flex rounded-lg border border-slate-700 bg-[#090d11] p-1 text-xs font-semibold">
+            <div className="flex rounded-lg border border-slate-300 bg-white p-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setKitting(false)}
-                className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors ${
+                className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors motion-reduce:transition-none ${
                   !kitting
                     ? 'bg-amber-600 text-white'
-                    : 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
                 }`}
               >
                 {isAr ? 'بدون تجهيز (MTTR = 45h)' : 'Unplanned (MTTR = 45h)'}
@@ -241,10 +241,10 @@ export default function TurbineAvailabilityVisual({
               <button
                 type="button"
                 onClick={() => setKitting(true)}
-                className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors ${
+                className={`cursor-pointer rounded-md px-3 py-1.5 transition-colors motion-reduce:transition-none ${
                   kitting
                     ? 'bg-emerald-600 text-white'
-                    : 'text-slate-400 hover:text-slate-200'
+                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
                 }`}
               >
                 {isAr ? 'حزم مجهزة (MTTR = 10h)' : 'Pre-Kitted (MTTR = 10h)'}
@@ -252,8 +252,8 @@ export default function TurbineAvailabilityVisual({
             </div>
           </div>
 
-          {/* 3D Cutaway Gas Turbine + Steel-Bezel Ai Dial */}
-          <div className="mb-5 grid gap-4 rounded-xl border border-slate-800 bg-[#0a0f17] p-4 lg:grid-cols-[1fr_200px] lg:items-center">
+          {/* 3D Cutaway Gas Turbine + Steel-Bezel Ai Dial on warm drafting paper */}
+          <div className="mb-5 grid gap-4 rounded-xl border border-slate-300/90 bg-[#F7F5F0] p-4 dark:border-slate-700 dark:bg-slate-950/60 lg:grid-cols-[1fr_200px] lg:items-center">
             <svg
               viewBox="0 0 420 156"
               className="mx-auto h-auto w-full max-w-[420px]"
@@ -444,11 +444,19 @@ export default function TurbineAvailabilityVisual({
                 strokeWidth="1.4"
               />
 
+              <rect
+                x="116"
+                y="4"
+                width="196"
+                height="18"
+                rx="4"
+                fill="#0f172a"
+              />
               <text
                 x="214"
-                y="18"
+                y="16"
                 textAnchor="middle"
-                fontSize="9.5"
+                fontSize="9"
                 fontWeight="bold"
                 fill={statusColor}
                 fontFamily="monospace"
@@ -459,9 +467,9 @@ export default function TurbineAvailabilityVisual({
               </text>
             </svg>
 
-            {/* 3D Brushed-Steel Ai Dial */}
-            <div className="flex flex-col items-center border-t border-slate-800 pt-3 lg:border-s lg:border-t-0 lg:ps-4 lg:pt-0">
-              <div className="font-mono text-[10px] font-bold text-slate-400">
+            {/* Compact #0f172a Steel-Bezel Ai Dial Readout */}
+            <div className="flex flex-col items-center rounded-lg border border-slate-700 bg-[#0f172a] p-3 text-slate-100 shadow-sm">
+              <div className="font-mono text-[10px] font-bold text-slate-300">
                 Ai GAUGE (95–100%)
               </div>
               <svg
@@ -511,6 +519,7 @@ export default function TurbineAvailabilityVisual({
                   className="motion-reduce:transition-none"
                   style={{
                     transformOrigin: '105px 96px',
+                    transformBox: 'view-box',
                     transform: `rotate(${needleAngle}deg)`,
                     transition:
                       'transform 600ms cubic-bezier(0.22, 1, 0.36, 1)',
@@ -532,30 +541,34 @@ export default function TurbineAvailabilityVisual({
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-lg border border-slate-800 bg-[#121922] p-4 shadow-inner">
-              <div className="font-mono text-[11px] text-slate-400">
+            <div className="rounded-lg border border-slate-700 bg-[#0f172a] p-4 shadow-sm">
+              <div className="font-mono text-[11px] font-semibold text-slate-300">
                 MTBF // RELIABILITY
               </div>
-              <div className="mt-2 font-mono text-2xl font-extrabold text-sky-400">
+              <div
+                dir="ltr"
+                className="mt-2 font-mono text-2xl font-extrabold text-sky-400"
+              >
                 2,000 hrs
               </div>
-              <p className="mt-1 text-xs text-slate-400">
-                6,000 ÷ 3 = 2,000 hrs
+              <p className="mt-1 text-xs text-slate-300">
+                <span dir="ltr">6,000 ÷ 3 = 2,000 hrs</span>
               </p>
             </div>
 
-            <div className="rounded-lg border border-slate-800 bg-[#121922] p-4 shadow-inner">
-              <div className="font-mono text-[11px] text-slate-400">
+            <div className="rounded-lg border border-slate-700 bg-[#0f172a] p-4 shadow-sm">
+              <div className="font-mono text-[11px] font-semibold text-slate-300">
                 MTTR // MAINTAINABILITY
               </div>
               <div
+                dir="ltr"
                 className={`mt-2 font-mono text-2xl font-extrabold ${
                   kitting ? 'text-emerald-400' : 'text-amber-400'
                 }`}
               >
                 {mttr} hrs
               </div>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-300">
                 {kitting
                   ? isAr
                     ? '30 ساعة إصلاح ÷ 3 = 10 ساعات'
@@ -567,23 +580,24 @@ export default function TurbineAvailabilityVisual({
             </div>
 
             <div
-              className={`rounded-lg border p-4 shadow-inner ${
+              className={`rounded-lg border p-4 shadow-sm ${
                 isWorldClass
-                  ? 'border-emerald-500/40 bg-emerald-950/20'
-                  : 'border-amber-500/40 bg-amber-950/20'
+                  ? 'border-emerald-500/50 bg-[#0f172a]'
+                  : 'border-amber-500/50 bg-[#0f172a]'
               }`}
             >
-              <div className="font-mono text-[11px] text-slate-400">
+              <div className="font-mono text-[11px] font-semibold text-slate-300">
                 Ai // INHERENT AVAILABILITY
               </div>
               <div
+                dir="ltr"
                 className={`mt-2 font-mono text-2xl font-extrabold ${
-                  isWorldClass ? 'text-emerald-300' : 'text-amber-300'
+                  isWorldClass ? 'text-emerald-400' : 'text-amber-400'
                 }`}
               >
                 {availability}%
               </div>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 text-xs text-slate-200">
                 {isWorldClass
                   ? isAr
                     ? 'مستوى عالمي (> 98% World-Class)'
@@ -598,21 +612,21 @@ export default function TurbineAvailabilityVisual({
       ) : (
         <div className="p-5 sm:p-6">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h4 className="text-base font-bold text-white">
+            <h4 className="text-base font-bold text-slate-900 dark:text-white">
               {isAr
                 ? 'اختر قيمة بيتا (β) لتحديد سلوك العطل والتكتيك الصحيح:'
                 : 'Select Beta (β) to Match Failure Behavior & Maintenance Tactic:'}
             </h4>
-            <div className="flex rounded-lg border border-slate-700 bg-[#090d11] p-1 text-xs font-semibold">
+            <div className="flex rounded-lg border border-slate-300 bg-white p-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">
               {(['0.65', '1.0', '3.8'] as const).map((b) => (
                 <button
                   key={b}
                   type="button"
                   onClick={() => setBetaCase(b)}
-                  className={`cursor-pointer rounded-md px-3 py-1.5 font-mono transition-colors ${
+                  className={`cursor-pointer rounded-md px-3 py-1.5 font-mono transition-colors motion-reduce:transition-none ${
                     betaCase === b
                       ? 'bg-sky-600 text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                      : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'
                   }`}
                 >
                   β = {b}
@@ -621,23 +635,23 @@ export default function TurbineAvailabilityVisual({
             </div>
           </div>
 
-          <div className="grid gap-4 rounded-lg border border-slate-800 bg-[#121922] p-5 md:grid-cols-[260px_1fr] md:items-center">
-            <div className="flex justify-center rounded-lg border border-slate-800 bg-[#0a0f17] p-3 shadow-inner">
+          <div className="grid gap-4 rounded-xl border border-slate-300/90 bg-[#F7F5F0] p-5 dark:border-slate-700 dark:bg-slate-950/60 md:grid-cols-[260px_1fr] md:items-center">
+            <div className="flex justify-center rounded-lg border border-slate-700 bg-[#0f172a] p-3 shadow-inner">
               <BetaHazardCurveSvg betaCase={betaCase} uid={uid} />
             </div>
 
             <div>
               {betaCase === '0.65' && (
                 <div>
-                  <div className="font-mono text-xs font-bold text-rose-400">
+                  <div className="font-mono text-xs font-bold text-rose-700 dark:text-rose-400">
                     β = 0.65 (&lt; 1) // INFANT MORTALITY — HYDRAULIC PUMPS
                   </div>
-                  <div className="mt-2 text-lg font-extrabold text-white">
+                  <div className="mt-2 text-lg font-extrabold text-slate-900 dark:text-white">
                     {isAr
                       ? 'وفيات الرضع: الصيانة الوقائية بالزمن ضارة هنا!'
                       : 'Infant Mortality: Time-Based PM is Harmful Here!'}
                   </div>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
                     {isAr
                       ? 'معدل الفشل ينحدر مع الزمن (عيوب تركيب وجودة قطع). التكتيك الصحيح: مراقبة الجودة، التدشين الدقيق، واختبار التشغيل التجريبي.'
                       : 'Failure rate declines over time (installation/quality defects). Tactic: QC, careful commissioning, and run-in testing.'}
@@ -647,15 +661,15 @@ export default function TurbineAvailabilityVisual({
 
               {betaCase === '1.0' && (
                 <div>
-                  <div className="font-mono text-xs font-bold text-sky-400">
+                  <div className="font-mono text-xs font-bold text-sky-700 dark:text-sky-400">
                     β = 1.0 // RANDOM FAILURE (EXPONENTIAL) — ELECTRONICS
                   </div>
-                  <div className="mt-2 text-lg font-extrabold text-white">
+                  <div className="mt-2 text-lg font-extrabold text-slate-900 dark:text-white">
                     {isAr
                       ? 'فشل عشوائي: الاستبدال المجدول لا يقلل الاحتمال!'
                       : 'Random Failure: Scheduled Replacement Changes Nothing!'}
                   </div>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
                     {isAr
                       ? 'معدل فشل ثابت مستقل عن ساعات التشغيل. التكتيك الصحيح: المراقبة المشروطة (CBM) للحرجة، أو التشغيل حتى العطل (RTF) لغير الحرجة.'
                       : 'Constant failure rate independent of age. Tactic: CBM for critical assets, or Run-to-Failure for non-critical ones.'}
@@ -665,16 +679,16 @@ export default function TurbineAvailabilityVisual({
 
               {betaCase === '3.8' && (
                 <div>
-                  <div className="font-mono text-xs font-bold text-emerald-400">
+                  <div className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     β = 3.8 (&gt; 1) // WEAR-OUT — CONVEYOR BRAKE LININGS (η =
                     5000h)
                   </div>
-                  <div className="mt-2 text-lg font-extrabold text-white">
+                  <div className="mt-2 text-lg font-extrabold text-slate-900 dark:text-white">
                     {isAr
                       ? 'تآكل مرتبط بالعمر: هنا فقط تنجح الصيانة بالزمن (Time-Based PM)!'
                       : 'Age-Related Wear-Out: Only Here Does Time-Based PM Succeed!'}
                   </div>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
                     {isAr
                       ? 'معدل الفشل يرتفع حتمياً مع العمر (63.2% يفشلون عند العمر المميز η = 5000 ساعة). التكتيك: استبدال مجدول قبل الجرف الحتمي.'
                       : 'Failure rate rises sharply with age (63.2% fail by η = 5000 hrs). Tactic: scheduled replacement before the wear-out cliff.'}
@@ -685,6 +699,6 @@ export default function TurbineAvailabilityVisual({
           </div>
         </div>
       )}
-    </div>
+    </figure>
   );
 }

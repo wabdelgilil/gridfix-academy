@@ -5,250 +5,318 @@ export const quizCmrp51: QuizBank = {
   questions: [
     {
       scenario:
-        'في إعداد مصفوفة RACI لعملية "اعتماد الجدول الأسبوعي للصيانة"، اقترحت لجنة الإدارة وضع صفة (Accountable - A) لكل من: مدير الإنتاج، ومدير الصيانة، ومدير الجودة، ومدير المشتريات معاً "لضمان التضامن المشترك".',
+        'في مصنع أغذية، يطالب مشرف الإنتاج بإبلاغه فور انتهاء صيانة خط التعبئة دون أن يعطل العمل برأيه الفني قبل التنفيذ، بينما يشرف مشرف الصيانة على فريق التنفيذ ويمتلك مخطط الصيانة خبرة فنية مطلوبة قبل اعتماد خطوات العزل.',
       scenarioEn:
-        'While building the RACI matrix for the "weekly maintenance schedule approval" process, the management committee proposed assigning (Accountable - A) to each of: the production manager, the maintenance manager, the quality manager, and the procurement manager together, "to ensure shared solidarity".',
+        'In a food plant, the production supervisor asks to be notified once packaging-line maintenance finishes without slowing execution with pre-job design opinions, while the maintenance supervisor directs the crew and the planner holds technical knowledge needed before isolation steps are finalized.',
       question:
-        'وفقاً لقواعد مصفوفة RACI المعتمدة في معايير SMRP للقيادة، ما هو الخطأ الإداري القاتل في هذا القرار؟',
+        'وفقاً لمصفوفة RACI، ما هو التوزيع الصحيح لحرفي (C) و(I) في هذا السيناريو؟',
       questionEn:
-        'Per the RACI rules adopted in the SMRP leadership standards, what is the fatal governance error in this decision?',
-      difficulty: 'متوسط',
+        'According to the RACI matrix, what is the correct assignment for (C) and (I) in this scenario?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'انتهاك قاعدة "الـ A الواحدة" (Single Accountable Rule)؛ حيث يؤدي تعدد المساءلين إلى ضياع المسؤولية وتبادل اللوم عند تعطل خط الإنتاج، والأصل أن يكون المساءل الوحيد عن اعتماد الجدول هو مدير الإنتاج (صاحب الأصل والتشغيل).',
+          text: 'المخطط مستشار (C) يُؤخذ رأيه باتجاهين قبل الاعتماد، ومشرف الإنتاج مبلَّغ (I) باتجاه واحد بعد الإنجاز.',
           textEn:
-            'Violating the "Single Accountable Rule"; multiple Accountables mean lost accountability and finger-pointing when the production line stops, and the sole Accountable for schedule approval should be the production manager (owner of the asset and its operation).',
+            'The planner is Consulted (C) with two-way input before approval, and the production supervisor is Informed (I) with one-way updates after completion.',
           isCorrect: true,
           explanation:
-            'في مصفوفة RACI، القاعدة الصارمة هي: "There must be only ONE Accountable per task". وجود أكثر من A يعني ألا أحد مسؤول فعلياً عند حدوث كارثة. مدير الإنتاج هو صاحب الأصل (Asset Owner) الذي يملك صلاحية تسليم المعدات للصيانة.',
+            'الفرق الجوهري في RACI هو اتجاه التواصل: (C) تواصل باتجاهين قبل القرار لإثراء الخطة، و(I) إشعار باتجاه واحد بعد وقوع الحدث أو اكتمال التنفيذ.',
           explanationEn:
-            'In the RACI matrix, the strict rule is: "There must be only ONE Accountable per task". More than one A means no one is actually responsible when a disaster occurs. The production manager is the Asset Owner who holds the authority to hand equipment over to maintenance.',
+            'The core distinction in RACI is communication direction: (C) is two-way input before a decision, while (I) is one-way notification after execution or progress.',
         },
         {
-          text: 'كان يجب وضع جميع مهندسي وفنيي المصنع في خانة الـ Accountable.',
+          text: 'المخطط مبلَّغ (I) ومشرف الإنتاج مستشار (C) ومنفّذ (R) معاً.',
           textEn:
-            'All plant engineers and technicians should have been placed in the Accountable cell.',
-          isCorrect: false,
-          explanation: 'هذا يفاقم الفوضى الإدارية وينسف مبادئ الحوكمة تماماً.',
-          explanationEn:
-            'This worsens administrative chaos and completely destroys governance principles.',
-        },
-        {
-          text: 'الخطأ هو عدم إشراك المدير المالي كمساءل خامس معهم.',
-          textEn:
-            'The error is not including the finance manager as a fifth Accountable alongside them.',
-          isCorrect: false,
-          explanation: 'إضافة المزيد من المساءلين يزيد الفوضى.',
-          explanationEn: 'Adding more Accountables only increases the chaos.',
-        },
-        {
-          text: 'لا حاجة لمصفوفة RACI لأن جداول الصيانة تعتمد تلقائياً بدون تدخل بشري.',
-          textEn:
-            'There is no need for a RACI matrix because maintenance schedules are approved automatically without human intervention.',
+            'The planner is Informed (I) and the production supervisor is both Consulted (C) and Responsible (R).',
           isCorrect: false,
           explanation:
-            'الجدول الأسبوعي يتطلب حوكمة بشرية وتنسيقاً بين العمليات والصيانة.',
+            'هذا يعكس وصف السيناريو تماماً؛ المخطط يقدّم مدخلات فنية قبل التنفيذ (C) لا إشعاراً بعده.',
           explanationEn:
-            'The weekly schedule requires human governance and coordination between operations and maintenance.',
+            'This reverses the scenario; the planner provides technical input before execution (C), not a post-job notice.',
+        },
+        {
+          text: 'كلاهما مساءل (A) لضمان عدم إغفال أي ملاحظة.',
+          textEn:
+            'Both are Accountable (A) to make sure no observation is missed.',
+          isCorrect: false,
+          explanation:
+            'تعيين أكثر من حرف (A) في سطر واحد ينتهك قاعدة المساءل الواحد ويخلق تضارب صلاحيات.',
+          explanationEn:
+            'Assigning more than one (A) in the same row violates the Single Accountable rule and creates authority conflict.',
+        },
+        {
+          text: 'إعفاء الاثنين من المصفوفة ما داما لا يحملان المفاتيح بأنفسهما.',
+          textEn:
+            'Exempt both from the matrix since neither holds a wrench personally.',
+          isCorrect: false,
+          explanation:
+            'مصفوفة RACI لا تقتصر على المنفّذين الميدانيين، بل تضبط الاستشارة والإبلاغ لمنع المفاجآت.',
+          explanationEn:
+            'RACI is not limited to wrench-turning roles; it governs consultation and notification to prevent surprises.',
         },
       ],
     },
     {
       scenario:
-        'تشتكي إدارة مصنع للبتروكيماويات من ضعف التنسيق بين الصيانة والعمليات، حيث يرفض المشغلون تنظيف المعدات أو تزييتها قائلين: "الصيانة ليست من عملنا"، بينما ترفض الصيانة التدخل السريع قائلة: "المشغلون يسيئون استخدام الآلات".',
+        'في إعداد مصفوفة RACI لعملية "اعتماد الجدول الأسبوعي للصيانة"، اقترحت لجنة الإدارة وضع صفة (Accountable - A) لكل من: مدير الإنتاج، ومدير الصيانة، ومدير الجودة، ومدير المشتريات معاً "لضمان التضامن المشترك".',
       scenarioEn:
-        'The management of a petrochemical plant complains of poor coordination between maintenance and operations: operators refuse to clean or lubricate equipment saying "maintenance is not our job", while maintenance refuses quick intervention saying "operators misuse the machines".',
+        'While building the RACI matrix for "weekly maintenance schedule approval", the management committee proposed assigning (Accountable - A) to each of the production manager, maintenance manager, quality manager, and procurement manager together, "to ensure shared solidarity".',
       question:
-        'ما هو التحول الاستراتيجي الأهم الذي توصي به SMRP لنقل العلاقة من الصراع إلى الشراكة المثمرة؟',
+        'وفقاً لقواعد مصفوفة RACI المعتمدة في معايير SMRP و PMI، ما هو الخطأ الإداري القاتل في هذا القرار؟',
       questionEn:
-        'What is the most important strategic shift SMRP recommends to move the relationship from conflict to productive partnership?',
+        'Per the RACI rules adopted in SMRP and PMI standards, what is the fatal governance error in this decision?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'ترسيخ مفهوم "ملكية الأصل المشتركة (Shared Asset Ownership)" وتطبيق برامج الموثوقية بقيادة المشغل (ODR) وتوحيد مؤشرات الأداء (مثل OEE والسلامة) بين الإدارتين.',
+          text: 'انتهاك قاعدة "المساءل الواحد" (Single Accountable Rule)؛ لأن تعدد أصحاب (A) يضيّع المسؤولية ويولّد تبادل اللوم عند تعطل خط الإنتاج، والصحيح أن يكون المساءل الوحيد هو صاحب الأصل والتشغيل (مدير الإنتاج).',
           textEn:
-            'Establishing "Shared Asset Ownership" and applying Operator Driven Reliability (ODR) programs and unifying performance indicators (such as OEE and safety) between the two departments.',
+            'Violating the Single Accountable Rule; multiple As evaporate ownership and trigger finger-pointing when production stops. The sole Accountable for schedule approval should be the asset owner (production manager).',
           isCorrect: true,
           explanation:
-            'تفكيك ثقافة الجزر المنعزلة (Silo Mentality) يتطلب توحيد الأهداف عبر مؤشر الفاعلية الشاملة OEE وبرامج ODR التي تجعل المشغل خط الدفاع الأول عن الآلة وفني الصيانة شريكاً استشارياً لحمايتها.',
+            'في مصفوفة RACI القاعدة صارمة: مساءل واحد فقط لكل مهمة. وجود أربعة مساءلين يعني ألا أحد مسؤول فعلياً عند وقوع خطأ. مدير الإنتاج يملك قرار تسليم المعدات، بينما الصيانة هي المنفّذ (R) والمشتريات والجودة مستشارون (C) أو مبلَّغون (I).',
           explanationEn:
-            'Breaking the Silo Mentality requires unifying goals through the OEE metric and ODR programs that make the operator the first line of defense for the machine, with the maintenance technician as a consulting partner in protecting it.',
+            'RACI enforces one strict rule: exactly one Accountable per task. Four As mean nobody owns failure. The production manager authorizes asset release, while maintenance is Responsible (R) and procurement/quality are Consulted (C) or Informed (I).',
+        },
+        {
+          text: 'كان يجب إضافة جميع مهندسي وفنيي المصنع في خانة المساءل (A).',
+          textEn:
+            'All plant engineers and technicians should have been added to the Accountable (A) column.',
+          isCorrect: false,
+          explanation:
+            'إضافة المزيد من المساءلين تعمّق الفوضى الإدارية وتقضي على وضوح القرار.',
+          explanationEn:
+            'Adding more Accountables deepens administrative chaos and destroys decision clarity.',
+        },
+        {
+          text: 'الخطأ الوحيد هو عدم إشراك المدير المالي كمساءل خامس معهم.',
+          textEn:
+            'The only error is not adding the finance manager as a fifth Accountable alongside them.',
+          isCorrect: false,
+          explanation:
+            'عدد المساءلين لا يُحل بزيادته، بل بحصره في شخص واحد فقط.',
+          explanationEn:
+            'An accountability conflict is never solved by adding another Accountable; it requires narrowing to one.',
+        },
+        {
+          text: 'لا حاجة لمصفوفة RACI لأن جداول الصيانة تُعتمد آلياً بدون قرار بشري.',
+          textEn:
+            'There is no need for a RACI matrix because maintenance schedules are approved automatically without human decisions.',
+          isCorrect: false,
+          explanation:
+            'الجدول الأسبوعي التزام تشغيلي يتطلب حسم الأولويات وموافقة بشرية واضحة على تسليم الأصول.',
+          explanationEn:
+            'The weekly schedule is an operational commitment requiring human priority trade-offs and clear asset handover approval.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'تشتكي إدارة مصنع للبتروكيماويات من ضعف التنسيق بين الصيانة والتشغيل، حيث يرفض المشغلون تنظيف المعدات أو تزييتها قائلين: "الصيانة ليست شغلنا"، بينما ترفض الصيانة التدخل السريع قائلة: "المشغلون يسيئون استخدام الآلات".',
+      scenarioEn:
+        'A petrochemical plant complains of poor coordination between maintenance and operations: operators refuse basic cleaning or lubrication saying "maintenance is not our job", while maintenance resists quick checks saying "operators abuse the machines".',
+      question:
+        'ما هو التحول الاستراتيجي الأهم الذي توصي به SMRP لنقل العلاقة من الصراع إلى الشراكة المثمرة؟',
+      questionEn:
+        'What is the most important strategic shift SMRP recommends to move this relationship from conflict to productive partnership?',
+      difficulty: 'متوسط',
+      options: [
+        {
+          text: 'ترسيخ "ملكية الأصل المشتركة" (Shared Asset Ownership) وتطبيق الموثوقية بقيادة المشغل (ODR) وتوحيد مؤشرات الأداء (مثل OEE والسلامة) بين الإدارتين.',
+          textEn:
+            'Establishing Shared Asset Ownership, applying Operator Driven Reliability (ODR), and aligning KPIs (such as OEE and safety) across both departments.',
+          isCorrect: true,
+          explanation:
+            'تفكيك جزر العزلة يتطلب توحيد القياس والمكافأة عبر مؤشرات مشتركة مثل OEE والسلامة، وتطبيق ODR ليكون المشغل خط الدفاع الأول عن الأصل بدلاً من طرف يتبادل اللوم.',
+          explanationEn:
+            'Breaking departmental silos requires shared targets such as OEE and safety, paired with ODR so operators act as the first line of defense for asset health.',
         },
         {
           text: 'فصل المشغلين وتعيين مهندسي صيانة لتشغيل المضخات بدلاً منهم.',
           textEn:
-            'Fire the operators and assign maintenance engineers to run the pumps instead of them.',
+            'Dismiss operators and hire maintenance engineers to run the pumps instead.',
           isCorrect: false,
-          explanation: 'اقتراح غير واقعي ومدمر للمؤسسة وتكاليفها.',
+          explanation:
+            'هذا الحل يدمّر كفاءة التكلفة والخبرة التشغيلية ولا يعالج ثقافة العزلة.',
           explanationEn:
-            'An unrealistic proposal that is destructive to the organization and its costs.',
+            'This destroys cost efficiency and operational expertise without addressing silo culture.',
         },
         {
           text: 'فرض غرامات مالية على أي فني يتحدث مع مشغل الإنتاج في الميدان.',
           textEn:
-            'Impose financial fines on any technician who talks to a production operator in the field.',
+            'Impose financial fines on any technician who speaks directly with an operator on the floor.',
           isCorrect: false,
-          explanation: 'منع التواصل يعمق العداء ويزيد الأعطال.',
+          explanation:
+            'قطع التواصل الميداني يضاعف الأعطال ويعمّق الصراع بين الفريقين.',
           explanationEn:
-            'Banning communication deepens hostility and increases failures.',
+            'Blocking floor communication multiplies failures and hardens conflict between both teams.',
         },
         {
-          text: 'إلغاء قسم الصيانة بالكامل ونقل جميع المعدات إلى الورش الخارجية.',
+          text: 'إلغاء قسم الصيانة بالكامل ونقل جميع المعدات إلى ورش خارجية.',
           textEn:
-            'Abolish the maintenance department entirely and move all equipment to external workshops.',
+            'Eliminate the internal maintenance department and move all equipment to external workshops.',
           isCorrect: false,
-          explanation: 'هذا يؤدي إلى توقف الإنتاج تماماً وانهيار المصنع.',
+          explanation:
+            'يوقف الإنتاج ويفقد المنشأة المعرفة الهندسية الداخلية الحرجة.',
           explanationEn:
-            'This leads to full production stoppage and plant collapse.',
+            'This halts production and strips the plant of critical internal asset knowledge.',
         },
       ],
     },
     {
       scenario:
-        'في مصنع تعدين ضخم، يشرف مشرف صيانة ميكانيكية واحد على 32 فنياً يعملون في مناطق متباعدة جداً داخل المنشأة، ويعاني المصنع من تأخر إغلاق أوامر العمل وتدني معدل الـ Wrench Time إلى 18%.',
+        'في مصنع تعدين واسع المساحة، يشرف مشرف صيانة ميكانيكية واحد على 20 فنياً موزعين على 3 مناطق متباعدة، ويعاني المصنع من تأخر إغلاق أوامر الشغل وتدني زمن المفتاح (Wrench Time) إلى 18%.',
       scenarioEn:
-        'In a huge mining plant, a single mechanical maintenance supervisor oversees 32 technicians working in very distant areas inside the facility, and the plant suffers from delayed work order closure and a Wrench Time rate as low as 18%.',
+        'In a sprawling mining plant, one mechanical maintenance supervisor oversees 20 technicians spread across 3 distant zones. Work order closures lag and Wrench Time has dropped to 18%.',
       question:
-        'وفقاً لإرشادات SMRP لمعدل الإشراف الميداني (Span of Control)، كيف يُقيَّم هذا الوضع التنظيمي؟',
+        'وفقاً لإرشادات SMRP لمعدل الإشراف الميداني (Span of Control)، كيف يُقيَّم هذا الوضع؟',
       questionEn:
-        'Per SMRP guidance on the field Span of Control, how is this organizational situation assessed?',
+        'Per SMRP guidance on field Span of Control, how should this organizational setup be evaluated?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'معدل إشراف متضخم جداً وغير صحي؛ حيث توصي أفضل الممارسات بأن يكون معدل الإشراف المباشر في الصيانة الميدانية من 6 إلى 8 فنيين (وبحد أقصى 10) لكل مشرف، لضمان المتابعة الميدانية للسلامة والجودة.',
+          text: 'نطاق إشراف متضخم جداً؛ أفضل الممارسات توصي بـ 6 إلى 8 فنيين للمشرف الواحد (وبحد أقصى عملي 10) لضمان المتابعة الميدانية للسلامة والجودة وإزالة العوائق.',
           textEn:
-            'A very inflated, unhealthy span of control; best practices recommend a direct supervision ratio in field maintenance of 6 to 8 technicians (and at most 10) per supervisor, to ensure field follow-up of safety and quality.',
+            'An overloaded span of control; best practice recommends 6 to 8 technicians per supervisor (practical ceiling of 10) to sustain field coaching on safety, quality, and blockers.',
           isCorrect: true,
           explanation:
-            'طبيعة أعمال الصيانة الحرجة تتطلب تواجداً ميدانياً ومتابعة للسلامة ومراجعة جودة التركيب. إشراف شخص واحد على 32 فنياً متباعدين يجعله عاجزاً عن الإشراف الفعلي ويحول الإشراف إلى مجرد توقيع أوراق شكلية، مما يؤدي إلى تدهور السلامة و Wrench Time.',
+            'العمل الميداني الحرج يحتاج حضوراً فعلياً للمشرف للتحقق من العزل وجودة التنفيذ. عند 20 فنياً متباعدين يتحول المشرف إلى موقّع أوراق وتنقطع خطوط المتابعة.',
           explanationEn:
-            'The critical nature of maintenance work demands field presence, safety follow-up, and installation quality review. One person supervising 32 spread-out technicians cannot supervise effectively and turns supervision into mere paper-signing, driving down safety and Wrench Time.',
+            'Critical field maintenance requires active supervisor presence for LOTO and quality checks. At 20 dispersed technicians, supervision collapses into paperwork and oversight tethers snap.',
         },
         {
-          text: 'معدل مثالي يثبت كفاءة المشرف الخارقة في الإدارة.',
+          text: 'نطاق مثالي يوفّر رواتب المشرفين دون أي أثر سلبي على السلامة.',
           textEn:
-            "An ideal ratio that proves the supervisor's extraordinary managerial competence.",
+            'An ideal ratio that saves supervisor payroll with zero negative impact on safety.',
           isCorrect: false,
           explanation:
-            'القدرات البشرية لها حدود فيزيائية وتنظيمية تحكم الرقابة الفعالة.',
+            'التوفير الظاهري في عدد المشرفين يولّد خسائر أضعافه في التوقفات والحوادث وإعادة العمل.',
           explanationEn:
-            'Human capabilities have physical and organizational limits that govern effective control.',
+            'Apparent payroll savings create far greater losses through downtime, incidents, and rework.',
         },
         {
-          text: 'المعدل العالمي هو 100 فني لكل مشرف واحد.',
+          text: 'المعيار الصناعي العالمي هو 35 إلى 40 فنياً لكل مشرف ميداني.',
           textEn:
-            'The world-class ratio is 100 technicians per one supervisor.',
-          isCorrect: false,
-          explanation: 'رقم مستحيل ينسف الرقابة الميدانية.',
-          explanationEn: 'An impossible number that destroys field control.',
-        },
-        {
-          text: 'لا داعي لوجود أي مشرفين على الإطلاق في الصيانة.',
-          textEn: 'There is no need for any supervisors in maintenance at all.',
+            'The global industrial benchmark is 35 to 40 technicians per field supervisor.',
           isCorrect: false,
           explanation:
-            'المشرف الميداني هو قائد التنفيذ وصمام أمان السلامة والجودة.',
+            'هذا الرقم غير واقعي لبيئة الصيانة الميدانية الحرجة ويفوق السقف الصحي بأربعة أضعاف.',
           explanationEn:
-            'The field supervisor is the execution leader and the safety and quality safety valve.',
+            'That ratio is unrealistic for critical field maintenance and roughly four times the healthy ceiling.',
+        },
+        {
+          text: 'الحل الأفضل هو إلغاء وظيفة المشرف الميداني والاكتفاء ببرنامج CMMS.',
+          textEn:
+            'The best solution is eliminating the field supervisor role and relying solely on CMMS.',
+          isCorrect: false,
+          explanation:
+            'البرامج لا تستطيع التحقق من سلامة العزل الميداني أو جودة التركيب أو تحفيز الفريق.',
+          explanationEn:
+            'Software cannot verify physical isolation safety, workmanship quality, or coach a crew.',
         },
       ],
     },
     {
       scenario:
-        'في مصفوفة RACI الخاصة بمهمة "تخطيط أمر الشغل وإعداد حزمة العمل (Job Package Planning)"، ما هو الدور الدقيق لمشرف الصيانة الميداني (Maintenance Supervisor)؟',
+        'في مصفوفة RACI الخاصة بمهمة "إعداد حزمة العمل المخططة (Job Package Planning)"، يتولى مخطط الصيانة كتابة الخطوات وحجز القطع، بينما يحتاج للتأكد من جاهزية مهارات الفريق وتوفر أدوات الرفع الفعلية بالورشة قبل تسليم الخطة للجدولة.',
       scenarioEn:
-        'In the RACI matrix for the task of "work order planning and job package preparation", what is the precise role of the field Maintenance Supervisor?',
+        'In the RACI matrix for "job package planning", the maintenance planner writes job steps and reserves spares, but must confirm actual crew skills and rigging-tool availability before releasing the plan to scheduling.',
       question:
-        'أي حرف في RACI يناسب مشرف الصيانة الميداني في عملية التخطيط التي يقوم بها المخطط؟',
+        'أي حرفين متكاملين في RACI يناسبان مخطط الصيانة ومشرف الصيانة الميداني على الترتيب في هذه المهمة؟',
       questionEn:
-        'Which RACI letter fits the field maintenance supervisor in the planning process carried out by the planner?',
-      difficulty: 'متوسط',
+        'Which pair of complementary RACI letters fits the maintenance planner and field maintenance supervisor respectively for this task?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'مستشار ومراجع (Consulted - C)؛ حيث يقدم للمخطط المشورة حول مهارات الفنيين المتاحين والأدوات الخاصة ويراجع جدوى الخطة قبل تسليمها للجدولة.',
+          text: 'المخطط منفّذ (R) لإعداد الحزمة، ومشرف الصيانة مستشار (C) لمراجعة الجدوى العملية وتوافر المهارات — أو مساءل (A) ومستشار عند اعتماد الإطلاق النهائي.',
           textEn:
-            "Consulted (C); he advises the planner on the available technicians' skills and special tools and reviews the plan's feasibility before it is handed to scheduling.",
+            'The planner is Responsible (R) for building the package, and the maintenance supervisor is Consulted (C) on practical feasibility and crew skills (or Accountable (A) when owning final release).',
           isCorrect: true,
           explanation:
-            'المخطط هو الـ (Responsible - R) عن إعداد الخطة، ولكن مشرف الميدان يُستشار (Consulted - C) لأنه الأقرب لواقع فنييه وورشته، وملاحظاته تغني حزمة العمل بالواقعية العملية.',
+            'فصل الدورين يحمي المخطط من الانشغال بتنفيذ الميدان ويحمي المشرف من كتابة الخطط المكتبية، مع ضمان مراجعة فنية باتجاهين قبل تثبيت الجدول الأسبوعي.',
           explanationEn:
-            "The planner is the (Responsible - R) for preparing the plan, but the field supervisor is Consulted (C) because he is closest to his technicians' reality and workshop, and his notes enrich the job package with practical realism.",
+            'Separating roles keeps the planner focused on future work packages and the supervisor focused on field execution, while preserving two-way feasibility review before scheduling.',
         },
         {
-          text: 'هو المساءل الوحيد والمنفذ الوحيد ويكتب الخطة بالكامل بيده.',
+          text: 'المخطط مبلَّغ فقط (I) والمشرف منفّذ (R) ومساءل (A) عن كتابة كل حزمة عمل.',
           textEn:
-            'He is the sole Accountable and sole Responsible and writes the entire plan himself.',
+            'The planner is only Informed (I) while the supervisor is both Responsible (R) and Accountable (A) for writing every job package.',
           isCorrect: false,
-          explanation: 'المخطط هو من يكتب الخطة وليس المشرف الميداني.',
+          explanation:
+            'هذا يعيد المشرف إلى العمل المكتبي ويفرّغ وظيفة المخطط من محتواها الحقيقي.',
           explanationEn:
-            'The planner writes the plan, not the field supervisor.',
+            'This drags the supervisor back into desk paperwork and hollows out the planner role.',
         },
         {
-          text: 'لا علاقة له بالأمر ويتم إخفاء الخطة عنه تماماً.',
-          textEn:
-            'He has no link to it and the plan is completely hidden from him.',
+          text: 'كلاهما يحمل حرف (A) وحده دون وجود أي حرف (R) في السطر.',
+          textEn: 'Both carry (A) only with no (R) anywhere in the row.',
           isCorrect: false,
-          explanation: 'إخفاء الخطة عن المشرف يضمن فشل تنفيذها في الميدان.',
+          explanation:
+            'هذا يجمع بين خطأين قاتلين: تعدد المساءلين (2 A) وغياب المنفّذ (Zero R).',
           explanationEn:
-            'Hiding the plan from the supervisor guarantees its execution will fail in the field.',
+            'This combines two fatal anti-patterns: multiple Accountables (2 A) and zero Responsible (Zero R).',
         },
         {
-          text: 'دوره يقتصر على شراء المأكولات والمشروبات للمخطط.',
+          text: 'المخطط مستشار (C) والفني الحرفي مساءل وحيد (A) عن جميع حزم العمل.',
           textEn:
-            'His role is limited to buying meals and drinks for the planner.',
+            'The planner is Consulted (C) and the craft technician is sole Accountable (A) for all job packages.',
           isCorrect: false,
-          explanation: 'خيار غير لائق بمهام المشرف الفني.',
+          explanation:
+            'الفني الحرفي يُستشار (C) في التفاصيل العملية، لكنه لا يملك صلاحية مساءلة (A) على نظام التخطيط.',
           explanationEn:
-            "An option unbefitting the technical supervisor's duties.",
+            'Craft technicians may be Consulted (C) on practical details, but do not hold Accountable (A) authority over the planning process.',
         },
       ],
     },
     {
       scenario:
-        'ترغب إدارة شركة متعددة المصانع في إعادة هيكلة الصيانة. ما هي الميزة الجوهرية لتطبيق "الهيكل الهجين (Hybrid Maintenance Structure)" الذي يجمع بين المركزية واللامركزية؟',
+        'بعد تأسيس فريق تحليل أسباب جذرية (RCA) لعطل ضاغط متكرر في مصنع متعدد الخطوط، اتفق المديرون على جدول RACI يضم مدير المصنع (A)، ومهندسي التشغيل والموثوقية والسلامة (C)، والعمليات (I)، لكنه خلا تماماً من أي حرف (R). وبعد 6 أسابيع لم تُنفَّذ توصية واحدة.',
       scenarioEn:
-        'The management of a multi-plant company wants to restructure maintenance. What is the essential advantage of applying the "Hybrid Maintenance Structure" that combines centralization and decentralization?',
+        'After launching a Root Cause Analysis (RCA) team for a recurring compressor failure in a multi-line plant, managers signed a RACI chart assigning the plant manager (A), operations/reliability/safety engineers (C), and operations (I) — yet left out (R) completely. Six weeks later, zero actions were executed.',
       question:
-        'كيف يحقق الهيكل الهجين أفضل نتائج للموثوقية وفقاً لأدبيات SMRP؟',
+        'ما التشخيص التنظيمي الأدق لسبب فشل هذه المبادرة وفق مبادئ RACI و SMRP؟',
       questionEn:
-        'How does the hybrid structure achieve the best reliability outcomes per SMRP literature?',
-      difficulty: 'متوسط',
+        'What is the most accurate governance diagnosis for why this initiative stalled per RACI and SMRP principles?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'يحقق الاستجابة السريعة اليومية للأعطال عبر فرق مناطق تشغيلية لامركزية (Area Teams)، مع تحقيق أعلى كفاءة وتوحيد للمعايير عبر أقسام تخطيط وهندسة موثوقية وورش تخصصية مركزية (Centralized Planning & Engineering).',
+          text: 'وقوع خطأ "صفر منفّذ" (Zero R — Talkers Without Doers)؛ حيث تجمّع المساءل والمستشارون دون تكليف شخص محدد بحرف (R) لتنفيذ خطوات التحسين وإغلاقها فعلياً، مع حاجة المصنع لهيكل هجين يجمع فرق المناطق بمركز موثوقية موحد.',
           textEn:
-            'It achieves fast daily response to failures through decentralized area teams, while delivering top efficiency and standardization through centralized planning, reliability engineering, and specialized workshop departments (Centralized Planning & Engineering).',
+            'The "Zero R" anti-pattern (talkers without doers): authority and advisors existed, yet nobody held (R) to execute and close recommendations. Pairing clear (R) ownership with a hybrid structure unites area action and central reliability.',
           isCorrect: true,
           explanation:
-            'الهيكل الهجين (Hybrid Model) يدمج مزايا النموذجين: يمنح المشغلين فرق صيانة قريبة وسريعة الاستجابة لخط الإنتاج، وفي نفس الوقت يمنع تشتت الموارد بتوحيد وظائف التخطيط الاحترافي، هندسة الموثوقية، وعمرات الورش المركزية تحت قيادة استراتيجية موحدة.',
+            'حتى مع وجود مساءل واحد سليم (A)، تفشل أي مهمة بلا منفّذ واحد على الأقل (R). القاعدة الذهبية الكاملة للحوكمة: (1 A + ≥1 R) لكل سطر.',
           explanationEn:
-            'The Hybrid Model merges the advantages of both: it gives operators maintenance teams close and responsive to the production line, while preventing resource dispersion by unifying professional planning, reliability engineering, and central workshop overhauls under one strategic leadership.',
+            'Even with a valid single (A), any task collapses without at least one Responsible (R) doer. The complete golden rule of RACI governance is (1 A + at least 1 R) per row.',
         },
         {
-          text: 'إلغاء جميع إدارات الصيانة والاعتماد على مقاولين خارجيين بنسبة 100% لكل شيء.',
+          text: 'وجود مدير المصنع كـ (A) واحد كان هو السبب، وكان يجب استبداله بأربعة مساءلين.',
           textEn:
-            'Abolish all maintenance departments and rely 100% on external contractors for everything.',
+            'Having the plant manager as a single (A) caused the stall; four Accountables should replace him.',
           isCorrect: false,
           explanation:
-            'الاعتماد الكامل على المقاولين يفقد الشركة المعرفة الفنية ويزيد التكاليف على المدى الطويل.',
+            'وجود مساءل واحد أمر صحيح؛ الخلل الحقيقي هو غياب المنفّذ (R).',
           explanationEn:
-            'Full contractor reliance costs the company technical knowledge and raises costs in the long term.',
+            'A single Accountable is healthy; the real defect is the complete absence of (R).',
         },
         {
-          text: 'نقل جميع الورش إلى دولة أخرى لتوفير تكلفة الكهرباء.',
+          text: 'كثرة حرف (C) تفرض قانونياً إلغاء جميع اجتماعات تحليل الأعطال في المصنع.',
           textEn:
-            'Move all workshops to another country to save on electricity costs.',
+            'Having multiple (C) roles legally requires canceling all plant failure-analysis meetings.',
           isCorrect: false,
-          explanation: 'اقتراح غير عملي يوقف عمليات المصنع.',
-          explanationEn: 'An impractical proposal that halts plant operations.',
+          explanation:
+            'المستشارون مهمون لتحليل الأسباب الجذرية متعددة التخصصات، لكن لا بد من تعيين منفّذ (R) لتحويل التوصيات إلى عمل.',
+          explanationEn:
+            'Advisors are valuable in cross-functional RCA, provided an (R) is assigned to convert recommendations into action.',
         },
         {
-          text: 'جعل جميع الموظفين في المصنع مديري عموم بالتساوي.',
-          textEn: 'Make all employees in the plant general managers equally.',
+          text: 'الهيكل اللامركزي المنعزل (Silos) كان سيعالج المشكلة تلقائياً بدون حاجة لحرف (R).',
+          textEn:
+            'Isolated decentralized silos would automatically solve the failure without any (R) role.',
           isCorrect: false,
-          explanation: 'هيكل فوضوي بدون تسلسل إداري واضح.',
+          explanation:
+            'العزلة بين الأقسام تفاقم ضياع المسؤولية، ولا يمكن لأي هيكل تعويض غياب المنفّذ.',
           explanationEn:
-            'A chaotic structure with no clear management hierarchy.',
+            'Departmental silos worsen dropped ownership, and no structure can substitute for missing execution.',
         },
       ],
     },

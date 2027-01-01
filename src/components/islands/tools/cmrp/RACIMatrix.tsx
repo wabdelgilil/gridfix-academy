@@ -3,135 +3,208 @@ import { useState } from 'react';
 type Role = 'pm' | 'ops' | 'ms' | 'plan' | 'craft';
 type Letter = 'R' | 'A' | 'C' | 'I' | '-';
 
-const roles: { id: Role; label: string }[] = [
-  { id: 'pm', label: 'مدير المصنع' },
-  { id: 'ops', label: 'مشرف التشغيل' },
-  { id: 'ms', label: 'مشرف الصيانة' },
-  { id: 'plan', label: 'مخطط الصيانة' },
-  { id: 'craft', label: 'الفني الحرفي' },
+interface RACIMatrixProps {
+  lang?: 'ar' | 'en';
+}
+
+interface RoleDef {
+  id: Role;
+  labelAr: string;
+  labelEn: string;
+}
+
+interface TaskDef {
+  id: string;
+  taskAr: string;
+  taskEn: string;
+  descAr: string;
+  descEn: string;
+  standard: Record<Role, Letter>;
+}
+
+const ROLES: RoleDef[] = [
+  { id: 'pm', labelAr: 'مدير المصنع', labelEn: 'Plant Mgr' },
+  { id: 'ops', labelAr: 'مشرف التشغيل', labelEn: 'Ops Supv' },
+  { id: 'ms', labelAr: 'مشرف الصيانة', labelEn: 'Maint Supv' },
+  { id: 'plan', labelAr: 'مخطط الصيانة', labelEn: 'Planner' },
+  { id: 'craft', labelAr: 'الفني الحرفي', labelEn: 'Technician' },
 ];
 
-const tasks: {
-  id: string;
-  task: string;
-  desc: string;
-  standard: Record<Role, Letter>;
-}[] = [
+const TASKS: TaskDef[] = [
   {
     id: 't1',
-    task: 'اعتماد الجدول الأسبوعي للصيانة',
-    desc: 'الاتفاق النهائي على أوامر الشغل المجدولة ومواعيد تسليم المعدات.',
+    taskAr: 'اعتماد الجدول الأسبوعي للصيانة',
+    taskEn: 'Weekly Maintenance Schedule Approval',
+    descAr: 'الاتفاق النهائي على أوامر الشغل المجدولة ومواعيد تسليم المعدات.',
+    descEn:
+      'Final agreement on scheduled work orders and equipment handover windows.',
     standard: { pm: 'I', ops: 'A', ms: 'R', plan: 'C', craft: 'I' },
   },
   {
     id: 't2',
-    task: 'الموافقة على كسر الجدول للطوارئ',
-    desc: 'الإذن بإيقاف عمل مجدول لإدخال مهمة طارئة حقيقية.',
+    taskAr: 'الموافقة على كسر الجدول للطوارئ',
+    taskEn: 'Emergency Schedule-Break Authorization',
+    descAr: 'الإذن بإيقاف عمل مجدول لإدخال مهمة طارئة حقيقية.',
+    descEn:
+      'Permission to interrupt scheduled work for a genuine emergency breakdown.',
     standard: { pm: 'C', ops: 'A', ms: 'R', plan: 'I', craft: 'I' },
   },
   {
     id: 't3',
-    task: 'إعداد حزمة العمل المخططة',
-    desc: 'كتابة الخطوات وحجز القطع وتحديد الرفع والسلامة.',
+    taskAr: 'إعداد حزمة العمل المخططة',
+    taskEn: 'Job Package Planning & Kitting',
+    descAr: 'كتابة الخطوات وحجز القطع وتحديد الرفع والسلامة.',
+    descEn:
+      'Authoring job steps, reserving spares, rigging, and safety permits.',
     standard: { pm: 'I', ops: 'I', ms: 'A', plan: 'R', craft: 'C' },
   },
   {
     id: 't4',
-    task: 'التنفيذ الميداني والإغلاق في CMMS',
-    desc: 'تنفيذ العمل بأمان وتسجيل الساعات والقطع والملاحظات.',
+    taskAr: 'التنفيذ الميداني والإغلاق في CMMS',
+    taskEn: 'Field Execution & CMMS Closure',
+    descAr: 'تنفيذ العمل بأمان وتسجيل الساعات والقطع والملاحظات.',
+    descEn:
+      'Executing the job safely and logging labor hours, parts, and failure codes.',
     standard: { pm: 'I', ops: 'I', ms: 'A', plan: 'I', craft: 'R' },
   },
   {
     id: 't5',
-    task: 'قيادة تحليل الأسباب الجذرية',
-    desc: 'إدارة جلسة متعددة التخصصات لعطل حرج متكرر.',
+    taskAr: 'قيادة تحليل الأسباب الجذرية (RCA)',
+    taskEn: 'Leading Root Cause Analysis (RCA)',
+    descAr: 'إدارة جلسة متعددة التخصصات لعطل حرج متكرر.',
+    descEn:
+      'Facilitating a cross-functional session for a recurring bad-actor asset.',
     standard: { pm: 'A', ops: 'C', ms: 'R', plan: 'C', craft: 'C' },
   },
 ];
 
-const sequence: Letter[] = ['R', 'A', 'C', 'I', '-'];
+const SEQUENCE: Letter[] = ['R', 'A', 'C', 'I', '-'];
 
-function letterStyle(letter: Letter) {
-  if (letter === 'A') return 'bg-rose-100 text-rose-800 border-rose-400';
-  if (letter === 'R') return 'bg-blue-100 text-blue-800 border-blue-400';
-  if (letter === 'C') return 'bg-amber-100 text-amber-800 border-amber-400';
+function letterStyle(letter: Letter): string {
+  if (letter === 'A')
+    return 'border-rose-400 bg-rose-100 text-rose-900 dark:border-rose-500/60 dark:bg-rose-950/70 dark:text-rose-200';
+  if (letter === 'R')
+    return 'border-sky-400 bg-sky-100 text-sky-900 dark:border-sky-500/60 dark:bg-sky-950/70 dark:text-sky-200';
+  if (letter === 'C')
+    return 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-500/60 dark:bg-amber-950/70 dark:text-amber-200';
   if (letter === 'I')
-    return 'bg-emerald-100 text-emerald-800 border-emerald-400';
-  return 'bg-slate-100 text-slate-400 border-slate-300';
+    return 'border-emerald-400 bg-emerald-100 text-emerald-900 dark:border-emerald-500/60 dark:bg-emerald-950/70 dark:text-emerald-200';
+  return 'border-slate-300 bg-[#FAF7F0] text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500';
 }
 
-export default function RACIMatrix() {
-  const [matrix, setMatrix] = useState<Record<string, Record<Role, Letter>>>(
-    () => {
-      const init: Record<string, Record<Role, Letter>> = {};
-      tasks.forEach((t) => {
-        init[t.id] = { ...t.standard };
-      });
-      return init;
-    }
-  );
+function buildInitialMatrix(): Record<string, Record<Role, Letter>> {
+  const init: Record<string, Record<Role, Letter>> = {};
+  TASKS.forEach((t) => {
+    init[t.id] = { ...t.standard };
+  });
+  return init;
+}
+
+export default function RACIMatrix({ lang = 'ar' }: RACIMatrixProps) {
+  const isAr = lang === 'ar';
+  const [matrix, setMatrix] =
+    useState<Record<string, Record<Role, Letter>>>(buildInitialMatrix);
 
   function cycle(taskId: string, role: Role) {
     setMatrix((prev) => {
       const current = prev[taskId][role];
-      const next = sequence[(sequence.indexOf(current) + 1) % sequence.length];
+      const next = SEQUENCE[(SEQUENCE.indexOf(current) + 1) % SEQUENCE.length];
       return { ...prev, [taskId]: { ...prev[taskId], [role]: next } };
     });
   }
 
   function reset() {
-    const init: Record<string, Record<Role, Letter>> = {};
-    tasks.forEach((t) => {
-      init[t.id] = { ...t.standard };
-    });
-    setMatrix(init);
+    setMatrix(buildInitialMatrix());
   }
 
-  const validCount = tasks.filter((t) => {
+  const validCount = TASKS.filter((t) => {
     const row = Object.values(matrix[t.id]);
     return row.filter((l) => l === 'A').length === 1 && row.includes('R');
   }).length;
 
   return (
-    <div className="card mt-6 overflow-hidden">
-      <div className="border-b border-slate-200 bg-brand-50 px-5 py-3 text-sm font-semibold text-brand-800">
-        🎯 مصفوفة RACI — انقر أي خلية للتبديل بين R و A و C و I
+    <div
+      dir={isAr ? 'rtl' : 'ltr'}
+      className="my-7 overflow-hidden rounded-2xl border border-[#D4CEC0] bg-[#EFECE4] text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4CEC0] bg-[#E6E2D8] px-5 py-2.5 text-xs font-bold tracking-wide text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-sky-200">
+        <span>
+          {isAr
+            ? 'مختبر مصفوفة RACI التفاعلية — اختبر الحوكمة على 5 عمليات حرجة'
+            : 'Interactive RACI Governance Lab — Test 5 Critical Plant Processes'}
+        </span>
+        <span
+          dir="ltr"
+          className="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300"
+        >
+          {validCount} / {TASKS.length} Valid
+        </span>
       </div>
-      <div className="space-y-4 p-5">
-        <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-          <div className="rounded-lg bg-blue-50 px-3 py-2 text-blue-800">
-            R = المنفذ الذي يعمل بيده
+
+      <div className="space-y-4 bg-[#FAF7F0] p-4 sm:p-5 dark:bg-slate-950/60">
+        <div className="grid grid-cols-2 gap-2 text-xs font-semibold sm:grid-cols-4">
+          <div className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sky-900 dark:border-sky-800 dark:bg-sky-950/50 dark:text-sky-200">
+            <span dir="ltr" className="font-mono font-black">
+              R
+            </span>{' '}
+            {isAr ? '= المنفذ الميداني' : '= Responsible (Doer)'}
           </div>
-          <div className="rounded-lg bg-rose-50 px-3 py-2 text-rose-800">
-            A = المساءل وصاحب القرار (واحد فقط)
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-rose-900 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-200">
+            <span dir="ltr" className="font-mono font-black">
+              A
+            </span>{' '}
+            {isAr ? '= المساءل (واحد فقط)' : '= Accountable (One Only)'}
           </div>
-          <div className="rounded-lg bg-amber-50 px-3 py-2 text-amber-800">
-            C = المستشار قبل التنفيذ
+          <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+            <span dir="ltr" className="font-mono font-black">
+              C
+            </span>{' '}
+            {isAr ? '= المستشار قبل القرار' : '= Consulted (Two-Way)'}
           </div>
-          <div className="rounded-lg bg-emerald-50 px-3 py-2 text-emerald-800">
-            I = المبلَّغ بالنتيجة بعدها
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+            <span dir="ltr" className="font-mono font-black">
+              I
+            </span>{' '}
+            {isAr ? '= المبلَّغ بعدها' : '= Informed (One-Way)'}
           </div>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full min-w-[640px] border-collapse text-right text-xs">
+
+        <div className="overflow-x-auto rounded-xl border border-[#D4CEC0] bg-white dark:border-slate-700 dark:bg-slate-900">
+          <table
+            className={`w-full min-w-[660px] border-collapse text-xs ${
+              isAr ? 'text-right' : 'text-left'
+            }`}
+          >
             <thead>
-              <tr className="bg-slate-50 text-ink-700">
-                <th className="min-w-44 p-3 font-bold">المهمة</th>
-                {roles.map((r) => (
+              <tr className="bg-[#E6E2D8]/80 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+                <th className="min-w-48 p-3 font-bold">
+                  {isAr ? 'المهمة / العملية' : 'Task / Process'}
+                </th>
+                {ROLES.map((r) => (
                   <th
                     key={r.id}
-                    className="min-w-20 border-r border-slate-200 p-2 text-center font-bold"
+                    className={`min-w-20 p-2 text-center font-bold ${
+                      isAr
+                        ? 'border-r border-[#D4CEC0] dark:border-slate-700'
+                        : 'border-l border-[#D4CEC0] dark:border-slate-700'
+                    }`}
                   >
-                    {r.label}
+                    {isAr ? r.labelAr : r.labelEn}
                   </th>
                 ))}
-                <th className="min-w-32 border-r border-slate-200 p-2 text-center font-bold">
-                  فحص الحوكمة
+                <th
+                  className={`min-w-36 p-2 text-center font-bold ${
+                    isAr
+                      ? 'border-r border-[#D4CEC0] dark:border-slate-700'
+                      : 'border-l border-[#D4CEC0] dark:border-slate-700'
+                  }`}
+                >
+                  {isAr ? 'فحص الحوكمة' : 'Governance Check'}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {tasks.map((t) => {
+              {TASKS.map((t) => {
                 const row = matrix[t.id];
                 const aCount = Object.values(row).filter(
                   (l) => l === 'A'
@@ -139,43 +212,69 @@ export default function RACIMatrix() {
                 const hasR = Object.values(row).includes('R');
                 const valid = aCount === 1 && hasR;
                 return (
-                  <tr key={t.id} className="border-t border-slate-200">
+                  <tr
+                    key={t.id}
+                    className="border-t border-[#E6E2D8] dark:border-slate-800"
+                  >
                     <td className="p-3">
-                      <div className="font-bold text-ink-800">{t.task}</div>
-                      <div className="mt-0.5 text-[11px] text-ink-500">
-                        {t.desc}
+                      <div className="font-bold text-slate-900 dark:text-slate-100">
+                        {isAr ? t.taskAr : t.taskEn}
+                      </div>
+                      <div className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">
+                        {isAr ? t.descAr : t.descEn}
                       </div>
                     </td>
-                    {roles.map((r) => (
+                    {ROLES.map((r) => (
                       <td
                         key={r.id}
-                        className="border-r border-slate-200 p-2 text-center"
+                        className={`p-2 text-center ${
+                          isAr
+                            ? 'border-r border-[#E6E2D8] dark:border-slate-800'
+                            : 'border-l border-[#E6E2D8] dark:border-slate-800'
+                        }`}
                       >
                         <button
                           type="button"
                           onClick={() => cycle(t.id, r.id)}
-                          className={`mx-auto flex h-10 w-10 items-center justify-center rounded-xl border font-mono text-sm font-black transition hover:scale-105 ${letterStyle(row[r.id])}`}
+                          aria-label={
+                            isAr
+                              ? `${t.taskAr} — ${r.labelAr}: ${row[r.id]}`
+                              : `${t.taskEn} — ${r.labelEn}: ${row[r.id]}`
+                          }
+                          className={`mx-auto flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border font-mono text-sm font-black transition hover:scale-105 motion-reduce:transition-none ${letterStyle(row[r.id])}`}
                         >
                           {row[r.id]}
                         </button>
                       </td>
                     ))}
-                    <td className="border-r border-slate-200 p-2 text-center text-[11px] font-bold">
+                    <td
+                      className={`p-2 text-center text-[11px] font-bold ${
+                        isAr
+                          ? 'border-r border-[#E6E2D8] dark:border-slate-800'
+                          : 'border-l border-[#E6E2D8] dark:border-slate-800'
+                      }`}
+                    >
                       {valid ? (
-                        <span className="text-emerald-700">
-                          ✔ حوكمة سليمة (A واحدة + R)
+                        <span className="text-emerald-700 dark:text-emerald-400">
+                          {isAr ? 'سليم (1 A + R)' : 'Valid (1 A + R)'}
                         </span>
                       ) : aCount === 0 ? (
-                        <span className="text-amber-700">
-                          ⚠ خطأ: لا يوجد مساءل (A)
+                        <span className="text-amber-700 dark:text-amber-400">
+                          {isAr
+                            ? 'لا يوجد مساءل (A)'
+                            : 'Missing Accountable (A)'}
                         </span>
                       ) : aCount > 1 ? (
-                        <span className="text-rose-700">
-                          ✘ تعدد المساءلين ({aCount})!
+                        <span className="text-rose-700 dark:text-rose-400">
+                          {isAr
+                            ? `تعدد المساءلين (${aCount})`
+                            : `Multiple As (${aCount})`}
                         </span>
                       ) : (
-                        <span className="text-amber-700">
-                          ⚠ خطأ: لا يوجد منفذ (R)
+                        <span className="text-violet-700 dark:text-violet-400">
+                          {isAr
+                            ? 'لا يوجد منفذ (R)'
+                            : 'Missing Responsible (R)'}
                         </span>
                       )}
                     </td>
@@ -185,25 +284,24 @@ export default function RACIMatrix() {
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col items-start justify-between gap-3 rounded-xl bg-slate-50 p-4 text-sm sm:flex-row sm:items-center">
-          <p className="font-bold text-ink-800">
-            المهام السليمة:{' '}
-            <strong dir="ltr">
-              {validCount} / {tasks.length}
+
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4CEC0] bg-[#EFECE4] px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-900">
+          <p className="font-bold text-slate-800 dark:text-slate-100">
+            {isAr ? 'الصفوف السليمة حوكمياً: ' : 'Compliant rows: '}
+            <strong dir="ltr" className="font-mono">
+              {validCount} / {TASKS.length}
             </strong>
           </p>
           <button
             type="button"
             onClick={reset}
-            className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-ink-700 transition hover:bg-slate-100"
+            className="cursor-pointer rounded-full border border-slate-400/60 bg-[#FAF7F0] px-4 py-1.5 text-xs font-bold text-slate-800 transition hover:bg-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
           >
-            ↺ استعادة المعيار النموذجي
+            {isAr
+              ? 'استعادة المعيار النموذجي'
+              : 'Restore Best-Practice Baseline'}
           </button>
         </div>
-        <p className="rounded-xl bg-brand-50 p-4 text-xs leading-relaxed text-ink-600">
-          القاعدة الذهبية: حرف (A) واحد لكل مهمة، وتعدد المنفذين (R) مسموح.
-          الاستشارة رأي فني والقرار النهائي لصاحب (A) وحده.
-        </p>
       </div>
     </div>
   );

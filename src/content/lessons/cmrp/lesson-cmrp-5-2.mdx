@@ -35,7 +35,11 @@ import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import SkillsGapAnalyzer from '../../../components/islands/tools/cmrp/SkillsGapAnalyzer.tsx';
+import CompetencyBridgeLadderVisual from '../../../components/islands/visuals/cmrp/CompetencyBridgeLadderVisual.tsx';
+import SkillsGapRadarVisual from '../../../components/islands/visuals/cmrp/SkillsGapRadarVisual.tsx';
+import OjtShadowingCycleVisual from '../../../components/islands/visuals/cmrp/OjtShadowingCycleVisual.tsx';
 import CompetencyKirkpatrickVisual from '../../../components/islands/visuals/cmrp/CompetencyKirkpatrickVisual.tsx';
+import MultiSkillingRelayVisual from '../../../components/islands/visuals/cmrp/MultiSkillingRelayVisual.tsx';
 import { quizCmrp52 } from '../../../data/quiz/cmrp/quiz-cmrp-5-2';
 
 <LangSection lang="ar">
@@ -44,68 +48,221 @@ import { quizCmrp52 } from '../../../data/quiz/cmrp/quiz-cmrp-5-2';
   variant="start"
   lang="ar"
   stepLabel="STEP 16 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 5.1"
-  headline="بدل ما تبعت الفنيين دورات عشوائية... قيس الفجوة الأول ودرّب بس على اللي ناقص!"
-  body="بعد ما رسمنا الأدوار في 5.1، دلوقتي بنسأل: مين يعرف يستخدم جهاز الليزر ومين لسه مبتدئ؟ تكليف فني غير مؤهل بمهمة حرجة هو الطريق السريع لـ «وفيات الرضع» اللي شفناها في درس 1.1!"
-  question="لو بعتّ فنيين دورة واستبيان نهاية اليوم قال إنهم «انبسطوا جداً بالمدرب والقاعة»... هل ده يثبت إن الأعطال هتقل؟"
+  eyebrow="أين نقف في الرحلة؟ — استكمالاً لدرس 5.1"
+  headline="الهيكل التنظيمي ومصفوفة RACI حدّدا المسؤوليات... لكن هل يمتلك الفريق المهارة الفعلية لتنفيذها؟"
+  body="بعد أن رسمنا الهيكل التنظيمي وحدود الصلاحية في درس 5.1، يظهر سؤال عملي حاسم قبل تسليم أي أمر شغل: من يستطيع استخدام جهاز المحاذاة بالليزر بدقة، ومن لا يزال في مرحلة التعلّم؟ تكليف فني غير مؤهّل بمهمة حرجة هو الطريق المباشر إلى وفيات الرضع وإعادة العمل."
+  question="لو أنفقت الشركة ميزانية كبيرة على دورة تدريبية وأظهر استبيان نهاية اليوم أن المتدربين راضون جداً عن القاعة والمدرب... هل هذا يثبت أن الأعطال الميدانية ستنخفض؟"
 />
 
-## 1. قبل المصنع: تدريب الطيار على المحاكي!
+## 1. قبل أن تطلب دورة جديدة: تشبيه رخصة الطيران وسُلّم الجدارات
 
-مفيش شركة طيران بتطلّع طيار مبتدئ يقود طيارة حقيقية لأنه «حضر محاضرة حلوة»! لازم تقيس مستواه على سُلّم واضح. في المصنع، الأداة دي اسمها <TermDecoder client:load lang="ar" term="Competency Matrix" fullName="Competency Matrix (4 Levels)" plain="جدول بسيط بيوضح مستوى كل فني في كل مهارة من 1 (مبتدئ) لـ 4 (خبير ومدرب) عشان ما نكلّفش حد بمهمة أكبر من مستواه." analogy="زي شهادة الرخصة اللي بتحدد مين يقدر يسوق ملاكي ومين نقل تقيل." />:
+تخيّل شركة طيران تجارية تعلن عن رحلة دولية، ثم تسند قيادة الطائرة إلى طيار مبتدئ لمجرد أنه حضر محاضرة نظرية جيدة وأنهى يومه بابتسامة عريضة. لن يقبل أحد بهذا المنطق، لأن الطيران يربط كل مهمة برخصة موثّقة وساعات محاكاة واختبار عملي صارم. داخل المصنع الصناعي، يتكرر الخطأ نفسه كل يوم بصمت عندما يُرسل فني حديث التعيين أو قليل الخبرة لتبديل محامل مضخة حرجة (Class A) أو ضبط محاذاة ضاغط محوري بمفرده، ثم تتفاجأ الإدارة باحتراق المحمل بعد أيام قليلة من التشغيل.
 
-- **مستوى 1 — مبتدئ (Novice):** معرفة نظرية، ما يشتغلش لوحده.
-- **مستوى 2 — تحت الإشراف:** بيشتغل بإيده تحت عين خبير.
-- **مستوى 3 — مستقل ومتمكن:** الهدف التشغيلي! بيعمل الشغلانة صح من أول مرة.
-- **مستوى 4 — خبير ومدرب:** بيحل المشاكل المعقدة وبيدرّب غيره على رأس العمل (<TermDecoder client:load lang="ar" term="OJT" fullName="On-the-Job Training" plain="التدريب العملي المباشر جنب المعدة الحقيقية تحت إشراف خبير، مش بس كلام في قاعة." analogy="إنك تتعلم السباحة في المية مع مدرب مش من كتاب." />).
+هذا النوع من الأعطال المبكرة يُعرف في هندسة الموثوقية باسم <TermDecoder client:load lang="ar" term="Infant Mortality" fullName="Infant Mortality (Early-Life Failure)" plain="أعطال تقع في الساعات أو الأيام الأولى بعد التشغيل أو الصيانة بسبب خطأ في التركيب أو المحاذاة أو عدم ملاءمة الأداة." analogy="سيارة جديدة يتلف محركها في الأسبوع الأول بسبب تركيب خاطئ أثناء التجميع لا بسبب الشيخوخة." />. وعندما نبحث في جذور هذه الظاهرة ضمن الركيزة الخامسة في إطار SMRP (تطوير الكفاءات وإدارة القوى العاملة)، نكتشف أن السبب لا يكون عادةً إهمالاً متعمداً، بل غياب نظام واضح يقيس مستوى كل فني قبل التكليف. الأداة المرجعية التي تسد هذه الفجوة هي <TermDecoder client:load lang="ar" term="Competency Matrix" fullName="Competency Matrix (4 Levels)" plain="خريطة موثّقة تربط كل فني بكل مهارة مطلوبة لوظيفته على سلم من أربعة مستويات واضحة، لمنع التكليف العشوائي للمهام الحرجة." analogy="رخصة القيادة المتدرجة التي تفصل بين سائق السيارة الصغيرة وسائق الشاحنة الثقيلة." />:
+
+- **المستوى 1 — مبتدئ (Novice):** يمتلك فهماً نظرياً عاماً للمفاهيم وقواعد السلامة الأساسية، لكنه لم يثبت قدرة عملية على التنفيذ. يُحظر تكليفه بالعمل منفرداً على الأصول الحرجة أو متوسطة الحرجية، ويقتصر دوره على المشاهدة والمساندة البسيطة.
+- **المستوى 2 — تحت الإشراف (Supervised):** يستطيع تنفيذ الخطوات العملية بيديه وفق الإجراء القياسي (SOP)، لكنه يحتاج متابعة مباشرة وتصحيحاً فورياً من زميل أقدم قبل إعادة المعدة للتشغيل.
+- **المستوى 3 — مستقل ومتمكن (Independent Competent):** هذا هو **الهدف التشغيلي** لكل وظيفة فنية. ينجز المهمة بدقة من أول مرة (Right First Time)، يختار الأداة السليمة مثل التسخين الحثي بدلاً من المطرقة، ويلتزم بمعايير العزل والجودة دون إشراف لصيق.
+- **المستوى 4 — خبير ومدرّب (Master & Coach):** مرجع فني يتعامل مع الأعطال المعقدة والاستثنائية، ويقود نقل الخبرة عملياً إلى المستويين الأول والثاني داخل الورشة.
+
+<CompetencyBridgeLadderVisual client:visible lang="ar" />
+
+<Callout type="myth">
+**خرافة شائعة في المصانع:** «هذا الفني يعمل معنا منذ عشر سنوات، إذن فهو تلقائياً مستوى 4». الأقدمية لا تصنع الكفاءة الموثّقة! قد يكرر الفني طريقة تركيب خاطئة بالضرب بالمطرقة لمدة عشر سنوات متتالية دون أن يختبرها أحد أمام معيار هندسي واضح.
+</Callout>
+
+في امتحان شهادة CMRP، تركز الأسئلة على **الفارق الحاسم بين التكليف بالمسمى الوظيفي والتكليف بالكفاءة الموثّقة**. ليس كل «فني ميكانيكي» في الكشف الإداري مؤهلاً لصيانة موانع التسرب الميكانيكية المزدوجة (Double Mechanical Seals) أو تنفيذ محاذاة ليزرية دقيقة ضمن سماحية أجزاء من المليمتر. ربط مصفوفة الجدارات بنظام إدارة الصيانة (CMMS) يمنح المخطط والمشرف حارس بوابة عملياً يضمن عدم خروج أمر شغل حرج لشخص دون المستوى الثالث.
+
+### كيف نتحقق من مستوى كل فني بعدالة وموضوعية؟
+
+التقييم المعتمد لا يعتمد على الانطباع الشخصي للمشرف ولا على صرامة أو مرونة زميل أقدم، بل يقوم على **أدلة موضوعية متدرجة** تتطابق مع طبيعة المهارة نفسها:
+
+- **الفحص المعرفي القصير (للمستوى 1 إلى 2):** يتحقق من فهم مبدأ العمل، رموز المخططات، وقواعد السلامة الأساسية مثل نقاط عزل الطاقة (LOTO) وحدود التحمل المقبولة.
+- **التجربة المعملية أو على معدة احتياطية (Bench Assessment):** ينفذ الفني خطوة حساسة — مثل تسخين محمل حثي وضبط تلامس الكتف أو تصفير جهاز المحاذاة — خارج ضغط الإنتاج المباشر.
+- **التدقيق الميداني على أمر شغل حقيقي (Field Verification):** يراقب مقيم معتمد من المستوى 4 تنفيذ المهمة بالكامل من لحظة العزل وحتى إعادة التشغيل، موثقاً القراءات الفعلية داخل سجل CMMS.
+- **إعادة التقييم الدورية (Recertification):** مهارات السلامة الحرجة مثل LOTO والعمل في الأماكن المغلقة والمناورات الكهربائية المنخفضة تتطلب تجديداً دورياً موثّقاً؛ لأن المهارة غير الممارَسة تتلاشى تدريجياً بمرور الوقت.
+
+بهذا النظام الرباعي تتحول مصفوفة الجدارات من ملف جامد في أدراج الموارد البشرية إلى **لوحة تحكم تشغيلية حية** يراجعها المخطط أسبوعياً قبل إقفال الجدول، ويعلم منها المشرف بالضبط من يحتاج مرافقة فنية ومن هو جاهز للاستقلالية الكاملة.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="فني ميكانيكي جديد أنهى لتوه دورة نظرية مدتها يومان حول تركيب المحامل بالتحريض الحراري، ولم يطبق عملياً على أي مضخة بعد. ما تصنيفه الصحيح وما قرار التكليف الأنسب؟"
+  hint="تذكّر الفارق بين المعرفة النظرية والاستقلالية الميدانية الموثّقة!"
+  options={[
+    {
+      label: 'المستوى 1 (مبتدئ) — يرافق فنياً من المستوى 4 ولا يكلَّف منفرداً بمضخة حرجة.',
+      isCorrect: true,
+      feedback: 'صحيح! المعرفة النظرية وحدها لا تمنح رخصة العمل المستقل؛ لا بد من التطبيق العملي تحت إشراف مباشر ثم التقييم قبل بلوغ L3.',
+    },
+    {
+      label: 'المستوى 3 (مستقل) — لأن اجتياز الدورة النظرية يكفي للعمل على الأصول الحرجة.',
+      isCorrect: false,
+      feedback: 'خطأ شائع يؤدي مباشرة إلى وفيات الرضع؛ الاستقلالية تتطلب تحققاً عملياً ميدانياً لا حضوراً نظرياً.',
+    },
+  ]}
+/>
+
+## 2. تحليل الفجوة المهارية وتوجيه الميزانية بدقة
+
+أغلب إدارات الصيانة تعاني من معضلة مزدوجة: ميزانية تدريب محدودة، وقائمة طويلة من الدورات التي يعرضها المورّدون الخارجيون. عندما تُصرف الميزانية بطريقة متساوية أو عشوائية — مثل إرسال الفريق بأكمله إلى دورة أساسيات الهيدروليكا لأن المورّد قدم خصماً جيداً — تُهدر الأموال على مهارات متقنة أصلاً، وتبقى الثغرة التي تسبب التوقفات الفعلية مفتوحة كما هي.
+
+منهجية <TermDecoder client:load lang="ar" term="Skills Gap Analysis" fullName="Skills Gap Analysis (Required vs. Current)" plain="مقارنة منظمة بين المستوى المطلوب لكل مهارة داخل الوظيفة والمستوى الفعلي لكل فني، لترتيب أولويات التدريب حسب حجم الفجوة وحرجية الأصل." analogy="فحص النظر قبل شراء النظارة: لا يُعقل إعطاء نفس الدرجة لكل أفراد العائلة بدافع المساواة." /> تختصر هذا الهدر في معادلة بسيطة ومباشرة:
+
+`الفجوة المهارية (Gap) = المستوى المطلوب للوظيفة − المستوى الفعلي للفني`
+
+عندما تساوي النتيجة صفراً أو أقل، تكون المهارة مكتملة ولا يُصرف عليها ريال أو دولار إضافي، بل يُستفاد من صاحبها كمدرّب أو مرشد. وعندما تساوي الفجوة نقطة واحدة (`Gap = 1`)، يكفي غالباً تدريب مركز على رأس العمل بإشراف زميل من المستوى الرابع. أما عندما تبلغ الفجوة نقطتين فأكثر (`Gap ≥ 2`) — وخصوصاً في مهارات السلامة مثل عزل الطاقة (LOTO) أو صيانة الأصول المصنفة (Class A) — فتصبح أولوية حرجة عاجلة تتصدر خطة التدريب السنوية.
+
+<SkillsGapRadarVisual client:visible lang="ar" />
+
+**مثال مصنعي محلول بالأرقام:** لنفترض أن مصنعاً يضم فريقاً من 24 فنياً وميزانية تدريب سنوية قدرها <span dir="ltr">$60,000</span>. تقارير نظام CMMS خلال العام الماضي أظهرت أن **60%** من تكلفة الأعطال المتكررة في المضخات تتركز في عدم المحاذاة وغياب تحليل الاهتزازات المبكر، بينما كانت أعطال الهيدروليكا نادرة جداً. عند رسم رادار الفجوة المهارية، اتضح أن 18 فنياً وصلوا بالفعل إلى المستوى 3 في الهيدروليكا، في حين يعاني 6 فنيين أساسيين من فجوة حرجة (`L1` مقابل `L3` مطلوب) في الاهتزازات والمحاذاة الليزرية. بدلاً من تقسيم الميزانية بالتساوي (<span dir="ltr">$2,500</span> لكل فني في ندوة عامة)، وجّه مدير الموثوقية الجزء الأكبر من الميزانية إلى برنامج عملي مكثف لهؤلاء الفنيين الستة مع تزويدهم بأجهزة قياس معتمدة وتطبيق ميداني موثّق. النتيجة خلال ستة أشهر لم تكن فقط سد الفجوة إلى المستوى 3، بل خفض تكلفة إعادة العمل بأكثر من ضعفَي تكلفة البرنامج التدريبي بأكمله.
+
+<SkillsGapAnalyzer lang="ar" client:load />
+
+<Callout type="example">
+**مبدأ التكلفة الحقيقية لغياب التدريب:** تُنسب إلى هنري فورد المقولة القيادية التي تتبناها أدبيات إدارة الصيانة الموثوقة: السؤال الأخطر ليس «ماذا لو درّبناهم ثم تركوا الشركة؟»، بل **«ماذا لو لم ندرّبهم وبقوا يعملون على أصولنا الحرجة؟»**. تكلفة خطأ واحد في تركيب محامل ضاغط رئيسي أو إغفال خطوة عزل طاقة تتجاوز بكثير ميزانية تدريب الفريق بأكمله لعدة سنوات.
+</Callout>
+
+### تشخيص جوهري قبل حجز أي دورة: هل المشكلة فعلاً «نقص مهارة»؟
+
+أحد أذكى أسئلة التشخيص التي يعتمدها خبراء الأداء الصناعي ومختبرو امتحان CMRP هو التمييز بين **فجوة المهارة الحقيقية** و**عوائق بيئة العمل**. قبل أن تُرسل فنياً إلى دورة تدريبية مكلفة، اسأل سؤالاً بسيطاً وحاسماً: *«لو وقف مصير هذا الفني على تنفيذ المهمة بالطريقة القياسية اليوم، هل يستطيع تنفيذها؟»*.
+
+- **إذا كانت الإجابة «لا»:** فلديك فجوة مهارة أو معرفة حقيقية، وهنا فقط يصبح التدريب أو OJT هو العلاج الصحيح.
+- **إذا كانت الإجابة «نعم، يعرف كيف لكنه لا يفعل»:** فإعادة تدريبه مضيعة كاملة للمال والوقت! في هذه الحالة ابحث عن العائق الحقيقي في بيئة العمل: غياب جهاز التسخين الحثي أو مفتاح العزم المعايَر، عدم توفر إجراء مكتوب (SOP) واضح، ضغط زمني مبالغ فيه من التشغيل يدفع الفريق للاختصار، أو غياب المساءلة والمتابعة من المشرف.
 
 <Callout type="tip">
-**حكمة القيادة:** السؤال الأخطر مش «ماذا لو درّبناهم ثم مشيوا؟»، بل **«ماذا لو ما درّبناهمش وفضلوا؟»**.
+**القاعدة الذهبية للتشخيص:** لا تعالج أبداً مشكلة أدوات مفقودة أو إجراءات غامضة بدورة تدريبية. التدريب يبني **القدرة**، بينما التجهيز والقيادة يوفّران **الظرف** الذي يسمح بتطبيق تلك القدرة يومياً في الميدان.
 </Callout>
+
+## 3. نموذج 70–20–10 والتدريب على رأس العمل (OJT)
+
+أخطر خطأ تشغيلي بعد اختيار الدورة الصحيحة هو اختيار **أسلوب النقل الخاطئ**. كثير من المهارات الفنية — مثل فك مانع التسرب الميكانيكي دون خدش سطحه الخزفي، أو تعديل الشيمات أسفل قواعد المحرك لمعالجة «الرِّجل الرخوة» (Soft Foot) — هي مهارات حركية وحسّية لا يمكن إتقانها بالجلوس في قاعة فندق مكيفة ومشاهدة شرائح عرض لثلاثة أيام.
+
+يقدّم إطار <TermDecoder client:load lang="ar" term="70–20–10 Model" fullName="70–20–10 Learning & Development Model" plain="توزيع عملي لبناء الكفاءة الصناعية: 70% ممارسة عملية مباشرة، 20% توجيه وإشراف من خبير، و10% فقط شرح نظري في القاعة." analogy="تعلم قيادة السيارة: ساعة قراءة لقوانين المرور، عدة ساعات مع مدرب في الشارع، ثم ممارسة عملية متكررة لبناء البديهية." /> قاعدة ذهبية تحمي المؤسسات من «فخ قاعات الفنادق». المحور الأكبر في هذا النموذج هو <TermDecoder client:load lang="ar" term="OJT" fullName="On-the-Job Training (Structured)" plain="تدريب عملي منظم يجري بجانب المعدة الحقيقية ووفق خطوات مكتوبة ومعتمدة (SOP)، مع تقييم عملي نهائي قبل منح الصلاحية." analogy="تعلّم السباحة داخل الحوض مع مدرب معتمد يصحّح حركتك، لا بالاكتفاء بقراءة كتيب نظري عن الطفو." />.
+
+لاحظ كلمة **«منظم» (Structured)** هنا؛ فترك الفني الجديد يتدرب عشوائياً بمراقبة أي زميل متاح قد ينقل إليه العادات السيئة واختصارات السلامة الخطيرة. التدريب الميداني المنظم يتبع أربع خطوات واضحة:
+
+1. **الشرح والعرض (Tell & Show):** يوضح الخبير (L4) الهدف من المهمة ومخاطر السلامة (LOTO) ثم ينفذها خطوة بخطوة أمام المتدرب وفق قائمة الفحص القياسية.
+2. **التطبيق الموجّه (Guided Practice):** ينفذ المتدرب المهمة بيديه بينما يراقب الخبير ويوقف أي انحراف فور حدوثه قبل أن يتحول إلى خطأ مكلف.
+3. **التطبيق المستقل المراجَع (Supervised Execution):** يكمل المتدرب أمر شغل حقيقياً بجهده الكامل، ثم يراجع الخبير القيم النهائية مثل قراءة المحاذاة أو عزم شد البراغي.
+4. **الاعتماد الرسمي (Sign-off):** بعد تكرار ناجح وموثّق، يُحدَّث سجل مصفوفة الجدارات رسمياً من L2 إلى L3.
+
+<OjtShadowingCycleVisual client:visible lang="ar" />
+
+<Callout type="warn">
+**انتبه لفخ نقل العادات السيئة:** التدريب غير المنظم (Shadowing Without SOP) يضاعف المخاطر. إذا كان الفني الأقدم يتجاهل تنظيف القاعدة أو يستخدم مفكاً لضرب حلقة المحمل، فسوف يعلّم المبتدئ الخطأ نفسه باسم «خبرة الميدان». الإجراء القياسي المكتوب هو المرجع الأعلى دائماً.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ما الفارق الجوهري بين التدريب المنظم على رأس العمل (Structured OJT) وبين مرافقة الزملاء العشوائية في الورشة؟"
+  hint="فكّر في المرجع القياسي وطريقة إثبات بلوغ الكفاءة!"
+  options={[
+    {
+      label: 'التدريب المنظم يستند إلى إجراء قياسي مكتوب (SOP) ومدرّب معتمد وتقييم عملي يحدّث مصفوفة الجدارات.',
+      isCorrect: true,
+      feedback: 'دقيق تماماً! المنهجية المكتوبة تمنع انتقال العادات السيئة وتجعل التقييم موضوعياً وقابلاً للتدقيق.',
+    },
+    {
+      label: 'التدريب المنظم يتم فقط داخل قاعة محاضرات مغلقة بعيداً عن المعدات.',
+      isCorrect: false,
+      feedback: 'العكس تماماً؛ التدريب على رأس العمل يجري بجانب المعدة الفعلية في بيئة التشغيل الحقيقية.',
+    },
+  ]}
+/>
+
+## 4. نموذج كيركباتريك الرباعي: قياس الأثر حتى العائد المالي
+
+بعد إتمام التدريب، يواجه مهندس الموثوقية السؤال الأصعب من الإدارة التنفيذية: «أنفقنا هذا العام مبلغاً ضخماً على التدريب... كيف نثبت أنه حقق عائداً حقيقياً؟». هنا يظهر المرجع العالمي الأوسع اعتماداً في تقييم التدريب المؤسسي والصناعي، وهو نموذج دونالد <TermDecoder client:load lang="ar" term="Kirkpatrick" fullName="Kirkpatrick Four-Level Training Evaluation" plain="إطار تقييم من أربع درجات متصاعدة يقيس التدريب من مجرد انطباع أولي حتى الأثر المالي والتشغيلي الفعلي في المصنع." analogy="مثل اختبار دواء جديد: هل أعجب المريض طعمه؟ ← هل تحسن فحص الدم؟ ← هل التزم بأخذه يومياً؟ ← هل شفي فعلياً؟" /> الذي يوضحه كتاب *Evaluating Training Programs*:
+
+1. **المستوى 1 — رد الفعل (Reaction):** استبيان الانطباع الذي يُوزع في ختام الدورة («هل كان المدرب واضحاً؟ هل كانت القاعة مريحة؟»). مفيد فقط لتحسين تجربة التنظيم، لكنه **أضعف دليل** ولا يرتبط أبداً بانخفاض الأعطال.
+2. **المستوى 2 — التعلّم (Learning):** اختبار قبلي وبعدي أو تمرين عملي داخل الورشة لقياس ما إذا كان المتدرب قد استوعب المفهوم والإجراء بالفعل.
+3. **المستوى 3 — السلوك الميداني (Behavior):** هنا يبدأ الإثبات الحقيقي! يعود المشرف أو مهندس الموثوقية بعد 30 إلى 90 يوماً ليفحص ميدانياً: هل يخرج جهاز الليزر فعلاً إلى موقع العمل؟ هل تُسجّل قراءات العزم والمحاذاة داخل أمر الشغل؟ كثير من البرامج تنجح في المستوى 2 ثم تفشل تماماً في المستوى 3 إذا لم توفر الإدارة الأدوات أو ضغطت على الفريق لتسريع التسليم.
+4. **المستوى 4 — النتائج والعائد (Results & ROI):** الربط المباشر بين التدريب ومؤشرات أداء المصنع مقارنةً بخط الأساس قبل التدريب: هل انخفضت أعطال المحامل الناتجة عن عدم المحاذاة؟ هل ارتفع متوسط الزمن بين الأعطال (MTBF)؟ وهل تراجعت ساعات إعادة العمل وتكلفة التوقف المفاجئ؟
 
 <CompetencyKirkpatrickVisual client:visible lang="ar" />
 
-## 2. نموذج <TermDecoder client:load lang="ar" term="Kirkpatrick" fullName="Kirkpatrick 4-Level Evaluation" plain="4 درجات بنقيس بيهم هل التدريب فعلاً جاب نتيجة ولا كان مجرد فسحة: رد الفعل ← التعلم ← السلوك ← النتائج والعائد." analogy="هل الطالب انبسط بالدرس؟ ← نجح في الامتحان؟ ← طبّق في الشغل؟ ← الأعطال فعلاً قلت؟" />
+**معادلة العائد التدريبي المبسطة:**
+`ROI% = ((الفائدة المالية المتحققة − تكلفة التدريب) ÷ تكلفة التدريب) × 100`
+
+لنفترض أن برنامجاً لتطوير مهارة المحاذاة بالليزر كلّف <span dir="ltr">$20,000</span> (شاملاً التدريب ووقت الفنيين)، وأسهم وفق سجلات CMMS في منع 4 أعطال محامل سنوية تكلفة كل عطل منها (قطع + عمالة + توقف إنتاج) تساوي <span dir="ltr">$12,000</span>، أي بإجمالي وفر <span dir="ltr">$48,000</span>. عندها يكون صافي الفائدة <span dir="ltr">$28,000</span> وعائد الاستثمار `ROI = ($28,000 ÷ $20,000) × 100 = 140%`. هذه اللغة الرقمية هي التي تقنع المدير المالي بتمويل برامج الموثوقية بثقة.
+
+| المستوى | ما الذي يقيسه؟ | أداة التحقق المعتمدة | توقيت القياس |
+| :--- | :--- | :--- | :--- |
+| **L1 رد الفعل** | رضا المتدربين عن المدرب والبيئة | استبيان نهاية الدورة | فور الانتهاء |
+| **L2 التعلّم** | استيعاب المعرفة والإجراء | اختبار قبلي/بعدي وتمرين عملي | أثناء أو نهاية الدورة |
+| **L3 السلوك** | التطبيق الفعلي على الأصول الحية | تدقيق ميداني وسجلات أوامر الشغل | بعد 30 إلى 90 يوماً |
+| **L4 النتائج** | الأثر التشغيلي والمالي (ROI) | مؤشرات MTBF وتراجع إعادة العمل | بعد 3 إلى 12 شهراً |
+
+### لماذا تنهار البرامج التدريبية بين المستويين الثاني والثالث؟
+
+كثيراً ما يتفوق الفني في القاعة ويحرز علامة كاملة في الاختبار التحريري (L2)، ثم يعود للورشة صباح اليوم التالي ليتوقف كل شيء! هذا الانقطاع يُعرف باسم **فجوة نقل التعلّم (Transfer Gap)**، وغالباً ما يسببه ثلاثة عوامل يمكن منعها مسبقاً: غياب المشرف عن المتابعة والتشجيع الميداني خلال الأسابيع الأولى، عدم توفير نفس الأدوات القياسية التي تدرّب عليها الفني داخل الورشة، أو عدم ربط تطبيق المهارة الجديدة بتحديث خطط الصيانة وقوائم الفحص داخل CMMS. لذلك توصي أفضل ممارسات SMRP بتحديد **خطة التحقق الميداني (L3) ومؤشر النتائج (L4)** قبل بدء أي دورة لا بعد انتهائها.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="بعد دورة محاذاة بالليزر، استبيان السعادة طلع 95%. إيه أعلى وأصدق دليل (المستوى 3 و4) إن التدريب نجح فعلاً؟"
-  hint="رد الفعل (المستوى 1) أضعف دليل!"
+  question="بعد 3 أشهر من دورة تحليل الاهتزازات، نجح 100% من الفنيين في الاختبار الكتابي، لكن الأعطال المبكرة لم تنخفض وتبيّن أن جهاز القياس ما زال مغلقاً داخل الخزانة. عند أي مستوى فشل البرنامج؟"
+  hint="الفجوة حدثت بين إتقان القاعة والتطبيق اليومي في الميدان!"
   options={[
     {
-      label: 'تصوير الفنيين وهما مبتسمين مع الشهادات.',
-      isCorrect: false,
-      feedback: 'ده مستوى 1 (رد الفعل) فقط — لا يثبت اكتساب مهارة ولا خفض أعطال!',
+      label: 'فشل عند المستوى 3 (السلوك الميداني) وبالتالي لم يتحقق المستوى 4 (النتائج).',
+      isCorrect: true,
+      feedback: 'ممتاز! نجح المتدربون في L2، لكن غياب التطبيق الميداني أوقف التحول إلى L3 فمنع ظهور أي نتائج ملموسة في L4.',
     },
     {
-      label: 'مراقبة استخدام الليزر فعلياً في الورشة (السلوك) وانخفاض أعطال المحامل (النتائج).',
-      isCorrect: true,
-      feedback: 'ممتاز! ده الجوهر الحقيقي لقياس أثر التدريب والعائد على الاستثمار (ROI).',
+      label: 'فشل عند المستوى 1 (رد الفعل) لأن القاعة لم تكن مريحة بما يكفي.',
+      isCorrect: false,
+      feedback: 'غير صحيح؛ استيعاب المادة تم بالفعل، والمشكلة الحقيقية هي عدم نقل المهارة إلى موقع العمل.',
     },
   ]}
 />
 
-## 3. تعدد المهارات (<TermDecoder client:load lang="ar" term="Multi-Skilling" fullName="Multi-Skilling / Cross-Skilling" plain="تدريب الميكانيكي على مهام كهرباء بسيطة آمنة (والعكس) عشان ما يضيعش ساعتين مستني تخصص تاني يفصل سلكين!" analogy="زي سباك شاطر بيعرف كمان يقفل محبس الكهرباء الصغير بأمان." />)
+## 5. تعدد المهارات (Multi-Skilling) وكسر سباق التتابع
+
+حتى لو كان كل فني في المصنع عند المستوى 3 في تخصصه الضيق، قد يظل **زمن المفتاح (Wrench Time)** متدنياً بسبب هدر خفي يُعرف باسم «انتظار التخصصات المتقاطعة». تخيّل أمراً شائعاً جداً: تسريب من مانع التسرب الميكانيكي لمضخة تغذية صغيرة. يتطلب العمل ثلاث خطوات بسيطة: فصل كهرباء المحرك الصغير، تبديل مانع التسرب، ثم إعادة معايرة حساس الضغط البسيط.
+
+في نظام التخصصات الصارم، يتحول هذا العمل البسيط إلى **سباق تتابع مرهق**: يأتي الكهربائي ويفصل الكابل في نصف ساعة ثم يغادر. ينتظر الميكانيكي <span dir="ltr">90 min</span> حتى يُسمح له بالبدء أو يتوفر التصريح، ثم يعمل 48 دقيقة في تبديل المانع. بعد ذلك يقف الجميع بانتظار فني الأجهزة لمدة <span dir="ltr">60 min</span> لإجراء معايرة بسيطة تستغرق 42 دقيقة. النتيجة الصادمة: العمل الفعلي لم يتجاوز **ساعتين**، بينما امتد التوقف الكلي إلى **4.5 ساعات** — أي أن أكثر من نصف زمن التوقف تبخّر في الانتظار فقط!
+
+الحل الذي توصي به ممارسات SMRP العالمية هو <TermDecoder client:load lang="ar" term="Multi-Skilling" fullName="Multi-Skilling / Cross-Skilling" plain="تدريب واعتماد الفني على مهام مساندة وآمنة من التخصصات المجاورة لتقليل الانتظار ورفع زمن المفتاح دون المساس بحدود السلامة." analogy="مثل السباك المحترف المعتمد لإغلاق قاطع السخان الكهربائي بأمان قبل إصلاح التسريب دون انتظار فني كهرباء." />. المبدأ الأساسي هنا هو **الاعتماد الرسمي والسلامة أولاً**: لا يُسمح أبداً للميكانيكي بلمس لوحات الجهد العالي أو تنفيذ برمجة معقدة، بل يُدرّب ويُعتمد رسمياً على نطاق ضيق وآمن مثل فصل وعزل المحركات الصغيرة منخفضة الجهد وفق إجراءات (LOTO) أو قراءة حساسات الضغط الأساسية.
+
+<MultiSkillingRelayVisual client:visible lang="ar" />
+
+### رسم حدود الأمان في برنامج تعدد المهارات
+
+ينجح برنامج تعدد المهارات فقط عندما يكون **النطاق واضحاً ومكتوباً ومحصناً بالاعتماد الرسمي**، وليس مفتوحاً على مصراعيه:
+
+- **مهام مساندة مناسبة لتعدد المهارات (بعد التدريب والاعتماد):** فصل وعزل المحركات الصغيرة منخفضة الجهد وفق قائمة تحقق LOTO، فك وتركيب الحساسات البسيطة للوصول للمحمل، تنفيذ قراءات الاهتزاز والحرارة الأساسية، وتعبئة بيانات الإغلاق الدقيقة داخل CMMS.
+- **مهام تبقى حصراً للتخصص العميق المعتمد:** العمل داخل لوحات الجهد المتوسط والعالي، معايرة أنظمة السلامة الحرجة (SIS / ESD)، تعديل منطق أجهزة التحكم (PLC)، والتشخيص المتقدم لأطياف الاهتزاز في التوربينات والضواغط الرئيسية.
+
+الاحترام الصارم لهذا الخط الفاصل يرفع زمن المفتاح الفعلي (Wrench Time) بنسب ملموسة، ويقلص أوقات التوقف اليومية للمعدات الدوّارة دون أن ينتقص مثقال ذرة من معايير السلامة الصناعية. كما أن ربط الترقيات والزيادة المهارية في سلم الرواتب باكتساب واعتماد مهارات إضافية يخلق دافعاً إيجابياً مستداماً لدى الفنيين ويحمي المصنع من تآكل الخبرة.
+
+<Callout type="tip">
+**ضبط فخ امتحان CMRP:** إذا ظهر سؤال يقول إن الميكانيكيين ينتظرون الكهربائيين ساعتين لفصل موتور صغير، فالإجابة الصحيحة هي **برنامج تعدد مهارات معتمد وآمن** — وليست التجاوز عن إجراءات عزل الطاقة أو مضاعفة عدد العمال دون إزالة حواجز التخصص.
+</Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="ميكانيكي بيقف ساعتين مستني كهربائي عشان يفصل سلك موتور صغير. إيه أسرع حل هندسي؟"
-  hint="تعدد المهارات يزيل حواجز التخصص الضيقة!"
+  question="تطبيق تعدد المهارات (Multi-Skilling) في الصيانة يهدف أساساً إلى:"
+  hint="تذكّر العلاقة بين انتظار التخصصات وزمن المفتاح والسلامة!"
   options={[
     {
-      label: 'تطبيق تعدد المهارات (Multi-Skilling) بتدريب معتمد وآمن لرفع زمن المفتاح.',
+      label: 'إزالة أوقات الانتظار في المهام المساندة الآمنة لرفع زمن المفتاح مع الحفاظ التام على اعتماد الكفاءة والسلامة.',
       isCorrect: true,
-      feedback: 'صح! ده بيرفع زمن المفتاح مباشرة من غير ما نعيّن عمالة زيادة.',
+      feedback: 'صحيح! التوازن الدقيق هو توسيع النطاق في المهام الآمنة المعتمدة فقط مع بقاء الأعمال المعقدة وعالية الخطورة للتخصص الأصلي.',
     },
     {
-      label: 'إلغاء إجراءات عزل الطاقة عشان الميكانيكي يبدأ فوراً.',
+      label: 'إلغاء جميع التخصصات الهندسية وجعل كل فني ينفذ أعمال الجهد العالي والبرمجة الدقيقة دون تدريب.',
       isCorrect: false,
-      feedback: 'خطر قاتل ومرفوض تماماً! السلامة خط أحمر.',
+      feedback: 'خطر قاتل ومفهوم خاطئ تماماً؛ تعدد المهارات لا يعني غياب التخصص العميق أو التساهل في السلامة.',
     },
   ]}
 />
+
+## 6. الربط العملي: من المهارة إلى ثقافة التنفيذ
+
+بناء مصفوفة الجدارات وتطبيق نموذج 70–20–10 وتوسيع تعدد المهارات يجهّز الفريق **بالقدرة الفنية الكاملة**. ومع ذلك، يلاحظ كل مدير موثوقية متمرس ظاهرة محيرة: أحياناً يمتلك الفنيون الأداة الصحيحة والتدريب الكامل والشهادات، ثم يعودون في الصباح التالي إلى الطرق القديمة مرددين: «نحن متعودون على هذا الأسلوب منذ سنوات». هذا يكشف أن المهارة وحدها لا تكفي بدون **قيادة التغيير وبناء الثقافة التشغيلية** — وهو محور درسنا القادم مباشرة!
 
 </LangSection>
 
@@ -115,77 +272,223 @@ import { quizCmrp52 } from '../../../data/quiz/cmrp/quiz-cmrp-5-2';
   variant="start"
   lang="en"
   stepLabel="STEP 16 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Continuing from 5.1"
-  headline="Stop sending crews to random classes — measure the gap and train precisely!"
-  body="Assigning an under-trained technician to a critical bearing job directly drives infant mortality (Lesson 1.1)."
-  question="If a course ends with 95% happy survey ratings, does that prove bearing failures will drop?"
+  eyebrow="Where We Stand — Continuing from Lesson 5.1"
+  headline="RACI and org structure clarify who owns what — now do they hold the verified skill to execute it?"
+  body="After defining organizational structure and decision authority in Lesson 5.1, one critical operational question remains before releasing a single work order: who can truly run a laser alignment kit accurately, and who is still learning? Dispatching an under-qualified technician to a critical asset is the fastest route to infant mortality and costly rework."
+  question="If a company spends heavily on a training course and end-of-day surveys show 96% trainee satisfaction with the venue and trainer, does that prove equipment failures will drop?"
 />
 
-## 1. <TermDecoder client:load lang="en" term="Competency Matrix" fullName="4-Level Competency Matrix" plain="Grid mapping every technician from Level 1 (Novice) to Level 4 (Coach) per skill." analogy="A pilot license defining who is cleared to fly solo." /> & <TermDecoder client:load lang="en" term="OJT" fullName="On-the-Job Training" plain="Hands-on coaching on real equipment beside an expert." analogy="Learning to swim in the pool, not from a slide deck." />
+## 1. Before Booking Another Course: The Pilot-License Ladder
+
+Imagine a commercial airline announcing an international flight, then handing the controls to a rookie pilot simply because they attended an engaging lecture and left with a big smile. No passenger or regulator would accept that standard, because aviation ties every flight privilege to a documented license, simulator hours, and a live check-ride. Yet industrial plants silently repeat that exact mistake every week when an inexperienced technician is sent solo to mount bearings on a critical Tier-A pump or align a centrifugal compressor, only for leadership to wonder why the bearing burns out days later.
+
+In reliability engineering, these premature breakdowns are known as <TermDecoder client:load lang="en" term="Infant Mortality" fullName="Infant Mortality (Early-Life Failure)" plain="Failures occurring during the first hours or days after maintenance or startup, typically driven by improper mounting, misalignment, or missing tools." analogy="A brand-new engine seizing in its first week due to an assembly error rather than age or wear." />. Under SMRP’s Workforce and People Pillar, the root cause is rarely intentional negligence; it is the absence of a structured system verifying competence prior to task dispatch. The foundational tool that closes this blind spot is the <TermDecoder client:load lang="en" term="Competency Matrix" fullName="Competency Matrix (4 Levels)" plain="A documented grid rating every technician against every required craft skill on a clear 4-level scale, preventing unsafe solo assignments." analogy="A tiered driver’s license separating passenger-car operators from heavy-freight drivers." />:
+
+- **Level 1 — Novice:** Understands foundational concepts and basic safety awareness, but has not demonstrated hands-on execution. Never cleared for solo work on critical assets; participates strictly as an observer or helper.
+- **Level 2 — Supervised:** Performs steps hands-on following the Standard Operating Procedure (SOP), yet requires active oversight and sign-off from a senior technician before startup.
+- **Level 3 — Independent Competent:** This is the **operational target** for craft execution. Completes the job right the first time, uses proper methods such as induction heating instead of a hammer, and maintains isolation and precision standards without close supervision.
+- **Level 4 — Master & Coach:** Technical authority capable of diagnosing complex or atypical faults and coaching Level 1 and Level 2 peers directly on the shop floor.
+
+<CompetencyBridgeLadderVisual client:visible lang="en" />
+
+<Callout type="myth">
+**Common Plant Myth:** “This technician has been here for ten years, so they are automatically Level 4.” Tenure does not equal verified mastery. Someone can repeat an improper hammer-mounting habit for a full decade if no one ever audits the technique against a documented engineering standard.
+</Callout>
+
+On the CMRP exam, watch carefully for questions distinguishing **job titles from verified competency**. Not every “mechanic” listed on a roster is qualified to assemble dual mechanical seals or hold laser alignment tolerances within fractions of a millimeter. Linking the Competency Matrix directly inside the CMMS turns it into an automated gatekeeper ensuring critical work orders never go solo to anyone below Level 3.
+
+### How to Verify Technician Competency Objectively
+
+Reliable competency assessment never rests on a supervisor’s gut feeling or a peer’s personal favoritism; it depends on **tiered, auditable evidence** matching the nature of the craft task:
+
+- **Knowledge Check (L1 to L2):** Verifies understanding of operating principles, schematic symbols, basic tolerances, and mandatory Lockout/Tagout (LOTO) rules.
+- **Bench or Spare-Asset Simulation:** Tests precision hands-on steps — such as operating an induction bearing heater or setting up laser targets — outside live production pressure.
+- **Live Field Verification (Work Order Audit):** A certified Level 4 assessor observes a complete live job from energy isolation through startup, documenting final alignment, torque, or runout readings inside the CMMS record.
+- **Periodic Recertification:** High-consequence safety skills such as LOTO, confined-space entry, and minor low-voltage isolation require scheduled refresher checks because unused skills quietly decay over time.
+
+With these four verification layers, the Competency Matrix stops sitting inside a static HR spreadsheet and operates as a **living dispatch dashboard** consulted weekly before locking the schedule, showing planners exactly who requires mentorship and who is cleared for solo execution.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A newly hired mechanic just completed a two-day classroom course on induction bearing mounting but has not mounted a bearing on a live pump yet. What is the correct rating and dispatch rule?"
+  hint="Distinguish classroom theory from verified field independence!"
+  options={[
+    {
+      label: 'Level 1 (Novice) — shadows a Level 4 coach and is blocked from solo critical-pump assignments.',
+      isCorrect: true,
+      feedback: 'Correct! Classroom completion never grants solo clearance; hands-on guided practice and verification are required to reach L3.',
+    },
+    {
+      label: 'Level 3 (Independent) — passing the classroom module suffices for critical assets.',
+      isCorrect: false,
+      feedback: 'This classic mistake drives infant mortality; independence requires verified field execution, not just attendance.',
+    },
+  ]}
+/>
+
+## 2. Skills Gap Analysis: Targeting Every Training Dollar
+
+Most maintenance departments face the same squeeze: tight annual training budgets colliding with an endless catalog of vendor-offered courses. When money is spread evenly or reactively — such as sending the whole crew to a hydraulics refresher because a supplier offered a discount — companies pay to retrain skills already mastered while the real reliability bottleneck remains wide open.
+
+<TermDecoder client:load lang="en" term="Skills Gap Analysis" fullName="Skills Gap Analysis (Required vs. Current)" plain="A structured comparison between the competency required by the job and the technician’s verified current level, ranking training priorities by gap size and asset criticality." analogy="Testing eyesight before buying glasses — no optometrist prescribes identical lenses to every family member for fairness." /> eliminates that waste through one direct equation:
+
+`Skills Gap = Required Job Level − Current Technician Level`
+
+Whenever the gap equals zero or less, the competency is already met; no training budget is spent there, and that technician becomes a potential peer coach. A one-level gap (`Gap = 1`) is typically closed efficiently through targeted On-the-Job coaching. A two-level gap or greater (`Gap ≥ 2`) — especially on safety-critical tasks such as Lockout/Tagout (LOTO) or Tier-A assets — becomes an urgent, top-priority training mandate.
+
+<SkillsGapRadarVisual client:visible lang="en" />
+
+**Worked Plant Example:** Suppose a facility employs 24 technicians with an annual training budget of <span dir="ltr">$60,000</span>. Last year’s CMMS history shows **60%** of repeat pump failure cost stems from misalignment and missed early vibration warnings, while hydraulic failures were rare. Plotting the Skills Gap Radar reveals 18 technicians already operate at Level 3 in hydraulics, whereas 6 core technicians sit at `L1` versus an `L3` requirement in vibration and laser alignment. Instead of splitting <span dir="ltr">$2,500</span> evenly per person on generic hotel seminars, leadership directs the majority of the budget into an intensive hands-on program and calibrated tools for those 6 technicians. Within six months, not only did they close the gap to Level 3, avoided rework and downtime returned more than twice the total training investment.
+
+<SkillsGapAnalyzer lang="en" client:load />
+
+<Callout type="example">
+**The True Cost of Skipping Training:** Reliability leadership frequently cites the classic principle attributed to Henry Ford: the real danger is not “what if we train them and they leave?” — it is **“what if we don’t train them and they stay?”** A single improper bearing mount on a main compressor or a missed energy-isolation step easily costs more than several years of team training combined.
+</Callout>
+
+### Critical Diagnostic First: Is It Truly a Training Gap?
+
+One of the sharpest diagnostic checks used by industrial performance experts — and frequently tested in CMRP scenarios — separates **true skill deficiencies** from **workplace execution barriers**. Before approving an expensive course, ask one simple filter question: *“Could this technician perform the task to standard today if their livelihood depended on it?”*
+
+- **If the answer is “No”:** You have a genuine skill or knowledge gap, and targeted training or structured OJT is the right remedy.
+- **If the answer is “Yes, they know how, yet they don’t do it”:** Sending them back to class wastes both time and budget. Look instead for the real operational barrier: a missing induction heater or calibrated torque wrench, unclear or outdated SOPs, aggressive production pressure pushing shortcuts, or zero supervisory follow-through.
+
+<Callout type="tip">
+**Golden Diagnostic Rule:** Never attempt to fix missing tools or broken procedures with a training seminar. Training builds **capability**, whereas proper kitting, clear standards, and active leadership create the **environment** that lets capability show up every day on the floor.
+</Callout>
+
+## 3. The 70–20–10 Model and Structured OJT
+
+The second biggest mistake after choosing the right topic is choosing the **wrong delivery method**. Precision mechanical skills — installing a mechanical seal without nicking its ceramic face, or correcting soft foot with stainless shims — are tactile, judgment-based crafts. They cannot be mastered by sitting inside an air-conditioned hotel ballroom watching slide decks for three consecutive days.
+
+The <TermDecoder client:load lang="en" term="70–20–10 Model" fullName="70–20–10 Learning & Development Model" plain="An industrial development ratio: 70% hands-on job practice, 20% peer coaching and mentoring, and just 10% formal classroom instruction." analogy="Learning to drive a car: brief rulebook review, guided hours with an instructor on live roads, and repeated real practice." /> protects organizations from the hotel-room trap. Its largest engine is <TermDecoder client:load lang="en" term="OJT" fullName="Structured On-the-Job Training" plain="Planned, hands-on training executed beside real equipment using written SOPs and verified sign-offs before solo clearance." analogy="Learning to swim in the pool with a certified coach correcting your stroke, rather than memorizing a brochure." />.
+
+Notice the word **structured**. Letting a new hire casually shadow whoever happens to be free often copies bad habits and dangerous shortcuts. Effective structured OJT follows four disciplined steps:
+
+1. **Tell & Show:** The certified coach (L4) explains the job objective and LOTO hazards, then executes the task step by step against the written checklist.
+2. **Guided Practice:** The trainee performs the work hands-on while the coach monitors closely and corrects deviations immediately before damage occurs.
+3. **Supervised Execution:** The trainee completes a real work order independently while the coach verifies critical acceptance criteria such as alignment tolerances or torque values.
+4. **Formal Sign-Off:** Once repeatable precision is demonstrated, the Competency Matrix record is officially promoted from L2 to L3.
+
+<OjtShadowingCycleVisual client:visible lang="en" />
+
+<Callout type="warn">
+**Beware Unstructured Shadowing:** Informal shadowing without a written SOP multiplies risk. If a veteran routinely skips baseplate cleaning or drives bearing races with a hammer, the trainee inherits those exact failure-inducing habits under the label of “field experience.” The written procedure remains the ultimate authority.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="What fundamentally separates Structured OJT from casual shop-floor shadowing?"
+  hint="Focus on the standard reference and how mastery is verified!"
+  options={[
+    {
+      label: 'Structured OJT relies on written SOPs, a certified L4 coach, and documented hands-on sign-off updating the Competency Matrix.',
+      isCorrect: true,
+      feedback: 'Spot on! Written standards stop bad habits from spreading and make competency verification auditable.',
+    },
+    {
+      label: 'Structured OJT takes place exclusively inside a quiet classroom away from real machinery.',
+      isCorrect: false,
+      feedback: 'Incorrect — OJT happens directly beside live equipment in the real operating environment.',
+    },
+  ]}
+/>
+
+## 4. Kirkpatrick’s Four Levels: Proving Real ROI
+
+Once training wraps up, executives inevitably ask the toughest question: “We spent significant capital on training this year — how do we prove it actually paid off?” The globally accepted framework addressing that question is Donald <TermDecoder client:load lang="en" term="Kirkpatrick" fullName="Kirkpatrick Four-Level Training Evaluation" plain="A four-tier evaluation ladder progressing from immediate trainee reaction all the way to measurable operational and financial results." analogy="Testing a new medicine: did the patient like the taste, did lab markers improve, did they take it daily, and did they actually recover?" />’s model from *Evaluating Training Programs*:
+
+1. **Level 1 — Reaction:** The end-of-course survey (“Was the trainer engaging? Was the coffee good?”). Useful only for logistics feedback; it is the **weakest evidence** and correlates poorly with reliability gains.
+2. **Level 2 — Learning:** Pre/post written quizzes or bench demonstrations confirming trainees grasped the theory and procedure during the session.
+3. **Level 3 — Behavior:** Where true validation begins. Thirty to ninety days later, supervisors audit live work: is the laser kit actually leaving the shop cabinet? Are alignment and torque values logged inside closed work orders? Many programs pass Level 2 yet stall at Level 3 when tools are missing or production pressure rushes startups.
+4. **Level 4 — Results & ROI:** Direct linkage to plant KPIs versus the pre-training baseline: did misalignment-related bearing failures fall? Did MTBF climb? Did rework hours and unplanned downtime cost drop?
 
 <CompetencyKirkpatrickVisual client:visible lang="en" />
 
-## 2. <TermDecoder client:load lang="en" term="Kirkpatrick" fullName="Kirkpatrick 4-Level Model" plain="Reaction → Learning → Behavior → Results & ROI." analogy="Did they like it → Pass the test → Apply it → Did failures fall?" />
+**Simple Training ROI Equation:**
+`ROI% = ((Verified Financial Benefit − Training Cost) ÷ Training Cost) × 100`
+
+Suppose a laser alignment program costs <span dir="ltr">$20,000</span> (instruction plus labor hours), and CMMS records prove it prevented 4 bearing failures annually valued at <span dir="ltr">$12,000</span> each (parts, labor, and lost production), yielding <span dir="ltr">$48,000</span> in total benefit. Net gain equals <span dir="ltr">$28,000</span>, producing `ROI = ($28,000 ÷ $20,000) × 100 = 140%`. Clear financial proof turns training from an overhead cost into an investable reliability asset.
+
+| Level | What It Measures | Verification Tool | Typical Timing |
+| :--- | :--- | :--- | :--- |
+| **L1 Reaction** | Trainee impression of course & logistics | Post-course survey | Immediately after class |
+| **L2 Learning** | Knowledge and procedure grasp | Pre/post quiz or bench demo | End of training |
+| **L3 Behavior** | Actual daily application on live assets | Field audit & closed work orders | 30 to 90 days later |
+| **L4 Results** | Operational & financial impact (ROI) | MTBF trends & avoided rework cost | 3 to 12 months later |
+
+### Why Training Programs Collapse Between Level 2 and Level 3
+
+Technicians often score brilliantly on the classroom exam (L2) yet revert to old habits the very next morning on the shop floor. Known as the **learning transfer gap**, this breakdown typically stems from three preventable causes: supervisors failing to reinforce new practices during the first weeks back, the shop missing the exact precision tools used during training, or CMMS job plans still lacking updated acceptance checklists. Leading SMRP organizations lock in **their L3 audit plan and L4 baseline KPI** *before* a course begins, never as an afterthought.
 
 <QuickCheck
   client:load
   lang="en"
-  question="After laser alignment training, the smile-sheet hit 95%. Best proof it worked?"
-  hint="Levels 3 & 4 prove real value!"
+  question="Three months after a vibration course, 100% of trainees passed the written test, yet early failures did not fall and the analyzer sits locked in a cabinet. At which Kirkpatrick level did the program fail?"
+  hint="Identify the break between classroom mastery and daily floor usage!"
   options={[
     {
-      label: 'Group photos holding certificates.',
-      isCorrect: false,
-      feedback: 'Level 1 reaction proves zero skill transfer!',
+      label: 'Level 3 (Behavior), which prevented Level 4 (Results) from materializing.',
+      isCorrect: true,
+      feedback: 'Exactly! Trainees cleared Level 2, but failure to transfer skills into live daily habits stopped any Level 4 impact.',
     },
     {
-      label: 'Field tool usage (Behavior) + fewer bearing failures (Results).',
-      isCorrect: true,
-      feedback: 'Spot on!',
+      label: 'Level 1 (Reaction) because the classroom hospitality was inadequate.',
+      isCorrect: false,
+      feedback: 'Incorrect — concepts were already absorbed; the breakdown occurred during field application.',
     },
   ]}
 />
 
-## 3. <TermDecoder client:load lang="en" term="Multi-Skilling" fullName="Multi-Skilling / Cross-Skilling" plain="Safely training crafts across minor adjacent tasks to cut wait time and raise wrench time." analogy="A mechanic safely certified to isolate small motors." />
+## 5. Multi-Skilling: Breaking the Handoff Relay
+
+Even when every craft reaches Level 3 inside a narrow silo, **wrench time** can remain stubbornly low due to inter-craft waiting waste. Consider a routine repair: replacing a leaking mechanical seal on a small feed pump. The job requires three straightforward steps — disconnecting a small motor, swapping the seal, and recalibrating a basic pressure sensor.
+
+Under rigid single-craft silos, that simple repair becomes a **slow baton relay**. An electrician disconnects the motor in 30 minutes and leaves. The mechanic waits <span dir="ltr">90 min</span> before starting, swaps the seal in 48 minutes, and stops. Finally, the crew waits another <span dir="ltr">60 min</span> for an I&C tech to complete a 42-minute sensor calibration. Actual hands-on work totaled just **2.0 hours**, yet total pump downtime stretched to **4.5 hours** — over half the outage evaporated purely in handoff waiting!
+
+The SMRP-aligned solution is <TermDecoder client:load lang="en" term="Multi-Skilling" fullName="Multi-Skilling / Cross-Skilling" plain="Certifying technicians on safe, adjacent minor tasks from neighboring crafts to eliminate handoff waiting and boost wrench time without compromising safety." analogy="A certified plumber safely shutting off a water heater’s dedicated breaker before fixing a leak rather than waiting hours for an electrician." />. Safety and formal certification remain non-negotiable: mechanics never touch high-voltage switchgear or complex PLC logic. Instead, they are trained and certified on narrow, low-risk tasks such as minor low-voltage motor isolation under LOTO or basic sensor verification.
+
+<MultiSkillingRelayVisual client:visible lang="en" />
+
+### Drawing Clear Safety Boundaries for Multi-Skilling
+
+A multi-skilling initiative succeeds only when **authorized task boundaries are explicit, documented, and formally certified** rather than loosely improvised:
+
+- **Appropriate Adjacent Tasks (Post-Certification):** Minor low-voltage motor isolation under written LOTO checklists, removing simple sensor leads to clear bearing access, capturing routine vibration and thermography readings, and recording accurate ISO 14224 closure codes in CMMS.
+- **Tasks Retained Strictly by Deep Specialists:** Working inside medium- or high-voltage switchgear, calibrating safety instrumented systems (SIS/ESD), modifying PLC control logic, and advanced spectral diagnostics on critical turbomachinery.
+
+Respecting that boundary lifts true wrench time substantially and shrinks everyday turnaround delays on rotating equipment without trading away a single degree of industrial safety. Tying skill-based pay progression to certified secondary competencies further builds retention, widens career paths, and shields the plant from knowledge loss when senior crafts retire.
+
+<Callout type="tip">
+**CMRP Exam Trap:** When a scenario shows mechanics idling two hours for electricians to disconnect small motors, the right answer is **a certified, safety-compliant Multi-Skilling program** — never bypassing LOTO isolation or inflating headcount while leaving silos untouched.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="Mechanics wait 2 hours for electricians just to disconnect small motors. Best fix?"
-  hint="Never sacrifice LOTO safety!"
+  question="What is the primary purpose of a Multi-Skilling (Cross-Skilling) program in maintenance?"
+  hint="Balance wrench time, formal certification, and safety boundaries!"
   options={[
     {
-      label: 'Certified Multi-Skilling program.',
+      label: 'Eliminate inter-craft handoff delays on safe minor tasks to boost wrench time while strictly maintaining certification and LOTO safety.',
       isCorrect: true,
-      feedback: 'Correct! Boosts wrench time safely.',
+      feedback: 'Correct! Cross-skilling expands safe adjacent capability while keeping complex, high-risk work with specialist crafts.',
     },
     {
-      label: 'Skip isolation to save time.',
+      label: 'Abolish craft specialization and let any worker perform high-voltage or complex controls work without training.',
       isCorrect: false,
-      feedback: 'Deadly violation!',
+      feedback: 'Unsafe and incorrect — multi-skilling complements deep specialization; it never compromises safety.',
     },
   ]}
 />
 
-</LangSection>
+## 6. Bridge to Culture: Capability Alone Is Not Enough
 
-<LangSection lang="ar">
-
-## أداة اليوم: محلل الفجوة المهارية
-
-قيّم مهارات الفريق على المهارات الخمس، واكتشف الفجوات الحرجة، واستعرض مستويات كيركباتريك الأربعة.
+Building a Competency Matrix, running 70–20–10 structured OJT, and rolling out certified multi-skilling equips the workforce with **complete technical capability**. Yet every experienced reliability leader has watched a baffling moment: crews hold the right tool, the certificate, and the skill — and still revert to old habits the next morning saying, “We have always done it this way.” That proves training alone cannot sustain transformation without **change management and operational culture** — the exact focus of our next lesson!
 
 </LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: Skills Gap Analyzer
-
-Assess the team's skills across the five skills, discover the critical gaps, and review the four Kirkpatrick levels.
-
-</LangSection>
-
-<SkillsGapAnalyzer client:load />
 
 <LangSection lang="ar">
 
@@ -203,17 +506,17 @@ Assess the team's skills across the five skills, discover the critical gaps, and
 
 <LangSection lang="ar">
 
-## راجع ما تعلمته
+## اختبر فهمك: سيناريوهات عملية
 
-أسئلة سيناريو على مستويات كيركباتريك ومصفوفة الجدارات وتعدد المهارات وفلسفة الاستثمار في التدريب.
+ستة سيناريوهات من واقع المصانع تغطي مستويات كيركباتريك ومصفوفة الجدارات وتحليل الفجوة وتعدد المهارات ونموذج 70–20–10.
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Review what you learned
+## Check Your Understanding: Practical Scenarios
 
-Scenario questions on the Kirkpatrick levels, the competency matrix, multi-skilling, and the philosophy of investing in training.
+Six plant-floor scenarios covering Kirkpatrick evaluation, the Competency Matrix, Skills Gap Analysis, Multi-Skilling, and the 70–20–10 model.
 
 </LangSection>
 
@@ -221,41 +524,42 @@ Scenario questions on the Kirkpatrick levels, the competency matrix, multi-skill
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **تحليل الفجوة المهارية** يقارن المطلوب بالفعلي لتوجيه التدريب بدقة بدل العشوائية.
-- **مصفوفة الجدارات** أربعة مستويات: مبتدئ، تحت الإشراف، مستقل ومتمكن، خبير ومدرب.
-- **نموذج كيركباتريك** أربعة مستويات: رد الفعل، التعلم، السلوك، النتائج والعائد.
-- **التدريب على رأس العمل (OJT)** ينقل المهارة العملية بإشراف خبير وإجراءات قياسية.
-- **تعدد المهارات** يزيل انتظار التخصصات ويرفع زمن المفتاح.
+- **مصفوفة الجدارات (L1–L4):** تمنع التكليف العشوائي وتحظر العمل المنفرد على الأصول الحرجة لمن هم دون المستوى L3.
+- **تحليل الفجوة المهارية:** `Gap = المطلوب − الفعلي` لتوجيه ميزانية التدريب نحو الثغرات الأعلى أثراً على الموثوقية والسلامة.
+- **نموذج 70–20–10 وOJT المنظم:** معظم الإتقان الصناعي يُبنى بالممارسة العملية بجانب المعدة وفق SOP وتوجيه خبير (L4).
+- **نموذج كيركباتريك الرباعي:** رد الفعل (L1) والتعلّم (L2) لا يثبتان عائداً؛ القيمة الحقيقية تُقاس في السلوك الميداني (L3) والنتائج المالية وMTBF (L4).
+- **تعدد المهارات (Multi-Skilling):** يزيل انتظار التخصصات في المهام المساندة الآمنة ويرفع زمن المفتاح دون أي تنازل في LOTO.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 5.3"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="الفنيين اتدربوا... بس لسه في مقاومة للتغيير من «إحنا متعودين على القديم»!"
-  body="أغلب مشاريع الموثوقية بتفشل بسبب الثقافة مش الهندسة! في الدرس الجاي (5.3) هنتعلم كوتر وأدكار والموثوقية بقيادة المشغل (ODR)!"
+  eyebrow="الخطوة التالية في القصة"
+  headline="الفنيون أُهّلوا وتدرّبوا... فكيف نتجاوز مقاومة «إحنا متعودين على القديم»؟"
+  body="معظم مشاريع الموثوقية لا تفشل بسبب نقص الهندسة، بل بسبب الثقافة ومقاومة التغيير. في الدرس القادم (5.3) نتعمق في نموذج كوتر، وأدكار (ADKAR)، ومنحنى J، والموثوقية بقيادة المشغل (ODR)!"
 />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Summary
+## Lesson Summary
 
-- **Skills Gap Analysis** targets real needs.
-- **Competency Matrix:** Levels 1–4.
-- **Kirkpatrick:** Reaction → Learning → Behavior → Results.
-- **Multi-Skilling** eliminates waiting waste.
+- **Competency Matrix (L1–L4):** Gates critical asset work so no technician below Level 3 is dispatched solo.
+- **Skills Gap Analysis:** `Gap = Required − Current` focuses limited training budgets strictly on the highest-impact gaps.
+- **70–20–10 & Structured OJT:** Industrial mastery builds beside live equipment under written SOPs and certified L4 coaching.
+- **Kirkpatrick Four Levels:** L1 Reaction and L2 Learning prove no ROI; value begins at L3 Behavior and L4 Results / MTBF.
+- **Multi-Skilling:** Cuts inter-craft handoff waiting on safe minor tasks, boosting wrench time while protecting LOTO safety.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 5.3"
   eyebrow="Next Step in the Story"
-  headline="Crews are trained — now how do we overcome cultural resistance?"
-  body="Lesson 5.3 unlocks Kotter, ADKAR, the J-Curve, and Operator Driven Reliability (ODR)!"
+  headline="Crews are trained and certified — now how do we overcome “we’ve always done it this way”?"
+  body="Most reliability initiatives fail on culture rather than engineering. Lesson 5.3 unlocks Kotter, ADKAR, the J-Curve, and Operator Driven Reliability (ODR)!"
 />
 
 </LangSection>

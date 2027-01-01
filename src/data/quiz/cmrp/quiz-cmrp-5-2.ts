@@ -5,251 +5,319 @@ export const quizCmrp52: QuizBank = {
   questions: [
     {
       scenario:
-        'أنفقت شركة بترول 100 ألف دولار على دورة تدريبية خارجية لفنيي الصيانة حول أجهزة المحاذاة بالليزر. في نهاية الدورة، وزع المدرب استبيان تقييم أبدى فيه جميع المتدربين سعادتهم البالغة بجودة القاعة والضيافة والمدرب.',
+        'أنفقت شركة بتروكيماويات مبلغ 100 ألف دولار على دورة تدريبية خارجية لفنيي الصيانة حول المحاذاة بالليزر. في ختام الدورة، أظهر استبيان التقييم أن 96% من المتدربين راضون جداً عن المدرب والقاعة والضيافة.',
       scenarioEn:
-        'An oil company spent $100,000 on an external training course for its maintenance technicians on laser alignment devices. At the end of the course, the trainer distributed an evaluation survey in which all trainees expressed great satisfaction with the quality of the room, hospitality, and trainer.',
+        'A petrochemical plant spent $100,000 on an external laser alignment course for maintenance technicians. At the end of the course, 96% of trainees rated the instructor, venue, and hospitality as excellent.',
       question:
-        'وفقاً لنموذج كيركباتريك (Kirkpatrick) المعتمد في SMRP، في أي مستوى من مستويات التقييم الأربعة يقع هذا الاستبيان وما هو قصوره؟',
+        'وفقاً لنموذج كيركباتريك (Kirkpatrick)، أي مستوى يمثله هذا الاستبيان، وما هو القصور الإداري عند الاكتفاء به؟',
       questionEn:
-        'Per the Kirkpatrick model adopted in SMRP, in which of the four evaluation levels does this survey fall, and what is its shortcoming?',
-      difficulty: 'متوسط',
+        'Under the Kirkpatrick evaluation model, which level does this survey represent, and what is the management flaw in stopping there?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'يقع في "المستوى 1: رد الفعل (Reaction)" فقط؛ وهو مؤشر سطحي لا يضمن إطلاقاً أن الفنيين اكتسبوا المهارة فعلياً (Level 2) أو أنهم سيطبقونها ميدانياً على المضخات (Level 3) أو أنها ستقلل الأعطال (Level 4).',
+          text: 'المستوى 1 (رد الفعل — Reaction) فقط؛ وهو انطباع أولي لا يثبت اكتساب المهارة (L2) ولا التطبيق الميداني (L3) ولا انخفاض الأعطال (L4).',
           textEn:
-            'It falls only in "Level 1: Reaction"; it is a superficial indicator that in no way guarantees the technicians actually acquired the skill (Level 2), will apply it in the field on the pumps (Level 3), or that it will reduce failures (Level 4).',
+            'Level 1 (Reaction) only; it captures immediate impressions and does not prove skill acquisition (L2), field transfer (L3), or failure reduction (L4).',
           isCorrect: true,
           explanation:
-            'نموذج كيركباتريك هو حجر الزاوية في تدريب SMRP:\nالمستوى 1: رد الفعل (هل أعجبهم الكورس؟ - Smile Sheet).\nالمستوى 2: التعلم (هل اجتازوا الاختبار المعرفي؟).\nالمستوى 3: السلوك (هل يطبقون الليزر فعلياً في الورشة؟).\nالمستوى 4: النتائج (هل انخفضت أعطال عدم المحاذاة بنسبة ملحوظة؟).\nالاكتفاء بالمستوى الأول هو خداع تدريبي شائع لا يضمن أي عائد استثماري.',
+            'نموذج كيركباتريك يتدرج من رد الفعل (L1) إلى التعلّم (L2) ثم السلوك الميداني (L3) وأخيراً النتائج والعائد (L4). الاكتفاء باستبيان الرضا خطأ شائع لا يربط ميزانية التدريب بأي أثر على موثوقية الأصول.',
           explanationEn:
-            'The Kirkpatrick model is the cornerstone of SMRP training:\nLevel 1: Reaction (did they like the course? — Smile Sheet).\nLevel 2: Learning (did they pass the knowledge test?).\nLevel 3: Behavior (do they actually apply the laser in the workshop?).\nLevel 4: Results (did misalignment failures drop significantly?).\nStopping at level 1 is a common training deception that guarantees no return on investment.',
+            'Kirkpatrick progresses from Reaction (L1) to Learning (L2), Behavior (L3), and Results (L4). Relying on smile sheets alone leaves training spend completely disconnected from asset reliability.',
         },
         {
-          text: 'يقع في المستوى الرابع النهائي ويثبت أن الدورة حققت أهداف المصنع بنسبة 100%.',
+          text: 'المستوى 4 (النتائج — Results) لأنه يعكس رضا جميع المشاركين بنسبة تقارب الكمال.',
           textEn:
-            "It falls in the final fourth level and proves the course achieved the plant's goals 100%.",
+            'Level 4 (Results) because nearly every attendee expressed high satisfaction.',
           isCorrect: false,
           explanation:
-            'المستوى الرابع يقاس بانخفاض معدل الأعطال والعائد المالي وليس باستبيان الرضا.',
+            'المستوى الرابع يُقاس بمؤشرات المصنع مثل انخفاض أعطال عدم المحاذاة وارتفاع MTBF وتراجع تكلفة إعادة العمل، لا باستبيان الرضا.',
           explanationEn:
-            'Level 4 is measured by the failure rate drop and financial return, not by a satisfaction survey.',
+            'Level 4 is measured by plant outcomes such as fewer misalignment failures, higher MTBF, and reduced rework cost — never by satisfaction surveys.',
         },
         {
-          text: 'استبيان باطل ويجب إلغاؤه فوراً.',
-          textEn: 'The survey is invalid and must be cancelled immediately.',
-          isCorrect: false,
-          explanation:
-            'الاستبيان خطوة أولى مقبولة، لكنه غير كافٍ وحده لقياس الأثر.',
-          explanationEn:
-            'The survey is an acceptable first step, but it alone is not enough to measure impact.',
-        },
-        {
-          text: 'نموذج كيركباتريك يستخدم فقط في تعليم أطفال المدارس.',
+          text: 'المستوى 3 (السلوك — Behavior) لأن تقييم المدرب يدل على التزام الفنيين بالحضور الكامل.',
           textEn:
-            'The Kirkpatrick model is only used in school children education.',
+            'Level 3 (Behavior) because positive ratings confirm full class attendance.',
           isCorrect: false,
           explanation:
-            'هو النموذج المعتمد دولياً لتقييم التدريب المؤسسي والصناعي.',
+            'السلوك الميداني (L3) يُقاس بملاحظة استخدام الأداة فعلياً داخل الورشة والمصنع بعد أسابيع من الدورة، وليس بالحضور.',
           explanationEn:
-            'It is the internationally adopted model for evaluating corporate and industrial training.',
+            'Behavior (L3) requires observing actual tool usage on live jobs weeks after training, not merely attending class.',
+        },
+        {
+          text: 'المستوى 2 (التعلّم — Learning) لأن القاعة المريحة تضمن استيعاب المحتوى الهندسي تلقائياً.',
+          textEn:
+            'Level 2 (Learning) because a comfortable room ensures automatic technical mastery.',
+          isCorrect: false,
+          explanation:
+            'التعلّم (L2) يحتاج اختباراً معرفياً أو تطبيقاً عملياً مقيساً قبل الدورة وبعدها لإثبات اكتساب المعرفة.',
+          explanationEn:
+            'Learning (L2) requires objective pre/post assessments or bench demonstrations to verify knowledge gain.',
         },
       ],
     },
     {
       scenario:
-        'في مراجعة لسجلات الأعطال بعد عمرات المصنع السنوية، اكتشف مهندس الموثوقية أن 40% من المحركات الكهربائية التي تم استبدال محاملها احترقت أو تلفت محاملها خلال الأسبوع الأول من التشغيل (Infant Mortality). كشفت المقابلات أن الفنيين يستخدمون المطرقة في تركيب المحامل بدلاً من جهاز التسخين الحثي (Induction Heater).',
+        'بعد مراجعة سجلات الأعطال عقب العمرة السنوية، اكتشف مهندس الموثوقية أن 40% من المحركات التي استُبدلت محاملها تعرّضت لعطل مبكر خلال الأسبوع الأول (Infant Mortality)، وتبيّن أن عدداً من الفنيين يستخدمون المطرقة بدلاً من جهاز التسخين الحثي.',
       scenarioEn:
-        "In a review of failure records after the plant's annual overhauls, the reliability engineer discovered that 40% of the electric motors whose bearings were replaced burned out or had their bearings damaged within the first week of operation (Infant Mortality). Interviews revealed that technicians use a hammer to install bearings instead of an induction heater.",
+        'After reviewing failure records following an annual turnaround, a reliability engineer found that 40% of motors with newly replaced bearings failed within the first week (Infant Mortality). Field checks revealed several technicians were hammering bearings instead of using an induction heater.',
       question:
-        'ما هي الأداة الإدارية التي يجب إنشاؤها فوراً لتشخيص وسد هذا النقص وتحديد الفنيين المؤهلين للتركيب؟',
+        'ما هو الإجراء الإداري والهندسي الأنسب لمنع تكرار هذا النمط فوراً وضبط التكليف المستقبلي؟',
       questionEn:
-        'What management tool should be created immediately to diagnose and close this gap and identify the technicians qualified for installation?',
+        'What is the most effective management and engineering action to stop this pattern and control future task assignments?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'إنشاء "مصفوفة الجدارات والكفاءات (Competency Matrix)" وتحديد مهارة تركيب المحامل بالحرارة كمتطلب إلزامي، وحظر تكليف أي فني دون المستوى (3: متمكن ومستقل)، مع إطلاق برنامج تدريب على رأس العمل (OJT).',
+          text: 'بناء مصفوفة جدارات (Competency Matrix) تحدد مهارة تركيب المحامل بالحرارة، وحظر التكليف المنفرد لمن هم دون المستوى L3، مع إطلاق برنامج تدريب على رأس العمل (OJT).',
           textEn:
-            'Creating a "Competency Matrix" and defining heat-bearing installation as a mandatory requirement, prohibiting assignment of any technician below level (3: competent and independent), while launching an On-the-Job Training (OJT) program.',
+            'Establish a Competency Matrix defining heated bearing mounting, restrict solo assignment below Level 3, and launch structured On-the-Job Training (OJT).',
           isCorrect: true,
           explanation:
-            'مصفوفة الجدارات (Competency Matrix) تحدد بوضوح من يمتلك المهارة المعتمدة المستقلة (Level 3) ومن لا يزال تحت التدريب (Level 1 أو 2). تكليف فني غير مؤهل بتركيب المحامل هو سبب مباشر لظاهرة وفيات الرضع. المصفوفة توجه التدريب الدقيق وتمنع التكليف العشوائي للأعمال الحرجة.',
+            'تكليف فني غير مؤهل (L1 أو L2) بتركيب محامل أصول حرجة يولّد وفيات رضع مباشرة. مصفوفة الجدارات تربط صلاحية التكليف بالقدرة الموثّقة وتوجّه التدريب العملي بدقة.',
           explanationEn:
-            'The Competency Matrix clearly identifies who holds the approved independent skill (Level 3) and who is still under training (Level 1 or 2). Assigning an unqualified technician to install bearings is a direct cause of Infant Mortality. The matrix targets precise training and prevents random assignment to critical work.',
+            'Assigning unqualified (L1/L2) technicians to critical bearing mounting directly causes infant mortality. A Competency Matrix gates task dispatch on verified mastery and targets OJT precisely.',
         },
         {
-          text: 'شراء مطارق أكبر حجماً وأثقل وزناً للفنيين.',
-          textEn: 'Buy bigger, heavier hammers for the technicians.',
-          isCorrect: false,
-          explanation:
-            'استخدام المطرقة في تركيب المحامل خطأ ميكانيكي مدمر للمجاري والكرات.',
-          explanationEn:
-            'Using a hammer to install bearings is a mechanical error that destroys the races and balls.',
-        },
-        {
-          text: 'خصم أسبوعين من رواتب جميع الفنيين دون استثناء.',
+          text: 'توقيع عقوبات مالية جماعية على جميع الفنيين لرفع مستوى الحذر العام.',
           textEn:
-            "Deduct two weeks from all technicians' salaries without exception.",
+            'Issue across-the-board pay deductions to raise general caution.',
           isCorrect: false,
           explanation:
-            'العقاب الجماعي يدمر معنويات الفريق ولا يحل فجوة غياب الأدوات والتدريب.',
+            'العقاب الجماعي لا يعالج غياب التأهيل أو الأداة القياسية، بل يضر بالشفافية والإبلاغ عن الأخطاء.',
           explanationEn:
-            'Collective punishment destroys team morale and does not solve the gap of missing tools and training.',
+            'Collective punishment ignores the skill and tooling gap while undermining reporting culture and morale.',
         },
         {
-          text: 'إلغاء استخدام المحركات الكهربائية في المصنع.',
-          textEn: 'Abolish the use of electric motors in the plant.',
+          text: 'إعادة إرسال جميع الفنيين إلى محاضرة نظرية مدتها يومان دون تطبيق عملي على محرك حقيقي.',
+          textEn:
+            'Send every technician to a two-day lecture with no hands-on motor practice.',
           isCorrect: false,
-          explanation: 'حل مستحيل تشغيلياً.',
-          explanationEn: 'An operationally impossible solution.',
+          explanation:
+            'المهارة اليدوية الدقيقة لا تُبنى بالمحاضرات فقط؛ يلزم تحديد الفجوة الفردية والتدريب العملي الميداني (OJT).',
+          explanationEn:
+            'Precision mechanical mounting cannot be fixed by lectures alone; targeted assessment and live OJT are required.',
+        },
+        {
+          text: 'زيادة مخزون المحامل الاحتياطية في المستودع لاستبدال المحامل التالفة بسرعة أكبر.',
+          textEn:
+            'Increase spare bearing inventory so failed bearings can be swapped faster.',
+          isCorrect: false,
+          explanation:
+            'تضخيم المخزون يموّل الهدر ويعالج العَرض لا السبب الجذري المتمثل في خطأ التركيب.',
+          explanationEn:
+            'Adding spares finances ongoing waste and treats the symptom instead of eliminating improper installation.',
         },
       ],
     },
     {
       scenario:
-        'ما هي المستويات الأربعة الكلاسيكية المعتمدة لتصنيف كفاءة الفني في "مصفوفة الجدارات المهارية (Competency Matrix)"؟',
+        'يطلب مدير الصيانة منك تصنيف فني جديد أنهى لتوه دورة تمهيدية في تحليل الاهتزازات، ولكنه لم يجمع قراءات ميدانية منفرداً بعد على المضخات الحرجة.',
       scenarioEn:
-        'What are the four classic levels adopted for classifying a technician\'s competency in the "Competency Matrix"?',
-      question: 'كيف تصنف مهارات الأفراد في سلم التطوير المهني لـ SMRP؟',
+        'A maintenance manager asks you to classify a newly hired technician who just completed an introductory vibration course but has not yet collected field readings independently on critical pumps.',
+      question:
+        'ما هو المستوى الصحيح له في مصفوفة الجدارات الرباعية المعتمدة (L1–L4)، وما قرار التكليف المناسب؟',
       questionEn:
-        'How are individual skills classified in the SMRP professional development ladder?',
-      difficulty: 'متوسط',
+        'Which level on the standard 4-level Competency Matrix applies, and what is the proper dispatch decision?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'المستوى 1: مبتدئ / معرفة نظرية عامة (Novice)، المستوى 2: يمارس تحت الإشراف المباشر (Supervised)، المستوى 3: مستقل ومتمكن تماماً (Autonomous Competent)، والمستوى 4: خبير ومدرب معتمد للآخرين (Expert & Coach).',
+          text: 'المستوى 1 (مبتدئ — Novice): لديه معرفة نظرية عامة، ولا يجوز تكليفه منفرداً على أصول حرجة بل يبدأ بمرافقة فني مستوى 4.',
           textEn:
-            'Level 1: Novice / general theoretical knowledge, Level 2: practices under direct supervision (Supervised), Level 3: fully independent and competent (Autonomous Competent), and Level 4: expert and certified trainer for others (Expert & Coach).',
+            'Level 1 (Novice): holds foundational theory only; must not work solo on critical assets and should shadow a Level 4 coach.',
           isCorrect: true,
           explanation:
-            'هذا السلم الرباعي المعياري (1 إلى 4) هو الأساس المعتمد عالمياً في مصفوفات الكفاءة: المستوى 1 لا يكلف بالعمل بمفرده، المستوى 2 يعمل بمساعدة فني أقدم، المستوى 3 يعتمد عليه لتنفيذ المهمة باستقلالية، والمستوى 4 هو المرجع الفني الذي يدرب الأجيال الجديدة.',
+            'السلم الرباعي: L1 مبتدئ (نظري فقط)، L2 يعمل تحت إشراف مباشر، L3 مستقل ومتمكن (الهدف التشغيلي للمهام الحرجة)، وL4 خبير ومدرّب.',
           explanationEn:
-            "This standard four-level ladder (1 to 4) is the globally accepted basis in competency matrices: level 1 is not assigned to work alone, level 2 works with a senior technician's help, level 3 is relied upon to execute the task independently, and level 4 is the technical reference who trains new generations.",
+            'Standard ladder: L1 Novice (theory only), L2 Supervised practice, L3 Independent target for critical work, and L4 Master/OJT Coach.',
         },
         {
-          text: 'المستوى (أ): وزير، المستوى (ب): سفير، المستوى (ج): محافظ، المستوى (د): مستشار.',
+          text: 'المستوى 3 (مستقل ومتمكن — Independent) لأن اجتياز الدورة النظرية يكفي للعمل المنفرد.',
           textEn:
-            'Level (A): Minister, Level (B): Ambassador, Level (C): Governor, Level (D): Advisor.',
+            'Level 3 (Independent) because completing the introductory course clears him for solo work.',
           isCorrect: false,
           explanation:
-            'رتب ومناصب سياسية لا علاقة لها بالمهارات الميدانية الصناعية.',
+            'المعرفة النظرية (L2 في كيركباتريك) لا تساوي الاستقلالية الميدانية (L3 في مصفوفة الجدارات).',
           explanationEn:
-            'Political ranks and positions with no relation to industrial field skills.',
+            'Classroom knowledge does not equal verified independent execution on live equipment.',
         },
         {
-          text: 'المستوى الأول: يحضر للعمل، المستوى الثاني: يغيب عن العمل فقط.',
+          text: 'المستوى 4 (خبير ومدرّب — Coach) لتشجيعه على تدريب زملائه الأقدم.',
           textEn:
-            'Level one: attends work, level two: is absent from work only.',
-          isCorrect: false,
-          explanation: 'تصنيف للحضور والغياب وليس للمهارات الفنية.',
-          explanationEn: 'An attendance classification, not technical skills.',
-        },
-        {
-          text: 'جميع الفنيين يصنفون دائماً في المستوى 4 تلقائياً بمجرد التعيين.',
-          textEn:
-            'All technicians are always classified at level 4 automatically upon hiring.',
+            'Level 4 (Master Coach) to motivate him to mentor senior crew members.',
           isCorrect: false,
           explanation:
-            'افتراض مضلل يتجاهل التباين الطبيعي في الخبرات والتدريب.',
+            'المستوى الرابع يُمنح فقط لمن يثبت قدرة متقدمة على تشخيص الأعطال المعقدة وتدريب الآخرين عملياً.',
           explanationEn:
-            'A misleading assumption that ignores the natural variation in experience and training.',
+            'Level 4 is strictly reserved for proven experts capable of diagnosing complex faults and coaching others via OJT.',
+        },
+        {
+          text: 'المستوى 2 (تحت الإشراف — Supervised) مع السماح له بالعمل المنفرد في المناوبات الليلية فقط.',
+          textEn:
+            'Level 2 (Supervised) while allowing solo work during night shifts.',
+          isCorrect: false,
+          explanation:
+            'تخفيف معيار الإشراف في المناوبة الليلية يرفع احتمالية الأخطاء والحوادث عند غياب الدعم الفني.',
+          explanationEn:
+            'Waiving supervision on night shifts dramatically raises error and safety risk when backup is limited.',
         },
       ],
     },
     {
       scenario:
-        'في برنامج لتطوير الصيانة، تبين أن الفنيين الميكانيكيين يقفون عاجزين وينتظرون لأكثر من ساعتين وصول فني كهربائي لمجرد فصل سلكين لمحرك صغير قبل فكه.',
+        'كشفت دراسة زمن المفتاح (Wrench Time) في مصنع متوسط الحجم أن الفني الميكانيكي ينتظر في المتوسط 90 دقيقة وصول الكهربائي لفصل محرك صغير، ثم ينتظر 60 دقيقة أخرى وصول فني الأجهزة لمعايرة الحساس البسيط بعد إغلاق المضخة.',
       scenarioEn:
-        'In a maintenance development program, it was found that mechanical technicians stand idle waiting more than two hours for an electrician to arrive just to disconnect two wires from a small motor before disassembling it.',
+        'A wrench-time study at a mid-sized plant showed a mechanical technician waits an average of 90 minutes for an electrician to disconnect a small motor, and another 60 minutes for an I&C tech to recalibrate a basic sensor after reassembly.',
       question:
-        'ما هي الممارسة التدريبية المتقدمة لـ SMRP التي تقضي على هذا الفاقد وترفع Wrench Time؟',
+        'ما هو الحل المنهجي الذي يرفع زمن المفتاح دون المساس بقواعد السلامة وعزل الطاقة (LOTO)؟',
       questionEn:
-        'What advanced SMRP training practice eliminates this loss and raises Wrench Time?',
+        'Which systematic solution boosts wrench time without compromising energy isolation (LOTO) safety?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'تطبيق برنامج "تعدد وتكامل المهارات (Cross-Skilling / Multi-Skilling)"، حيث يتم تدريب واعتماد الفني الميكانيكي على إجراءات فصل وعزل الكهرباء منخفضة الجهد وتطبيق LOTO للمحركات الصغيرة بأمان.',
+          text: 'تنفيذ برنامج تعدد المهارات (Multi-Skilling / Cross-Skilling) بتدريب واعتماد الفني الميكانيكي على مهام الفصل الكهربائي البسيط الآمن والمعايرة الأولية.',
           textEn:
-            'Applying a "Cross-Skilling / Multi-Skilling" program, in which the mechanical technician is trained and certified on low-voltage disconnection and isolation procedures and safely applying LOTO for small motors.',
+            'Implement a certified Multi-Skilling / Cross-Skilling program authorizing trained mechanics to safely perform minor motor isolation and basic calibration.',
           isCorrect: true,
           explanation:
-            'برنامج تعدد المهارات (Cross-Skilling / Multi-Crafting) يزيل حواجز التخصص الضيقة التي تعطل العمل. تدريب فني الميكانيكا على فك التوصيلات الكهربائية البسيطة وتدريب فني الكهرباء على فك المسامير الميكانيكية يقضي على أوقات الانتظار المهدورة ويضاعف وقت العمل الفعلي (Wrench Time).',
+            'تعدد المهارات يزيل أوقات الانتظار الناتجة عن حواجز التخصص الضيقة، ما يقلص زمن التوقف الكلي ويرفع الإنتاجية الفعلية مع الالتزام الكامل بـ LOTO.',
           explanationEn:
-            'The Cross-Skilling / Multi-Crafting program removes the narrow trade barriers that stall work. Training the mechanical technician to disconnect simple electrical connections and training the electrician to remove mechanical bolts eliminates wasted waiting time and multiplies the actual work time (Wrench Time).',
+            'Multi-skilling eliminates inter-craft handoff delays, slashing turnaround duration and raising wrench time while preserving full LOTO discipline.',
         },
         {
-          text: 'إجبار الفني الميكانيكي على لمس الأسلاك الكهربائية الحية بيده دون عزل.',
+          text: 'السماح للميكانيكي بفصل الكابلات الحية مباشرة لتوفير انتظار الكهربائي.',
           textEn:
-            'Forcing the mechanical technician to touch live electrical wires with his bare hands without isolation.',
+            'Allow mechanics to disconnect energized cables directly to avoid waiting.',
           isCorrect: false,
           explanation:
-            'مخاطرة كارثية بالسلامة تعرض حياة العاملين للموت بالصعق الكهربائي.',
+            'مخالفة سلامة قاتلة تعرض الفني للصعق الكهربائي وخرق صريح لقوانين عزل الطاقة.',
           explanationEn:
-            'A catastrophic safety risk exposing workers to death by electrocution.',
+            'A fatal safety violation that exposes technicians to electrocution and breaches LOTO law.',
         },
         {
-          text: 'فصل قسم الكهرباء بالكامل عن المصنع.',
+          text: 'تعيين عدد مضاعف من فنيي الكهرباء والأجهزة دون تغيير حدود التخصصات.',
           textEn:
-            'Completely separate the electrical department from the plant.',
+            'Double the electrical and I&C headcount while leaving rigid craft silos intact.',
           isCorrect: false,
-          explanation: 'اقتراح مستحيل يوقف المنشأة.',
-          explanationEn: 'An impossible proposal that stops the facility.',
+          explanation:
+            'تضخيم العمالة يرفع التكلفة الثابتة دون معالجة جذر المشكلة المتمثل في تتابع الانتظار.',
+          explanationEn:
+            'Adding headcount inflates fixed labor cost without removing the sequential handoff bottleneck.',
         },
         {
-          text: 'انتظار 5 أيام إضافية حتى يأتي الفني الكهربائي بمزاجه.',
+          text: 'إلغاء فحص المعايرة النهائي بعد تبديل مانع التسرب لتسليم المضخة مبكراً.',
           textEn:
-            'Wait 5 extra days until the electrician comes at his own convenience.',
+            'Skip final sensor calibration after seal replacement to hand back the pump sooner.',
           isCorrect: false,
-          explanation: 'هدر غير مقبول في الإنتاجية.',
-          explanationEn: 'Unacceptable waste of productivity.',
+          explanation:
+            'إلغاء التحقق النهائي يدفع أعطالاً تشغيلية وأخطاء قياس مباشرة عند إعادة التشغيل.',
+          explanationEn:
+            'Skipping post-work calibration introduces hidden operational faults immediately on startup.',
         },
       ],
     },
     {
       scenario:
-        'سأل المدير التنفيذي مدير الموثوقية: "لماذا ننفق 50 ألف دولار سنوياً على تدريب الفنيين والمهندسين؟ ماذا لو دربناهم ثم استقالوا وتركوا الشركة؟"',
+        'تخصص شركتك 60 ألف دولار سنوياً لتطوير مهارات 24 فنياً، واقترح مدير الصيانة صرف 75% من الميزانية على دورات فندقية عامة لجميع الفريق بالتساوي، بينما تظهر مصفوفة الجدارات أن 60% من الأعطال تتركز في ضعف مهارة الاهتزازات لدى 6 فنيين فقط.',
       scenarioEn:
-        'The CEO asked the reliability manager: "Why do we spend $50,000 a year on training technicians and engineers? What if we train them and then they resign and leave the company?"',
+        'Your plant budgets $60,000 annually to develop 24 technicians. A manager proposes spending 75% equally on generic hotel seminars for everyone, even though the Competency Matrix shows 60% of repeat failures stem from vibration-skill gaps in just 6 technicians.',
       question:
-        'ما هو الرد الاستراتيجي الحاسم الذي يمثل جوهر فلسفة الركن الرابع في SMRP والقيادة الصناعية؟',
+        'ما هو القرار الأصح وفق منهجية تحليل الفجوة المهارية (Skills Gap Analysis) ونموذج 70–20–10؟',
       questionEn:
-        "What is the decisive strategic reply that captures the essence of SMRP's fourth pillar philosophy and industrial leadership?",
-      difficulty: 'متوسط',
+        'Which decision best aligns with Skills Gap Analysis and the 70–20–10 learning model?',
+      difficulty: 'صعب',
       options: [
         {
-          text: '"السؤال الأخطر يا سيدي ليس: ماذا لو دربناهم ثم رحلوا؟ بل: ماذا لو لم ندربهم وظلوا يعملون في مصنعنا يدمرون المعدات الحساسة ويتسببون في حوادث كارثية؟"',
+          text: 'توجيه الميزانية للفجوات الأعلى أثراً (تحليل الاهتزازات للفنيين الستة)، وتخصيص معظم وقت التعلّم للتدريب العملي الميداني (70% OJT) ومرافقة خبير (20%) بدل الندوات العامة.',
           textEn:
-            '"The more serious question, sir, is not: what if we train them and they leave? But rather: what if we do not train them and they keep working in our plant destroying sensitive equipment and causing catastrophic accidents?"',
+            'Target budget at the highest-impact gap (vibration for the 6 technicians), allocating most development time to hands-on OJT (70%) and coaching (20%) rather than generic seminars.',
           isCorrect: true,
           explanation:
-            'هذه المقولة القيادية الشهيرة المنسوبة لهنري فورد والتي تتبناها SMRP تلخص الحقيقة: تكلفة الكادر غير المدرب (أخطاء التشغيل، وفيات الرضع، الحوادث القاتلة، وتلف الآلات) تفوق بمئات الأضعاف ميزانية التدريب السنوية. الاستثمار في الكادر البشري هو استثمار مباشر في حماية أصول الشركة.',
+            'تحليل الفجوة المهارية يمنع هدر الميزانية في تدريب مهارات مكتملة أصلاً، بينما يضمن نموذج 70–20–10 ترجمة المعرفة إلى سلوك ميداني مستدام (L3 وL4).',
           explanationEn:
-            "This famous leadership saying attributed to Henry Ford and adopted by SMRP sums up the truth: the cost of untrained staff (operating errors, infant mortality, fatal accidents, and machine damage) exceeds the annual training budget by hundreds of times. Investing in human capital is a direct investment in protecting the company's assets.",
+            'Skills Gap Analysis prevents funding already-met competencies, while 70–20–10 converts targeted training into sustained field behavior (L3/L4).',
         },
         {
-          text: '"معك حق تماماً، دعنا نلغي التدريب ونشغل المصنع بالعمالة غير المؤهلة."',
+          text: 'توزيع الميزانية بالتساوي على الجميع لمنع أي حساسية داخل الفريق، حتى لو كانت المهارات مكتملة.',
           textEn:
-            '"You are absolutely right, let us cancel training and run the plant with unqualified labor."',
+            'Split the budget equally across everyone to avoid perceptions of unfairness, even for met skills.',
           isCorrect: false,
-          explanation: 'موقف انهزامي يؤدي لتدهور المصنع وإفلاسه.',
+          explanation:
+            'العدالة التدريبية تعني إغلاق الفجوة الفعلية لكل فرد، لا إنفاق المال على مهارات متقنة بالفعل.',
           explanationEn:
-            'A defeatist stance leading to plant deterioration and bankruptcy.',
+            'Training fairness means closing each individual’s real gap, not spending equally on competencies already mastered.',
         },
         {
-          text: '"دعنا نحبس الفنيين داخل غرف مغلقة بالمصنع لمنعهم من الاستقالة."',
+          text: 'تحويل كامل الميزانية لمؤتمر سنوي واحد خارج البلاد بهدف رفع الروح المعنوية.',
           textEn:
-            '"Let us lock the technicians inside closed rooms in the plant to prevent them from resigning."',
+            'Redirect the entire budget to one overseas annual conference to boost morale.',
           isCorrect: false,
-          explanation: 'تصرف غير قانوني يخالف حقوق الإنسان وقوانين العمل.',
+          explanation:
+            'يحقق مؤقتاً رد فعل إيجابي (L1) لكنه لا يعالج جذور أعطال الاهتزازات الميدانية.',
           explanationEn:
-            'An illegal act violating human rights and labor laws.',
+            'May briefly lift Reaction (L1), yet leaves the underlying vibration failure gap completely unresolved.',
         },
         {
-          text: '"التدريب لا فائدة منه ويجب استبداله بشراء الهدايا التذكارية."',
+          text: 'إلغاء جميع البرامج التدريبية هذا العام لأن 18 فنياً لا يواجهون فجوة حرجة.',
           textEn:
-            '"Training is useless and must be replaced by buying souvenirs."',
+            'Cancel all training this year because 18 technicians have no critical gap.',
           isCorrect: false,
-          explanation: 'التدريب هو محرك تطوير الجدارات وحماية المعدات.',
+          explanation:
+            'إهمال تدريب الفئة ذات الفجوة الحرجة يبقي 60% من الأعطال قائمة بتكلفة أعلى بكثير من ميزانية التدريب.',
           explanationEn:
-            'Training is the engine of competency development and equipment protection.',
+            'Leaving the critical gap unaddressed sustains 60% of repeat failures at a cost far exceeding the training budget.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'بعد 4 أشهر من تدريب فنيي الصيانة على جهاز المحاذاة بالليزر وتوفير الجهازيْن في الورشة، سألتك الإدارة التنفيذية عن الدليل الذي يثبت أن التدريب وصل فعلاً إلى المستوى الرابع (Results) من نموذج كيركباتريك.',
+      scenarioEn:
+        'Four months after laser alignment training and purchasing two laser units for the shop, executive leadership asks for proof that the program achieved Kirkpatrick Level 4 (Results).',
+      question:
+        'أي مجموعة من الأدلة التالية تمثل إثباتاً صحيحاً للمستوى الرابع (L4) مقارنةً بالمستويات الأدنى؟',
+      questionEn:
+        'Which evidence set validly demonstrates Level 4 (Results) rather than lower Kirkpatrick levels?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'انخفاض موثّق في أعطال عدم المحاذاة والمحامل في سجل CMMS، وارتفاع MTBF للمضخات الحرجة، وتراجع تكلفة إعادة العمل مقارنة بخط الأساس قبل التدريب.',
+          textEn:
+            'Documented drop in misalignment-related bearing failures in CMMS, higher MTBF on critical pumps, and lower rework cost compared against the pre-training baseline.',
+          isCorrect: true,
+          explanation:
+            'المستوى الرابع يُثبت بالأثر التشغيلي والمالي المقاس مقارنة بخط أساس واضح، ولا يكتفي بالاختبارات (L2) أو حتى بتسجيل استخدام الجهاز وحده (L3).',
+          explanationEn:
+            'Level 4 requires measurable business and reliability impact against a pre-training baseline — going beyond quizzes (L2) and even tool-usage audits alone (L3).',
+        },
+        {
+          text: 'نجاح 100% من الفنيين في الاختبار التحريري بنهاية الدورة بدرجة تفوق 90%.',
+          textEn:
+            '100% of technicians scoring above 90% on the final written exam.',
+          isCorrect: false,
+          explanation:
+            'هذه النتيجة تمثل المستوى الثاني (التعلّم — Learning) فقط ولا تثبت تحقق عائد تشغيلي.',
+          explanationEn:
+            'Exam scores represent Level 2 (Learning) only and do not verify operational results.',
+        },
+        {
+          text: 'توقيع المشرف على نموذج يؤكد حضور جميع الفنيين ومشاهدته لأداة الليزر على طاولة الورشة.',
+          textEn:
+            'A supervisor sign-off confirming attendance and noting the laser kit sits on the workbench.',
+          isCorrect: false,
+          explanation:
+            'وجود الجهاز على الطاولة لا يثبت حتى السلوك الميداني (L3)، فما بالك بالنتائج (L4).',
+          explanationEn:
+            'Seeing equipment on a bench proves neither field behavior (L3) nor plant results (L4).',
+        },
+        {
+          text: 'خطاب شكر من قسم المشتريات يشيد بانخفاض سعر جهاز الليزر عن العروض المنافسة.',
+          textEn:
+            'A procurement note praising the discounted purchase price of the laser kit.',
+          isCorrect: false,
+          explanation:
+            'الوفر في سعر الشراء قرار مشتريات ولا يقيس أثر التدريب على أداء الأصول.',
+          explanationEn:
+            'Procurement discounts reflect purchasing efficiency, not training impact on asset reliability.',
         },
       ],
     },

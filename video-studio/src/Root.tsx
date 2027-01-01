@@ -253,10 +253,43 @@ import masterTimings21 from './data/cmrp21MasterTimings.json';
 import masterTimings12 from './data/cmrp12MasterTimings.json';
 import masterTimings from './data/cmrp11MasterTimings.json';
 import manifest from './data/cmrp11Timings.json';
+import { Cmrp42V3Masterclass } from './lessons/cmrp-4-2-v3/Cmrp42V3Masterclass';
+import { ShortCmrp42V3 } from './lessons/cmrp-4-2-v3/ShortCmrp42V3';
+import { ThumbnailCmrp42V3 } from './lessons/cmrp-4-2-v3/ThumbnailCmrp42V3';
+import draftTimings42V3 from './data/cmrp42V3DraftTimings.json';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="CMRP-V3-Benchmark">
+        <Folder name="CMRP-4-2-V3">
+          <Composition
+            id="Cmrp42V3Masterclass"
+            component={Cmrp42V3Masterclass}
+            durationInFrames={draftTimings42V3.totalFrames}
+            fps={draftTimings42V3.fps}
+            width={1920}
+            height={1080}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Composition
+            id="ShortCmrp42V3"
+            component={ShortCmrp42V3}
+            durationInFrames={1350}
+            fps={30}
+            width={1080}
+            height={1920}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+          <Still
+            id="ThumbnailCmrp42V3"
+            component={ThumbnailCmrp42V3}
+            width={1280}
+            height={720}
+            defaultProps={{ lang: 'ar' as const }}
+          />
+        </Folder>
+      </Folder>
       <Folder name="Brand-And-Banners">
         <Still
           id="CmrpCoursePromoBanner"

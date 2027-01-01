@@ -1,0 +1,101 @@
+{
+  "lessonId": "lesson-cmrp-4-2",
+  "version": "v3",
+  "status": "draft",
+  "fps": 30,
+  "totalFrames": 21900,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 3000,
+      "subBeats": {
+        "erScene": 120,
+        "plantFlip": 1080,
+        "loudestQueue": 1620,
+        "rimeFlip": 2160,
+        "mythStamp": 2610
+      }
+    },
+    {
+      "id": "ch02_gatekeeping",
+      "mode": "editorial",
+      "startFrame": 3000,
+      "durationFrames": 3150,
+      "subBeats": {
+        "phantomWarn": 390,
+        "trayReject": 870,
+        "trayDuplicate": 1380,
+        "trayQuickfix": 1890,
+        "trayAuthorize": 2370,
+        "threeMinRule": 2790
+      }
+    },
+    {
+      "id": "ch03_rime_matrix",
+      "mode": "editorial",
+      "startFrame": 6150,
+      "durationFrames": 4200,
+      "subBeats": {
+        "ecrSide": 360,
+        "fanTrap": 900,
+        "wcrSide": 1320,
+        "heatmapShow": 1860,
+        "tiersHighlight": 2400,
+        "caseTickets": 2940
+      }
+    },
+    {
+      "id": "ch04_breakin_gate",
+      "mode": "editorial",
+      "startFrame": 10350,
+      "durationFrames": 3150,
+      "subBeats": {
+        "frozenWeek": 240,
+        "twoConditions": 720,
+        "brkBottleneck": 1260,
+        "displaceWo": 1770,
+        "brkVipBlock": 2220,
+        "fourControls": 2640
+      }
+    },
+    {
+      "id": "ch05_backlog_scada",
+      "mode": "scada",
+      "startFrame": 13500,
+      "durationFrames": 4050,
+      "subBeats": {
+        "threeBaskets": 420,
+        "scrubbing": 1080,
+        "formulaNetHrs": 1500,
+        "dairyCalc": 2130,
+        "shelfZones": 2790,
+        "proactiveGoal": 3570
+      }
+    },
+    {
+      "id": "ch06_exam_challenge",
+      "mode": "editorial",
+      "startFrame": 17550,
+      "durationFrames": 2850,
+      "subBeats": {
+        "options": 540,
+        "countdown": 1080,
+        "reveal": 1320,
+        "traps": 1980
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "mode": "editorial",
+      "startFrame": 20400,
+      "durationFrames": 1500,
+      "subBeats": {
+        "pillars": 180,
+        "bridgeNext": 780,
+        "ctaPlatform": 1080
+      }
+    }
+  ]
+}

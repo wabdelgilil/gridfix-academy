@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import RibbedMotorUnitSvg from './RibbedMotorUnitSvg';
 
 interface PlantBigPictureVisualProps {
   lang?: 'ar' | 'en';
@@ -22,6 +23,15 @@ export default function PlantBigPictureVisual({
 }: PlantBigPictureVisualProps) {
   const [zone, setZone] = useState<ZoneId>('asset');
   const isAr = lang === 'ar';
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const amberGradId = `${uid}-amber`;
+  const orangeGradId = `${uid}-orange`;
+  const greenGradId = `${uid}-green`;
+  const chromeGradId = `${uid}-chrome`;
+  const voluteGradId = `${uid}-volute`;
+  const steelDarkId = `${uid}-steel-dark`;
+  const redGradId = `${uid}-red`;
+  const conveyorBeltId = `${uid}-belt`;
 
   const zones: Record<ZoneId, ZoneInfo> = isAr
     ? {
@@ -180,30 +190,81 @@ export default function PlantBigPictureVisual({
             aria-label="Interactive 4-zone plant map"
           >
             <defs>
-              <linearGradient id="pbp-blue" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#38bdf8" />
-                <stop offset="50%" stopColor="#1482DB" />
-                <stop offset="100%" stopColor="#08467d" />
-              </linearGradient>
-              <linearGradient id="pbp-amber" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient
+                id={amberGradId}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#fcd34d" />
                 <stop offset="50%" stopColor="#d97706" />
                 <stop offset="100%" stopColor="#78350f" />
               </linearGradient>
-              <linearGradient id="pbp-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient id={redGradId} x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#fca5a5" />
+                <stop offset="45%" stopColor="#dc2626" />
+                <stop offset="100%" stopColor="#7f1d1d" />
+              </linearGradient>
+              <linearGradient
+                id={orangeGradId}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#fdba74" />
                 <stop offset="50%" stopColor="#D9480F" />
                 <stop offset="100%" stopColor="#7c2d12" />
               </linearGradient>
-              <linearGradient id="pbp-green" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient
+                id={greenGradId}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#4ade80" />
                 <stop offset="50%" stopColor="#16a34a" />
                 <stop offset="100%" stopColor="#14532d" />
               </linearGradient>
-              <linearGradient id="pbp-chrome" x1="0%" y1="0%" x2="0%" y2="100%">
+              <linearGradient
+                id={chromeGradId}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
                 <stop offset="0%" stopColor="#f8fafc" />
                 <stop offset="50%" stopColor="#94a3b8" />
                 <stop offset="100%" stopColor="#334155" />
+              </linearGradient>
+              <linearGradient
+                id={steelDarkId}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#64748b" />
+                <stop offset="55%" stopColor="#334155" />
+                <stop offset="100%" stopColor="#0f172a" />
+              </linearGradient>
+              <radialGradient id={voluteGradId} cx="38%" cy="34%" r="68%">
+                <stop offset="0%" stopColor="#7dd3fc" />
+                <stop offset="45%" stopColor="#0284c7" />
+                <stop offset="100%" stopColor="#0c4a6e" />
+              </radialGradient>
+              <linearGradient
+                id={conveyorBeltId}
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#475569" />
+                <stop offset="50%" stopColor="#1e293b" />
+                <stop offset="100%" stopColor="#0f172a" />
               </linearGradient>
             </defs>
 
@@ -218,7 +279,7 @@ export default function PlantBigPictureVisual({
               strokeDasharray="6 6"
             />
 
-            {/* Zone 1: Asset (Pump-Motor) */}
+            {/* Zone 1: Asset (3D Ribbed Motor + Spiral Centrifugal Pump Skid) */}
             <g
               onClick={() => setZone('asset')}
               className="cursor-pointer"
@@ -235,70 +296,222 @@ export default function PlantBigPictureVisual({
                 stroke={zone === 'asset' ? '#1482DB' : '#94a3b8'}
                 strokeWidth={zone === 'asset' ? 3 : 1.5}
               />
-              <rect
-                x="30"
-                y="114"
-                width="100"
-                height="10"
-                rx="2"
-                fill="url(#pbp-chrome)"
+              {/* Chamfered steel baseplate skid (top flush at y=117) */}
+              <polygon
+                points="23,117 134,117 137,120 137,126 20,126 20,120"
+                fill={`url(#${chromeGradId})`}
                 stroke="#0f172a"
                 strokeWidth="1.2"
               />
-              <rect
-                x="38"
-                y="76"
-                width="44"
-                height="38"
-                rx="4"
-                fill="url(#pbp-blue)"
-                stroke="#0f172a"
-                strokeWidth="1.5"
+              <line
+                x1="23"
+                y1="118.5"
+                x2="134"
+                y2="118.5"
+                stroke="rgba(255,255,255,0.6)"
+                strokeWidth="1"
               />
+              {[28, 60, 96, 128].map((bx) => (
+                <rect
+                  key={bx}
+                  x={bx - 2}
+                  y="122"
+                  width="4"
+                  height="3"
+                  rx="0.6"
+                  fill="#0f172a"
+                />
+              ))}
+
+              {/* Scaled 3D Ribbed Motor — scale=0.19, feet flush at y=117, shaft cy=101 */}
+              <g transform="translate(16, 69.12)">
+                <svg width="72.2" height="57" viewBox="0 0 380 300">
+                  <RibbedMotorUnitSvg
+                    failed={false}
+                    label="Pump Motor M-101"
+                    className="h-full w-full"
+                  />
+                </svg>
+              </g>
+
+              {/* Continuous steel shaft through coupling, bearing & impeller eye (cy=101) */}
+              <rect
+                x="80"
+                y="98.6"
+                width="34"
+                height="4.8"
+                fill={`url(#${chromeGradId})`}
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              {/* Coupling elastomer collar */}
               <rect
                 x="82"
-                y="90"
-                width="16"
-                height="10"
-                fill="url(#pbp-chrome)"
+                y="96.2"
+                width="4.5"
+                height="9.6"
+                rx="1"
+                fill="#0f172a"
+              />
+              {/* Pump bearing housing + pedestal seated flush at y=117 */}
+              <path
+                d="M 88 95 L 97 95 L 97 109 L 100 117 L 85 117 L 88 109 Z"
+                fill={`url(#${steelDarkId})`}
                 stroke="#0f172a"
                 strokeWidth="1"
               />
-              <circle
-                cx="108"
-                cy="95"
-                r="18"
-                fill="#1e293b"
+              <rect
+                x="105"
+                y="111"
+                width="14"
+                height="6"
+                rx="1"
+                fill={`url(#${steelDarkId})`}
                 stroke="#0f172a"
-                strokeWidth="1.6"
+                strokeWidth="0.9"
               />
+
+              {/* Vertical discharge nozzle & bolted flange (OUT) */}
+              <rect
+                x="114"
+                y="77"
+                width="9"
+                height="16"
+                fill={`url(#${voluteGradId})`}
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <rect
+                x="111"
+                y="74"
+                width="15"
+                height="3.4"
+                rx="0.8"
+                fill={`url(#${chromeGradId})`}
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              <path
+                d="M 118.5 72 L 118.5 64 M 115.5 67 L 118.5 64 L 121.5 67"
+                fill="none"
+                stroke="#0284c7"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text
+                x="118.5"
+                y="60.5"
+                textAnchor="middle"
+                fontSize="6.5"
+                fontWeight="800"
+                fill="#0369a1"
+              >
+                OUT
+              </text>
+
+              {/* Horizontal suction nozzle & bolted flange (IN) */}
+              <rect
+                x="123"
+                y="96.5"
+                width="9"
+                height="9"
+                fill={`url(#${voluteGradId})`}
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <rect
+                x="131"
+                y="93.5"
+                width="3.4"
+                height="15"
+                rx="0.8"
+                fill={`url(#${chromeGradId})`}
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              <path
+                d="M 141 101 L 135 101 M 137.5 98.5 L 135 101 L 137.5 103.5"
+                fill="none"
+                stroke="#0284c7"
+                strokeWidth="1.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <text
+                x="135.5"
+                y="90"
+                textAnchor="middle"
+                fontSize="6.2"
+                fontWeight="800"
+                fill="#0369a1"
+              >
+                IN
+              </text>
+
+              {/* Real 3D Spiral Centrifugal Pump Volute */}
+              <path
+                d="M 114 85 C 122 86, 127 93, 126.5 101 C 126 110, 119 115.5, 111 115 C 102 114.5, 96.5 108, 97 100 C 97.5 92, 104 86, 114 85 Z"
+                fill={`url(#${voluteGradId})`}
+                stroke="#0f172a"
+                strokeWidth="1.3"
+              />
+              {/* Cutaway impeller chamber */}
+              <circle
+                cx="112"
+                cy="101"
+                r="10.2"
+                fill="#0f172a"
+                stroke="#bae6fd"
+                strokeWidth="0.9"
+              />
+              {/* Backward-swept curved impeller vanes */}
               <g
                 className="gf-spin"
                 style={{
                   transformBox: 'view-box',
-                  transformOrigin: '108px 95px',
+                  transformOrigin: '112px 101px',
                 }}
               >
-                <line
-                  x1="108"
-                  y1="81"
-                  x2="108"
-                  y2="109"
-                  stroke="#e2e8f0"
-                  strokeWidth="2.5"
-                />
-                <line
-                  x1="94"
-                  y1="95"
-                  x2="122"
-                  y2="95"
-                  stroke="#e2e8f0"
-                  strokeWidth="2.5"
+                {[0, 60, 120, 180, 240, 300].map((deg) => (
+                  <path
+                    key={deg}
+                    d="M 112 98.2 Q 116.5 94 120.5 96.5"
+                    fill="none"
+                    stroke="#7dd3fc"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    transform={`rotate(${deg} 112 101)`}
+                  />
+                ))}
+                <circle
+                  cx="112"
+                  cy="101"
+                  r="3.2"
+                  fill={`url(#${chromeGradId})`}
+                  stroke="#0f172a"
+                  strokeWidth="0.8"
                 />
               </g>
+              {/* Bolted casing flange ring */}
+              {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
+                const rad = (deg * Math.PI) / 180;
+                return (
+                  <circle
+                    key={deg}
+                    cx={112 + 12.6 * Math.cos(rad)}
+                    cy={101 + 12.6 * Math.sin(rad)}
+                    r="1.15"
+                    fill="#e2e8f0"
+                    stroke="#0f172a"
+                    strokeWidth="0.5"
+                  />
+                );
+              })}
+
               <text
                 x="80"
-                y="50"
+                y="46"
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="700"
@@ -327,7 +540,7 @@ export default function PlantBigPictureVisual({
               </text>
             </g>
 
-            {/* Zone 2: Process Line */}
+            {/* Zone 2: Process Line (3D Machine Housings on Roller Conveyor) */}
             <g
               onClick={() => setZone('process')}
               className="cursor-pointer"
@@ -344,49 +557,205 @@ export default function PlantBigPictureVisual({
                 stroke={zone === 'process' ? '#d97706' : '#94a3b8'}
                 strokeWidth={zone === 'process' ? 3 : 1.5}
               />
+              {/* Conveyor support legs anchored at y=126 */}
               <rect
-                x="176"
-                y="106"
-                width="100"
-                height="14"
-                rx="7"
-                fill="url(#pbp-chrome)"
+                x="182"
+                y="119"
+                width="6"
+                height="8"
+                fill={`url(#${steelDarkId})`}
                 stroke="#0f172a"
-                strokeWidth="1.4"
+                strokeWidth="0.9"
               />
               <rect
-                x="184"
-                y="80"
-                width="22"
-                height="24"
-                rx="3"
-                fill="url(#pbp-amber)"
+                x="264"
+                y="119"
+                width="6"
+                height="8"
+                fill={`url(#${steelDarkId})`}
                 stroke="#0f172a"
-                strokeWidth="1.3"
+                strokeWidth="0.9"
+              />
+              {/* 3D roller conveyor frame */}
+              <polygon
+                points="178,106 278,106 274,110 174,110"
+                fill="#cbd5e1"
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              <rect
+                x="174"
+                y="110"
+                width="100"
+                height="10"
+                rx="5"
+                fill={`url(#${conveyorBeltId})`}
+                stroke="#0f172a"
+                strokeWidth="1.2"
+              />
+              {[183, 200, 217, 234, 251, 265].map((rx) => (
+                <circle
+                  key={rx}
+                  cx={rx}
+                  cy="115"
+                  r="3"
+                  fill={`url(#${chromeGradId})`}
+                  stroke="#0f172a"
+                  strokeWidth="0.8"
+                />
+              ))}
+
+              {/* Station 1: 3D Feed Hopper / Intake Press */}
+              <polygon
+                points="183,82 203,82 208,77 188,77"
+                fill="#fde68a"
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <polygon
+                points="203,82 208,77 208,101 203,106"
+                fill="#92400e"
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <rect
+                x="183"
+                y="82"
+                width="20"
+                height="24"
+                rx="1.5"
+                fill={`url(#${amberGradId})`}
+                stroke="#0f172a"
+                strokeWidth="1.1"
+              />
+              <polygon
+                points="186,77 206,77 202,69 190,69"
+                fill="#f59e0b"
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              <rect
+                x="187"
+                y="87"
+                width="12"
+                height="13"
+                rx="1"
+                fill="rgba(15,23,42,0.22)"
+                stroke="#78350f"
+                strokeWidth="0.7"
+              />
+
+              {/* Station 2: 3D Bottleneck Machining Unit (highlighted) */}
+              <polygon
+                points="214,69 238,69 243,64 219,64"
+                fill="#fecaca"
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <polygon
+                points="238,69 243,64 243,101 238,106"
+                fill="#7f1d1d"
+                stroke="#0f172a"
+                strokeWidth="1"
               />
               <rect
                 x="214"
-                y="72"
+                y="69"
                 width="24"
-                height="32"
-                rx="3"
-                fill="#dc2626"
+                height="37"
+                rx="1.5"
+                fill={`url(#${redGradId})`}
                 stroke="#0f172a"
-                strokeWidth="1.4"
+                strokeWidth="1.2"
+              />
+              {/* Warning beacon on bottleneck top */}
+              <rect
+                x="225"
+                y="59"
+                width="6"
+                height="5"
+                rx="1.5"
+                fill="#ef4444"
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              {/* Cooling louver vents + dial */}
+              {[76, 81, 86].map((ly) => (
+                <line
+                  key={ly}
+                  x1="218"
+                  y1={ly}
+                  x2="234"
+                  y2={ly}
+                  stroke="#450a0a"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ))}
+              <circle
+                cx="226"
+                cy="96"
+                r="4.5"
+                fill="#f8fafc"
+                stroke="#0f172a"
+                strokeWidth="0.9"
+              />
+              <line
+                x1="226"
+                y1="96"
+                x2="229"
+                y2="93.5"
+                stroke="#dc2626"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+
+              {/* Station 3: 3D Output Packaging Housing */}
+              <polygon
+                points="249,85 269,85 274,80 254,80"
+                fill="#fde68a"
+                stroke="#0f172a"
+                strokeWidth="1"
+              />
+              <polygon
+                points="269,85 274,80 274,101 269,106"
+                fill="#92400e"
+                stroke="#0f172a"
+                strokeWidth="1"
               />
               <rect
-                x="246"
-                y="84"
-                width="22"
-                height="20"
-                rx="3"
-                fill="url(#pbp-amber)"
+                x="249"
+                y="85"
+                width="20"
+                height="21"
+                rx="1.5"
+                fill={`url(#${amberGradId})`}
                 stroke="#0f172a"
-                strokeWidth="1.3"
+                strokeWidth="1.1"
               />
+              <rect
+                x="253"
+                y="89"
+                width="12"
+                height="8"
+                rx="1"
+                fill="#0f172a"
+                stroke="#fde68a"
+                strokeWidth="0.7"
+              />
+              <line
+                x1="255"
+                y1="93"
+                x2="263"
+                y2="93"
+                stroke="#4ade80"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+              />
+
               <text
                 x="226"
-                y="50"
+                y="46"
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="700"
@@ -415,7 +784,7 @@ export default function PlantBigPictureVisual({
               </text>
             </g>
 
-            {/* Zone 3: CMMS Terminal */}
+            {/* Zone 3: CMMS Work-Order Clipboard + Calendar Badge */}
             <g
               onClick={() => setZone('cmms')}
               className="cursor-pointer"
@@ -432,56 +801,130 @@ export default function PlantBigPictureVisual({
                 stroke={zone === 'cmms' ? '#D9480F' : '#94a3b8'}
                 strokeWidth={zone === 'cmms' ? 3 : 1.5}
               />
+              {/* Clipboard Backing */}
               <rect
-                x="328"
-                y="64"
-                width="88"
-                height="58"
-                rx="6"
-                fill="#0f172a"
-                stroke="url(#pbp-orange)"
-                strokeWidth="2.5"
+                x="336"
+                y="62"
+                width="60"
+                height="68"
+                rx="5"
+                fill="#cbd5e1"
+                stroke="#0f172a"
+                strokeWidth="1.2"
               />
-              <line
-                x1="340"
-                y1="78"
-                x2="394"
-                y2="78"
-                stroke="#fdba74"
-                strokeWidth="3"
-                strokeLinecap="round"
+              <rect
+                x="340"
+                y="66"
+                width="52"
+                height="60"
+                rx="3"
+                fill="#f8fafc"
+                stroke="#94a3b8"
+                strokeWidth="0.9"
               />
-              <line
-                x1="340"
-                y1="90"
-                x2="404"
-                y2="90"
-                stroke="#38bdf8"
-                strokeWidth="2.5"
-                strokeLinecap="round"
+              {/* Top Metallic Spring Clip */}
+              <rect
+                x="353"
+                y="57"
+                width="26"
+                height="10"
+                rx="2.5"
+                fill={`url(#${chromeGradId})`}
+                stroke="#0f172a"
+                strokeWidth="1"
               />
-              <line
-                x1="340"
-                y1="101"
-                x2="380"
-                y2="101"
-                stroke="#4ade80"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
+              <circle cx="366" cy="60.5" r="2" fill="#475569" />
+              {/* 3 Checked Work-Order Rows */}
+              {[78, 91, 104].map((ry, idx) => (
+                <g key={ry}>
+                  <rect
+                    x="346"
+                    y={ry - 4}
+                    width="8"
+                    height="8"
+                    rx="1.5"
+                    fill={idx < 2 ? '#10b981' : '#f59e0b'}
+                  />
+                  <path
+                    d={
+                      idx < 2
+                        ? `M 347.8 ${ry} L 349.5 ${ry + 1.8} L 352.3 ${ry - 1.8}`
+                        : `M 348.5 ${ry} L 351.5 ${ry}`
+                    }
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <line
+                    x1="358"
+                    y1={ry}
+                    x2={idx === 0 ? 386 : idx === 1 ? 382 : 378}
+                    y2={ry}
+                    stroke="#475569"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                </g>
+              ))}
+              {/* Mini Status Tag */}
               <text
-                x="372"
-                y="116"
+                x="366"
+                y="120"
                 textAnchor="middle"
-                fontSize="7.5"
-                fontWeight="700"
-                fill="#e2e8f0"
+                fontSize="6.4"
+                fontWeight="800"
+                fill="#0f172a"
               >
                 WO #1042 • RTS
               </text>
+              {/* Overlapping Calendar Corner Badge */}
+              <g transform="translate(384, 88)">
+                <rect
+                  x="0"
+                  y="0"
+                  width="32"
+                  height="30"
+                  rx="4"
+                  fill="#ffffff"
+                  stroke="#0f172a"
+                  strokeWidth="1.2"
+                />
+                <rect
+                  x="0"
+                  y="0"
+                  width="32"
+                  height="10"
+                  rx="3"
+                  fill="#D9480F"
+                />
+                <rect x="6" y="-3" width="3" height="6" rx="1" fill="#334155" />
+                <rect
+                  x="23"
+                  y="-3"
+                  width="3"
+                  height="6"
+                  rx="1"
+                  fill="#334155"
+                />
+                {[15, 21].map((cy) =>
+                  [7, 15, 23].map((cx) => (
+                    <rect
+                      key={`${cx}-${cy}`}
+                      x={cx}
+                      y={cy}
+                      width="3.2"
+                      height="3.2"
+                      rx="0.6"
+                      fill={cx === 15 && cy === 15 ? '#10b981' : '#94a3b8'}
+                    />
+                  ))
+                )}
+              </g>
               <text
                 x="372"
-                y="50"
+                y="46"
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="700"
@@ -510,7 +953,7 @@ export default function PlantBigPictureVisual({
               </text>
             </g>
 
-            {/* Zone 4: People & Business */}
+            {/* Zone 4: Safety Shield (EHS) + Dollar Trend Coin (VALUE / LCC) */}
             <g
               onClick={() => setZone('people')}
               className="cursor-pointer"
@@ -527,39 +970,99 @@ export default function PlantBigPictureVisual({
                 stroke={zone === 'people' ? '#16a34a' : '#94a3b8'}
                 strokeWidth={zone === 'people' ? 3 : 1.5}
               />
-              <rect
-                x="478"
-                y="96"
-                width="18"
-                height="28"
-                rx="2"
-                fill="url(#pbp-green)"
-                stroke="#0f172a"
-                strokeWidth="1.2"
-              />
-              <rect
-                x="506"
-                y="80"
-                width="18"
-                height="44"
-                rx="2"
-                fill="url(#pbp-green)"
-                stroke="#0f172a"
-                strokeWidth="1.2"
-              />
-              <rect
-                x="534"
-                y="66"
-                width="18"
-                height="58"
-                rx="2"
-                fill="url(#pbp-green)"
-                stroke="#0f172a"
-                strokeWidth="1.2"
-              />
+              {/* Emerald Safety Shield (EHS) */}
+              <g transform="translate(470, 62)">
+                <path
+                  d="M 22 4 L 40 11 L 40 27 C 40 40 31 49 22 54 C 13 49 4 40 4 27 L 4 11 Z"
+                  fill={`url(#${greenGradId})`}
+                  stroke="#0f172a"
+                  strokeWidth="1.4"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 22 9 L 35 14 L 35 26 C 35 36 28 43 22 48"
+                  fill="none"
+                  stroke="#bbf7d0"
+                  strokeWidth="1.1"
+                  opacity="0.7"
+                />
+                <path
+                  d="M 13.5 27.5 L 19.5 33.5 L 30.5 20.5"
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <text
+                  x="22"
+                  y="66"
+                  textAnchor="middle"
+                  fontSize="7"
+                  fontWeight="800"
+                  fill="#166534"
+                >
+                  EHS
+                </text>
+              </g>
+              {/* Golden Dollar Coin + Upward Profit Arrow (VALUE) */}
+              <g transform="translate(520, 62)">
+                <path
+                  d="M 4 44 L 18 32 L 26 36 L 42 12"
+                  fill="none"
+                  stroke="#059669"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 35 12 L 42 12 L 42 19"
+                  fill="none"
+                  stroke="#059669"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle
+                  cx="20"
+                  cy="38"
+                  r="14"
+                  fill="#fbbf24"
+                  stroke="#92400e"
+                  strokeWidth="1.4"
+                />
+                <circle
+                  cx="20"
+                  cy="38"
+                  r="10.5"
+                  fill="none"
+                  stroke="#fef3c7"
+                  strokeWidth="1"
+                />
+                <text
+                  x="20"
+                  y="42.5"
+                  textAnchor="middle"
+                  fontSize="13"
+                  fontWeight="900"
+                  fill="#78350f"
+                >
+                  $
+                </text>
+                <text
+                  x="22"
+                  y="66"
+                  textAnchor="middle"
+                  fontSize="7"
+                  fontWeight="800"
+                  fill="#92400e"
+                >
+                  VALUE
+                </text>
+              </g>
               <text
                 x="518"
-                y="50"
+                y="46"
                 textAnchor="middle"
                 fontSize="11"
                 fontWeight="700"
