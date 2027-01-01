@@ -1,133 +1,226 @@
 import { useState } from 'react';
 
-const items = [
+interface JobPackageBuilderProps {
+  lang?: 'ar' | 'en';
+}
+
+const ITEMS = [
   {
     id: 'sop',
-    title: 'إجراءات العمل القياسية خطوة بخطوة',
-    en: 'SOPs',
-    desc: 'خطوات فنية واضحة تشمل الخلوصات ومعايير القبول لمنع التباين بين الفنيين.',
+    titleAr: 'إجراءات العمل القياسية خطوة بخطوة',
+    titleEn: 'Step-by-Step Standard Procedures',
+    code: 'SOPs',
+    descAr:
+      'خطوات فنية واضحة تشمل الخلوصات ومعايير القبول لمنع التباين بين الفنيين.',
+    descEn:
+      'Clear technical steps with clearances and acceptance criteria to eliminate craft variation.',
   },
   {
     id: 'safety',
-    title: 'خطة السلامة وتصاريح العمل',
-    en: 'LOTO / PTW',
-    desc: 'نقاط عزل الطاقة وتصاريح العمل الساخن والأماكن المغلقة قبل بدء التنفيذ.',
+    titleAr: 'خطة السلامة وتصاريح العمل',
+    titleEn: 'Safety Plan & Energy Isolation',
+    code: 'LOTO / PTW',
+    descAr:
+      'نقاط عزل الطاقة وتصاريح العمل الساخن والأماكن المغلقة قبل بدء التنفيذ.',
+    descEn:
+      'Energy isolation points, hot-work, and confined-space permits prepared before start.',
   },
   {
     id: 'kitting',
-    title: 'تجميع وحجز قطع الغيار بالمستودع',
-    en: 'Parts Kitting',
-    desc: 'كل المحامل والحشوات محجوزة فعليا في صندوق المهمة فلا تصرف لعمل آخر.',
+    titleAr: 'تجميع وحجز قطع الغيار بالمستودع',
+    titleEn: 'Physical Parts Kitting & Staging',
+    code: 'Parts Kitting',
+    descAr:
+      'كل المحامل والحشوات محجوزة فعلياً في صندوق المهمة فلا تُصرف لعمل آخر.',
+    descEn:
+      'Every bearing, seal, and gasket physically bagged in the WO bin so none are poached.',
   },
   {
     id: 'tools',
-    title: 'الأدوات الخاصة ومعدات الرفع',
-    en: 'Special Tools',
-    desc: 'المحاذاة بالليزر ومفاتيح العزم المعايرة والأوناش محجوزة قبل نزول الفريق.',
+    titleAr: 'الأدوات الخاصة ومعدات الرفع',
+    titleEn: 'Special Tools & Lifting Gear',
+    code: 'Special Tools',
+    descAr:
+      'المحاذاة بالليزر ومفاتيح العزم المعايرة والأوناش محجوزة قبل نزول الفريق.',
+    descEn:
+      'Laser aligners, calibrated torque wrenches, and rigging reserved before crew dispatch.',
   },
   {
     id: 'labor',
-    title: 'تقدير ساعات العمالة والتخصصات',
-    en: 'Craft Hours',
-    desc: 'عدد الفنيين وساعات كل تخصص محددة بدقة لتوازن الجدول الأسبوعي.',
+    titleAr: 'تقدير ساعات العمالة والتخصصات',
+    titleEn: 'Craft & Labor Hour Estimates',
+    code: 'Craft Hours',
+    descAr: 'عدد الفنيين وساعات كل تخصص محددة بدقة لتوازن الجدول الأسبوعي.',
+    descEn:
+      'Exact headcount and hours per trade so the weekly schedule balances cleanly.',
   },
   {
     id: 'drawings',
-    title: 'الرسومات والمخططات الهندسية',
-    en: 'Drawings',
-    desc: 'رسومات التجميع المقطعية ومخططات التوصيل وجداول عزوم الربط مرفقة.',
+    titleAr: 'الرسومات والمخططات الهندسية',
+    titleEn: 'Drawings & Feedback Sheet',
+    code: 'Drawings',
+    descAr:
+      'رسومات التجميع المقطعية ومخططات التوصيل وجداول عزوم الربط وورقة التغذية الراجعة.',
+    descEn:
+      'Sectional drawings, wiring loops, bolt torque tables, and the closeout feedback sheet.',
   },
 ];
 
-export default function JobPackageBuilder() {
+export default function JobPackageBuilder({
+  lang = 'ar',
+}: JobPackageBuilderProps) {
   const [checked, setChecked] = useState<Record<string, boolean>>({
     sop: true,
     safety: true,
     labor: true,
   });
 
-  const done = items.filter((i) => checked[i.id]).length;
-  const percent = Math.round((done / items.length) * 100);
+  const isAr = lang === 'ar';
+  const done = ITEMS.filter((i) => checked[i.id]).length;
+  const percent = Math.round((done / ITEMS.length) * 100);
   const ready = percent === 100;
-  const kitted = !!checked['kitting'];
+  const kitted = Boolean(checked.kitting);
 
   return (
-    <div className="card mt-6 overflow-hidden">
-      <div className="border-b border-slate-200 bg-brand-50 px-5 py-3 text-sm font-semibold text-brand-800">
-        📦 باني حزمة العمل — قائمة الاكتمال الستة
+    <div
+      dir={isAr ? 'rtl' : 'ltr'}
+      className="my-7 overflow-hidden rounded-xl border border-slate-300 bg-[#EFECE4] text-slate-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 bg-[#E6E2D8] px-5 py-2.5 text-xs font-bold text-slate-800 dark:border-slate-700 dark:bg-slate-800/80 dark:text-sky-200">
+        <span>
+          {isAr
+            ? 'أداة تطبيقية: باني حزمة العمل — قائمة التحقق الستة للوصول إلى حالة RTS'
+            : 'Applied Tool: Job Package Builder — Six-Item RTS Readiness Checklist'}
+        </span>
+        <span
+          dir="ltr"
+          className={`rounded bg-[#0f172a] px-2.5 py-0.5 font-mono text-[11px] ${
+            ready ? 'text-emerald-300' : 'text-amber-300'
+          }`}
+        >
+          {done} / {ITEMS.length} ({percent}%)
+        </span>
       </div>
 
-      <div className="space-y-4 p-5">
+      <div className="space-y-4 bg-[#F7F5F0] p-4 sm:p-5 dark:bg-slate-950/60">
         <div
-          className={`rounded-xl p-4 text-sm ring-2 ${ready ? 'bg-teal-50 text-teal-800 ring-teal-500' : 'bg-amber-50 text-amber-800 ring-amber-500'}`}
+          className={`rounded-xl border p-4 text-sm ${
+            ready
+              ? 'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-100'
+              : 'border-amber-500 bg-amber-50 text-amber-950 dark:border-amber-600 dark:bg-amber-950/50 dark:text-amber-100'
+          }`}
         >
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-bold">
               {ready
-                ? 'جاهز للجدولة (RTS) — 100%'
-                : `قيد التجهيز — ${percent}%`}
+                ? isAr
+                  ? 'جاهز للجدولة (RTS) — 100%'
+                  : 'Ready to Schedule (RTS) — 100%'
+                : isAr
+                  ? `قيد التجهيز — ${percent}%`
+                  : `In Preparation — ${percent}%`}
             </p>
-            <p className="font-mono text-xs opacity-70" dir="ltr">
-              {done} / {items.length}
+            <p
+              className="rounded bg-[#0f172a] px-2 py-0.5 font-mono text-[11px] font-bold text-slate-100"
+              dir="ltr"
+            >
+              {ready ? 'GREEN LIGHT' : 'HOLD — NOT RTS'}
             </p>
           </div>
           <div
             dir="ltr"
-            className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/70"
+            className="mt-2.5 h-2.5 overflow-hidden rounded-full bg-white/80 dark:bg-slate-800"
           >
             <div
-              className={`h-full rounded-full transition-all ${ready ? 'bg-teal-600' : 'bg-amber-500'}`}
+              className={`h-full rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                ready ? 'bg-emerald-600' : 'bg-amber-500'
+              }`}
               style={{ width: `${percent}%` }}
             />
           </div>
-          <p className="mt-2 text-xs font-normal opacity-90">
+          <p className="mt-2 text-xs leading-relaxed opacity-95">
             {ready
-              ? 'الحزمة متكاملة — يمكن إدراج أمر الشغل في خطة الأسبوع القادم بثقة.'
+              ? isAr
+                ? 'الحزمة متكاملة — يُسمح بإدراج أمر الشغل في جدول الأسبوع القادم بثقة.'
+                : 'Package complete — this work order may enter next week’s frozen schedule.'
               : !kitted
-                ? 'تحذير: لا تجدول أي عمل قبل تجميع قطع الغيار فعليا في المستودع.'
-                : 'أكمل باقي البنود حتى تصل الجاهزية إلى 100% قبل الجدولة.'}
+                ? isAr
+                  ? 'تنبيه: لا يُجدوَل أي أمر شغل قبل تجميع قطع الغيار فعلياً في صندوق المهمة بالمستودع.'
+                  : 'Warning: never schedule a work order before physical parts are kitted in the staging bin.'
+                : isAr
+                  ? 'أكمل البنود المتبقية حتى تبلغ الجاهزية 100% قبل السماح بالجدولة.'
+                  : 'Complete the remaining items to reach 100% readiness prior to scheduling.'}
           </p>
         </div>
 
-        <div className="grid gap-2 sm:grid-cols-2">
-          {items.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() =>
-                setChecked((p) => ({ ...p, [item.id]: !p[item.id] }))
-              }
-              className={`cursor-pointer rounded-xl border p-3 text-right transition ${
-                checked[item.id]
-                  ? 'border-teal-400 bg-teal-50'
-                  : 'border-slate-200 bg-white hover:border-slate-400'
-              }`}
-            >
-              <p className="flex items-center justify-between text-xs font-bold text-ink-800">
-                <span>
-                  {checked[item.id] ? '☑' : '☐'} {item.title}
-                </span>
-              </p>
-              <p
-                className="mt-0.5 font-mono text-[11px] text-ink-400"
-                dir="ltr"
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          {ITEMS.map((item) => {
+            const isChecked = Boolean(checked[item.id]);
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() =>
+                  setChecked((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                }
+                className={`cursor-pointer rounded-xl border p-3.5 text-start transition-colors motion-reduce:transition-none ${
+                  isChecked
+                    ? 'border-emerald-500 bg-white dark:border-emerald-600 dark:bg-slate-900'
+                    : 'border-slate-300 bg-white/70 hover:border-slate-500 dark:border-slate-700 dark:bg-slate-900/60 dark:hover:border-slate-500'
+                }`}
               >
-                {item.en}
-              </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-ink-500">
-                {item.desc}
-              </p>
-            </button>
-          ))}
+                <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-slate-100">
+                  <span>{isAr ? item.titleAr : item.titleEn}</span>
+                  <span
+                    dir="ltr"
+                    className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                      isChecked
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300'
+                        : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    }`}
+                  >
+                    {isChecked ? 'READY' : 'OPEN'}
+                  </span>
+                </div>
+                <p
+                  className="mt-1 font-mono text-[11px] font-semibold text-sky-700 dark:text-sky-400"
+                  dir="ltr"
+                >
+                  {item.code}
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  {isAr ? item.descAr : item.descEn}
+                </p>
+              </button>
+            );
+          })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setChecked({ sop: true, safety: true, labor: true })}
-          className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-ink-700"
-        >
-          إعادة الضبط
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setChecked({ sop: true, safety: true, labor: true })}
+            className="cursor-pointer rounded-lg border border-slate-400 bg-white px-4 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+          >
+            {isAr ? 'إعادة الضبط' : 'Reset'}
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setChecked({
+                sop: true,
+                safety: true,
+                kitting: true,
+                tools: true,
+                labor: true,
+                drawings: true,
+              })
+            }
+            className="cursor-pointer rounded-lg border border-emerald-600 bg-emerald-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-emerald-700"
+          >
+            {isAr ? 'تحديد الكل (RTS)' : 'Mark All Ready (RTS)'}
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -37,6 +37,10 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import JobPackageBuilder from '../../../components/islands/tools/cmrp/JobPackageBuilder.tsx';
 import WrenchTimeJobPackageVisual from '../../../components/islands/visuals/cmrp/WrenchTimeJobPackageVisual.tsx';
+import PlanningWrenchTimeStripVisual from '../../../components/islands/visuals/cmrp/PlanningWrenchTimeStripVisual.tsx';
+import JobPackageAnatomyVisual from '../../../components/islands/visuals/cmrp/JobPackageAnatomyVisual.tsx';
+import RtsStagingGateVisual from '../../../components/islands/visuals/cmrp/RtsStagingGateVisual.tsx';
+import PlannerTimeHorizonVisual from '../../../components/islands/visuals/cmrp/PlannerTimeHorizonVisual.tsx';
 import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
 
 <LangSection lang="ar">
@@ -45,77 +49,291 @@ import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
   variant="start"
   lang="ar"
   stepLabel="STEP 12 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 4.2"
-  headline="ليه الفني في المصنع الفوضوي بيشتغل فعلياً ساعتين ونص بس في الوردية الـ 8 ساعات؟"
-  body="السبب مش إن الفني كسول! السبب إنه نازل الموقع من غير خطوات مكتوبة، فيرجع يدور على مفك، وبعدين يكتشف إن القطعة مش في المخزن، وبعدين يستنى تصريح السلامة! التخطيط وحزمة العمل هما الحل اللي بيزود الإنتاجية للضعف."
-  question="هل الجراح بيدخل غرفة العمليات الأول وبعدين يبعت يشتري المشرط والخيوط، ولا كل حاجة بتكون مرصوصة جاهزة في صينية معقمة؟"
+  eyebrow="أين نقف في الرحلة؟ — امتداد من درس 4.2"
+  headline="رتّبنا أولويات الأعمال بمصفوفة RIME... لكن لماذا لا ينجز الفني في المصنع الفوضوي سوى ساعتين وبضع دقائق عمل فعلي في وردية الثماني ساعات؟"
+  body="المشكلة نادراً ما تكون في مهارة الفني أو التزامه. الخلل الحقيقي يكمن في إرساله إلى الموقع بلا خطوات مكتوبة، بلا قطع محرزة، وبلا تصاريح مجهزة. عندها يضيع معظم اليوم في المشي والانتظار بدلاً من الإنجاز."
+  question="هل يدخل الجرّاح غرفة العمليات أولاً ثم يرسل ممرضة لشراء المشرط والخيوط، أم تُجهّز الصينية المعقّمة بالكامل قبل بدء العملية؟"
 />
 
-## 1. قبل المصنع: صينية الجرّاح المعقّمة!
+## 1. قبل المصنع: منطق صينية الجرّاح المعقّمة
 
-عمرك شفت جرّاح بيسيب المريض مفتوح على الترابيزة وينزل الصيدلية يدوّر على شاش؟ طبعاً لأ! كل حاجة بتبقى جاهزة قدامه في صينية معقمة قبل العملية. في الصيانة، "صينية الجرّاح" دي اسمها <TermDecoder client:load lang="ar" term="Job Package" fullName="Planned Job Package" plain="ملف متكامل فيه كل حاجة الفني محتاجها عشان يخلّص الشغلانة من أول مرة من غير ما يقف: خطوات، تصاريح، قطع، أدوات، وساعات." analogy="زي صينية العمليات الجاهزة أو مقادير الشيف الموزونة قبل ما يولّع النار." />.
+في غرفة العمليات لا يوجد مجال للارتجال. قبل أن يخطو الجرّاح خطوة واحدة، يقف فريق التجهيز ليضع أمامه كل ما يحتاجه بالملليمتر: المشرط، الخيوط، الشاش، أجهزة المراقبة، وسجل المريض. لا تتوقف العملية دقيقة واحدة لأن الجرّاح يبحث عن أداة مفقودة أو ينتظر مخزناً مفتوحاً.
+
+الواقع داخل كثير من المصانع يشبه العكس تماماً. يتسلّم الفني ورقة من سطر واحد مكتوب عليها: «أصلح المضخة». ينطلق إلى الموقع، فيتفاجأ بأن العزل الكهربائي لم يُرتّب بعد، فيعود إلى غرفة التحكم. يفتح المضخة فيكتشف أنه يحتاج مفتاح عزم غير متاح بالورشة، ثم يقطع المسافة إلى المستودع ليعلم أن مانع التسرب الميكانيكي صُرف لوردية الأمس! هذه السلسلة لا تسرق وقت الفني وحده، بل ترفع زمن التوقف التشغيلي وتضاعف احتمالات الخطأ البشري أثناء الفك والتركيب.
+
+المعادل الصناعي لصينية الجرّاح هو <TermDecoder client:load lang="ar" term="Job Package" fullName="Planned Job Package" plain="ملف متكامل يحتوي كل ما يحتاجه الفني لإنجاز المهمة من أول مرة دون توقف: نطاق العمل، التخصصات والساعات، خطة السلامة والعزل، قطع الغيار المجمّعة، الأدوات الخاصة، والرسومات الهندسية مع ورقة التغذية الراجعة." analogy="مثل صينية العمليات المعقّمة الجاهزة قبل الفتح، أو مقادير الطاهي الموزونة بدقة قبل إشعال النار." />. التخطيط الاحترافي لا يعلّم الفني الخبير كيف يمسك المفتاح، بل يزيل كل عائق لوجستي وفني قد يوقفه بعد أن يلامس المعدة.
 
 <WrenchTimeJobPackageVisual client:visible lang="ar" />
 
-## 2. المكونات الستة عشان الشغلانة تبقى <TermDecoder client:load lang="ar" term="RTS" fullName="Ready to Schedule" plain="حالة رسمية معناها إن حزمة العمل كاملة 100% والقطع موجودة في المخزن، يعني المجدول مسموح له يحطها في جدول الأسبوع." analogy="زي لمبة خضراء بتقول «اتفضل ابدأ»." />
+عندما تكتمل الصينية قبل نزول الطاقم، يتغير شكل الوردية جذرياً. بدلاً من أن يتحول الفني الماهر إلى ساعي بريد يمشي بين الورشة والمخزن وغرفة التحكم، يبقى تركيزه منصباً على الدقة الهندسية والمحاذاة والربط السليم. هذا التحول ينعكس فوراً في جودة العمل وتراجع الأعطال المتكررة التي تنتج عن التسرع بعد ساعات من البحث والإحباط.
 
-<Infographic
-  title="المكونات الستة لحزمة العمل الجاهزة للجدولة (RTS)"
-  cols={3}
-  items={[
-    { title: '1. الإجراءات القياسية (SOPs)', detail: 'خطوات دقيقة بخلوصات ومعايير قبول تقضي على تباين الفنيين.', icon: '📋', color: 'brand' },
-    { title: '2. السلامة والتصاريح (LOTO/PTW)', detail: 'نقاط عزل الطاقة وتصاريح العمل الساخن والأماكن المغلقة جاهزة.', icon: '🦺', color: 'rose' },
-    { title: '3. قطع مجمعة (Kitting)', detail: 'القطع محرزة بالاسم في صندوق المستودع بحيث لا تُصرف لغير المهمة.', icon: '📦', color: 'amber' },
-    { title: '4. الأدوات الخاصة', detail: 'محاذاة ليزر ومفاتيح عزم معايرة وأوناش محجوزة مسبقاً.', icon: '🛠️', color: 'teal' },
-    { title: '5. تقدير الساعات والتخصصات', detail: 'عدد الفنيين وساعات كل حرفة (ميكانيكا/كهرباء/أجهزة) بدقة.', icon: '⏱️', color: 'sky' },
-    { title: '6. الرسومات الهندسية', detail: 'رسومات تجميع مقطعية ومخططات توصيل وجداول عزوم ربط.', icon: '📐', color: 'brand' },
-  ]}
-  caption="حزمة العمل تجيب عن كل ما قد يوقف الفني ميدانياً: ماذا، بأي خطوات، بأي قطع، بأي أدوات، بأي تصاريح، وكم ساعة."
-/>
+والأخطر من ضياع الوقت هو **التكلفة الخفية للتنفيذ غير المخطط**. عندما يقطع الفني عمله ثلاث أو أربع مرات في صباح واحد ليجلب قطعة أو يستوضح خطوة، تنكسر ذاكرته العاملة؛ وفي اللحظة التي يعود فيها إلى المعدة يكون قد نسي هل أحكم ربط البرغي الخلفي أم لا، أو هل تحقق من اتجاه دوران المضخة. الدراسات الميدانية في الموثوقية البشرية تُظهر أن المقاطعات المتكررة أثناء الفك والتركيب ترفع احتمالات الخطأ البشري وإعادة العمل (Rework) بصورة حادة.
 
-ومعنى <TermDecoder client:load lang="ar" term="Parts Kitting" fullName="Parts Kitting & Staging" plain="تجميع كل قطع الغيار الخاصة بأمر الشغل جوه صندوق واحد في المخزن مكتوب عليه رقم الأمر عشان ما تتصرفش لحد تاني." analogy="زي شنطة السفر الجاهزة جنب الباب." /> و<TermDecoder client:load lang="ar" term="LOTO" fullName="Lockout / Tagout" plain="إجراءات عزل الطاقة (كهرباء، بخار، ضغط) بقفل وبطاقة تحذير عشان المعدة ما تشتغلش أبداً وإيد الفني جواها." analogy="زي ما تقفل مفتاح الكهرباء العمومي وتخلي المفتاح في جيبك قبل ما تصلح سلك." />.
+إضافة إلى ذلك، فإن العمل غير المخطط يضغط على قرارات السلامة. فالفني الذي أضاع ساعتين أمام شباك المستودع يشعر بضغط الإنتاج لإعادة تشغيل الخط بأسرع وقت، وهنا تظهر أخطر التنازلات: إغفال قياس المحاذاة الليزرية، أو استخدام مفتاح عزم غير معاير، أو ترك غطاء الحماية غير محكم. التخطيط الاحترافي يحمي السلامة والموثوقية معاً قبل أن يحمي الميزانية.
 
-<QuickCheck
-  client:load
-  lang="ar"
-  question="المخطط الماهر بيخصص 85% من وقته لشغل الأسبوع الجاي، ولا لمطاردة طوارئ النهارده وتوزيع العدة؟"
-  hint="المخطط هو مهندس المستقبل!"
-  options={[
-    {
-      label: 'مطاردة طوارئ النهارده وتوزيع العدة على الفنيين.',
-      isCorrect: false,
-      feedback: 'لو المخطط غرق في طوارئ اليوم، خط أنابيب التخطيط بيتوقف والمصنع بيرجع للفوضى!',
-    },
-    {
-      label: '80%–90% من وقته لتخطيط أعمال الأسبوع القادم وما بعده.',
-      isCorrect: true,
-      feedback: 'صح! مشرف الميدان يتابع تنفيذ اليوم، والمخطط يبني جودة المستقبل.',
-    },
-  ]}
-/>
+<Callout type="myth">
+**خرافة شائعة:** يظن بعض المديرين أن التخطيط الورقي يعطّل الصيانة ويؤخر الإصلاحات. الحقيقة الهندسية التي أثبتتها دراسات Doc Palmer وRicky Smith أن غياب التخطيط هو الذي يؤخر الإصلاحات؛ لأن نصف وقت الفريق يُهدر في محاولة اكتشاف ما كان يجب تجهيزه قبل النزول للموقع.
+</Callout>
 
-<Callout type="warn">
-**قاعدة الجاهزية الصارمة:** ممنوع تماماً جدولة أي أمر شغل لسه قطعه ما وصلتش المخزن! ده بيخلّي المعدة تتفك وتقف من غير فايدة.
+## 2. اقتصاديات زمن الأداة الفعلي (Wrench Time)
+
+القياس الوحيد الذي يكشف كفاءة التنظيم داخل قسم الصيانة ليس مدى انشغال الورشة ولا عدد ساعات الحضور في كشوف الدوام، بل <TermDecoder client:load lang="ar" term="Wrench Time" fullName="Wrench Time (Hands-on-Tools)" plain="نسبة الوقت من الوردية التي يعمل فيها الفني مباشرة بأدواته على المعدة، بعد استبعاد أوقات البحث عن القطع، جلب الأدوات، انتظار التصاريح، التنقل، واستيضاح التعليمات." analogy="مثل لاعب كرة القدم: الفرق شاسع بين زمن وجوده داخل الملعب وزمن لمسه الفعلي للكرة." />.
+
+في المصانع غير المخططة، تشير المرجعية الشهيرة لـ Doc Palmer في كتابه *Maintenance Planning and Scheduling Handbook* إلى أن زمن الأداة الفعلي يتراوح غالباً بين `25%` و`35%`، وبمتوسط تقريبي قدره `28%`، أي نحو `2.2` ساعة عمل مباشر فقط في وردية مدتها `8` ساعات (`480` دقيقة). أما أكثر من `70%` من الوردية فيتوزع بين انتظار قطع الغيار عند شباك المستودع، البحث عن أدوات خاصة، انتظار تصاريح العمل والعزل، التنقل المتكرر، وفك الغموض حول نطاق المهمة.
+
+عند تطبيق التخطيط المنضبط والجدولة الأسبوعية، يمكن رفع زمن الأداة الفعلي إلى نطاق `50%`–`55%` (نحو `4.4` ساعة عمل مباشر في الوردية). تأمل القاعدة الرياضية البسيطة التي تجعل التخطيط أعلى استثمار عائداً في إدارة الصيانة:
+
+`Productivity Multiplier = Planned Wrench Time ÷ Baseline Wrench Time`
+
+`Virtual FTE Added = Crew Size × (Planned WT − Baseline WT) ÷ Baseline WT`
+
+<PlanningWrenchTimeStripVisual client:visible lang="ar" />
+
+### مثال مصنعي محلول بالأرقام
+
+لنفترض أن لدينا مصنع تعبئة يضم فريق صيانة قوامه `20` فنياً يعملون وردية نهارية واحدة مدتها `8` ساعات (`480` دقيقة لكل فني). أظهرت دراسة <TermDecoder client:load lang="ar" term="Work Sampling" fullName="Work Sampling Study" plain="أسلوب إحصائي لقياس توزيع وقت الفنيين عبر ملاحظات عشوائية متكررة خلال الوردية لتحديد النسبة الحقيقية للعمل المباشر وأسباب التأخير الرئيسية." analogy="مثل التقاط لقطات سريعة عشوائية طوال اليوم لمعرفة أين يذهب الوقت فعلياً بدلاً من الاعتماد على التخمين." /> أن متوسط زمن الأداة الفعلي يبلغ `28%`.
+
+1. **إجمالي ساعات العمل المباشر حالياً (بدون تخطيط):**
+   `20 × 2.24 ساعة = 44.8 ساعة أداة/يوم`
+2. **بعد تفعيل حزم العمل المخططة ورفع المؤشر إلى `55%` (`4.4` ساعة/يوم):**
+   `20 × 4.40 ساعة = 88.0 ساعة أداة/يوم`
+3. **مضاعف الإنتاجية:**
+   `55 ÷ 28 = 1.96×` (زيادة نسبية بنحو `96%` وليست `27%` فقط!)
+4. **مكافئ الفنيين الافتراضيين المكتسبين دون تعيين واحد جديد:**
+   `20 × (55 − 28) ÷ 28 = 19.3 فني إضافي`
+
+إن تعيين `19` فنياً جديداً يكلف المصنع ملايين الدولارات سنوياً من رواتب ومزايا ومعدات وقاية. في المقابل، يكلف توظيف مخطط واحد محترف لخدمة الفريق نفسه أقل من عُشر تلك التكلفة ويحرر الطاقة الكامنة داخل الفريق القائم بالفعل.
+
+### كيف تُنفّذ دراسة عينات العمل (Work Sampling) بصورة مهنية؟
+
+حتى يكون قياس زمن الأداة الفعلي عادلاً ومقبولاً من الفريق الفني، يؤكد Doc Palmer على ثلاث قواعد حوكمة صارمة:
+
+- **راقب النظام لا الأفراد:** تُسجَّل الملاحظات على مستوى الفريق أو التخصص (ميكانيكا، كهرباء، أجهزة) دون ربطها باسم فني بعينه؛ فالهدف كشف عوائق المستودع والتصاريح والتخطيط وليس مراقبة العمال.
+- **تصنيفات محددة مسبقاً وواضحة:** تُوزَّع كل ملاحظة عشوائية على فئات قياسية: عمل مباشر بالأداة، تجهيز وسلامة، تنقل، انتظار قطع، انتظار أدوات، استيضاح تعليمات، انتظار تشغيل، أو استراحة نظامية.
+- **حجم عينة كافٍ لثقة إحصائية عالية:** تتطلب الدراسة الموثوقة عدة مئات من الملاحظات العشوائية موزعة على ورديات وأيام مختلفة لتجنب التحيز الناتج عن توقف واحد استثنائي أو عطل موسمي.
+
+وبالتطبيق نفسه على مصنع أكبر يضم `30` فنياً يبدأون عند `25%` (`2.0` ساعة أداة/يوم) ويرتفعون إلى `50%` (`4.0` ساعات أداة/يوم)، تتضاعف الساعات المنتجة اليومية من `60` ساعة إلى `120` ساعة — أي كسب يعادل `30` فنياً إضافياً على الورق دون أي توسعة في الرواتب أو مساحة الورشة.
+
+<Callout type="tip">
+**تنبيه منهجي:** التخطيط لا يطلب من الفني أن يعمل بسرعة أكبر أو أن يتنازل عن خطوة سلامة واحدة. التخطيط يحذف فقط أوقات الانتظار والبحث المرهقة، فتزداد الساعات المنتجة مع انخفاض إجهاد الطاقم وارتفاع جودة الإصلاح.
 </Callout>
 
 <QuickCheck
   client:load
   lang="ar"
-  question="أمر شغل جاهز فيه كل الرسومات والتصاريح، لكن الرولمان بلي هيوصل المخزن يوم الأربعاء... هل ندخله جدول يوم الاثنين عشان نكسب وقت ونفك المعدة بدري؟"
-  hint="قاعدة: لا جدولة قبل اكتمال 100% من الحزمة والقطع!"
+  question="إذا ارتفع زمن الأداة الفعلي (Wrench Time) في فريق من 20 فنياً من 28% إلى 55%، فما الزيادة النسبية الحقيقية في إنتاجية الطاقم؟"
+  hint="اقسم القيمة الجديدة على القيمة الأساسية ولا تكتفِ بطرح النسبتين!"
   options={[
     {
-      label: 'آه، نفكها الاتنين ونستنى البلي يوم الأربعاء.',
+      label: 'زيادة بنحو 27% فقط لأن 55 − 28 = 27.',
       isCorrect: false,
-      feedback: 'كارثة! هتوقف المعدة يومين زيادة من غير داعي وتسيبها مفتوحة للتراب (وفيات الرضع!).',
+      feedback: '27 نقطة مئوية هي الفرق الحسابي المطلق، لكن الإنتاجية تقاس بنسبة الجديد إلى القديم: 55 ÷ 28 = 1.96 ضعفاً.',
     },
     {
-      label: 'لأ، يفضل برّه الجدول لحد ما القطعة تدخل المخزن وتتجمع في الصندوق.',
+      label: 'زيادة بنحو 96% (مضاعفة الإنتاجية تقريباً دون تعيين فنيين جدد).',
       isCorrect: true,
-      feedback: 'ممتاز! الانضباط في قاعدة RTS بيحمي وقت الفنيين والمعدات معاً.',
+      feedback: 'دقيق! الانتقال من 2.2 ساعة إلى 4.4 ساعة عمل مباشر يعني مضاعفة المخرجات تقريباً بنفس الرواتب.',
+    },
+    {
+      label: 'زيادة بنسبة 50% ثابتة بغض النظر عن خط الأساس.',
+      isCorrect: false,
+      feedback: 'الزيادة تعتمد مباشرة على نقطة البداية؛ كلما كان خط الأساس منخفضاً كان العائد النسبي أكبر.',
     },
   ]}
 />
+
+## 3. تشريح حزمة العمل: المكونات الستة الإلزامية
+
+لكي تصبح حزمة العمل أداة تشغيلية موثوقة، يجب أن تجيب بدقة عن كل سؤال قد يضطر الفني للتوقف من أجله في الموقع: ماذا سأفعل؟ من يشاركني وكم ساعة نحتاج؟ كيف أعزل المعدة بأمان؟ أين القطع؟ ما الأدوات الخاصة؟ وأين الرسومات وورقة الإغلاق؟
+
+<Infographic
+  title="المكونات الستة لحزمة العمل الجاهزة للجدولة (RTS)"
+  cols={3}
+  items={[
+    { title: '1. نطاق العمل والإجراءات (SOP)', detail: 'خطوات واضحة بخلوصات ومعايير قبول تمنع التخمين والتباين بين الفنيين.', icon: '📋', color: 'brand' },
+    { title: '2. التخصصات وتقدير الساعات', detail: 'توزيع دقيق للساعات لكل حرفة (ميكانيكا، كهرباء، أجهزة) لبناء جدول أسبوعي متوازن.', icon: '⏱️', color: 'sky' },
+    { title: '3. السلامة والتصاريح (LOTO/PTW)', detail: 'نقاط عزل الطاقة وتصاريح العمل الساخن أو الأماكن المغلقة ومهمات الوقاية.', icon: '🦺', color: 'rose' },
+    { title: '4. قطع الغيار المجمّعة (Kitting)', detail: 'حجز فعلي للقطع داخل صندوق مرقّم برقم أمر الشغل لمنع سحبها لعمل آخر.', icon: '📦', color: 'amber' },
+    { title: '5. الأدوات الخاصة والعزوم', detail: 'أجهزة المحاذاة الليزرية ومفاتيح العزم المعايرة ومعدات الرفع المحجوزة مسبقاً.', icon: '🛠️', color: 'teal' },
+    { title: '6. الرسومات والتغذية الراجعة', detail: 'رسومات التجميع ومخططات P&ID وورقة تسجيل الملاحظات وأكواد ISO 14224.', icon: '📐', color: 'brand' },
+  ]}
+  caption="أي بند مفقود من هذه الستة يتحول تلقائياً إلى توقف ميداني وهدر مباشر في زمن الأداة الفعلي."
+/>
+
+لنستعرض مثالاً واقعياً لأمر الشغل `WO-4312` الخاص باستبدال مانع التسرب الميكانيكي لمضخة حرجة `P-204B`. يظهر في ملف العمل المفتوح كيف تتكامل التبويبات الستة معاً:
+
+<JobPackageAnatomyVisual client:visible lang="ar" />
+
+لاحظ العنصرين الأكثر حساسية في الميدان:
+
+- **خطوات العمل ومعايير القبول (`SOP`):** عبارة «غيّر مانع التسرب» ليست نطاق عمل صالحاً. النطاق المهني يحدد رقم الإجراء، ترتيب العزل والتحقق من تصفير الضغط، قياس الانحراف المحوري (`0.05 mm`)، وعزم ربط مسامير الفلانشة (`65 Nm` بنمط نجمي).
+- **السلامة وعزل الطاقة:** <TermDecoder client:load lang="ar" term="LOTO" fullName="Lockout / Tagout" plain="نظام إجراءات صارم لعزل جميع مصادر الطاقة (كهرباء، بخار، هيدروليك، ضغط، جاذبية) وتأمينها بقفل شخصي وبطاقة تحذير قبل لمس المعدة." analogy="مثل فصل القاطع الكهربائي الرئيسي والاحتفاظ بالمفتاح في جيبك قبل إصلاح أي سلك." /> يجب أن يُجهَّز مسبقاً على الورق وضمن خطة العزل حتى لا يهدر الفني نصف الصباح في البحث عن القاطع الصحيح.
+
+### مستويات عمق التخطيط: متى نكتب تفاصيل ومتى نختصر؟
+
+يقع المخطط الجدد أحياناً بين تطرفين: خطة هزيلة من سطر واحد لا تمنع أي توقف، أو كتيب ضخم من خمس عشرة صفحة يشرح للفني المحترف كيفية فك الصامولة. المعيار العملي المعتمد يقسّم تفاصيل الخطة إلى ثلاثة مستويات حسب حرجية المعدة وخبرة الفريق:
+
+- **المستوى الأول (أعمال روتينية منخفضة المخاطر):** يكتفي المخطط بنطاق مختصر، رقم القطعة، الأدوات الخاصة، وتصريح السلامة، دون تكرار خطوات بديهية يعرفها كل فني مؤهل.
+- **المستوى الثاني (أعمال قياسية متكررة على أصول B):** خطوات مرتبة بوضوح تتضمن الخلوصات الحرجة، نقاط الفحص، وتسلسل التشغيل التجريبي.
+- **المستوى الثالث (معدات حرجة Class A أو توقفات عمرة):** إجراء هندسي مفصّل بمعايير قبول رقمية (اهتزاز، محاذاة، عزوم، اختبارات تسرب)، مع نقاط توقف إلزامية (Hold Points) لفحص الجودة قبل إغلاق الغلاف.
+
+### التخطيط مقابل التقدير الزمني الواقعي
+
+قد يظن البعض أن تقدير الساعات يجب أن يُحسب بالثانية عبر دراسات الزمن والحركة الصناعية (Time-Motion Studies). يرفض Doc Palmer هذا التعقيد المبالغ فيه في الصيانة؛ لأن كل عطل وكل معدة تحمل درجة تباين طبيعية (صدأ مسمار، ضيق مكان، اختلاف حرارة). التقدير الجيد هو تقدير هندسي صادق يضعه مخطط ذو خبرة حقلية بواقعية، ثم يُنقَّح باستمرار عبر مقارنة الساعات المقدّرة بالساعات الفعلية المسجَّلة في أوامر الشغل المغلقة.
+
+<Callout type="example">
+**قيمة ورقة التغذية الراجعة:** بدون البند السادس، تُكرر الصيانة أخطاءها إلى الأبد. عندما يكتب الفني أن المهمة استغرقت `8` ساعات بدلاً من `6` بسبب تلف برغي قاعدة لم يكن مدرجاً في قائمة القطع، يُحدّث المخطط ملف المعدة فوراً فتخرج الحزمة القادمة مثالية.
+</Callout>
+
+### التطبيق العملي: تجميع حزمة العمل
+
+اختبر قائمة الاكتمال الستة مباشرة لتشاهد كيف ينتقل أمر الشغل من حالة الانتظار إلى الجاهزية الكاملة للجدولة عند إغلاق جميع البنود، ولماذا يطلق النظام تحذيراً فورياً إذا غاب تجميع قطع الغيار:
+
+<JobPackageBuilder client:load lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="أي وصف لنطاق العمل داخل أمر شغل استبدال مانع تسرب مضخة يحقق معيار التخطيط الاحترافي؟"
+  hint="فكر فيما يزيل الغموض عن معايير القبول والعزل والقياس."
+  options={[
+    {
+      label: 'استبدل المانع الميكانيكي وسلّم المضخة للتشغيل في أقرب وقت.',
+      isCorrect: false,
+      feedback: 'وصف عائم يفتقر لخطوات العزل، معايير القبول، وعزوم الربط، ما يفتح الباب للأخطاء والتأخير.',
+    },
+    {
+      label: 'عزل LOTO والتحقق من تصفير الضغط، استبدال المانع، ضبط الانحراف عند 0.05 mm، محاذاة ليزرية، وربط الفلانشة بعزم 65 Nm.',
+      isCorrect: true,
+      feedback: 'نموذجي! نطاق دقيق قابل للتحقق والفحص ويضمن جودة التركيب من المرة الأولى.',
+    },
+    {
+      label: 'شرح تفصيلي من 15 صفحة يعلم الفني كيفية مسك المفتاح وفك كل صامولة عادية.',
+      isCorrect: false,
+      feedback: 'الحشو المبالغ فيه يُهدر وقت القراءة ولا يحترم مهارة الفني المحترف.',
+    },
+  ]}
+/>
+
+## 4. بوابة الجاهزية (`RTS`) وتجميع القطع الفعلي (`Kitting`)
+
+من أكثر الأخطاء شيوعاً في المصانع الخلط بين **الحجز الرقمي للقطعة على شاشة CMMS** وبين **التجميع المادي الفعلي في صندوق التجهيز**. الحجز الرقمي مجرد رقم على الشاشة؛ فإذا تعطلت معدة أخرى في الوردية الليلية، سيأخذ الفني المناوب القطعة من الرف، ليكتشف طاقم الصباح المجدول في اليوم التالي أن الرف فارغ!
+
+لهذا يطبّق التخطيط الاحترافي <TermDecoder client:load lang="ar" term="Parts Kitting" fullName="Parts Kitting & Staging" plain="عملية سحب جميع قطع الغيار والمواد الاستهلاكية الخاصة بأمر شغل مخطط من أرفف المستودع ووضعها فعلياً داخل صندوق مخصص وموسوم برقم الأمر في منطقة التجهيز (Staging Area)." analogy="مثل حقيبة السفر المجهّزة ومغلقة بجانب الباب قبل الرحلة بيوم واحد؛ لا ينقصها شيء ولا تُستعار منها قطعة." />. بعد أن يتحقق المستودع والمخطط من اكتمال الصندوق وبقية البنود الخمسة، يمنح الأمر حالة رسمية تُعرف بـ <TermDecoder client:load lang="ar" term="RTS" fullName="Ready to Schedule" plain="حالة اعتماد رسمية تعني أن حزمة العمل مكتملة 100% وأن جميع القطع محرزة فعلياً، وبذلك يصبح مسموحاً للمجدول بإدراج الأمر في جدول الأسبوع القادم." analogy="مثل الإشارة الخضراء عند بوابة العبور التي لا تفتح إلا بعد اكتمال جميع الأوراق." />.
+
+<RtsStagingGateVisual client:visible lang="ar" />
+
+القاعدة الذهبية التي لا استثناء لها في بوابة `RTS` هي: **ممنوع جدولة أي أمر شغل لم تكتمل قطعه أو لم تُجهَّز حزمته بنسبة 100%.** إذا كانت جميع الرسومات والتصاريح جاهزة بينما ستصل المحامل يوم الأربعاء، يبقى الأمر خارج الجدول بحالة انتظار قطع الغيار (`HOLD — Awaiting Parts`) حتى تُستلم المحامل فعلياً وتدخل الصندوق.
+
+### أنواع المواد داخل خطة التجهيز (`Staging`)
+
+يتعامل المخطط وأمين المستودع يومياً مع ثلاث فئات مختلفة من المواد، ولكل فئة سلوك مختلف في بوابة الجاهزية:
+
+- **مواد استهلاكية حرة (`Free-Stock Consumables`):** مثل الصواميل القياسية، أشرطة العزل، والقفازات. تكون متاحة دائماً في أرفف مفتوحة قرب الورشة ولا تستلزم عادةً صندوق تجميع منفصلاً، لكن يجب التأكد من عدم نفاد حد إعادة الطلب.
+- **قطع غيار مخزّنة (`Stock Spares`):** مثل المحامل، الحشوات، وموانع التسرب القياسية. يجب سحبها مادياً من الرف ووضعها في صندوق أمر الشغل قبل رفع حالة الأمر إلى `RTS`.
+- **مواد شراء مباشر (`Non-Stock Buyout`):** قطع تُطلب خصيصاً من المورد لأمر شغل واحد. يظل الأمر في حالة انتظار الشراء حتى تُفحص القطعة عند الاستلام وتتأكد مطابقتها للمواصفة ورقم الموديل، ثم تُنقل إلى صندوق التجهيز.
+
+### قاعدة المخزون الاحتياطي من الحزم الجاهزة (`Ready Backlog`)
+
+لماذا لا ينتظر المجدول حتى يوم الخميس ليبدأ التخطيط للأسبوع القادم؟ لأن التقلبات الطبيعية في التوريد والموردين وتوافر التشغيل تحتاج مخزوناً آمناً من الحزم المكتملة. تحتفظ المصانع المنضبطة برصيد من أوامر `RTS` الجاهزة يعادل أسبوعين إلى أربعة أسابيع من طاقة الفريق، ما يمنح المجدول مرونة كاملة لاختيار الحزم الأنسب لكل نافذة توقف متاحة دون التنازل عن قاعدة الجاهزية.
+
+<Callout type="warn">
+**لماذا يضر الفك المبكر؟** يظن البعض أن فك المعدة يوم الاثنين لانتظار قطعة تصل يوم الأربعاء يوفّر الوقت. في الواقع، هذا يضاعف زمن التنقل والتجهيز، ويترك المحامل والأسطح الدقيقة مكشوفة للأتربة والرطوبة لمدة يومين، وهو سبب رئيسي للأعطال المبكرة (وفيات الرضع) التي تحدث بعد أيام من الصيانة!
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="وصلت جميع الأوراق والتصاريح لمهمة استبدال محامل مروحة، لكن البلي في طريقه من المورد ويصل الأربعاء. هل يُدرج الأمر يوم الاثنين لفك الغلاف مبكراً؟"
+  hint="تذكّر قاعدة بوابة RTS: لا جدولة قبل اكتمال 100% من الحزمة والقطع!"
+  options={[
+    {
+      label: 'نعم، نفك الغلاف يوم الاثنين لنوفّر ساعتين يوم الأربعاء.',
+      isCorrect: false,
+      feedback: 'خطأ جسيم! تعريض الأجزاء الداخلية للتلوث يرفع احتمالات الفشل المبكر ويزيد زمن توقف المعدة بلا فائدة.',
+    },
+    {
+      label: 'لا، يبقى الأمر في قائمة HOLD حتى تصل القطع فعلياً وتوضع في صندوق التجهيز.',
+      isCorrect: true,
+      feedback: 'قرار احترافي يحمي طاقة الفنيين ويصون موثوقية المعدة ويحافظ على مصداقية الجدول الأسبوعي.',
+    },
+  ]}
+/>
+
+## 5. أفق وقت المخطط ومبادئ Doc Palmer الستة
+
+لماذا تنهار أقسام التخطيط بعد شهور قليلة من إنشائها؟ السبب الأول والأكثر تكراراً هو **سحب المخطط لإطفاء حرائق اليوم**. يبدأ مدير الصيانة بسؤال بسيط: «المخطط أدرى بالمعدة، خليّه ينزل يتابع عطل اليوم ويستعجل القطعة من المورد». خلال أسابيع يتحول المخطط إلى مشرف بديل أو مندوب مشتريات، فتجفّ قناة حزم العمل الجاهزة للأسبوع القادم، ويعود المصنع إلى الفوضى الكاملة.
+
+يضع Doc Palmer نسبة مرجعية صارمة: **مخطط واحد متفرغ لكل `20` إلى `30` فنياً.** وإذا قُسّم أسبوع عمل المخطط (`40` ساعة) بصورة صحية، فيجب أن يذهب `80%` إلى `90%` من وقته لبناء وتجهيز حزم العمل المستقبلية للأسبوع القادم وما بعده، ونحو `10%` لمراجعة التغذية الراجعة وتحديث ملفات الأصول، وأقل قدر ممكن لطوارئ اليوم التي هي مسؤولية مشرف الميدان.
+
+<PlannerTimeHorizonVisual client:visible lang="ar" />
+
+الأثر الرياضي لهذه النسبة مذهل. عندما يخدم مخطط واحد `25` فنياً، فإن سحب هذا المخطط لحل طوارئ اليوم يُفقد الطاقم بالكامل حزم العمل الجاهزة الأسبوع القادم. وإذا هبط زمن الأداة الفعلي لدى الـ `25` فنياً بمقدار `15` نقطة مئوية فقط، فإن المصنع يخسر فعلياً ساعات عمل تعادل عدة فنيين بدوام كامل — أي خسارة تفوق أضعاف راتب المخطط نفسه.
+
+أما الركن الثالث الذي يحمي ذاكرة المصنع فهو <TermDecoder client:load lang="ar" term="Minifile" fullName="Component-Level Asset File" plain="ملف تاريخي وتقني مخصص لكل معدة فردية (ليس اسم الخط أو القسم العام) يجمع الرسومات، أرقام القطع، الساعات الفعلية، وملاحظات الفنيين من كل إصلاح سابق." analogy="مثل السجل الطبي الخاص بكل مريض على حدة؛ لا يعقل أن يخلط الطبيب تحاليل عشرين مريضاً في ملف واحد." />. عندما يستلم المخطط أمر شغل لمضخة `P-204B` بعد عام كامل، يفتح ملفها فيجد كل رقم قطعة، كل عزم ربط، وكل فخ ميداني سجله الفريق في المرة السابقة.
+
+### خلاصة مبادئ Doc Palmer الستة
+
+1. **فصل المخططين عن فرق التنفيذ:** تبعية إدارية مستقلة عن إشراف الورديات حتى لا يُسحب المخطط لإدارة طوارئ اليوم.
+2. **التركيز على العمل المستقبلي:** المخطط مهندس المستقبل (`80%–90%` للأعمال القادمة)، والمشرف قائد تنفيذ اليوم.
+3. **ملفات أصول فردية (`Minifiles`):** حفظ الذاكرة الفنية على مستوى كل معدة محددة لتراكم الخبرة وتحسين الحزم.
+4. **تقديرات مبنية على خبرة المخطط:** تقدير ساعات واقعي يتطور تدريجياً بدلاً من جداول نظرية معقدة لا يقرؤها أحد.
+5. **احترام مهارة الفنيين:** كتابة النطاق والمواصفات الحرجة والمخاطر دون إملاء البديهيات المهنية.
+6. **قياس الأداء عبر `Wrench Time`:** الحكم على نجاح التخطيط بارتفاع الساعات المنتجة فعلياً لا بكثرة التقارير الورقية.
+
+### ثلاثة أسباب شائعة لانهيار أقسام التخطيط بعد الإنشاء
+
+تشترك المصانع التي تفشل في استدامة التخطيط في ثلاثة أنماط تنظيمية واضحة:
+
+- **تحويل المخطط إلى سكرتير أو مندوب طوارئ:** تكليفه بإدخال فواتير أو متابعة شحنات عاجلة اليوم بدلاً من إرساء حزم الأسبوع القادم.
+- **غياب التغذية الراجعة المغلقة (`Closed-Loop Feedback`):** إغلاق أوامر الشغل في نظام CMMS بكلمة «تم الإصلاح» دون تسجيل الساعات الفعلية أو القطع الناقصة أو ملاحظات الحالة، فتبقى ملفات الأصول ميتة ولا تتحسن الحزم مطلقاً.
+- **الخلط بين التخطيط والجدولة:** مطالبة المخطط بأن يحدد بنفسه اسم الفني والساعة الدقيقة لكل أمر شغل. المخطط يجيب عن «ماذا وبأي تجهيز وكم ساعة؟»، بينما يتفق المجدول والمشرف والإنتاج على «متى ومن ينفّذ؟» — وهو موضوع درسنا التالي.
+
+<Callout type="tip">
+**فخ شائع في امتحان CMRP:** قد يُعرض عليك سيناريو لمدير يطلب من المخطط الإشراف المباشر على إصلاح عطل طارئ لتسريعه، أو دمج وظيفة المخطط والمشرف في شخص واحد لتوفير الوظائف. الإجابة الصحيحة دائماً هي رفض الدمج، لأن المخطط الذي يدير اليوم سيفقد حتماً قدرته على تجهيز المستقبل.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="في مصنع يضم 25 فنياً ومخططاً واحداً، ما التوزيع الأمثل لوقت المخطط خلال الأسبوع؟"
+  hint="تذكّر قاعدة الفصل بين دور المخطط ودور مشرف الميدان."
+  options={[
+    {
+      label: '50% متابعة طوارئ اليوم و50% تخطيط المستقبل.',
+      isCorrect: false,
+      feedback: 'نسبة 50% طوارئ تُجفف خط أنابيب حزم العمل وتُهبط بزمن الأداة الفعلي للطاقم بأكمله.',
+    },
+    {
+      label: '80%–90% لتخطيط أعمال الأسبوع القادم وما بعده، والباقي للتغذية الراجعة وتحديث ملفات الأصول.',
+      isCorrect: true,
+      feedback: 'ممتاز! هذا هو معيار Doc Palmer الذي يحافظ على تدفق حزم RTS باستمرار.',
+    },
+    {
+      label: '100% توزيع العدة وتوقيع تصاريح العمل اليومية للفنيين.',
+      isCorrect: false,
+      feedback: 'تلك مهام المشرف الميداني وأمين المستودع وليست مهام المخطط.',
+    },
+  ]}
+/>
+
+## 6. كيف يختبرك امتحان CMRP في هذا الدرس؟
+
+تتركز أسئلة الركن الخامس حول التخطيط في أربع نقاط عملية متكررة:
+
+- **حساب أثر `Wrench Time`:** لا تقع في فخ طرح النسب المئوية؛ احسب المضاعف بالقسمة (`WT_new ÷ WT_old`) لتحويله إلى مكافئ فنيين افتراضيين (`FTE`).
+- **فخ الحجز الرقمي مقابل التجميع المادي:** أي سؤال يذكر «القطع موجودة على النظام فقط» أو «في طريقها من المورد» يعني أن الأمر غير مؤهل لحالة `RTS`.
+- **حدود حزمة العمل:** يجب أن تضم العناصر الستة، لكن دون تضخم ورقي يهين مهارة الفني أو يُخفي النقاط الحرجة للسلامة.
+- **حماية استقلالية المخطط:** التفرغ للعمل المستقبلي، نسبة `1:20–30`، وتحديث ملفات الأصول الفردية من واقع التغذية الراجعة الميدانية.
+
+قبل الانتقال إلى الاختبار التطبيقي، راجع هذه المقارنة السريعة بين سؤال التخطيط وسؤال الجدولة والتنفيذ حتى لا تخلط بين المسؤوليات داخل السيناريوهات المركّبة:
+
+| السؤال الإداري | المسؤول الأول | المخرج الملموس |
+| :--- | :--- | :--- |
+| ماذا يجب أن نعمل وبأي قطع وأدوات وتصاريح؟ | المخطط (`Planner`) | حزمة عمل مكتملة بحالة `RTS` |
+| متى نوقف المعدة ومن أي يوم ننفّذ الأمر؟ | المجدول والتشغيل (`Scheduler & Ops`) | جدول أسبوعي متوازن ومجمَّد |
+| كيف نُعيّن الفنيين ونتابع تنفيذ اليوم بأمان؟ | المشرف الميداني (`Supervisor`) | إنجاز آمن وجودة مطابقة للمعيار |
+| كيف نحسّن المرة القادمة بعد الإغلاق؟ | الفني والمخطط (`Feedback Loop`) | تحديث ملف الأصل الفردي (`Minifile`) |
 
 </LangSection>
 
@@ -126,88 +344,292 @@ import { quizCmrp43 } from '../../../data/quiz/cmrp/quiz-cmrp-4-3';
   lang="en"
   stepLabel="STEP 12 / 21 • CMRP"
   eyebrow="Where We Are in the Story — Continuing from 4.2"
-  headline="Why do technicians in chaotic plants only get 2.5 hours of real tool time per 8-hour shift?"
-  body="It is never laziness — it is missing prep! Walking back for tools, hunting parts, and waiting on permits steals over half the day."
-  question="Does a surgeon open the patient first and then send someone to buy sutures — or is the full tray staged beforehand?"
+  headline="We ranked every work order with RIME — so why do technicians in chaotic plants still get only ~2.2 hours of real tool time per 8-hour shift?"
+  body="It is rarely laziness or poor craft skill. The real culprit is sending technicians into the field without clear steps, staged parts, or pre-mapped permits. Most of the shift vanishes into walking, hunting, and waiting."
+  question="Does a surgeon open the patient first and then send someone to buy sutures — or is the full sterile tray staged beforehand?"
 />
 
-## 1. The surgeon's tray: <TermDecoder client:load lang="en" term="Job Package" fullName="Planned Job Package" plain="Everything a tech needs to finish right first time: SOP, permits, kitted parts, special tools, hours, drawings." analogy="Like a sterile surgical tray ready before incision." />
+## 1. Before the Plant Floor: The Sterile Surgeon's Tray
+
+In an operating room there is no room for improvisation. Before the surgeon makes a single incision, a dedicated prep team lays out every instrument, suture, sponge, monitor, and patient chart. Surgery never pauses mid-procedure while someone walks down the hall hunting for a missing scalpel.
+
+Many industrial plants operate in the exact opposite way. A technician receives a one-line work order reading: “Fix pump.” Upon reaching the asset, energy isolation has not been mapped yet, so the tech walks back to the control room. After opening the casing, a calibrated torque wrench is missing from the shop. Then a trip to the storeroom reveals that the mechanical seal was taken by the night shift. That chain steals far more than hours — it extends downtime and invites hurried, error-prone reassembly.
+
+The industrial equivalent of the surgeon's tray is the <TermDecoder client:load lang="en" term="Job Package" fullName="Planned Job Package" plain="A complete dossier holding everything a technician needs to finish right the first time without stopping: scope and SOP, crafts and hours, safety and LOTO permits, kitted spare parts, special tools, drawings, and a feedback sheet." analogy="Like a sterile surgical tray staged before incision, or a chef's weighed mise en place before lighting the stove." />. Professional planning does not tell a skilled craftsperson how to hold a wrench; it strips away every logistical and technical obstacle before hands ever touch the machine.
 
 <WrenchTimeJobPackageVisual client:visible lang="en" />
 
-## 2. Six components for <TermDecoder client:load lang="en" term="RTS" fullName="Ready to Schedule" plain="Status confirming 100% of the plan and parts are ready in the storeroom." analogy="The green light before scheduling." />
+When the tray is staged before dispatch, the entire rhythm of the shift transforms. Instead of acting as a courier shuttling between the shop, storeroom, and control room, the technician stays focused on precision alignment, proper clearances, and clean torqueing. Fewer interruptions translate straight into higher repair quality and fewer repeat failures.
+
+Worse than lost hours is the **hidden reliability cost of unplanned work**. When a technician is interrupted three or four times during a single morning to fetch a seal or clarify a drawing, working memory resets each time. Returning to the open machine invites skipped torque checks, reversed orientations, and forgotten fasteners. Human-reliability studies confirm that frequent mid-task interruptions sharply drive up rework rates.
+
+Unplanned delays also squeeze safety decisions. A technician who just lost two hours waiting at a storeroom counter feels mounting production pressure to get the line back online quickly. That is precisely when dangerous shortcuts creep in: skipping laser alignment, grabbing an uncalibrated wrench, or leaving guards loosely fitted. Solid planning protects safety and asset reliability long before it protects the maintenance budget.
+
+<Callout type="myth">
+**Common Myth:** Some managers claim formal planning slows maintenance down with paperwork. Decades of evidence documented by Doc Palmer and Ricky Smith prove the opposite: *missing* planning slows maintenance down because more than half the shift evaporates solving preventable delays in the field.
+</Callout>
+
+## 2. The Economics of Wrench Time
+
+The truest measure of maintenance organization is neither how busy the shop looks nor how many hours appear on timesheets. It is <TermDecoder client:load lang="en" term="Wrench Time" fullName="Wrench Time (Hands-on-Tools)" plain="The percentage of shift time technicians spend actively working on assets with tools in hand, excluding parts hunting, tool fetching, permit waits, travel, and scope clarification." analogy="Like a football player: time standing inside the stadium is very different from actual time controlling the ball." />.
+
+In unplanned reactive plants, Doc Palmer's landmark reference (*Maintenance Planning and Scheduling Handbook*) reports typical Wrench Time between `25%` and `35%`, averaging around `28%` — roughly `2.2` direct hours inside an `8`-hour (`480`-minute) shift. Over `70%` of the day slips away into storeroom queues, tool searches, permit delays, repeat transit, and deciphering vague instructions.
+
+With disciplined planning and weekly scheduling, Wrench Time reliably rises into the `50%`–`55%` range (about `4.4` productive hours per shift). Consider the simple formulas that make planning the highest-ROI investment in maintenance:
+
+`Productivity Multiplier = Planned Wrench Time ÷ Baseline Wrench Time`
+
+`Virtual FTE Added = Crew Size × (Planned WT − Baseline WT) ÷ Baseline WT`
+
+<PlanningWrenchTimeStripVisual client:visible lang="en" />
+
+### Worked Plant Calculation
+
+Assume a bottling plant operates a single day shift with `20` maintenance technicians working `8` hours (`480` minutes each). A formal <TermDecoder client:load lang="en" term="Work Sampling" fullName="Work Sampling Study" plain="A statistical observation technique using randomized snapshots across shifts to measure true hands-on-tools percentage and quantify the main delay categories." analogy="Like taking random time-lapse photos all day to see where hours truly go instead of relying on guesswork." /> study measures baseline Wrench Time at `28%`.
+
+1. **Current direct hands-on output (unplanned):**
+   `20 × 2.24 hrs = 44.8 tool-hours/day`
+2. **After staging planned job packages (`55%`, or `4.4` hrs/day):**
+   `20 × 4.40 hrs = 88.0 tool-hours/day`
+3. **Relative productivity multiplier:**
+   `55 ÷ 28 = 1.96×` (nearly a `96%` gain — *not* `27%`!)
+4. **Virtual technicians gained without hiring a single person:**
+   `20 × (55 − 28) ÷ 28 = 19.3 equivalent FTE`
+
+Hiring `19` extra technicians costs a plant millions every year in payroll, benefits, tools, and supervision. Funding one dedicated planner for that same crew costs a fraction of a single headcount while unlocking the latent capacity already on payroll.
+
+### Running a Credible Work Sampling Study
+
+To keep Wrench Time measurement fair, trusted, and genuinely useful, Doc Palmer stresses three governance rules:
+
+- **Observe the system, never the individual:** Record snapshots by crew or craft (mechanical, electrical, I&E) without tying observations to individual technician names. The objective is exposing storeroom, permit, and planning friction — never policing workers.
+- **Pre-defined objective categories:** Every randomized observation lands cleanly into standard buckets: direct hands-on-tools, safety and prep, transit, waiting for parts, waiting for tools, scope clarification, operations delay, or authorized break.
+- **Statistically adequate sample size:** Reliable results demand several hundred randomized observations spread across shifts and days so one unusual outage or breakdown never skews the baseline.
+
+Applying the exact same math to a larger `30`-technician plant rising from `25%` (`2.0` hrs/day) to `50%` (`4.0` hrs/day) lifts daily productive hours from `60` to `120` — gaining the equivalent of `30` extra craftspeople without expanding headcount or shop floor space.
+
+<Callout type="tip">
+**Core Distinction:** Planning never asks technicians to rush or skip a single safety check. It strictly eliminates frustrating waiting and hunting — yielding more productive hours alongside lower fatigue and better workmanship.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="If a 20-technician crew raises Wrench Time from 28% to 55%, what is the true relative productivity increase?"
+  hint="Divide the new rate by the baseline rate rather than simply subtracting percentage points!"
+  options={[
+    {
+      label: 'Only 27%, because 55 − 28 = 27.',
+      isCorrect: false,
+      feedback: '27 is the absolute percentage-point gap. Relative output scales by the ratio: 55 ÷ 28 = 1.96×.',
+    },
+    {
+      label: 'Roughly 96% (nearly doubling crew output with zero added headcount).',
+      isCorrect: true,
+      feedback: 'Spot on! Moving from 2.2 hrs to 4.4 hrs hands-on-tools nearly doubles effective output on the same payroll.',
+    },
+    {
+      label: 'A flat 50% gain regardless of starting baseline.',
+      isCorrect: false,
+      feedback: 'Relative gain always depends on the baseline; lower starting Wrench Time yields larger leverage.',
+    },
+  ]}
+/>
+
+## 3. Anatomy of a Job Package: The Six Mandatory Elements
+
+To eliminate preventable field stops, a job package must cleanly answer six questions before dispatch: What exactly must be done? Which trades and how many hours are required? How do we isolate energy safely? Are parts staged? Are special tools booked? And are drawings plus the feedback sheet attached?
 
 <Infographic
-  title="The six components of a Ready to Schedule (RTS) job package"
+  title="The Six Components of a Ready-to-Schedule (RTS) Job Package"
   cols={3}
   items={[
-    { title: '1. Standard procedures (SOPs)', detail: 'Clearances and acceptance criteria.', icon: '📋', color: 'brand' },
-    { title: '2. Safety and permits (LOTO/PTW)', detail: 'Energy isolation ready before start.', icon: '🦺', color: 'rose' },
-    { title: '3. Parts Kitting', detail: 'Parts bagged and reserved by WO number.', icon: '📦', color: 'amber' },
-    { title: '4. Special tools', detail: 'Laser alignment & cranes booked ahead.', icon: '🛠️', color: 'teal' },
-    { title: '5. Hour and craft estimates', detail: 'Accurate hours per trade.', icon: '⏱️', color: 'sky' },
-    { title: '6. Engineering drawings', detail: 'Cutaways, wiring, torque specs.', icon: '📐', color: 'brand' },
+    { title: '1. Scope & SOP Steps', detail: 'Clear instructions with clearances and acceptance criteria to cut variation.', icon: '📋', color: 'brand' },
+    { title: '2. Craft & Hour Estimates', detail: 'Accurate hours by trade (mechanical, electrical, I&E) to balance capacity.', icon: '⏱️', color: 'sky' },
+    { title: '3. Safety & Permits (LOTO/PTW)', detail: 'Energy isolation points, hot-work/confined-space permits, and PPE specs.', icon: '🦺', color: 'rose' },
+    { title: '4. Kitted Spare Parts', detail: 'Physical parts bagged and tagged by WO number so none are poached.', icon: '📦', color: 'amber' },
+    { title: '5. Special Tools & Torque', detail: 'Laser alignment gear, calibrated torque wrenches, and cranes pre-booked.', icon: '🛠️', color: 'teal' },
+    { title: '6. Drawings & Feedback Sheet', detail: 'Cross-sections, P&ID loops, and closeout sheet for ISO 14224 notes.', icon: '📐', color: 'brand' },
   ]}
-  caption="Every barrier removed before the technician steps into the field."
+  caption="Any missing component converts straight into field delays and eroded Wrench Time."
 />
+
+Examine how these six tabs come together inside a real open engineering binder for `WO-4312` (mechanical seal replacement on critical pump `P-204B`):
+
+<JobPackageAnatomyVisual client:visible lang="en" />
+
+Pay special attention to the two items that most often break execution:
+
+- **Scope and acceptance criteria (`SOP`):** Writing “Replace seal” is not a valid plan. A professional scope specifies the procedure revision, zero-energy verification, radial runout tolerance (`0.05 mm`), and flange bolt torque (`65 Nm` star pattern).
+- **Safety and energy isolation:** <TermDecoder client:load lang="en" term="LOTO" fullName="Lockout / Tagout" plain="A mandatory safety procedure isolating every energy source (electrical, steam, pressure, hydraulic, gravity) and securing it with a personal lock and warning tag prior to work." analogy="Like turning off the main circuit breaker and keeping the key in your own pocket before touching wiring." /> must be mapped ahead of time so crews never burn morning hours hunting down which breaker feeds the asset.
+
+### Planning Depth Levels: Knowing When to Detail and When to Stay Lean
+
+New planners often swing between two extremes: a useless one-line note that prevents zero delays, or a bloated 15-page lecture telling a master mechanic how to turn a hex bolt. A practical planning standard scales detail across three tiers based on asset criticality and craft skill:
+
+- **Level 1 (Routine low-risk work):** State a crisp scope, part numbers, special tools, and safety permits without repeating obvious trade fundamentals.
+- **Level 2 (Standard repeat work on Class B assets):** Sequence key steps clearly, calling out critical clearances, inspection checkpoints, and functional startup checks.
+- **Level 3 (Critical Class A assets & outages):** Full engineered procedure with numeric acceptance criteria (vibration, alignment, torque, leak test) plus mandatory quality Hold Points before reassembly closes.
+
+### Honest Planner Estimates vs. Time-Motion Perfection
+
+Some teams mistakenly assume labor hours must be engineered to the second using industrial time-motion studies. Doc Palmer warns against that rigidity in maintenance because every field repair carries natural variation (seized bolts, tight access, heat). The right standard is an honest experience-based estimate from a craft-savvy planner, continuously refined by comparing planned hours against actual closed work-order feedback.
+
+<Callout type="example">
+**Power of the Feedback Sheet:** Without Component #6, maintenance repeats the same surprises forever. When a technician notes that a job took `8` hours instead of `6` because a baseplate bolt was corroded and unlisted, the planner updates the asset file immediately so the next cycle executes cleanly.
+</Callout>
+
+### Applied Practice: Building the Job Package
+
+Test the six-item readiness checklist directly to see how a work order transitions from incomplete preparation to `RTS` status, and why a missing kitted-parts check triggers an immediate warning:
+
+<JobPackageBuilder client:load lang="en" />
 
 <QuickCheck
   client:load
   lang="en"
-  question="All drawings and permits are ready, but the bearing arrives Wednesday. Should you start dismantling Monday?"
-  hint="Never schedule incomplete work!"
+  question="Which scope statement for a pump mechanical seal replacement meets professional planning standards?"
+  hint="Look for measurable acceptance criteria, isolation, and precision specs."
   options={[
     {
-      label: 'Yes, save time by tearing it down early.',
+      label: 'Replace mechanical seal and return pump to Operations ASAP.',
       isCorrect: false,
-      feedback: 'No — leaves the machine open to dust (infant mortality) and wastes downtime!',
+      feedback: 'Too vague — lacks isolation verification, tolerances, and torque specs, inviting delays and defects.',
     },
     {
-      label: 'No — hold until parts arrive and are kitted.',
+      label: 'Verify LOTO zero pressure, install cartridge seal, verify 0.05 mm runout, laser align, torque flange to 65 Nm.',
       isCorrect: true,
-      feedback: 'Correct! Strict RTS discipline protects both wrench time and uptime.',
+      feedback: 'Excellent! Clear, auditable, and designed for right-first-time reliability.',
+    },
+    {
+      label: 'A 15-page packet explaining how to hold a wrench and unscrew every standard bolt.',
+      isCorrect: false,
+      feedback: 'Excessive bloat frustrates experienced trades and buries truly critical specs.',
     },
   ]}
 />
+
+## 4. The `RTS` Staging Gate & Physical Parts Kitting
+
+One of the costliest mistakes in maintenance storerooms is confusing a **digital CMMS reservation** with **physical parts kitting**. A screen reservation is just a number; if an overnight breakdown strikes another line, the night crew grabs the seal off the shelf, leaving Tuesday's scheduled crew empty-handed!
+
+That is why disciplined plants enforce <TermDecoder client:load lang="en" term="Parts Kitting" fullName="Parts Kitting & Staging" plain="Physically pulling every spare part and consumable for a planned work order from storeroom shelves and sealing them inside a dedicated bin labeled with the WO number in a staging area." analogy="Like a packed suitcase sitting zipped beside the door the night before a flight — complete and untouchable." />. Only after the storeroom and planner verify the staged cart and the remaining package elements does the work order earn <TermDecoder client:load lang="en" term="RTS" fullName="Ready to Schedule" plain="An official status confirming that 100% of the job package is complete and parts are physically staged, authorizing the scheduler to place the job on next week's schedule." analogy="Like a green light at a checkpoint barrier that lifts only after every clearance checks out." />.
+
+<RtsStagingGateVisual client:visible lang="en" />
+
+The ironclad rule at the `RTS` gate is simple: **zero work enters the weekly schedule without 100% package completion and staged parts.** If drawings and permits are ready while bearings arrive Wednesday, the work order stays off the board under `HOLD — Awaiting Parts` until the bearings are physically inside the staging bin.
+
+### Three Material Classes Inside Staging
+
+Planners and storeroom attendants manage three distinct material classes every day, each with its own readiness rule:
+
+- **Free-stock consumables:** Standard fasteners, tape, rags, and gloves stocked on open shop racks. They rarely need individual kitting bins, though min/max reorder points must stay healthy.
+- **Stock spares:** Bearings, gaskets, belts, and mechanical seals carried on storeroom shelves. These must be physically pulled and placed inside the labeled WO bin before raising the job to `RTS`.
+- **Non-stock buyouts:** Specialty items ordered from vendors for a single work order. The job remains on `HOLD` until receiving inspects part numbers and condition upon arrival, then transfers them to staging.
+
+### Maintaining a Healthy Ready Backlog Buffer
+
+Schedulers never wait until Thursday afternoon to hope enough jobs are ready for next week. Because vendor lead times and operations windows fluctuate naturally, mature plants maintain a **ready backlog** (`RTS` jobs) equivalent to two to four weeks of crew capacity. That buffer lets scheduling select the cleanest work mix for every available outage window without ever lowering the `RTS` bar.
+
+<Callout type="warn">
+**Why Early Teardown Backfires:** Some teams tear a machine down Monday hoping to save two hours when bearings arrive Wednesday. That actually doubles crew mobilization, leaves precision surfaces exposed to dust and moisture for two days, and fuels infant-mortality failures shortly after startup.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="How much of a Planner's time belongs on future work (next week and beyond)?"
-  hint="Planners architect the future; supervisors run today."
+  question="Drawings and permits are complete for a fan bearing job, but bearings arrive Wednesday. Should you slot it Monday to dismantle the housing early?"
+  hint="Hold fast to RTS discipline: never schedule incomplete work!"
   options={[
     {
-      label: 'Chase today’s emergencies most of the day.',
+      label: 'Yes — open it Monday to get a head start before parts arrive.',
       isCorrect: false,
-      feedback: 'That kills the planning pipeline!',
+      feedback: 'No! Leaving an open machine exposed to contamination risks infant mortality and wastes downtime.',
     },
     {
-      label: '80% to 90% on future work packages.',
+      label: 'No — keep it on HOLD until bearings arrive and are physically kitted.',
       isCorrect: true,
-      feedback: 'Spot on!',
+      feedback: 'Correct! Strict RTS discipline protects both Wrench Time and equipment reliability.',
     },
   ]}
 />
 
+## 5. The Planner's Time Horizon & Doc Palmer's Six Principles
+
+Why do so many planning programs stall within months of launch? The #1 failure mode is **pulling the planner into today's emergencies**. It always begins innocently: “The planner knows this pump best — let them chase the breakdown and expedite the courier.” Soon the planner is acting as an extra supervisor, next week's RTS pipeline dries up, and the entire plant slides back into firefighting.
+
+Doc Palmer sets a clear staffing benchmark: **1 dedicated planner per `20` to `30` technicians.** Within a healthy `40`-hour planner week, `80%` to `90%` must stay focused on future work packages for next week and beyond, about `10%` on field feedback and file updates, and as little as possible on daily emergencies (which belong to the field supervisor).
+
+<PlannerTimeHorizonVisual client:visible lang="en" />
+
+The leverage math is unforgiving. When a single planner supports `25` technicians, diverting that planner into daily fires starves future planning across the whole crew. Even a `15`-percentage-point drop in Wrench Time across `25` technicians erases the output of multiple full-time craftspeople — costing far more than the planner's entire salary.
+
+The long-term memory of the department rests inside the <TermDecoder client:load lang="en" term="Minifile" fullName="Component-Level Asset File" plain="A technical history file dedicated to one individual asset (never a generic plant folder), holding drawings, verified BOMs, actual hours, and technician notes from every repeat job." analogy="Like an individual medical chart per patient; no hospital mixes twenty patients' lab reports in one folder." />. A year later, when `P-204B` needs service again, the planner pulls its exact minifile and builds an even sharper package in minutes.
+
+### Summary of Doc Palmer's Six Planning Principles
+
+1. **Separate Planners from Execution:** Independent reporting lines prevent supervisors from pulling planners into daily breakdowns.
+2. **Focus on Future Work:** Planners architect the future (`80%–90%` ahead); supervisors execute today.
+3. **Maintain Component-Level Files (`Minifiles`):** Store drawings, BOMs, and repair history per individual asset so plans compound in quality.
+4. **Planner-Based Estimates:** Use craft experience and historical files to estimate hours honestly and refine over time.
+5. **Recognize the Skill of the Crafts:** Specify scope, specs, hazards, and parts cleanly without micromanaging basic trade technique.
+6. **Measure Performance with Wrench Time:** Judge planning effectiveness by real hands-on-tools improvement, not paper volume.
+
+### Three Classic Reasons Planning Programs Collapse
+
+Plants that struggle to sustain planning almost always share three structural failure modes:
+
+- **Turning planners into expediters or clerks:** Assigning invoices, routine data entry, or same-day courier chases crowds out next week's job packages.
+- **Broken closed-loop feedback:** Closing CMMS tickets with “fixed” instead of recording actual hours, missing parts, or asset condition leaves minifiles frozen and repeats the same mistakes.
+- **Blurring planning with scheduling:** Expecting the planner to assign individual technicians and exact daily hours. Planners answer “What, how, what parts, and how many hours?” while schedulers, supervisors, and Operations agree on “When and who?” — the core focus of Lesson 4.4.
+
+<Callout type="tip">
+**CMRP Exam Trap:** Watch for questions asking whether to combine the planner and supervisor roles to save headcount, or pull the planner onto an urgent repair to finish faster. The right answer always protects planner separation so the future work pipeline stays full.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="In a plant with 25 technicians and one planner, how should the planner's week be divided?"
+  hint="Remember the core separation between planner and field supervisor."
+  options={[
+    {
+      label: '50% chasing today’s emergencies and 50% future planning.',
+      isCorrect: false,
+      feedback: 'Spending half the week on fires starves the RTS pipeline and cuts Wrench Time crew-wide.',
+    },
+    {
+      label: '80%–90% building future job packages, with the remainder on feedback and asset files.',
+      isCorrect: true,
+      feedback: 'Spot on! That benchmark keeps the future pipeline healthy week after week.',
+    },
+    {
+      label: '100% handing out shop tools and signing daily work permits.',
+      isCorrect: false,
+      feedback: 'Those tasks belong to storeroom attendants and field supervisors, not the planner.',
+    },
+  ]}
+/>
+
+## 6. How CMRP Tests Maintenance Planning
+
+Exam items under Pillar 5 (Work Management) consistently test four practical instincts:
+
+- **Wrench Time math:** Never subtract percentages blindly; compute the ratio (`WT_new ÷ WT_old`) to calculate equivalent virtual FTEs gained.
+- **Digital reservation vs. physical kitting:** Any scenario saying parts are “on order” or “reserved on screen only” means the job is **not** `RTS`.
+- **Lean, complete job packages:** Include all six elements without bloating packets into unreadable step-by-step lectures.
+- **Planner protection:** Guard the `1:20–30` ratio, `80%–90%` future focus, and closed-loop minifile updates after every job.
+
+Before moving into the applied quiz, keep this clean ownership matrix in mind so responsibilities stay distinct across exam scenarios:
+
+| Management Question | Primary Owner | Tangible Deliverable |
+| :--- | :--- | :--- |
+| What work is needed, with which parts, tools, and permits? | Planner | Complete `RTS` Job Package |
+| When does the asset stop and which day runs the job? | Scheduler & Operations | Balanced frozen weekly schedule |
+| Who executes today and how is safety enforced on site? | Field Supervisor | Safe, right-first-time completion |
+| How do we make the next repeat job even better? | Technician & Planner | Updated component-level `Minifile` |
+
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: باني حزمة العمل
-
-فعّل بنود القائمة الستة وشاهد نسبة الجاهزية تتغير وحالة أمر الشغل تتحول إلى جاهز للجدولة عند اكتمال 100%.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: Job Package Builder
-
-Toggle the six list items and watch the readiness percentage change and the work order status turn to Ready to Schedule when 100% is complete.
-
-</LangSection>
-
-<JobPackageBuilder client:load />
 
 <LangSection lang="ar">
 
@@ -227,7 +649,7 @@ Toggle the six list items and watch the readiness percentage change and the work
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على عناصر الحزمة وتجميع القطع ودور المخطط ودقة تقدير الساعات.
+ستة سيناريوهات تطبيقية على زمن الأداة الفعلي، حزمة العمل، التجميع المادي للقطع، بوابة RTS، ومبادئ Doc Palmer.
 
 </LangSection>
 
@@ -235,7 +657,7 @@ Toggle the six list items and watch the readiness percentage change and the work
 
 ## Review what you learned
 
-Scenario questions on the package components, parts kitting, the planner role, and hour-estimation accuracy.
+Six practical scenarios covering Wrench Time, job packages, physical kitting, the RTS gate, and Doc Palmer's principles.
 
 </LangSection>
 
@@ -243,40 +665,40 @@ Scenario questions on the package components, parts kitting, the planner role, a
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **المخطط مهندس المستقبل:** من 80% إلى 90% من وقته لأعمال الأسبوع القادم وما بعده لا لطوارئ اليوم.
-- **حزمة العمل ستة عناصر:** إجراءات قياسية، سلامة وتصاريح، قطع مجمعة، أدوات خاصة، تقدير ساعات، رسومات هندسية.
-- **لا جدولة قبل الجاهزية الكاملة:** القطع غير المحرزة في المستودع تعني عملاً ممنوعاً من الجدول.
-- **دقة تقدير الساعات** أساس الجدولة، ويراجع انحرافها دورياً لتحسين الخطط القادمة.
+- **حزمة العمل (`Job Package`)** هي «صينية الجرّاح» في الصيانة: ستة عناصر إلزامية تمنع توقف الفني ميدانياً.
+- **زمن الأداة الفعلي (`Wrench Time`)** يرتفع بالتخطيط من `28%` إلى `55%`، ما يضاعف إنتاجية الطاقم نفسه تقريباً دون تعيين واحد جديد.
+- **بوابة الجاهزية (`RTS`)** تمنع جدولة أي أمر شغل قبل اكتمال الحزمة وتجميع القطع مادياً داخل صندوق التجهيز (`Parts Kitting`).
+- **المخطط مهندس المستقبل:** نسبة `1` مخطط لكل `20`–`30` فنياً، ويخصص `80%`–`90%` من أسبوعه للأعمال القادمة مع تحديث ملفات الأصول الفردية (`Minifiles`).
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 4.4"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="حزم العمل جاهزة 100%... دلوقتي إزاي نوزعها على الأسبوع ونتفق مع الإنتاج على الميعاد؟"
-  body="أهلاً بك في درس الجدولة الأسبوعية (4.4)! هنتعلم قانون باركنسون، وليه بنجدول 100% من صافي الطاقة بالظبط من غير ما نسيب فراغ للطوارئ!"
+  eyebrow="الخطوة التالية في الرحلة"
+  headline="حزم العمل جاهزة 100% عند البوابة الخضراء... كيف نوزعها على أيام الأسبوع ونتفق مع الإنتاج على الميعاد؟"
+  body="في درس الجدولة الأسبوعية وحساب الطاقة الصافية (4.4)، نتعلم قانون باركنسون، ولماذا نجدول 100% من صافي الطاقة دون ترك فراغ وهمي للطوارئ!"
 />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Summary
+## Lesson Summary
 
-- **Planner:** 80–90% future work.
-- **Six job-package elements** make a job RTS.
-- **No scheduling without kitted parts.**
-- **Track planning variance** to refine standard hours.
+- **The Job Package** is maintenance's sterile surgeon's tray: six mandatory elements that keep technicians moving smoothly in the field.
+- **Wrench Time** climbs from `28%` to `55%` through planning — nearly doubling crew output without adding a single headcount.
+- **The RTS Gate** blocks any work order from the weekly schedule until all six items and physical parts kitting are 100% complete.
+- **Planners Architect the Future:** maintain a `1:20–30` ratio, dedicate `80%–90%` of the week ahead, and update component-level minifiles from real field feedback.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 4.4"
   eyebrow="Next Step in the Story"
-  headline="Work packages are 100% ready — now how do we slot them into the week with Production?"
-  body="Lesson 4.4 covers the weekly handshake, net capacity, and why we schedule 100% (Parkinson’s Law)!"
+  headline="Job packages are 100% green at the RTS gate — now how do we slot them into next week with Operations?"
+  body="Lesson 4.4 covers the weekly scheduling handshake, net capacity, and why we schedule 100% of available hours (Parkinson's Law)!"
 />
 
 </LangSection>

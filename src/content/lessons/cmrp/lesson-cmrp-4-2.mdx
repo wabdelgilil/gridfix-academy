@@ -8,15 +8,15 @@ titleEn: "Work Screening & Prioritization (RIME Index)"
 minutes: 25
 order: 2
 objectives:
-  - "أن يحسب المتعلم مؤشر RIME بضرب حرجية الأصل في فئة العمل ويفسر النتيجة."
-  - "أن يميز فئات الأولوية الأربع ومتى يجوز كسر الجدول الأسبوعي."
-  - "أن يحسب حجم الأعمال المتراكمة بالأسابيع ويقارنه بالمعدل العالمي."
-  - "أن يشرح خطر متلازمة الصوت الأعلى على عدالة توزيع موارد الصيانة."
+  - "أن يفسّر المتعلم دور بوابة الفرز اليومي (15 دقيقة) في تحويل طلبات العمل إلى أوامر شغل معتمدة وحقيقية."
+  - "أن يحسب مؤشر RIME بضرب حرجية الأصل في فئة العمل ويُصنّف النتيجة ضمن فئات الأولوية الأربع."
+  - "أن يطبّق قواعد حوكمة كسر الجدول الأسبوعي لحماية الخطة من متلازمة الصوت الأعلى."
+  - "أن يحسب حجم التراكم الجاهز بأسابيع العمالة (Crew-Weeks) ويقارنه بمعيار SMRP العالمي."
 objectivesEn:
-  - "Calculate the RIME index and interpret the resulting priority tier."
-  - "Distinguish the four priority tiers and when breaking the weekly schedule is allowed."
-  - "Compute backlog in crew-weeks and compare it to the world-class benchmark."
-  - "Explain how the loudest-voice syndrome distorts maintenance resourcing."
+  - "Explain how the 15-minute daily screening desk filters raw work requests into authorized work orders."
+  - "Calculate the RIME index from Equipment Criticality and Work Class ratings and map it to the four priority tiers."
+  - "Apply frozen-schedule break-in governance to defend the plan against loudest-voice syndrome."
+  - "Compute ready backlog in crew-weeks and benchmark it against SMRP world-class targets."
 hasTool: true
 toolName: "حاسبة RIME"
 toolNameEn: "RIME Calculator"
@@ -37,6 +37,10 @@ import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import RIMECalculator from '../../../components/islands/tools/cmrp/RIMECalculator.tsx';
 import RimeLoudestVoiceVisual from '../../../components/islands/visuals/cmrp/RimeLoudestVoiceVisual.tsx';
+import RimeMatrixHeatmapVisual from '../../../components/islands/visuals/cmrp/RimeMatrixHeatmapVisual.tsx';
+import RimeBreakInGateVisual from '../../../components/islands/visuals/cmrp/RimeBreakInGateVisual.tsx';
+import RimeBacklogWeeksVisual from '../../../components/islands/visuals/cmrp/RimeBacklogWeeksVisual.tsx';
+import RimeTriageFlowVisual from '../../../components/islands/visuals/cmrp/RimeTriageFlowVisual.tsx';
 import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
 
 <LangSection lang="ar">
@@ -45,87 +49,278 @@ import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
   variant="start"
   lang="ar"
   stepLabel="STEP 11 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — نكمل من درس 4.1"
-  headline="في مرحلة حراسة البوابة... إزاي نحكم بالعدل من غير «اللي صوته أعلى يمشي كلامه»؟"
-  body="أمر الشغل اتفتح في درس 4.1، ودلوقتي جالنا 50 طلب شغل مع بعض! مدير عايز تكييف مكتبه يتصلح فوراً، ومشغّل بيبلغ عن تسريب في طلمبة غلاية. مين يخش الأول؟ ده دور مؤشر RIME العادل!"
-  question="عندك طلمبة غلاية حرجة (9) محتاجة صيانة وقائية (8)، وتكييف مكتب مدير (2) محتاج دهان وتجميل (3)... الأرقام هتقول إيه؟"
+  eyebrow="أين نقف الآن في الرحلة؟ — متابعة مباشرة من درس 4.1"
+  headline="انتهت رحلة تسجيل البلاغ في نظام CMMS… الآن تصل خمسون تذكرة إلى منضدة التخطيط دفعة واحدة"
+  body="في الدرس السابق تعرّفنا إلى دورة حياة أمر الشغل الكاملة والفصل الصارم بين المخطط والمجدول والمشرف. لكن قبل أن يفتح المخطط أي ملف عمل أو يحجز أي قطعة غيار، تقف أمامه بوابة الفرز وتحديد الأولويات. هنا تُختبر عدالة المصنع: هل تدخل التذاكر حسب خطورتها الهندسية الحقيقية أم حسب ارتفاع صوت صاحب البلاغ؟"
+  question="تخيّل وصول تذكرة صيانة لطلمبة تغذية الغلاية الرئيسية بالتزامن مع اتصال عاجل لتلميع وتبريد مكتب إداري. بأي رقم محايد تُحسم الأولوية خلال عشر ثوانٍ؟"
 />
 
-## 1. قبل المصنع: «متلازمة الصوت الأعلى»!
+## 1. قبل المصنع: لماذا تشبه الورشة قاعة الطوارئ في المستشفى؟
 
-في أي مصنع من غير معيار واضح، بتظهر **متلازمة الصوت الأعلى** (<TermDecoder client:load lang="ar" term="Loudest Voice Syndrome" fullName="Loudest Voice Syndrome" plain="إن طلبات الشغل تتنفذ بناءً على صوت المشرف أو نفوذ المدير، مش على خطورة العطل الحقيقية." analogy="زي اللي بيقف في آخر طابور الدكتور بس بيدخل الأول عشان صوته عالي!" />). الحل؟ رقم موضوعي اسمه <TermDecoder client:load lang="ar" term="RIME" fullName="Ranking Index for Maintenance Expenditures" plain="مؤشر من 1 إلى 100 بيضرب حرجية المعدة × أهمية الشغلانة، عشان مفيش حد يجادل في الأولوية!" analogy="زي نظام النقاط العادل في طابور الطوارئ." />.
+تخيّل قاعة طوارئ في مستشفى جامعي مزدحم صباح يوم عمل. يصل إلى الاستقبال خمسون مريضاً خلال الساعة الأولى: أحدهم يعاني من نزيف حاد يهدد حياته، والثاني يعاني من كسر مشتبه به، بينما يقف في آخر القاعة شخص يعاني من صداع بسيط لكنه يرفع صوته ويدّعي أنه يعرف مدير المستشفى. لو لم يوجد نظام فرز طبي موضوعي (**Triage**) يقيس خطورة الحالة بدقة قبل الدخول إلى الطبيب، لخرج أصحاب الصوت العالي أولاً وبقي المريض الحرج ينتظر في الممر حتى تحدث الكارثة.
 
-**RIME = حرجية الأصل (ECR: 1–10) × فئة العمل (WCR: 1–10)**
+المشهد نفسه يتكرر يومياً داخل المصانع التي تفتقر إلى منهجية موحّدة لتحديد الأولويات. يسمي خبراء الصيانة هذه الظاهرة <TermDecoder client:load lang="ar" term="Loudest Voice Syndrome" fullName="The Loudest Voice Syndrome" plain="انحراف إداري يجعل أوامر الشغل تُنفَّذ حسب صوت المشرف الأكثر إلحاحاً أو نفوذ المدير الأعلى رتبة، وليس حسب الخطر الهندسي أو الأثر المالي الفعلي." analogy="مثل مريض يقفز إلى مقدمة صف الطوارئ لمجرد أنه يصرخ بصوت أعلى من غيره." />. والنتيجة الحتمية ليست مجرّد إزعاج تنظيمي؛ بل استنزاف مباشر لساعات الفنيين على مهام منخفضة القيمة بينما تتدهور الأصول الحرجة بصمت حتى تقع في عطل مفاجئ.
 
-- **مثال سريع:** طلمبة غلاية (9) × صيانة وقائية (8) = **72**! تكييف مكتب (2) × تجميل (3) = **6**! خلص الجدال!
+يؤكد كل من **Nyman & Levitt** و**Smith** في أدبيات تخطيط وجدولة الصيانة أن غياب معيار رقمي معلن ومتفق عليه بين الصيانة والإنتاج يحوّل كل صباح إلى جولة مفاوضات شخصية. المشرف الهادئ الذي يبلغ عن اهتزاز محمل في سير التعبئة يُهمل، بينما يحصل المدير الغاضب على فنيّي الكهرباء والتكييف فوراً لإصلاح لوحة مكتب إداري. ومع مرور الأشهر تفقد فرق التشغيل الثقة في نظام `CMMS` وتعود إلى الاتصالات الهاتفية الشفهية والرسائل المباشرة، فتضيع البيانات التاريخية للأصول ويصبح حساب الموثوقية مستحيلاً.
 
 <RimeLoudestVoiceVisual client:visible lang="ar" />
 
-## 2. فئات الأولوية الأربع ومتى نكسر الجدول؟
+انظر إلى التفاوت الجذري بين الترتيبين عند فرز أربع تذاكر حقيقية من مصنع غذائي أو بتروكيماوي:
 
-<Infographic
-  title="فئات أولوية RIME"
-  cols={4}
-  items={[
-    { title: '≥ 72', detail: 'طوارئ حتمية — يجوز كسر الجدول.', icon: '🚨', color: 'rose' },
-    { title: '48 – 71', detail: 'أولوية عليا — خطة الأسبوع القادم.', icon: '⚡', color: 'amber' },
-    { title: '24 – 47', detail: 'متوسطة — تُجدول خلال أسابيع.', icon: '📅', color: 'brand' },
-    { title: '< 24', detail: 'تجميلية — تُؤجل للعمرات الكبرى.', icon: '🪞', color: 'ink' },
-  ]}
-  caption="RIME = حرجية الأصل (ECR) × فئة العمل (WCR) — معيار موضوعي يحمي الجدول من متلازمة الصوت الأعلى."
-/>
+- **تذكرة `WO-4081` (طلمبة تغذية الغلاية `BLR-P101`):** حرجية الأصل مرتفعة للغاية (`9`) والعمل حتمي (`9`)، فتبلغ الدرجة **`81`**.
+- **تذكرة `WO-4087` (محمل السير الناقل `PKG-CV04`):** خط تعبئة خانق (`8`) مع بلاغ اهتزاز وقائي (`8`)، فتبلغ الدرجة **`64`**.
+- **تذكرة `WO-4092` (صمام مياه مبردة مساعد `CHL-V09`):** أصل متوسط الحرجية (`6`) وصيانة تصحيحية مخططة (`6`)، فتبلغ الدرجة **`36`**.
+- **تذكرة `WO-4099` (تكييف مكتب إداري `ADM-AC02`):** أصل غير حرج (`2`) وعمل تجميلي (`3`)، فتبلغ الدرجة **`6`**.
 
-<QuickCheck
-  client:load
-  lang="ar"
-  question="مدير إدارة كبيرة اتصل وطلب إيقاف صيانة طلمبة الغلاية (RIME = 72) عشان يصلحوا تكييف مكتبه (RIME = 6). تتصرف إزاي؟"
-  hint="قاعدة كسر الجدول بتقول: الطوارئ الحقيقية فقط وبموافقة مشتركة موثقة!"
-  options={[
-    {
-      label: 'أبعت الفنيين للمكتب فوراً عشان أرضي المدير.',
-      isCorrect: false,
-      feedback: 'دي بالظبط متلازمة الصوت الأعلى اللي بتوقع المصانع في الطوارئ والخسائر!',
-    },
-    {
-      label: 'أعرض الرقم الموضوعي (72 مقابل 6) وأحافظ على الجدول — ولا يُكسر إلا لطوارئ سلامة أو توقف كامل بموافقة مشتركة.',
-      isCorrect: true,
-      feedback: 'صح! الأرقام بتحميك وبتخلي القرار هندسي عادل مش شخصي.',
-    },
-  ]}
-/>
+عندما يحكم «الصوت الأعلى»، تقفز التذكرة **`6`** إلى الصدارة وتدفع طلمبة الغلاية ذات الدرجة **`81`** إلى الصف الثالث! أما عند تفعيل الفرز الموضوعي، فيحصل كل طلب على موضعه العادل تلقائياً بلا مجاملات ولا صراعات، وتُختَم محاولة القفز غير المبرر برفض واضح يحمي كفاءة الورشة.
 
-<Callout type="warn">
-**قاعدة كسر الجدول:** ممنوع عمل دخيل (Break-in) يزيح عملاً مجدولاً إلا لطوارئ حقيقية (خطر أرواح، كارثة بيئية، توقف كامل) وبموافقة كتابية مشتركة.
+<Callout type="myth">
+**خرافة شائعة في المصانع:** «الاستجابة السريعة لجميع طلبات المديرين ترفع رضا الإدارة عن قسم الصيانة». الحقيقة الهندسية التي تكشفها مؤشرات `SMRP` هي العكس تماماً: كل تذكرة غير حرجة تقفز فوق الصف تُؤخّر عملاً وقائياً حرجاً، وبعد أسابيع قليلة تقف الغلاية أو خط التعبئة أمام نفس المدير الذي سيدين الصيانة على التوقف المكلف.
 </Callout>
 
-## 3. قياس <TermDecoder client:load lang="ar" term="Backlog" fullName="Maintenance Backlog" plain="كل أوامر الشغل المعتمدة والجاهزة اللي مستنية دورها في الجدول — بنقيسها بعدد الأسابيع مش بعدد الأوراق!" analogy="زي شغل متراكم يكفي الورشة كام أسبوع لو مفيش طلبات جديدة دخلت." />
+## 2. بوابة الفرز الصباحية: أربع صوانٍ تصفّي خمسين طلباً في 15 دقيقة
 
-**التراكم بالأسابيع = ساعات الأعمال الجاهزة ÷ طاقة الفريق الأسبوعية**
+قبل أن نحسب أي درجة أولوية، يجب أن ندرك أن ليس كل طلب عمل يدخل صندوق `CMMS` يستحق أصلاً أن يتحول إلى أمر شغل رسمي (`WO`). في المصانع عالية الانضباط، يجتمع المخطط مع ممثل التشغيل (ومسؤول الصيانة عند الحاجة) في لقاء صباحي موجز لا يتجاوز **15 دقيقة** يسمّى **اجتماع حراسة البوابة** (<TermDecoder client:load lang="ar" term="Gatekeeping" fullName="Work Screening & Gatekeeping" plain="بوابة تصفية يومية مشتركة بين الصيانة والإنتاج تمنع الضوضاء والبلاغات المكررة والطلبات غير المجدية من الوصول إلى منضدة التخطيط." analogy="مثل مكتب فرز البريد الذي يفصل الفواتير الرسمية عن الإعلانات والرسائل المكررة قبل دخولها إلى مكتب المدير." />).
 
-*مثال:* `4000 ÷ 1000 = 4 أسابيع` (في قلب المعدل العالمي الصحي: **2 إلى 6 أسابيع**!).
+لماذا يعدّ هذا اللقاء اليومي بهذه الأهمية؟ لأن ترك الصندوق مفتوحاً دون تصفية يخلق ما يُعرف في كتب الموثوقية بـ**التراكم الوهمي (Phantom Backlog)**. عندما يغرق المخطط في خمسين تذكرة نصفها مكرر أو تجميلي، تتراجع جودة حزم العمل الحقيقية، وتتأخر طلبات حجز قطع الغيار، ويرتفع وقت الانتظار أمام المخزن.
+
+<RimeTriageFlowVisual client:visible lang="ar" />
+
+في مثال عملي متكرر من منشآت التصنيع، تصل **50 تذكرة طلب عمل (`WR`)** صباح يوم عمل عادي، فتوزعها بوابة الفرز الصباحية على أربع صوانٍ مغناطيسية واضحة:
+
+1. **صينية الرفض أو الإلغاء المبرر (`Reject / Cancel` — 14 تذكرة / 28%):** رغبات تجميلية بلا عائد موثوقية، أو طلبات خارج نطاق اختصاص الصيانة. القاعدة الذهبية هنا هي **عدم الحذف الصامت أبداً**؛ يُسجَّل سبب الرفض في النظام ويُرسل إشعار شفاف لصاحب الطلب حتى لا يفقد الثقة في الإبلاغ مستقبلاً.
+2. **صينية دمج البلاغات المكررة (`Duplicate Merge` — 11 تذكرة / 22%):** ثلاثة مشغّلين من ثلاث ورديات يبلغون عن نفس تسريب مانع التسرب على الطلمبة `P-104`. تُربط البلاغات الجديدة بالأمر الأصلي المفتوح في `CMMS` وتُحفظ أسماء المبلّغين لإشعارهم عند الإغلاق، مما يمنع تخطيط المهمة مرتين أو صرف قطعتَي غيار لنفس العطل.
+3. **صينية الإصلاح السريع أو التشغيل الذاتي (`Operator / Quick Fix` — 13 تذكرة / 26%):** مهام صغيرة لا تتجاوز 30 دقيقة ولا تحتاج حزمة تخطيط هندسية كاملة، مثل شد غطاء واقٍ أو تنظيف فلتر أولي بسيط. تُوجَّه للصيانة الذاتية للمشغل (**Operator Care**) أو تُجمَّع في أمر شغل واحد دوري للأعمال الصغيرة (**Minor Works**) لتفادي إغراق المخطط بالبيروقراطية.
+4. **صينية الاعتماد والتحويل إلى أمر شغل رسمي (`Authorized WO` — 12 تذكرة / 24%):** فقط ربع الطلبات الأصلية تقريباً تعبر هذه البوابة وتحصل على رقم أمر شغل ممول (`WO`) وموافقة مركز التكلفة وتقييم `RIME` رسمي، ثم تنتقل مباشرة إلى منضدة التخطيط لبناء حزمة العمل الكاملة.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="لو الـ Backlog في مصنعك وصل أقل من أسبوع واحد (مثلاً 0.5 أسبوع)... هل ده خبر حلو ولا إنذار خطر؟"
-  hint="المعدل الصحي من 2 إلى 6 أسابيع!"
+  question="لاحظ المشرف أن ثلاثة مشغلين في الوردية الصباحية رفعوا ثلاثة بلاغات منفصلة لنفس تسريب الزيت في ضاغط الهواء الرئيسي. ما التصرف الصحيح في اجتماع الفرز الصباحي؟"
+  hint="تذكّر أثر ازدواج أوامر الشغل على التراكم وصرف قطع الغيار."
   options={[
     {
-      label: 'خبر ممتاز يعني المصنع فاضي ونظيف 100%!',
+      label: 'فتح ثلاثة أوامر شغل رسمية منفصلة لضمان اهتمام الفنيين بالعطل.',
       isCorrect: false,
-      feedback: 'ده فخ! أقل من أسبوعين معناه عمالة عاطلة وغياب تخطيط مسبق — أو إن الأعطال ما بتتسجلش أصلاً!',
+      feedback: 'هذا يضخّم التراكم الوهمي ويؤدي إلى تخطيط ثلاثي وربما صرف ثلاث قطع غيار لعطل واحد.',
     },
     {
-      label: 'إنذار خطر — يعني العمالة عاطلة أو في شغل كتير بيتم برّه نظام CMMS.',
+      label: 'دمج البلاغين الإضافيين في أمر الشغل الأصلي مع حفظ رابط الإشعار للمبلّغين الثلاثة.',
       isCorrect: true,
-      feedback: 'ممتاز! الـ Backlog الصحي (2–6 أسابيع) بيضمن شغل جاهز باستمرار للفريق ومن غير تأخير خطير.',
+      feedback: 'إجابة دقيقة. دمج المكرر يحمي سلامة بيانات التراكم ويحافظ على شفافية التواصل مع التشغيل.',
+    },
+    {
+      label: 'حذف البلاغين الإضافيين بصمت دون ربطهما أو إبلاغ المشغلين.',
+      isCorrect: false,
+      feedback: 'الحذف الصامت يقتل ثقة التشغيل في نظام CMMS ويدفعهم إلى التبليغ الشفهي لاحقاً.',
     },
   ]}
 />
 
 <Callout type="tip">
-**النسبة المستهدفة في مصانع النخبة:** 80%–85% أعمال استباقية مخططة، وأقل من 15%–20% طوارئ.
+**قاعدة اجتماع الـ 15 دقيقة:** أي طلب يتجاوز نقاشه ثلاث دقائق لا يُحسم داخل الاجتماع الصباحي، بل يُؤجَّل لتفتيش ميداني سريع يجريه المخطط بعد الاجتماع حتى لا يتعطل تدفق بقية التذاكر التسع والأربعين.
 </Callout>
+
+## 3. معادلة RIME الموضوعية: تحويل الجدل الشخصي إلى رقم من 1 إلى 100
+
+بعد أن تعبر التذكرة المعتمدة بوابة الفرز اليومي، تأتي الخطوة المحورية: منحها درجة أولوية غير قابلة للجدل. هنا تبرز منظومة <TermDecoder client:load lang="ar" term="RIME" fullName="Ranking Index for Maintenance Expenditures" plain="معادلة موضوعية لحساب أولوية الصيانة على مقياس من 1 إلى 100 بضرب حرجية المعدة في أهمية نوع العمل المطلوب." analogy="مثل نظام النقاط المزدوج الذي يقيس أهمية المريض أولاً ثم خطورة الإصابة الحالية ثانياً." /> التي يوثقها مرجع **Nyman & Levitt** كأكثر أنظمة ترتيب الأولويات عدلاً وشفافية في المصانع المتوسطة والكبيرة.
+
+تعتمد المعادلة على بُعدين مستقلين تماماً لا يجوز الخلط بينهما:
+
+`RIME = ECR × WCR`
+
+- **البُعد الأول: <TermDecoder client:load lang="ar" term="ECR" fullName="Equipment Criticality Rating" plain="درجة من 1 إلى 10 تعكس الأهمية الاستراتيجية للأصل وأثر تعطله على السلامة والبيئة والإنتاج والجودة." analogy="مثل درجة أهمية العضو في جسم الإنسان: القلب أعلى من الظفر مهما كان حجم العَرَض." />.** هذه الدرجة **ثابتة نسبياً** لكل معدة في سجل الأصول وتُراجَع سنوياً أو عند تعديل خطوط الإنتاج. تحصل المعدة الخانقة بلا بديل على `9–10`، والأصل الإنتاجي الرئيسي فئة A على `7–8`، والأنظمة المساندة على `4–6`، والمرافق المكتبية والتجميلية على `1–3`.
+- **البُعد الثاني: <TermDecoder client:load lang="ar" term="WCR" fullName="Work Class Rating" plain="درجة من 1 إلى 10 تحدد طبيعة المهمة المطلوبة على الأصل الآن: خطر سلامة داهم، توقف وشيك، صيانة وقائية، إصلاح مخطط، أو تجميل." analogy="مثل شدة الحالة الطبية اليوم: النزيف الحاد يأخذ الدرجة القصوى، بينما الفحص الروتيني يأخذ درجة أقل." />.** هذه الدرجة **متغيرة** حسب كل تذكرة جديدة. خطر السلامة أو البيئة يأخذ `10`، والتوقف الإنتاجي الوشيك `9`، والصيانة الوقائية أو التنبؤية (`PM/PdM`) تأخذ `8`، والتصحيحية المخططة `6`، والتحسينات الهندسية غير الملحة `4`، والأعمال التجميلية والدهان `1–3`.
+
+<Callout type="warn">
+**فخ كلاسيكي في امتحان CMRP:** يخلط بعض المهندسين بين سعر المعدة وحرجيتها. مروحة عادم صغيرة سعرها بضع مئات من الدولارات داخل غرفة الخوادم الرئيسية قد تحمل `ECR = 8` أو `9` لأن تعطلها يوقف شبكة الإنتاج وأنظمة الفوترة بأكملها. الحرجية تُقاس دائماً **بعواقب الفشل** لا بثمن الشراء أو الحجم الفيزيائي.
+</Callout>
+
+<RimeMatrixHeatmapVisual client:visible lang="ar" />
+
+انظر كيف تكشف المصفوفة الحرارية (10×10) الفئات الأربع القياسية التي تحكم قرارات غرفة التخطيط:
+
+<Infographic
+  title="فئات أولوية مؤشر RIME"
+  cols={4}
+  items={[
+    { title: 'P1: 75 – 100', detail: 'طوارئ حتمية — تدخل فوري ويجوز كسر الجدول الأسبوعي.', icon: '🚨', color: 'rose' },
+    { title: 'P2: 50 – 74', detail: 'أولوية عليا / عاجل — تُدرج في خطة الأسبوع القادم.', icon: '⚡', color: 'amber' },
+    { title: 'P3: 25 – 49', detail: 'أولوية مجدولة — تُخطط وتُنفذ خلال أسبوعين إلى 4 أسابيع.', icon: '📅', color: 'brand' },
+    { title: 'P4: 1 – 24', detail: 'تراكم / مؤجل — للعمرات الكبرى أو فائض ساعات الفريق.', icon: '🗂️', color: 'ink' },
+  ]}
+  caption="نطاقات RIME القياسية (75–100 / 50–74 / 25–49 / 1–24)؛ تضع بعض المراجع الكلاسيكية عتبة P1 عند 72 فأعلى (مثل 9×8)، والقاعدة واحدة: القيم العليا وحدها تبرر كسر الجدول."
+/>
+
+> **ملاحظة منهجية دقيقة:** تعتمد العديد من القوالب الصناعية الحديثة العتبات `75–100` للفئة `P1` و`50–74` للفئة `P2` و`25–49` للفئة `P3` و`1–24` للفئة `P4`، بينما تجعل بعض كتب الموثوقية الكلاسيكية عتبة الطوارئ عند `72` فأعلى لاستيعاب تذكرة `9 × 8 = 72`. عند التحضير لامتحان `CMRP`، ركّز على **المبدأ** الذي يفصل الحالات الحتمية عن المجدولة، وتحقق دائماً من العتبات المعتمدة في لائحة المصنع.
+
+### مثال مصنعي محلول بالأرقام
+
+لنفترض أن مصنعاً كيميائياً يواجه خمس تذاكر مختلفة في الأسبوع نفسه. كيف يصنّفها المخطط بحساب سريع لا يستغرق دقيقة؟
+
+| رمز الأصل | وصف الطلب | `ECR` | `WCR` | `RIME` | الفئة والقرار |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `PSV-01` | صمام أمان الغلاية معطل (خطر انفجار) | 10 | 10 | **100** | `P1` — إيقاف آمن وتدخل فوري |
+| `BLR-P101` | طلمبة تغذية الغلاية (توقف وشيك) | 9 | 9 | **81** | `P1` — أولوية حتمية لكسر الجدول |
+| `PKG-CV04` | صيانة وقائية لسير خط التعبئة | 8 | 8 | **64** | `P2` — جدولة في الأسبوع القادم |
+| `CHL-V09` | معايرة صمام مياه مبردة مساعد | 6 | 6 | **36** | `P3` — تخطيط وجدولة خلال 2–4 أسابيع |
+| `ADM-AC02` | دهان ولمسة تجميلية لتكييف مكتب | 2 | 3 | **6** | `P4` — تأجيل لفائض العمالة أو العمرة |
+
+لاحظ كيف يوازن `RIME` بين الأصول والمهام: صيانة وقائية على معدة حرجة (`8 × 8 = 64`) تتفوق بوضوح على إصلاح تصحيحي لمعدة مساعدة (`6 × 6 = 36`)، مما يمنع تآكل الصيانة الوقائية لحساب الأعطال الصغيرة المتكررة.
+
+<RIMECalculator client:load lang="ar" />
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="ما الدرجة الصحيحة لصيانة وقائية دورية (WCR = 8) على خط تعبئة خانق رئيسي (ECR = 8)، وما فئة الأولوية؟"
+  hint="احسب حاصل ضرب ECR × WCR ثم طابقه مع النطاقات القياسية الأربع."
+  options={[
+    {
+      label: 'RIME = 16 (الفئة P4 — يُؤجل للعمرة السنوية).',
+      isCorrect: false,
+      feedback: 'هذا خطأ جمع (8 + 8 = 16) بدل الضرب. مؤشر RIME يستخدم الضرب دائماً.',
+    },
+    {
+      label: 'RIME = 64 (الفئة P2 — يُدرج في خطة الأسبوع القادم دون تأجيل).',
+      isCorrect: true,
+      feedback: 'صحيح! 8 × 8 = 64 تقع في قلب الفئة P2 (50–74)، فتحمي الصيانة الوقائية للمعدة الخانقة.',
+    },
+    {
+      label: 'RIME = 96 (الفئة P1 — يكسر الجدول الأسبوعي فوراً).',
+      isCorrect: false,
+      feedback: 'النتيجة الحسابية لـ 8 × 8 هي 64 وليست 96؛ الفئة P1 مخصصة للحالات الأعلى خطورة.',
+    },
+  ]}
+/>
+
+## 4. بوابة كسر الجدول الأسبوعي: متى يُسمح باقتحام الأسبوع المجمَّد؟
+
+في التخطيط الاحترافي، يُغلق الجدول الأسبوعي (`Sun → Thu`) قبل بداية الأسبوع وتُحجز فيه 100% من ساعات الفريق الصافية مع حزم عمل مُجهَّزة بالكامل (`Kitted`). هذا الالتزام يسمى **الجدول المجمَّد (Frozen Schedule)**. لكن في العالم الواقعي، تقع طوارئ لا تنتظر يوم الأحد القادم. فمتى نسمح لما يُعرف بـ<TermDecoder client:load lang="ar" term="Break-in Work" fullName="Break-in / Schedule Breaker Work" plain="عمل طارئ غير مخطط يقتحم الجدول الأسبوعي أثناء تنفيذه ويجبر الفريق على إزاحة مهمة مجدولة بالفعل." analogy="مثل سيارة إسعاف تطلب إخلاء مسار سريع؛ مسموح لها بذلك لإنقاذ حياة فقط، لا لتوصيل طلبات سريعة." /> بأن يكسر الأسبوع؟
+
+القاعدة الصارمة التي تجمع عليها معايير `SMRP` و`Nyman & Levitt` واضحة وبسيطة: **لا يُكسر الجدول الأسبوعي المجمَّد إلا عند تحقق أحد شرطين رئيسيين فقط:**
+
+1. **خطر داهم على السلامة أو البيئة (`Safety / Environmental Hazard`):** مثل تسريب غاز سام أو بخار حار يهدد العاملين أو تعطل صمام أمان غلاية.
+2. **توقف كامل أو خسارة إنتاج مباشرة على معدة خانقة (`Bottleneck Halt`):** حيث تتجاوز تكلفة التوقف لكل ساعة تكلفة إزاحة المهمة المجدولة بأضعاف مضاعفة.
+
+<RimeBreakInGateVisual client:visible lang="ar" />
+
+ولضمان عدم تحول كل مكالمة عاجلة إلى «حالة طوارئ مزيفة»، تُطبّق المصانع العالمية أربعة ضوابط حوكمة عند كل كسر جدول:
+
+- **توقيع مشترك موثَّق:** يوقّع مدير الصيانة (أو من ينوب عنه) مع مدير التشغيل محضر كسر الجدول يوضّح السبب ودرجة `RIME`.
+- **تحديد المهمة المُزاحة علناً:** كل ساعة تُستهلك في عمل دخيل داخل أسبوع مجمَّد بنسبة 100% تعني خروج مهمة أخرى من الجدول. يجب تسمية تلك المهمة وترحيلها رسمياً إلى خطة الأسبوع القادم (`W+1`).
+- **حظر التسلل الصامت:** يُمنع إضافة أي تعديلات أو مهام جانبية على رقم أمر الطوارئ نفسه، لأن ذلك يضخّم مؤشر **نسبة الطوارئ (Emergency %)** ويشوّه التكلفة الحقيقية للأصل.
+- **مراجعة أسبوعية للانحراف:** تُعرض جميع الأعمال الدخيلة في اجتماع الالتزام بالجدول الأسبوعي لتصحيح الأسباب الجذرية ومنع تكرارها.
+
+<Callout type="example">
+**تطبيق ميداني (مصنع تغليف ومشروبات):** خلال أسبوع مجمَّد بجدول `PM-102` و`CBM-204` و`WO-408`، ورد بلاغان يوم الثلاثاء: توقف سير التعبئة الخانق (`BRK-02` بدرجة `RIME = 84` وخسارة تفوق `20,000` دولار/ساعة)، وطلب عاجل من مكتب إداري (`BRK-03` بدرجة `RIME = 12`). القرار المؤسسي واضح: يُسمح للسير بكسر جدول الثلاثاء فوراً مع ترحيل `WO-408` إلى الأسبوع القادم، بينما يُوجَّه طلب المكتب بأدب إلى صينية `W+1` دون تمزيق الجدول.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="اقتحم الجدول الأسبوعي المجمّد يوم الثلاثاء بلاغ توقف كامل للمعدة الخانقة (RIME = 84). ما الخطوة الإدارية الإلزامية المصاحبة لإدخال هذا العمل؟"
+  hint="تذكّر قانون حفظ الساعات: الجدول مجمّد بنسبة 100% من ساعات الفريق الصافية."
+  options={[
+    {
+      label: 'توثيق الموافقة المشتركة وتسمية المهمة المجدولة المُزاحة لترحيلها إلى الأسبوع القادم.',
+      isCorrect: true,
+      feedback: 'ممتاز! هذا يحفظ صدق مؤشر الالتزام بالجدول ويمنع ضياع الصيانة الوقائية التي أُزيحت.',
+    },
+    {
+      label: 'دمج ساعات الإصلاح داخل أمر شغل وقائي مفتوح حتى لا تنخفض نسبة الالتزام بالجدول.',
+      isCorrect: false,
+      feedback: 'إخفاء الأعمال الدخيلة داخل أوامر أخرى يزوّر مؤشرات SMRP ويدمر تحليل الموثوقية.',
+    },
+    {
+      label: 'إلغاء المهمة المجدولة نهائياً وعدم متابعتها لأن الطارئ أهم.',
+      isCorrect: false,
+      feedback: 'إلغاء الصيانة الوقائية المخططة يخلق دورة فشل متكررة تولّد المزيد من الطوارئ لاحقاً.',
+    },
+  ]}
+/>
+
+## 5. قياس التراكم الجاهز بأسابيع العمالة (Crew-Weeks Backlog)
+
+عندما يسأل أحد المديرين: «كم لدينا من أعمال متراكمة؟» فإن الإجابة بـ«لدينا 340 أمر شغل مفتوحاً» **إجابة مضلّلة هندسياً**. قد تكون 300 تذكرة منها لا تتجاوز ساعة عمل واحدة، بينما قد تستهلك 10 تذاكر عمرات ثقيلة أشهراً كاملة. لذلك تفرض معايير `SMRP` قياس <TermDecoder client:load lang="ar" term="Backlog" fullName="Ready-to-Schedule Maintenance Backlog" plain="إجمالي ساعات أوامر الشغل المعتمدة والمخططة الجاهزة للتنفيذ فوراً (بالقطع والتصاريح)، مقسوماً على الطاقة الأسبوعية الصافية للفريق." analogy="مثل مخزون الوقود في خزان السيارة: نقيسه بالمسافة أو الأسابيع التي يكفيها، لا بعدد القطرات." /> بوحدة **أسابيع العمالة (`Crew-Weeks`)**:
+
+`Backlog (Weeks) = Ready Backlog Hours ÷ (Crew Size × Net Available Hours / Tech / Week)`
+
+ولكي يكون الحساب دقيقاً، يجب الانتباه إلى **تفصيلتين حاسمتين في امتحان CMRP**:
+
+1. **البسط (Ready Backlog فقط):** يُحسب فقط العمل المعتمد والمخطط بالكامل والمجهَّز بقطع الغيار والتصاريح (`Ready-to-Schedule`). لا تدمج فيه التذاكر المعلقة بانتظار قطع غيار من الموردين أو بانتظار دراسة هندسية؛ بل افصل بين **التراكم الكلي (Total Backlog)** و**التراكم الجاهز (Ready Backlog)**.
+2. **المقام (الساعات الصافية Net Hours):** لا نضرب عدد الفنيين في 40 ساعة خام؛ لأن جزءاً من الأسبوع يذهب إلى الإجازات، التدريب، الاجتماعات، والاحتياطي المخصص للطوارئ. عادةً تتراوح الساعات الصافية القابلة للجدولة بين **30 و34 ساعة** لكل فني أسبوعياً (متوسط عملي شائع: **32 ساعة**).
+
+### مثال حسابي كامل خطوة بخطوة
+
+في مصنع ألبان يضم **10 فنيين** ميكانيكا، تبلغ الساعات الصافية القابلة للجدولة لكل فني **32 ساعة/أسبوع**، وتبلغ ساعات أوامر الشغل المخططة والجاهزة في نظام `CMMS` ما مجموعه **1,120 ساعة عمل**:
+
+- **الطاقة الأسبوعية الصافية للفريق:** `10 × 32 = 320 ساعة/أسبوع`.
+- **التراكم الجاهز بأسابيع العمالة:** `1,120 ÷ 320 = 3.5 أسابيع عمالة`.
+
+تقع النتيجة (`3.5 أسابيع`) في قلب النطاق العالمي المثالي، بينما يُظهر مقياس رفّ الجداول الأسبوعية كيف يغيّر أي انحراف في الساعات الجاهزة أو حجم الطاقم أو الطاقة الصافية موقع المصنع بين مناطق التوازن والاختناق:
+
+<RimeBacklogWeeksVisual client:visible lang="ar" />
+
+توضح معايير **SMRP** و**Nyman & Levitt** أربع مناطق لتفسير رقم التراكم الجاهز:
+
+- **أقل من أسبوعين (منخفض / جائع للتخطيط):** إنذار خطر وليس نجاحاً! يعني فائض عمالة (عمالة عاطلة أو منخفضة الإنتاجية)، أو ضعف رصد وتخطيط مسبق، أو تنفيذ أعمال كثيرة خارج نظام `CMMS`.
+- **من 2 إلى 4 أسابيع (النطاق العالمي المثالي):** مستوى التوازن الذهبي (`World-Class Ready Backlog`). يمنح المجدول رؤية مستقبلية مريحة لتنسيق نوافذ الإنتاج وتجهيز القطع دون انتظار.
+- **من 4 إلى 6 أسابيع (هامش مقبول مع مراقبة):** يظل داخل الحدود الصحية العليا لكنه يستوجب متابعة اتجاه المنحنى؛ فإذا استمر في الصعود أسبوعياً فقد يحتاج الفريق إلى رفع كفاءة التخطيط أو دعم مؤقت بمقاولين.
+- **أكثر من 6 أسابيع (تراكم خطر / مختنق):** تتقادم أوامر الشغل المخططة وتتحول العيوب الصغيرة إلى أعطال مفاجئة، فتتصاعد ضغوط الصوت الأعلى ويفقد الموظفون الثقة في جدول الصيانة.
+
+<Callout type="tip">
+**القاعدة الذهبية لنسبة العمل الاستباقي في مصانع النخبة:** تستهدف المنشآت المرجعية (`SMRP Best Practice`) تنفيذ **80% إلى 85%** من أعمالها بصيغة استباقية ومخططة (`PM / PdM / Planned Corrective`)، وحصر الطوارئ التفاعلية في **أقل من 15% إلى 20%**. نظام `RIME` وبوابة التراكم الصحي هما الأداتان اللتان تجعلان هذا الهدف قابلاً للتحقق فعلياً.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="يضم قسم الكهرباء 8 فنيين، ومتوسط الساعات الصافية القابلة للجدولة 30 ساعة لكل فني أسبوعياً، ويبلغ التراكم الجاهز 1,680 ساعة عمل. ماذا تشير النتيجة؟"
+  hint="احسب الطاقة الأسبوعية الصافية أولاً: 8 × 30."
+  options={[
+    {
+      label: '7.0 أسابيع عمالة — تراكم خطر فوق 6 أسابيع يستدعي تدخلاً لإعادة التوازن.',
+      isCorrect: true,
+      feedback: 'حساب دقيق! 1,680 ÷ (8 × 30) = 1,680 ÷ 240 = 7.0 أسابيع، وهو يتجاوز السقف الصحي البالغ 6 أسابيع.',
+    },
+    {
+      label: '5.25 أسابيع عمالة — ضمن النطاق المقبول تماماً.',
+      isCorrect: false,
+      feedback: 'هذا الرقم ينتج عن القسمة على 40 ساعة خام (320 ساعة/أسبوع) وليس الساعات الصافية (240 ساعة/أسبوع).',
+    },
+    {
+      label: '2.1 أسابيع عمالة — في النطاق العالمي المثالي.',
+      isCorrect: false,
+      feedback: 'راجع حاصل ضرب المقام (8 × 30 = 240) قبل قسمة 1,680 عليه.',
+    },
+  ]}
+/>
+
+## 6. التراكم الكلي مقابل التراكم الجاهز: أين تختبئ الساعات الميتة؟
+
+أحد أكثر الأسباب شيوعاً لارتباك غرف التخطيط في المصانع الكبرى هو عرض رقم واحد مبهم اسمه «التراكم» دون تفكيكه إلى طبقاته الفعلية. فإذا كان إجمالي أوامر الشغل المفتوحة في `CMMS` يعادل `14` أسبوعاً، فقد يظن المدير أن الورشة تغرق في العجز، بينما يكشف التدقيق أن `10` أسابيع منها عالقة بانتظار عروض أسعار أو قطع غيار طويلة التوريد (`Long-Lead Spares`)، وأن التراكم الجاهز الفعلي لا يتجاوز `4` أسابيع فقط!
+
+تقسّم منهجية **Nyman & Levitt** ومعايير **SMRP** التراكم داخل `CMMS` إلى ثلاث سلال تشغيلية واضحة على منضدة المخطط:
+
+1. **تراكم بانتظار التخطيط (`Awaiting Planning`):** أوامر شغل اعتُمدت عند بوابة الفرز لكنها لم تُكتب خطواتها ولم تُقدَّر ساعاتها بعد. هذه السلة تقيس **عبء المخطط** لا عبء الفنيين.
+2. **تراكم بانتظار المواد أو النافذة (`Awaiting Parts / Outage Window`):** أوامر شغل مُخطَّطة بالكامل لكنها محجوزة بسبب انتظار قطعة غيار من المورد أو انتظار توقف فصلي للمعدة (`Scheduled Shutdown`). وضعها داخل جدول الأسبوع القادم خطأ قاتل يدمّر التزام الجدول ويُرسل الفنيين إلى الموقع بأيدٍ فارغة.
+3. **التراكم الجاهز للجدولة (`Ready-to-Schedule Backlog`):** أوامر مكتملة التخطيط والتصاريح وقطع الغيار المحجوزة (`Kitted`). **هذه السلة وحدها** هي التي تدخل في بسط معادلة `Crew-Weeks` وتغذّي اجتماع الجدولة الأسبوعية.
+
+تُساعد هذه التفرقة أيضاً في **تطهير التراكم (`Backlog Scrubbing`)** شهرياً: كل أمر شغل في سلة الانتظار تجاوز عمره ستة أشهر دون تنفيذ يُعاد فحصه أمام الصيانة والإنتاج معاً؛ هل لا يزال العطل قائماً؟ هل تغيّر ترتيب `RIME`؟ أم ينبغي دمجه في خطة العمرة السنوية أو إغلاقه رسمياً؟
+
+### كيف تتكامل حوكمة `ECR` مع فرق الموثوقية؟
+
+رغم أن `RIME` يعمل آلياً بمجرد اعتماد قيم `ECR` و`WCR`، فإن دقته تعتمد على نظافة سجل الأصول في الخلفية. لذلك تفرض الممارسات القياسية مراجعة مصفوفة `ECR` مع فريق الموثوقية والإنتاج **مرة واحدة سنوياً** أو عقب أي تعديل هندسي كبير (مثل إضافة مضخة احتياطية `Standby Pump` تخفّض حرجية المضخة الأولى، أو زيادة الطاقة الإنتاجية لخط التعبئة). وتُوثَّق أسباب أي تعديل داخل النظام حتى لا تتحول قائمة الحرجية نفسها إلى ساحة تفاوض جديدة.
+
+## 7. كيف يختبرك امتحان CMRP؟ أربعة فخاخ متكررة
+
+تأتي أسئلة المجال الثالث (**Work Management**) في امتحان `CMRP` عادةً في صورة سيناريوهات تشغيلية تختبر انضباطك المهني لا حفظك للتعريفات. إليك أكثر أربعة فخاخ تكراراً:
+
+1. **فخ «التراكم الصفري إنجاز عظيم»:** عندما يعرض السؤال مديراً يفتخر بهبوط التراكم الجاهز إلى `0.3` أسبوع، اختر فوراً الإجابة التي تشخّصه كعلامة **فائض عمالة أو عمل غير مسجل في CMMS أو غياب تخطيط**.
+2. **فخ «حجم المعدة وسعرها»:** في حساب `ECR`، لا تنخدع برخص ثمن مروحة أو حساس أو صمام صغير؛ إذا كان توقفه يوقف غرفة خوادم أو خط إنتاج خانقاً فحرجيته مرتفعة.
+3. **فخ «خلط الإلحاح بالأولوية»:** ارتفاع صوت المشرف أو طلب مكتب إداري لا يرفع درجة `WCR` أبداً؛ المسموح به لكسر الجدول المجمَّد هو خطر السلامة/البيئة أو التوقف الكامل للمعدة الخانقة فقط.
+4. **فخ «تجميع الأعمال غير المخططة داخل التراكم الجاهز»:** تذكّر دائماً التفريق بين <TermDecoder client:load lang="ar" term="Total Backlog" fullName="Total vs. Ready Backlog" plain="التراكم الكلي يشمل كل أمر مفتوح حتى لو لم تتوفر قطعه بعد، بينما التراكم الجاهز يقتصر على الأوامر المكتملة التخطيط والقطع والجاهزة للجدولة فوراً." analogy="مثل فرق عدد المسافرين في المطار كله عن عدد الركاب الذين يحملون بطاقة الصعود ويقفون عند البوابة." />.
 
 </LangSection>
 
@@ -135,89 +330,280 @@ import { quizCmrp42 } from '../../../data/quiz/cmrp/quiz-cmrp-4-2';
   variant="start"
   lang="en"
   stepLabel="STEP 11 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — Continuing from 4.1"
-  headline="At the screening gate, how do numbers beat politics and the loudest voice?"
-  body="Fifty requests hit your desk at once. The RIME index replaces shouting with one objective score!"
-  question="Main boiler pump PM (9 × 8) vs office AC paint touch-up (2 × 3) — which wins?"
+  eyebrow="Where We Stand in the Story — Continuing from Lesson 4.1"
+  headline="The work request is logged in the CMMS… now fifty tickets land on the planning desk at once"
+  body="In Lesson 4.1 we mapped the full work order lifecycle and the strict boundary separating Planner, Scheduler, and Supervisor. Yet before a planner builds a single job package or reserves one spare part, every ticket must clear the screening and prioritization gate. This is where plant fairness is tested: do jobs enter by true engineering risk or by who shouts the loudest?"
+  question="A critical boiler feedwater pump ticket arrives at the same moment as an urgent call to touch up an executive office AC. Which neutral number settles priority in ten seconds?"
 />
 
-## 1. Beating <TermDecoder client:load lang="en" term="Loudest Voice Syndrome" fullName="Loudest Voice Syndrome" plain="Letting shouting supervisors dictate maintenance priorities instead of actual risk." analogy="Someone skipping the ER line just by yelling loudest." /> with <TermDecoder client:load lang="en" term="RIME" fullName="Ranking Index for Maintenance Expenditures" plain="Objective priority score from 1 to 100: Asset Criticality (1–10) × Work Class (1–10)." analogy="A fair triage score for work orders." />
+## 1. Before the Plant: Why the Maintenance Desk Works Like an ER Triage Bay
+
+Picture a busy university hospital emergency room on a weekday morning. Fifty patients walk through the intake doors in the first hour: one arrives with life-threatening bleeding, another with a suspected fracture, and a third stands at the back with a mild headache shouting that he knows the hospital director. Without an objective medical **triage** score measuring real clinical severity before entering treatment, the loudest visitor would jump the queue while the critical patient waits in the corridor.
+
+The exact same failure mode plays out daily inside plants that lack a unified prioritization standard. Reliability practitioners call this pathology <TermDecoder client:load lang="en" term="Loudest Voice Syndrome" fullName="The Loudest Voice Syndrome" plain="An organizational failure where work orders execute based on the loudest supervisor or highest-ranking manager rather than real asset risk or financial consequence." analogy="Like a patient jumping to the front of the ER line simply by yelling louder than everyone else." />. The damage goes far beyond office politics: scarce craft hours leak into low-value convenience jobs while critical assets degrade quietly until they suffer sudden breakdowns.
+
+Both **Nyman & Levitt** and **Smith** emphasize in maintenance planning and scheduling literature that without a transparent, mutually agreed numeric rule between Maintenance and Operations, every morning turns into personal negotiation. A calm shift supervisor reporting bearing vibration on a bottleneck conveyor gets pushed down the list, while an angry executive pulls technicians immediately to adjust office cooling. Within months, Operations loses trust in the `CMMS` and retreats to verbal radio calls and text messages—erasing asset failure history and making reliability analysis impossible.
 
 <RimeLoudestVoiceVisual client:visible lang="en" />
 
-## 2. Four priority tiers
+Compare how dramatically the queue flips across four real plant tickets:
+
+- **`WO-4081` (Main boiler feedwater pump `BLR-P101`):** High asset criticality (`9`) paired with imminent mandatory work (`9`) yields **`81`**.
+- **`WO-4087` (Bottleneck conveyor bearing `PKG-CV04`):** Critical line (`8`) with a predictive vibration task (`8`) yields **`64`**.
+- **`WO-4092` (Auxiliary chilled-water valve `CHL-V09`):** Medium asset criticality (`6`) with planned corrective work (`6`) yields **`36`**.
+- **`WO-4099` (Executive office AC `ADM-AC02`):** Low asset criticality (`2`) with cosmetic touch-up (`3`) yields **`6`**.
+
+When the loudest voice rules, ticket **`6`** steals slot #1 and pushes the **`81`** boiler pump down to #3. Under objective triage, every ticket lands automatically where its engineering risk dictates, and unjustified queue jumps are blocked cleanly with zero personal confrontation.
+
+<Callout type="myth">
+**Common Plant Myth:** “Responding instantly to every executive request keeps leadership happy with Maintenance.” What `SMRP` benchmarks reveal is the exact opposite: every non-critical ticket that jumps the line displaces critical preventive work, and weeks later the boiler or bottling line goes down in front of the very same executive who then faults Maintenance for costly downtime.
+</Callout>
+
+## 2. The Morning Screening Desk: Four Trays That Filter 50 Requests in 15 Minutes
+
+Before calculating a single priority score, recognize that not every request entering the `CMMS` inbox deserves to become a formal work order (`WO`). In disciplined plants, the Planner and an Operations representative hold a crisp **15-minute morning meeting** known as <TermDecoder client:load lang="en" term="Gatekeeping" fullName="Work Screening & Gatekeeping" plain="A daily Maintenance–Operations filter that stops noise, duplicates, and low-value wishes from flooding the planning desk." analogy="Like a mailroom sorting desk separating official invoices from flyers and duplicate letters before anything hits the director's desk." />.
+
+Why does this short daily ritual matter so much? Leaving the intake funnel unfiltered creates **phantom backlog**. When planners drown inside fifty raw tickets—half of which are duplicates or cosmetic wishes—job-package quality collapses, parts staging lags behind, and technician wait times at the storeroom surge.
+
+<RimeTriageFlowVisual client:visible lang="en" />
+
+In a typical industrial morning, **50 incoming work requests (`WR`)** hit the inbox and are sorted cleanly across four magnetic trays:
+
+1. **Reject / Cancel (`14 tickets` / `28%`):** Non-value cosmetic wishes or items outside maintenance scope. The non-negotiable rule is **never delete silently**: log the rejection reason inside the `CMMS` and notify the requester transparently so Operations retains trust in the reporting channel.
+2. **Duplicate Merge (`11 tickets` / `22%`):** Three shift operators reporting the same seal leak on pump `P-104`. Link every duplicate to the open parent `WO` and preserve requester notifications so planners never plan the same defect twice or issue duplicate spare parts.
+3. **Operator / Quick Fix (`13 tickets` / `26%`):** Minor tasks taking under 30 minutes without engineering planning needs, such as tightening a guard bolt or clearing a strainer. Route these to **Operator Care** or batch them into a standing **Minor Works** order instead of building full job packages for every trivial fix.
+4. **Authorized WO (`12 tickets` / `24%`):** Roughly one quarter of raw inbox volume survives screening, receives a funded `WO` number, cost-center authorization, and formal `RIME` score, and advances to the Planner's desk for full kitting and job-plan preparation.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Three morning-shift operators submit three separate work requests for the same oil leak on the main air compressor. What is the right action during morning screening?"
+  hint="Think about what duplicate work orders do to backlog accuracy and spare-parts staging."
+  options={[
+    {
+      label: 'Authorize three separate WOs so technicians treat the leak as urgent.',
+      isCorrect: false,
+      feedback: 'Duplicate WOs inflate phantom backlog and risk triple-planning and duplicate parts issues for one defect.',
+    },
+    {
+      label: 'Merge the two duplicate requests into the parent WO and retain notification links for all three reporters.',
+      isCorrect: true,
+      feedback: 'Exactly right. Merging protects backlog integrity while keeping Operations informed at closure.',
+    },
+    {
+      label: 'Delete the two extra tickets silently without notifying the operators.',
+      isCorrect: false,
+      feedback: 'Silent deletion erodes Operations trust in the CMMS and drives teams back to verbal requests.',
+    },
+  ]}
+/>
+
+<Callout type="tip">
+**The 15-Minute Rule:** If any single ticket takes longer than three minutes to debate, park it for a brief post-meeting field walkdown by the Planner so the remaining forty-nine requests keep moving through the gate on schedule.
+</Callout>
+
+## 3. The Objective RIME Equation: Turning Politics Into a Score From 1 to 100
+
+Once an authorized ticket passes the morning gate, it needs a priority number nobody can argue with. That is the role of <TermDecoder client:load lang="en" term="RIME" fullName="Ranking Index for Maintenance Expenditures" plain="An objective 1-to-100 prioritization score multiplying Equipment Criticality by Work Class Rating." analogy="Like a dual triage matrix that scores patient importance first and current injury severity second." />, documented by **Nyman & Levitt** as one of the fairest and most defensible prioritization frameworks in industrial maintenance.
+
+The formula multiplies two independent dimensions that must never be conflated:
+
+`RIME = ECR × WCR`
+
+- **Dimension 1 — <TermDecoder client:load lang="en" term="ECR" fullName="Equipment Criticality Rating" plain="A 1–10 score reflecting strategic asset importance and failure consequences for safety, environment, throughput, and quality." analogy="Like ranking organ criticality in the body: the heart outranks a fingernail regardless of symptom size." />.** This rating stays **relatively fixed** inside the asset register and is reviewed annually or after process changes. Single-point bottlenecks with no redundancy score `9–10`, major Class A production assets score `7–8`, auxiliary utilities score `4–6`, and secondary office fixtures score `1–3`.
+- **Dimension 2 — <TermDecoder client:load lang="en" term="WCR" fullName="Work Class Rating" plain="A 1–10 score defining the engineering nature of the current ticket: imminent safety risk, pending stoppage, PM/PdM, planned corrective, or cosmetic." analogy="Like current symptom severity: active bleeding earns top score, while a routine checkup scores lower." />.** This rating **changes per work order**. Imminent safety or environmental hazards score `10`, imminent production halts score `9`, preventive or predictive tasks (`PM/PdM`) score `8`, planned corrective repairs score `6`, non-urgent engineering improvements score `4`, and cosmetic paint or touch-ups score `1–3`.
+
+<Callout type="warn">
+**Classic CMRP Exam Trap:** Never tie equipment criticality to purchase price or physical size. A small, inexpensive exhaust fan inside the plant's main Server Room can rightfully carry `ECR = 8` or `9` because losing cooling shuts down the entire plant network, MES, and billing operations. Criticality always measures **consequence of failure**.
+</Callout>
+
+<RimeMatrixHeatmapVisual client:visible lang="en" />
+
+The 10×10 heatmap divides every possible score into four actionable planning tiers:
 
 <Infographic
-  title="RIME priority tiers"
+  title="RIME Priority Tiers"
   cols={4}
   items={[
-    { title: '≥ 72', detail: 'Mandatory emergency — breaking the schedule is allowed.', icon: '🚨', color: 'rose' },
-    { title: '48 – 71', detail: 'Top priority — next week\'s plan.', icon: '⚡', color: 'amber' },
-    { title: '24 – 47', detail: 'Medium — scheduled within weeks.', icon: '📅', color: 'brand' },
-    { title: '< 24', detail: 'Cosmetic — deferred to major overhauls.', icon: '🪞', color: 'ink' },
+    { title: 'P1: 75 – 100', detail: 'Mandatory emergency — immediate dispatch; break-in permitted.', icon: '🚨', color: 'rose' },
+    { title: 'P2: 50 – 74', detail: 'Urgent / high priority — locked into next week’s plan.', icon: '⚡', color: 'amber' },
+    { title: 'P3: 25 – 49', detail: 'Scheduled priority — planned and executed in 2–4 weeks.', icon: '📅', color: 'brand' },
+    { title: 'P4: 1 – 24', detail: 'Backlog / defer — major outages or slack labor capacity.', icon: '🗂️', color: 'ink' },
   ]}
-  caption="Objective score protecting the schedule."
+  caption="Standard RIME bands (75–100 / 50–74 / 25–49 / 1–24). Some classic texts place P1 at 72 or higher (capturing 9×8); either way, only top-tier emergencies break a frozen schedule."
 />
+
+> **Methodological Note:** Many modern industrial templates assign `75–100` to `P1`, `50–74` to `P2`, `25–49` to `P3`, and `1–24` to `P4`, whereas some classic reliability texts set the emergency threshold at `72` or higher to capture `9 × 8 = 72`. For the `CMRP` exam, focus on the **governing principle** separating mandatory emergencies from scheduled backlog, and always align with your plant's documented rating sheet.
+
+### Worked Plant Example
+
+Suppose five work orders reach the planning desk of a chemical facility during the same week. Here is how RIME classifies them in under a minute:
+
+| Asset Tag | Ticket Description | `ECR` | `WCR` | `RIME` | Tier & Decision |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `PSV-01` | Boiler PSV relief valve stuck (rupture risk) | 10 | 10 | **100** | `P1` — Safe shutdown & immediate dispatch |
+| `BLR-P101` | Boiler feedwater pump (imminent halt) | 9 | 9 | **81** | `P1` — Mandatory break-in allowed |
+| `PKG-CV04` | Bottleneck conveyor PM route | 8 | 8 | **64** | `P2` — Lock into next week's schedule |
+| `CHL-V09` | Auxiliary chilled-water valve calibration | 6 | 6 | **36** | `P3` — Plan & execute in 2–4 weeks |
+| `ADM-AC02` | Office AC cosmetic paint touch-up | 2 | 3 | **6** | `P4` — Defer to slack labor or outage |
+
+Notice how multiplication protects proactive work: a preventive task on a critical bottleneck (`8 × 8 = 64`) cleanly outranks a routine corrective repair on an auxiliary utility (`6 × 6 = 36`), stopping small breakdowns from cannibalizing preventive discipline.
+
+<RIMECalculator client:load lang="en" />
 
 <QuickCheck
   client:load
   lang="en"
-  question="An executive demands pulling techs off a boiler pump (RIME 72) to fix an office AC (RIME 6). Best response?"
-  hint="Only true emergencies break the schedule!"
+  question="What is the exact RIME score and tier for a scheduled preventive task (WCR = 8) on a primary bottleneck packaging line (ECR = 8)?"
+  hint="Multiply ECR × WCR and map the product to the four standard bands."
   options={[
     {
-      label: 'Send techs to the office immediately.',
+      label: 'RIME = 16 (Tier P4 — defer to annual turnaround).',
       isCorrect: false,
-      feedback: 'That destroys schedule discipline and exposes critical assets!',
+      feedback: 'That adds 8 + 8 instead of multiplying. RIME always uses multiplication.',
     },
     {
-      label: 'Use objective RIME numbers and protect the schedule.',
+      label: 'RIME = 64 (Tier P2 — lock into next week’s plan without delay).',
       isCorrect: true,
-      feedback: 'Spot on! Numbers depersonalize priority decisions.',
+      feedback: 'Correct! 8 × 8 = 64 sits squarely inside P2 (50–74), safeguarding PM execution on critical lines.',
+    },
+    {
+      label: 'RIME = 96 (Tier P1 — break the current frozen schedule).',
+      isCorrect: false,
+      feedback: '8 × 8 equals 64, not 96; P1 is reserved for imminent safety or stoppage emergencies.',
     },
   ]}
 />
 
-## 3. Measuring <TermDecoder client:load lang="en" term="Backlog" fullName="Maintenance Backlog" plain="Ready, approved work waiting to be scheduled — measured in crew-weeks (healthy: 2 to 6 weeks)." analogy="Weeks of prepped work queued cleanly for your crew." />
+## 4. The Frozen-Schedule Break-In Gate: When May Emergent Work Interrupt the Week?
+
+In disciplined scheduling, the weekly board (`Sun → Thu`) is locked prior to the week at 100% of net available crew hours using fully **kitted** job packages. That commitment is the **frozen schedule**. Real plants still encounter sudden failures that cannot wait until next Sunday. When may <TermDecoder client:load lang="en" term="Break-in Work" fullName="Break-in / Schedule Breaker Work" plain="Unplanned emergent work that interrupts the active frozen weekly schedule and displaces a previously planned task." analogy="Like an ambulance clearing the express lane: authorized strictly to save lives, never for routine deliveries." /> legitimately break the board?
+
+Both `SMRP` and `Nyman & Levitt` narrow the gate to **exactly two legitimate conditions**:
+
+1. **Imminent Safety or Environmental Risk:** Hazardous gas leaks, hot steam releases threatening personnel, or failed pressure-relief devices.
+2. **Full Stoppage on a Bottleneck Asset:** Active throughput loss where every hour of downtime costs multiples more than displacing a scheduled job.
+
+<RimeBreakInGateVisual client:visible lang="en" />
+
+To stop every loud phone call from masquerading as an emergency, high-reliability plants enforce four break-in governance controls:
+
+- **Documented Joint Sign-Off:** Maintenance leadership and Operations co-sign the break-in authorization record stating the trigger and `RIME` score.
+- **Named Displaced Task:** On a 100%-loaded frozen board, every hour spent on a break-in pushes one scheduled hour off the week. Name that displaced job openly and move it cleanly to next week (`W+1`).
+- **No Scope Creep on Emergency Orders:** Never tack extra wish-list tasks onto an active emergency `WO`; doing so inflates the **Emergency %** KPI and corrupts asset cost histories.
+- **Weekly Root-Cause Review:** Audit every break-in during the weekly schedule-compliance meeting so chronic causes enter reliability analysis rather than repeating every Tuesday.
+
+<Callout type="example">
+**Field Application (Packaging & Beverage Plant):** During a frozen week holding `PM-102`, `CBM-204`, and `WO-408`, two Tuesday alerts arrive: a bottleneck conveyor halt (`BRK-02`, `RIME = 84`, losses exceeding `$20,000/hr`) and an urgent office comfort request (`BRK-03`, `RIME = 12`). Governance makes the call effortless: `BRK-02` breaks Tuesday's slot while `WO-408` transfers cleanly to `W+1`; `BRK-03` routes politely into next week's backlog tray without disturbing the crew.
+</Callout>
 
 <QuickCheck
   client:load
   lang="en"
-  question="Backlog dropped to 0.5 crew-weeks. Good news or warning?"
-  hint="Healthy target is 2 to 6 crew-weeks!"
+  question="A full stoppage on the plant bottleneck (RIME = 84) breaks Tuesday’s frozen schedule. Which administrative step is mandatory alongside dispatching the crew?"
+  hint="Remember the conservation of hours on a 100%-loaded weekly schedule."
   options={[
     {
-      label: 'Awesome — zero waiting work!',
-      isCorrect: false,
-      feedback: 'Below 2 weeks signals idle crew capacity or unlogged work!',
+      label: 'Record joint sign-off and name the displaced scheduled job so it transfers cleanly to next week.',
+      isCorrect: true,
+      feedback: 'Spot on! That keeps schedule compliance honest and ensures displaced preventive work is never forgotten.',
     },
     {
-      label: 'Warning — idle labor or missing planning pipeline.',
-      isCorrect: true,
-      feedback: 'Correct! Healthy backlog sits at 2–6 weeks.',
+      label: 'Charge the repair hours to an open PM order so schedule compliance stays high.',
+      isCorrect: false,
+      feedback: 'Hiding break-in work inside PM orders falsifies SMRP metrics and corrupts reliability data.',
+    },
+    {
+      label: 'Cancel the displaced scheduled job permanently because emergencies always override plans.',
+      isCorrect: false,
+      feedback: 'Deleting displaced PM work accelerates future equipment failures and traps the plant in firefighting.',
     },
   ]}
 />
 
+## 5. Measuring Ready Backlog in Crew-Weeks
+
+When an executive asks, “How much backlog do we have?” answering “340 open work orders” is **engineering nonsense**. Three hundred of those tickets might take one hour each, while ten heavy overhauls could consume months. That is why `SMRP` mandates measuring <TermDecoder client:load lang="en" term="Backlog" fullName="Ready-to-Schedule Maintenance Backlog" plain="Total hours of approved, fully planned, kitted work ready to execute immediately, divided by net weekly crew capacity." analogy="Like fuel in a car's tank: measure it in miles or weeks of range, never by counting drops." /> in **crew-weeks**:
+
+`Backlog (Weeks) = Ready Backlog Hours ÷ (Crew Size × Net Available Hours / Tech / Week)`
+
+Two critical details show up repeatedly on the `CMRP` exam:
+
+1. **Numerator (Ready Backlog Only):** Count only fully planned work orders with confirmed parts, permits, and steps (`Ready-to-Schedule`). Keep orders awaiting vendor delivery or engineering redesign separate so you track **Total Backlog** versus **Ready Backlog** cleanly.
+2. **Denominator (Net Schedulable Hours):** Never multiply headcount by 40 gross payroll hours. Subtract leave, training, meetings, and reactive allowance; net schedulable capacity typically sits between **30 and 34 hours** per technician per week (common benchmark: **32 hours**).
+
+### Worked Calculation Step by Step
+
+A dairy plant employs **10 mechanical technicians**, each delivering **32 net schedulable hours/week**, and carries **1,120 hours** of fully planned, ready-to-schedule work inside the `CMMS`:
+
+- **Net Weekly Crew Capacity:** `10 × 32 = 320 hours/week`.
+- **Ready Backlog in Crew-Weeks:** `1,120 ÷ 320 = 3.5 crew-weeks`.
+
+At `3.5 crew-weeks`, the plant sits directly inside the world-class sweet spot, and the weekly shelf gauge illustrates how shifts in ready hours, headcount, or net capacity move the shop between healthy balance and overload:
+
+<RimeBacklogWeeksVisual client:visible lang="en" />
+
+`SMRP` and **Nyman & Levitt** define four diagnostic bands for ready backlog:
+
+- **Below 2 weeks (Starved / Low):** A warning signal, never a trophy! It indicates overstaffed/idle labor, weak planning look-ahead, or unlogged work executed outside the `CMMS`.
+- **2 to 4 weeks (World-Class Target):** The optimal planning buffer. Schedulers can lock full weekly boards with Operations and stage parts cleanly without starving or overloading technicians.
+- **4 to 6 weeks (Acceptable / Watch):** Still within healthy upper tolerance, though an upward trend merits reviewing planner throughput or temporary contractor support.
+- **Above 6 weeks (Overloaded / Drowning):** Planned jobs age, small defects deteriorate into emergent breakdowns, and loudest-voice pressure escalates rapidly.
+
+<Callout type="tip">
+**World-Class Proactive Mix Benchmark:** Leading plants (`SMRP Best Practice`) execute **80% to 85%** of maintenance labor proactively (`PM / PdM / Planned Corrective`) while containing reactive emergencies **below 15% to 20%**. Disciplined `RIME` screening and healthy backlog buffers make that target achievable.
+</Callout>
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="An electrical shop has 8 technicians, 30 net schedulable hours per tech per week, and 1,680 hours of ready backlog. What does that indicate?"
+  hint="Compute net weekly crew capacity first: 8 × 30."
+  options={[
+    {
+      label: '7.0 crew-weeks — overloaded above the 6-week ceiling and requiring corrective action.',
+      isCorrect: true,
+      feedback: 'Exact math! 1,680 ÷ (8 × 30) = 1,680 ÷ 240 = 7.0 weeks, exceeding the 6-week healthy limit.',
+    },
+    {
+      label: '5.25 crew-weeks — safely inside the acceptable zone.',
+      isCorrect: false,
+      feedback: 'That error divides by 40 gross hours per tech (320 hrs/wk) instead of 30 net hours (240 hrs/wk).',
+    },
+    {
+      label: '2.1 crew-weeks — squarely inside the world-class target.',
+      isCorrect: false,
+      feedback: 'Recalculate the denominator (8 × 30 = 240) before dividing 1,680.',
+    },
+  ]}
+/>
+
+## 6. Total Backlog vs. Ready Backlog: Where Dead Hours Hide
+
+One of the most frequent sources of confusion inside large planning offices is reporting a single vague number called “backlog” without unpacking its layers. If total open work inside the `CMMS` equals `14` crew-weeks, leadership might panic that the shop is hopelessly understaffed—yet an audit reveals that `10` weeks sit frozen awaiting vendor quotes or long-lead spare parts, leaving only `4` crew-weeks of truly executable work.
+
+Both **Nyman & Levitt** and **SMRP** split the `CMMS` backlog into three distinct buckets on the Planner's desk:
+
+1. **Awaiting Planning:** Authorized work orders that cleared the morning screening gate but still lack job steps, permit notes, or hour estimates. This bucket measures **Planner workload**, not craft workload.
+2. **Awaiting Parts / Outage Window:** Fully planned work orders held strictly because a spare part is on vendor backorder or the asset requires a scheduled turnaround window (`Scheduled Shutdown`). Pushing these into next week's schedule is a fatal error that destroys schedule compliance and sends crews out empty-handed.
+3. **Ready-to-Schedule Backlog:** Fully planned, permitted, and **kitted** work orders ready to execute the moment the asset is released. **Only this bucket** belongs in the numerator of the `Crew-Weeks` formula and feeds the weekly scheduling meeting.
+
+That separation also drives monthly **Backlog Scrubbing**: every deferred work order older than six months is reviewed jointly by Maintenance and Operations. Does the defect still exist? Has its `RIME` score shifted? Should it be folded into the next turnaround or formally closed?
+
+### Keeping `ECR` Governance Honest With Reliability Teams
+
+Although `RIME` runs automatically once `ECR` and `WCR` are assigned, its fairness depends on the integrity of the underlying asset register. Best-practice plants audit `ECR` ratings jointly with Reliability and Operations **once per year** or after any major process change—such as installing a redundant standby pump that lowers single-point criticality, or debottlenecking a packaging line to higher throughput. Every revision is logged inside the `CMMS` with its engineering rationale so the criticality sheet itself never becomes a back-door political battlefield.
+
+## 7. How CMRP Tests This Lesson: Four Recurring Exam Traps
+
+In **Pillar 3 (Work Management)**, `CMRP` exam items present realistic plant scenarios testing judgment rather than rote definitions. Watch for four recurring traps:
+
+1. **The “Zero Backlog Trophy” Trap:** Whenever a scenario manager brags that ready backlog fell to `0.3` crew-weeks, recognize it immediately as **overstaffing, off-system work, or a broken planning pipeline**.
+2. **The “Price Tag = Criticality” Trap:** Never let low purchase price disguise high consequence. A small server-room fan or safety valve protecting a bottleneck carries high `ECR` regardless of unit cost.
+3. **The “Urgency = Priority” Trap:** Executive volume or irritation never upgrades `WCR`. Frozen weekly schedules break strictly for imminent safety/environmental hazards or bottleneck stoppages.
+4. **The “Total vs. Ready” Confusion:** Always distinguish <TermDecoder client:load lang="en" term="Total Backlog" fullName="Total vs. Ready Backlog" plain="Total backlog counts every open work order even if parts are missing; ready backlog counts only fully planned, kitted jobs ready to schedule right now." analogy="Like counting everyone inside an airport terminal versus only passengers holding boarding passes at the gate." />.
+
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: حاسبة RIME
-
-اختر حرجية الأصل وفئة العمل وشاهد الدرجة والفئة فورا، وقارن بين سيناريو طلمبة الغلاية ومكيف المدير.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: RIME Calculator
-
-Choose the asset criticality and the work class and watch the score and the tier instantly, and compare the boiler pump scenario with the manager's AC unit.
-
-</LangSection>
-
-<RIMECalculator client:load />
 
 <LangSection lang="ar">
 
@@ -237,7 +623,7 @@ Choose the asset criticality and the work class and watch the score and the tier
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على حساب RIME وحوكمة الأعمال الدخيلة وحساب التراكم بالأسابيع.
+ستة سيناريوهات تطبيقية ثنائية اللغة على بوابة الفرز وحساب `RIME` وحوكمة كسر الجدول وحساب التراكم بأسابيع العمالة.
 
 </LangSection>
 
@@ -245,7 +631,7 @@ Choose the asset criticality and the work class and watch the score and the tier
 
 ## Review what you learned
 
-Scenario questions on RIME calculation, the governance of break-in work, and backlog calculation in weeks.
+Six bilingual scenario questions covering morning screening, `RIME` scoring, frozen-schedule break-in governance, and crew-weeks backlog diagnostics.
 
 </LangSection>
 
@@ -253,40 +639,40 @@ Scenario questions on RIME calculation, the governance of break-in work, and bac
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **RIME = حرجية الأصل × فئة العمل** على مقياس من 1 إلى 100، وهو الدرع الرياضي ضد متلازمة الصوت الأعلى.
-- **الفئة الأولى (72 فأعلى)** وحدها تجيز كسر الجدول الأسبوعي وبموافقة مشتركة موثقة.
-- **التراكم الصحي من 2 إلى 6 أسابيع عمالة** محسوباً بقسمة الساعات الجاهزة على الطاقة الأسبوعية.
-- **المستهدف العالمي:** أعمال استباقية بنسبة 80% إلى 85% وطوارئ دون 20%.
+- **بوابة الفرز الصباحية (15 دقيقة)** تصفّي طلبات العمل إلى أربع صوانٍ واضحة: رفض مبرر، دمج المكرر، إصلاح سريع/تشغيل ذاتي، واعتماد أمر شغل رسمي (`WO`) فقط للعمل الحقيقي.
+- **مؤشر `RIME = ECR × WCR`** على مقياس `1–100` هو الحاجز الموضوعي ضد متلازمة الصوت الأعلى؛ إذ تتغير `WCR` حسب المهمة بينما تعكس `ECR` عواقب فشل الأصل.
+- **حوكمة كسر الجدول الأسبوعي:** الجدول المجمَّد (`Sun → Thu`) لا يُكسر إلا لخطر سلامة/بيئة داهم أو توقف كامل لمعدة خانقة، مع توقيع مشترك وتسمية المهمة المُزاحة.
+- **التراكم الجاهز (`Ready Backlog`):** يُقاس بأسابيع العمالة (`Ready Hours ÷ Net Crew Capacity`)، ونطاقه العالمي المثالي **2 إلى 4 أسابيع** (وحتى 6 أسابيع مقبول مع المراقبة)، بينما الهبوط دون أسبوعين إنذار خطر.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 4.3"
-  eyebrow="الخطوة الجاية في القصة"
-  headline="اخترنا أولوية الشغلانة بالعدل... إزاي نجهزها عشان الفني يخلصها من أول مرة من غير ما يضيع نص يومه؟"
-  body="أهلاً بك في درس التخطيط الاحترافي وحزمة العمل (4.3)! هنشوف سر تجهيز شنطة العمليات كاملة قبل ما الفني يتحرك من الورشة."
+  eyebrow="الخطوة التالية في القصة"
+  headline="حُسمت الأولوية بالعدل وحُمِيَ الجدول… كيف نجهّز حزمة العمل ليرفع الفني وقت الشغل الفعلي؟"
+  body="في الدرس 4.3 (التخطيط الاحترافي ووقت الشغل الفعلي Wrench Time) ننتقل إلى منضدة المخطط لنفكّك العناصر الستة لحزمة العمل الجاهزة للتنفيذ وصناديق التجهيز (Kitting)."
 />
 
 </LangSection>
 
 <LangSection lang="en">
 
-## Summary
+## Lesson Summary
 
-- **RIME = asset criticality × work class** (1–100).
-- **Tier 1 (≥72)** justifies breaking the schedule.
-- **Healthy backlog:** 2–6 crew-weeks.
-- **Target mix:** 80–85% proactive, below 20% reactive.
+- **The 15-minute morning screening desk** filters raw requests across four clean trays: documented rejection, duplicate merge, operator/quick fix, and formal `WO` authorization.
+- **`RIME = ECR × WCR`** (`1–100`) replaces loudest-voice politics with objective risk scoring; `ECR` captures consequence of failure while `WCR` changes per task.
+- **Frozen-schedule break-in governance:** Only imminent safety/environmental hazards or full bottleneck stoppages may break the locked week—with joint sign-off and a named displaced job.
+- **Ready Backlog (`Crew-Weeks`):** Measured as `Ready Hours ÷ Net Crew Capacity`; the world-class target sits at **2–4 weeks** (acceptable up to 6), while dropping below 2 weeks is a warning flag.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 4.3"
   eyebrow="Next Step in the Story"
-  headline="Priority is locked — now how do we prep the job so the technician finishes right first time?"
-  body="Lesson 4.3 unpacks the 6 mandatory pieces of a Ready-to-Schedule Job Package!"
+  headline="Priority is locked and the week is defended — now how do we kit the job to boost wrench time?"
+  body="Lesson 4.3 moves straight to the Planner’s desk to unpack the six mandatory elements of a Ready-to-Schedule Job Package and parts kitting."
 />
 
 </LangSection>

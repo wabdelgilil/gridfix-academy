@@ -5,209 +5,309 @@ export const quizCmrp44: QuizBank = {
   questions: [
     {
       scenario:
-        'إن الفريق المعني بجدولة أسبوع أعمال الصيانة أمامه مضاعفة 12 طلب عمل مفتوحاً للتنفيذ، وتوفر الفنيين 6 لمنجزين، ووردية الإنتاج تسمح فقط بواحدة نافذتين توقف نهارية.',
+        'فريق ميكانيكي يضم 12 فنياً يعمل كل منهم 40 ساعة أسبوعياً. في الأسبوع القادم هناك 48 ساعة إجازات معتمدة، و24 ساعة تدريب سلامة إلزامي، و18 ساعة اجتماعات دورية. اقترح مشرف الفريق جدولة 270 ساعة فقط وترك الباقي احتياطياً للطوارئ.',
       scenarioEn:
-        'The weekly scheduling team has 12 open work orders to execute, six available technicians, and the production shift allows only one daytime stoppage window.',
+        'A mechanical crew has 12 technicians working 40 hours per week. Next week includes 48 hours of approved leave, 24 hours of mandatory safety training, and 18 hours of routine meetings. The supervisor proposes scheduling only 270 hours and holding the rest as an emergency buffer.',
       question:
-        'ما الترتيب الأكثر احترافاً الذي يجب الاعتماد عليه لإرسال أوامر العمل للتنفيذ؟',
+        'ما عدد الساعات الواجب جدولتها فعلياً وفق قاعدة Doc Palmer وSMRP؟',
       questionEn:
-        'What is the most professional order to rely on when dispatching the work orders for execution?',
+        'How many hours should actually be scheduled under Doc Palmer and SMRP principles?',
+      difficulty: 'متوسط',
+      options: [
+        {
+          text: '390 ساعة (100% من صافي الطاقة المتاحة).',
+          textEn: '390 hours (100% of net available labor capacity).',
+          isCorrect: true,
+          explanation:
+            'إجمالي الساعات = 12 × 40 = 480 ساعة. بعد خصم المستقطعات (48 + 24 + 18 = 90 ساعة) يكون صافي الطاقة 390 ساعة، ويجب جدولتها بالكامل 100%.',
+          explanationEn:
+            'Gross capacity is 12 × 40 = 480 hours. Deducting 90 non-wrench hours (48 + 24 + 18) leaves 390 net hours, all of which must be scheduled at 100%.',
+        },
+        {
+          text: '480 ساعة (كامل الساعات الإجمالية دون خصم الإجازات).',
+          textEn: '480 hours (gross hours with no deductions).',
+          isCorrect: false,
+          explanation:
+            'جدولة الإجمالي تتجاهل الغياب والتدريب المؤكدين فتصنع عجزاً حتمياً في التنفيذ وتخفض الالتزام مصطنعاً.',
+          explanationEn:
+            'Scheduling gross hours ignores known leave and training, creating guaranteed misses and artificially depressing compliance.',
+        },
+        {
+          text: '270 ساعة (نحو 70% من الصافي لحماية الفريق من الطوارئ).',
+          textEn: '270 hours (~70% of net capacity as an emergency cushion).',
+          isCorrect: false,
+          explanation:
+            'وفق قانون باركنسون، ترك 120 ساعة فارغة يجعل العمل القائم يتمدد ويبطئ الإيقاع فتضيع الساعات قبل حدوث أي طارئ.',
+          explanationEn:
+            "Under Parkinson's Law, leaving 120 empty hours causes active tasks to stretch and slows crew pacing before any real emergency happens.",
+        },
+        {
+          text: '312 ساعة (80% فقط مطابقة لمستهدف الالتزام بالجدول).',
+          textEn:
+            '312 hours (only 80%, matching the schedule compliance target).',
+          isCorrect: false,
+          explanation:
+            'هذا خلط شائع في الامتحان: 80%–85% هو مستهدف الالتزام المحقق، وليس نسبة التحميل المستهدفة للجدول.',
+          explanationEn:
+            'This is a classic exam trap: 80%–85% is the expected compliance outcome, not the target loading percentage.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'استمرت إدارة الصيانة في أحد المصانع لمدة ستة أشهر في جدولة 75% فقط من صافي طاقة الفنيين خوفاً من الأعطال المفاجئة. وعند مراجعة بيانات الحضور وإنتاجية الورشة، لم تُسجَّل أي طاقة فائضة تُذكر في نهاية أي أسبوع.',
+      scenarioEn:
+        'For six months, a maintenance department scheduled only 75% of net craft capacity out of fear of surprise breakdowns. Yet reviewing timesheets and shop output showed virtually zero leftover idle capacity at the end of any week.',
+      question: 'ما التفسير الأقرب لهذه الظاهرة في أدبيات الجدولة الصناعية؟',
+      questionEn:
+        'Which concept from maintenance scheduling literature best explains this outcome?',
+      difficulty: 'سهل',
+      options: [
+        {
+          text: 'قانون باركنسون: العمل يتمدد تلقائياً ليملأ كل الوقت المتاح له.',
+          textEn:
+            "Parkinson's Law: work automatically expands to fill the time available.",
+          isCorrect: true,
+          explanation:
+            'الوقت غير المجدول لا يبقى متاحاً كمخزون سائل، بل يُمتص في بطء غير مقصود ومهام غير ضرورية وضياع إيقاع الوردية.',
+          explanationEn:
+            'Unscheduled hours do not sit neatly in reserve; they are absorbed by unintended slowdown, extra tinkering, and lost shift urgency.',
+        },
+        {
+          text: 'تأثير التراكم الحرج (Critical Backlog Saturation).',
+          textEn: 'Critical backlog saturation effect.',
+          isCorrect: false,
+          explanation:
+            'التراكم يتعلق بحجم الأعمال الجاهزة بالأسابيع، ولا يفسر اختفاء الفراغ المجدول داخل الأسبوع نفسه.',
+          explanationEn:
+            'Backlog measures weeks of ready work waiting, not why intentional open hours vanish inside the active week.',
+        },
+        {
+          text: 'فشل كامل في حساب MTBF للمعدات الحرجة.',
+          textEn: 'Complete failure in MTBF calculations for critical assets.',
+          isCorrect: false,
+          explanation:
+            'MTBF يقيس موثوقية المعدات بين الأعطال ولا يفسر تمدد زمن المهام العادية عند ترك فراغ في الجدول.',
+          explanationEn:
+            'MTBF tracks asset reliability between failures rather than crew pacing against open schedule slots.',
+        },
+        {
+          text: 'زيادة جودة العمل بنسبة 25% تلقائياً بسبب تخفيف الضغط.',
+          textEn:
+            'An automatic 25% boost in craft quality from reduced pressure.',
+          isCorrect: false,
+          explanation:
+            'التسرّع غير المخطط يضر الجودة، لكن ترك فراغ 25% لا يرفع الجودة تلقائياً وإنما يستنزف الإنتاجية.',
+          explanationEn:
+            'Quality requires clear procedures and staged parts; simply leaving 25% slack erodes throughput rather than raising quality.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'اعتاد منسق الجدولة إرسال خطة الأسبوع بالبريد الإلكتروني مساء السبت إلى مشرفي الصيانة والإنتاج دون عقد اجتماع مشترك. يوم الأحد صباحاً، رفض مشرف التشغيل إيقاف الضغّاط C-201 بسبب التزام شحن عملاء لم يُناقَش مسبقاً.',
+      scenarioEn:
+        'The scheduler began emailing next week’s plan on Saturday evening to maintenance and operations supervisors without holding a joint meeting. On Sunday morning, the operations supervisor refused to release compressor C-201 because of an undisclosed customer shipment.',
+      question: 'ما الإجراء التنظيمي الصحيح لمنع تكرار هذا التصادم أسبوعياً؟',
+      questionEn:
+        'What scheduling governance step prevents this clash from repeating every week?',
+      difficulty: 'سهل',
+      options: [
+        {
+          text: 'عقد اجتماع جدولة مشترك منتظم قبل نهاية الأسبوع (الأربعاء أو الخميس) ينتهي بمصافحة التزام متبادل وتجميد الجدول.',
+          textEn:
+            'Hold a recurring joint scheduling meeting before week’s end (Wednesday/Thursday) ending in a dual commitment handshake and frozen schedule.',
+          isCorrect: true,
+          explanation:
+            'الجدول الأسبوعي عقد مشترك وليس قائمة من طرف واحد؛ اجتماع الـ 30 دقيقة يحسم نوافذ التسليم والتعارضات قبل تجميد الخطة وتجهيز القطع.',
+          explanationEn:
+            'The weekly schedule is a binding two-way contract, not a unilateral email; a 30-minute joint review resolves release windows before the freeze.',
+        },
+        {
+          text: 'إرسال البريد الإلكتروني يوم الخميس بدلاً من السبت دون اجتماع.',
+          textEn:
+            'Send the email on Thursday instead of Saturday, still with no meeting.',
+          isCorrect: false,
+          explanation:
+            'تبكير البريد لا يحل غياب الالتزام المتبادل ولا يكشف تعارضات الإنتاج غير المعلنة.',
+          explanationEn:
+            'Earlier emails do not establish mutual ownership or surface hidden operational constraints.',
+        },
+        {
+          text: 'طلب تفويض رسمي يسمح للصيانة بإيقاف المعدات دون الرجوع للعمليات.',
+          textEn:
+            'Request authority for Maintenance to shut down equipment without Operations approval.',
+          isCorrect: false,
+          explanation:
+            'العمليات هي المالكة للأصل وتشغله وتتحمل مخاطر السلامة والإنتاج؛ التوقف يتم بالتنسيق والعزل المشترك.',
+          explanationEn:
+            'Operations owns asset custody, process safety, and production commitments; isolation requires joint agreement.',
+        },
+        {
+          text: 'إلغاء الجدولة الأسبوعية والاعتماد على توزيع العمل صباح كل يوم.',
+          textEn:
+            'Eliminate the weekly schedule and dispatch jobs purely every morning.',
+          isCorrect: false,
+          explanation:
+            'التوزيع اليومي الارتجالي يدمر تجهيز القطع المسبق (Kitting) ويحول الصيانة إلى تفاعل مستمر.',
+          explanationEn:
+            'Morning-only dispatch breaks kitting lead times and drives the plant back into reactive firefighting.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'يفخر مدير صيانة بأن قسمه يحقق نسبة التزام بالجدول الأسبوعي قدرها 98% منذ أربعة أشهر متتالية. وعند التدقيق، تبيّن أن المخططين يضعون تقدير 8 ساعات لكل مهمة تستغرق عادةً 4 ساعات فقط، كما يتركون 20% من طاقة الفنيين خارج الخطة.',
+      scenarioEn:
+        'A maintenance manager boasts of 98% weekly schedule compliance for four consecutive months. An audit discovers that planners estimate 8 hours for typical 4-hour jobs and also leave 20% of craft capacity off the schedule.',
+      question: 'كيف تُشخِّص أدبيات Doc Palmer وSMRP هذا الرقم البالغ 98%؟',
+      questionEn:
+        'How do Doc Palmer and SMRP guidelines diagnose a sustained 98% compliance score here?',
       difficulty: 'صعب',
       options: [
         {
-          text: 'مراجعة قيد السلامة والأولوية الحرجة، مع أعمال الخمول المخططة في الشباك المتاح، ثم أعمال المنوبة مع الإنتاج في نافذتي التوقف.',
+          text: 'فخ التحفظ المبالغ وحشو التقديرات (Sandbagging / Padding) الذي يعطي شعوراً زائفاً بالنجاح ويخفي خسارة الطاقة.',
           textEn:
-            'Reviewing the safety and critical-priority queue, with the planned idle works in the available window, then the shift works with production in the stoppage window.',
+            'A sandbagging/padding trap creating an illusion of excellence while masking lost craft capacity.',
           isCorrect: true,
           explanation:
-            'تحقيق الأسبوع الفعال يبدأ من قيد الصحة والسلامة (الصفر حرج لم يتبقى)، ثم الأصول الحرجة لإعادة الإنتاج، ثم نافذة الإنتاج المنسقة، وهكذا يتم عصر الطاقة المتاحة.',
+            'الالتزام المستدام فوق 95% غالباً يعني أن الجدول غير طموح أو أن الساعات مضخّمة؛ النطاق الصحي مع تحميل 100% هو 80%–90%.',
           explanationEn:
-            'Effective week scheduling starts with the safety and health queue (zero critical remaining), then the critical assets to restore production, then the coordinated production window as the capacity is squeezed.',
+            'Sustained compliance above 95% typically indicates inflated estimates or under-scheduling; healthy performance at 100% load sits in the 80%–90% sweet spot.',
         },
         {
-          text: 'أسهل الطلبات أولاً بغض النظر عن أي حساسية.',
-          textEn: 'The easiest requests first regardless of any criticality.',
-          isCorrect: false,
-          explanation: 'السهولة ليست هي الأثر، بل ينبغي خفض الأثر أولاً.',
-          explanationEn: 'Ease is not the impact; reducing impact comes first.',
-        },
-        {
-          text: 'توزيع كل الطلبات على المناوبة مباشرة دون أي وقت توقف استجابة.',
+          text: 'وصول المصنع إلى قمة الأداء العالمي (World-Class Benchmark) الذي يجب تثبيته.',
           textEn:
-            'Distributing all the orders to the shift directly with zero response time.',
+            'Proof the plant has reached peak world-class benchmark and should lock in these habits.',
           isCorrect: false,
           explanation:
-            'التوزيع العشوائي يتجاوز الحاجة الأساسية لتوافق نافذة التوقف مع أثر الأصل.',
+            'الأداء العالمي لا يتحقق بالتلاعب بالمقام أو تضخيم تقديرات الوقت لإرضاء مؤشر الأداء.',
           explanationEn:
-            'Random distribution bypasses the fundamental need to match the stoppage window with the asset impact.',
+            'World-class performance cannot be achieved by shrinking the denominator or padding task durations.',
         },
         {
-          text: 'القضية إلغاء الجدولة الأسبوعية بمجرد ورود أي طوارئ الأسبوع السابق.',
+          text: 'دليل على أن تخطيط المهام يحتاج تقليصاً لتسريع الإنجاز أكثر.',
           textEn:
-            'The issue is to cancel the weekly schedule entirely when an emergency occurred the previous week.',
+            'Evidence that job planning should be reduced to move even faster.',
           isCorrect: false,
           explanation:
-            'الطوارئ تؤجل وتعيد ترتيب الأولويات وتنقيح المهارات، ولا تنسخ الأسبوع.',
+            'المشكلة في نزاهة التقديرات وتحميل الطاقة، لا في وجود حزم عمل مخططة.',
           explanationEn:
-            'An emergency delays and re-orders the priorities and refines skills; it does not copy-paste the whole week.',
+            'The defect lies in estimate integrity and loading discipline, not in planning itself.',
+        },
+        {
+          text: 'نتيجة طبيعية تماماً طالما لا تتكرر أعطال السلامة.',
+          textEn:
+            'A completely healthy result as long as no safety incidents occur.',
+          isCorrect: false,
+          explanation:
+            'السلامة أولوية مطلقة، لكن تجاهل هدر 20%+ من ساعات العمالة يرفع التكاليف ويراكم المتأخرات الخفية.',
+          explanationEn:
+            'Safety is non-negotiable, yet tolerating 20%+ hidden labor waste inflates costs and silently grows backlog.',
         },
       ],
     },
     {
       scenario:
-        'فني الاختبار (Test Technician) يقوم بأداء مهمة مزدوجة في توقيت واحد، فالأكاديمية الاستراتيجية تؤكد أن الموثوقية في المصانع تعتمد على شخصيات موثوقة مطلعة تنجز أعمالها والأخرى الجارية.',
+        'في نهاية اجتماع الخميس، اعتمدت الصيانة والعمليات جدولة 400 ساعة من الأعمال الجاهزة (RTS) عبر فريق من 10 فنيين. خلال الأسبوع دخلت 60 ساعة طوارئ حقيقية (Break-ins) لمعدات حرجة، فأزاحت 60 ساعة من الأعمال المخططة منخفضة الأولوية إلى المتأخرات.',
       scenarioEn:
-        'The test technician performs a simultaneous dual task while the strategic academy insists that reliability in plants depends on informed, reliable personalities completing their assigned work alongside ongoing other works.',
+        'At Thursday’s meeting, Maintenance and Operations locked in 400 hours of RTS work for a 10-person crew. During the week, 60 hours of genuine critical break-ins occurred, displacing 60 hours of low-priority scheduled work back into backlog.',
       question:
-        'ما هي الطريقة المُثلى لضمان توافق الحياة الآمنة لعمليات الصيانة دون المساس بالمواصفات؟',
+        'ما نسبة الالتزام بالجدول الأسبوعي (Schedule Compliance) لهذا الأسبوع؟',
       questionEn:
-        'What is the optimal way to ensure alignment of the safe life of maintenance operations without compromising the specifications?',
+        'What is the Weekly Schedule Compliance percentage for this week?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'رفع مستوى المعيار التكنولوجي: فحص الأبعاد بمؤشرات رقمية دقيقة، وضبط الالتزام بدليل معايرة الجهاز، والتحقق من عناصر تصحيح الخطأ في مختبر مخصص.',
+          text: '85% — وهو داخل النطاق العالمي المستهدف رغم الطوارئ.',
           textEn:
-            'Raising the technological standard: measuring dimensions with precise digital indicators, aligning compliance with the device calibration manual, and verifying error-correction elements in a dedicated laboratory.',
+            '85% — right inside the world-class target band despite the break-ins.',
           isCorrect: true,
           explanation:
-            'الوثوق بالحالة البشرية وحدها لا يكفي لقياس حرج، بل اللجوء لأدوات قراءة عالية الدقة في بيئة قياس مضمونة تحسم ما إذا كان التركيب مقبولا أم مرفوضاً هندسياً.',
+            'المنجز من المجدول = 400 − 60 = 340 ساعة. الالتزام = (340 ÷ 400) × 100 = 85%، ولا تُحسب الطوارئ غير المجدولة ضمن البسط.',
           explanationEn:
-            'Trusting the human condition alone is not enough for a critical measurement; resorting to high-precision reading tools in a certified measurement environment decides whether the assembly is accepted or rejected by engineering.',
+            'Completed scheduled work is 400 − 60 = 340 hours. Compliance = (340 / 400) × 100 = 85%; unscheduled break-in hours never count in the numerator.',
         },
         {
-          text: 'الاعتماد على اختبار بسيط نتبعه دائماً دون أي معايرة للأجهزة.',
+          text: '100% لأن الفريق عمل 400 ساعة كاملة شاملة الطوارئ.',
           textEn:
-            'Relying on a simple test we always follow with no device calibration.',
+            '100% because the crew still worked 400 total hours including emergencies.',
           isCorrect: false,
           explanation:
-            'معايرة الأدوات هي دفاع أساسي عن رقم القياس لا يمكن تخطيه.',
+            'إدخال الطوارئ في البسط يحوّل مؤشر الالتزام بالجدول إلى مؤشر انشغال عام ويُخفي أثر الانقطاعات.',
           explanationEn:
-            'Tool calibration is the fundamental defense of the measured number and cannot be skipped.',
+            'Counting break-in hours in the numerator turns compliance into a utilization metric and hides disruption.',
         },
         {
-          text: 'تفويض أي عابر سبيل للتحقق من الأبعاد بمجرد أنه "يرسم في الدفتر".',
-          textEn:
-            'Delegating any passerby to verify the dimensions just because he "draws in the notebook".',
+          text: '70% لأن الطوارئ تُخصم مرتين من البسط والمقام.',
+          textEn: '70% because break-ins are subtracted twice.',
           isCorrect: false,
           explanation:
-            'تمييز موثوقية الشخص لا يعني ملء كتابة غير مختبرة للمواصفات الحرجة.',
+            'الصيغة الصحيحة هي (الساعات المنجزة من المجدول ÷ إجمالي الساعات المجدولة) × 100 فقط.',
           explanationEn:
-            "Marking a person's reliability does not mean filling a notebook with untested critical-spec writing.",
+            'The correct formula is strictly (Scheduled hours completed ÷ Total scheduled hours) × 100.',
         },
         {
-          text: 'كبر الأبعاد المقاسة والقيم استخدام السكك الحديدية للتفتيش فقط.',
-          textEn:
-            'Enlarging the measured dimensions and using railway tracks for inspection only.',
+          text: '60% بسبب نقل الأعمال منخفضة الأولوية إلى المتأخرات.',
+          textEn: '60% because low-priority work shifted to backlog.',
           isCorrect: false,
           explanation:
-            'استخدام أسلوب مبالغ في التحقق الخاطئ يضر بالدقة الصحيحة.',
+            'إزاحة 60 ساعة من أصل 400 ساعة تعني بقاء 340 ساعة منجزة (85%) وليس 60%.',
           explanationEn:
-            'Exaggerating the verification method harms the correct accuracy.',
+            'Displacing 60 hours out of 400 leaves 340 hours completed (85%), not 60%.',
         },
       ],
     },
     {
       scenario:
-        'طلب كبير من أبراج كهربائية عمل تصميم هندسي يفصل مراحل التنفيذ: مرحلة حاملة الامتداد، ثم مرحلة ملء الخلاطة، ثم مرحلة تشغيل زجاجات المياه.',
+        'يفضل مشرف الورشة كتابة عبارة عامة في جدول الأسبوع مثل: «طاقم الميكانيكا يصلح المضخات P-104 وP-108 وP-112» وتوزيع الأسماء شفهياً صباح الأحد أمام مكتب الورشة.',
       scenarioEn:
-        'A large tower work order required an engineering design separating the execution stages: the span-carrying stage, then the mixer-filling stage, then the water-bottle filling operation stage.',
+        'A shop supervisor prefers writing generic lines on the weekly schedule such as “Mechanical Crew repairs pumps P-104, P-108, and P-112” and handing out names verbally during Sunday morning briefing.',
       question:
-        'ما هو أسلوب الجدولة المعتمد لمثل هذه المهام شديدة الاعتماد على التتابع الزمني المتكامل؟',
+        'لماذا يوصي معيار الجدولة الفعالة بالتخصيص بالاسم (Named Assignment) مسبقاً على لوحة الأسبوع؟',
       questionEn:
-        'What is the adopted scheduling technique for such highly time-sequence-dependent tasks?',
-      difficulty: 'متوسط',
+        'Why does effective scheduling practice require assigning named technicians in advance on the weekly board?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'الجدولة الزمنية التسلسلية بالطريقة الحرجة (CPM / Critical Path Method) مع استخدام المسار الحرج والسباحة الراكدة (Float / Slack) في تخطيط أمر الشغل.',
+          text: 'لأنه يرسّخ المسؤولية الفردية، ويقلل وقت انتظار الصباح، ويضمن مطابقة المهارة والترخيص مع المهمة.',
           textEn:
-            'Critical Path Method (CPM) sequential time scheduling using the critical path and float/slack in the work order plan.',
+            'It establishes clear individual ownership, cuts morning dispatch delays, and matches required skills/certifications to each job.',
           isCorrect: true,
           explanation:
-            'المهام المرتبطة بشروط تاقية (تتوقف نهايتها عند بداية سابقتها) تتطلب تحليلاً شبكياً يحسب أطول مسار وأقصى تأخير مقبول دون توقف التنفيذ.',
+            'حين يُسند الأمر باسم فني محدد، يراجع حزمة العمل مسبقاً، ويستلم صندوق القطع مباشرةً، وتتحسن دقة التغذية الراجعة بعد الإغلاق.',
           explanationEn:
-            'Tasks with finish-to-start dependencies require network analysis computing the longest path and the maximum acceptable delay without halting execution.',
+            'When a job belongs to a named technician, they review the package early, pick up the staged kit immediately, and provide accountable closeout feedback.',
         },
         {
-          text: 'توزيع المراحل أياما بدون أي تحليل مسارات أو علاقات ترابط.',
+          text: 'لأنه يمنع الفنيين من تبادل الخبرة أو التعاون داخل الوردية.',
           textEn:
-            'Distributing the stages over days without any path or dependency analysis.',
+            'Because it prevents technicians from collaborating or sharing knowledge.',
           isCorrect: false,
           explanation:
-            'الترتيب بدون خرائط شبكية يقع سريعاً في الصدامات والفجوات.',
+            'التخصيص بالاسم يحدد المسؤول الأول عن المهمة ولا يمنع إسناد مساعدين أو العمل الجماعي المخطط.',
           explanationEn:
-            'Ordering without network maps quickly falls into clashes and gaps.',
+            'Named ownership identifies the lead technician without forbidding planned helpers or teamwork.',
         },
         {
-          text: 'إلغاء الترتيب وتحويل كل ما هو مرحلي إلى مشروع مستقل منفصل بلا حدود.',
+          text: 'لأن نظام CMMS لا يسمح بحفظ أوامر شغل دون أسماء شخصية.',
           textEn:
-            'Canceling the sequence and turning every staged item into a separate unbounded project.',
+            'Because CMMS software cannot save work orders without personal names.',
           isCorrect: false,
           explanation:
-            'التضخيم الإداري يكرر الجهد ولا يساعد على احترام التتابع الذي تفرضه الطبيعة الفنية.',
+            'السبب تنظيمي وإداري لرفع الانضباط وزمن الأداة، وليس قيداً تقنياً في برامج CMMS.',
           explanationEn:
-            'Administrative inflation duplicates effort and does not respect the technical-nature sequence.',
+            'The rationale is accountability and wrench time optimization, not a software database limitation.',
         },
         {
-          text: 'ربط التتابع برأي شخصي واحد كل أسبوع مرة مع إهمال الشبكة.',
+          text: 'لإلغاء دور مشرف الميدان يوم التنفيذ بالكامل.',
           textEn:
-            'Tying the sequence to one personal opinion weekly while ignoring the network.',
+            'To eliminate the field supervisor’s role entirely on execution day.',
           isCorrect: false,
           explanation:
-            'الرأي الفردي لا يصمد أمام معايير الحساب البرمجي للتعقيد التسلسلي.',
+            'المشرف يبقى مسؤولاً عن القيادة والسلامة وحل العوائق الميدانية؛ الجدول الواضح يحرره من فوضى الفرز الصباحي.',
           explanationEn:
-            'A single opinion does not withstand the computation standards of serial complexity.',
-        },
-      ],
-    },
-    {
-      scenario:
-        'سجلت مصفاة الفشل المتكرر لمزيد من المضخات (حمضية، ونفطية) في نظام أوامر العمل، واكتشفت فريقاً هندسياً أن الحشوات المطاطية تصفر عندما تُربط مع حلقات التحكم الذاتية.',
-      scenarioEn:
-        'A refinery recorded recurring failures of more pumps (acidic and oil) in the work order systemcd and the engineering team discovered the rubber gaskets squeak when tightened together with the self-control rings.',
-      question: 'ما هي إجراءات المصنع الأفضل لتعزيز هذه الحلقة الفنية؟',
-      questionEn:
-        "What are the plant's best procedures to reinforce this technical loop?",
-      difficulty: 'متوسط',
-      options: [
-        {
-          text: 'اعتماد معايير تصميم صريحة محددة للحشوات (المادة، السمك، درجة الحرارة القصوى، وجدول عزم الربط)، وتحديث مكتبة القطع في CMMS، وإضافة بند تدريب عملي للفنيين.',
-          textEn:
-            'Adopting explicit design criteria for the gaskets (material, thickness, maximum temperature, and the torque tightening table), updating the CMMS parts library, and adding practical training modules for technicians.',
-          isCorrect: true,
-          explanation:
-            'تحلية الفشل تترجم إلى معايير ووثائق؛ يمنع انفراد كل فني بأذواقه الشخصية في التركيب، ويصبح الأمر قواعد مؤسسية موثقة للعزل وقطع الغيار الموحدة.',
-          explanationEn:
-            "Reliability improvement translates into standards and documents; it prevents each technician's personal tastes from dominating installationsley and turns the matter into documented institutional rules for sealing and unified spare parts.",
-        },
-        {
-          text: 'تغيير الحشوات كل شهر دون النظر لأي محددات تصميم أو قطع التسليح.',
-          textEn:
-            'Changing the gaskets monthly with no regard for design limits or the armed cuts.',
-          isCorrect: false,
-          explanation:
-            'الاستبدال المتكرر دون معايير يجعل التكلفة ترتفع دون إغلاق السبب.',
-          explanationEn:
-            'Frequent replacement with no standards raises the cost without closing the cause.',
-        },
-        {
-          text: 'توزيع أنواع حشوات جديدة في كشف بدون أي مواصفات أو حفظ في CMMS.',
-          textEn:
-            'Distributing new gasket types on a list without any specifications or CMMS storage.',
-          isCorrect: false,
-          explanation:
-            'النشرة الشفوية لا تحفظ ولا تحدث ولا يمكن تدقيقها لاحقاً.',
-          explanationEn:
-            'An oral bulletin is not stored, updated, or auditable later.',
-        },
-        {
-          text: 'الاكتفاء بمقابلة شفوية مع الفنيين ونشر الابتهاج بدون وثائق.',
-          textEn:
-            'Settling for anoral meeting with the technicians and publishing cheer with no documents.',
-          isCorrect: false,
-          explanation:
-            'الاحتفال المعنوي لا يصنع نظام خبرة يحتذى دون توثيق للمعايير.',
-          explanationEn:
-            'Moral celebration does not build a knowledge system to be emulated without documenting standards.',
+            'Supervisors remain vital for safety, coaching, and clearing field obstacles; a named schedule frees them from morning chaos.',
         },
       ],
     },

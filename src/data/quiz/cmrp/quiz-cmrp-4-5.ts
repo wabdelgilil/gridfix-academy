@@ -5,256 +5,313 @@ export const quizCmrp45: QuizBank = {
   questions: [
     {
       scenario:
-        'أجرت إدارة مصنع دراسة عينات عمل (Work Sampling Study) لقياس وقت العمل الفعلي المباشر (Wrench Time) لفنيي الصيانة. أظهرت النتائج أن الفني يقضي ساعتين ونصف فقط (2.5 ساعة) في الوردية المكونة من 8 ساعات في العمل الميداني المباشر على المعدات (أي بنسبة 31%).',
+        'أجرت إدارة مصنع بتروكيماويات دراسة عينات عمل (Work Sampling Study) لقياس زمن العمل الفعلي المباشر (Wrench Time) لفنيي الصيانة. أظهرت النتائج أن الفني يقضي ساعتين ونصف فقط (2.5 ساعة) من وردية الـ 8 ساعات ويده فعلاً على العدة والمعدة (نسبة 31%).',
       scenarioEn:
-        'Plant management conducted a Work Sampling Study to measure the actual direct hands-on time (Wrench Time) of maintenance technicians. Results showed that a technician spends only two and a half hours (2.5 hours) out of an 8-hour shift in direct hands-on field work on equipment (i.e., 31%).',
+        'A petrochemical plant conducted a Work Sampling Study to measure direct hands-on-tools time (Wrench Time) for maintenance technicians. Results showed technicians spend only 2.5 hours of an 8-hour shift actively turning wrenches (31%).',
       question:
-        'وفقاً لمراجع SMRP والمعايير العالمية، كيف يُفسر هذا الرقم وما هو المستهدف العالمي لـ Wrench Time؟',
+        'وفقاً لمراجع SMRP ودوك بالمر، كيف يُفسَّر هذا الرقم وما هو المستهدف العالمي لـ Wrench Time؟',
       questionEn:
-        'Per SMRP references and world standards, how is this figure interpreted and what is the world-class target for Wrench Time?',
+        'Per SMRP references and Doc Palmer, how is this figure interpreted and what is the world-class Wrench Time target?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'نسبة 31% هي النسبة المعتادة في المصانع غير المخططة ذات البيئة التفاعلية (25% - 35%)؛ بينما يرتفع Wrench Time في المصانع ذات التخطيط والجدولة الاحترافية عالمياً (World-Class) إلى ما بين 55% و 65%.',
+          text: 'نسبة 31% هي المستوى المعتاد في المصانع غير المخططة (25%–35%)؛ والمستهدف العالمي (World-Class) هو 55%–65% عبر إزالة المعوقات بالتخطيط وحزم العمل.',
           textEn:
-            '31% is the typical percentage in unplanned plants with a reactive environment (25% - 35%); meanwhile, Wrench Time in plants with professional planning and scheduling rises to a world-class 55% to 65%.',
+            '31% is typical in unplanned reactive plants (25%–35%); the world-class target is 55%–65%, achieved by removing obstacles through planning and kitted job packages.',
           isCorrect: true,
           explanation:
-            'في المصانع العادية الغارقة في الطوارئ، يضيع ثلثا يوم الفني في الانتقال والبحث عن القطع وانتظار التصاريح، فيكون Wrench Time نحو 30%. تطبيق التخطيط الاحترافي وحزم العمل المجهزة (Kitting) يضاعف هذه الإنتاجية لتصل إلى 55% - 65% دون أن يبذل الفني مجهوداً بدنياً إضافياً، بل عبر إزالة المعوقات فقط.',
+            'يوضح دوك بالمر أن ثلثي يوم الفني في المصانع العادية يضيع في التنقل والبحث عن القطع وانتظار التصاريح. رفع زمن المفتاح من 30% إلى 60% يضاعف إنتاجية الفريق دون إجهاد بدني إضافي.',
           explanationEn:
-            "In typical plants drowning in emergencies, two-thirds of a technician's day is lost to travel, hunting for parts, and waiting for permits, leaving Wrench Time around 30%. Applying professional planning and pre-kitted job packages doubles this productivity to 55% - 65% without the technician exerting extra physical effort — purely by removing obstacles.",
+            'Doc Palmer emphasizes that two-thirds of a technician shift in typical plants is lost to travel, parts hunting, and permit waits. Raising wrench time from 30% to 60% doubles crew output without extra physical strain.',
         },
         {
-          text: 'المستهدف العالمي هو 100% ويجب منع الفنيين من الذهاب لدورات المياه.',
+          text: 'المستهدف العالمي هو 100% ويجب إلغاء كل اجتماعات السلامة والانتقال.',
           textEn:
-            'The world-class target is 100% and technicians must be barred from going to restrooms.',
+            'The world-class target is 100%, achieved by eliminating safety meetings and travel.',
           isCorrect: false,
           explanation:
-            'تحقيق 100% مستحيل إنسانياً وتشغيلياً لوجود أوقات انتقال واجتماعات سلامة طبيعية.',
+            'تحقيق 100% مستحيل عملياً وخطير على السلامة؛ إذ تبقى هناك أوقات انتقال واجتماعات سلامة واستراحات نظامية.',
           explanationEn:
-            'Achieving 100% is humanly and operationally impossible because of natural travel time and safety meetings.',
+            'Reaching 100% is operationally impossible and unsafe because legitimate travel, safety briefings, and breaks are necessary.',
         },
         {
-          text: 'نسبة 31% ممتازة جداً وأعلى من المعدلات العالمية.',
-          textEn: '31% is excellent and above world-class rates.',
-          isCorrect: false,
-          explanation: '31% تعكس هدراً كبيراً في استغلال ساعات العمل.',
-          explanationEn:
-            '31% reflects significant waste in how work hours are utilized.',
-        },
-        {
-          text: 'مؤشر Wrench Time لا يقاس بالساعات بل بعدد المسامير المربوطة.',
-          textEn:
-            'The Wrench Time metric is not measured in hours but by the number of bolts tightened.',
+          text: 'نسبة 31% ممتازة وأعلى بكثير من المعدلات العالمية.',
+          textEn: '31% is excellent and far above world-class benchmarks.',
           isCorrect: false,
           explanation:
-            'المؤشر يقاس بنسبة ساعات العمل المباشرة من إجمالي ساعات الوردية.',
+            'نسبة 31% تعني أن نحو 69% من وقت الوردية لا يُستثمر في العمل المباشر على المعدة.',
           explanationEn:
-            'The metric is measured as the ratio of direct hands-on work hours to total shift hours.',
+            '31% means nearly 69% of the shift is spent away from hands-on equipment work.',
+        },
+        {
+          text: 'الحل الوحيد لرفع النسبة هو زيادة سرعة مشي الفنيين وتخفيض وقت الراحة.',
+          textEn:
+            'The only fix is making technicians walk faster and cutting their breaks.',
+          isCorrect: false,
+          explanation:
+            'زمن المفتاح يقيس كفاءة التنظيم والإدارة لا سرعة خطوات الفني؛ العلاج هو التخطيط والتجهيز المسبق للقطع والتصاريح.',
+          explanationEn:
+            'Wrench time measures management and planning support, not how fast technicians walk; pre-kitting parts and staging permits is the real fix.',
         },
       ],
     },
     {
       scenario:
-        'معدة حرجة تتطلب فحص صيانة وقائية شهرياً كل 30 يوماً (PM Interval = 30 days). تم إنجاز الفحص في اليوم الـ 35 من موعد الاستحقاق.',
+        'معدة حرجة لها مهمة صيانة وقائية شهرية كل 30 يوماً (PM Interval = 30 days). أنجز الفني المهمة في اليوم الـ 35 من موعد استحقاقها.',
       scenarioEn:
-        'A critical asset requires a preventive maintenance inspection monthly, every 30 days (PM Interval = 30 days). The inspection was completed on day 35 from the due date.',
+        'A critical asset has a monthly preventive maintenance task every 30 days (PM Interval = 30 days). A technician completed the task on day 35.',
       question:
-        'وفقاً لـ "قاعدة الـ 10% للالتزام بالصيانة الوقائية (10% PM Rule)" المعتمدة في اختبار CMRP، هل يُعد هذا الفحص منجزاً في موعده (Compliant)؟',
+        'وفق قاعدة 10% للالتزام بالصيانة الوقائية (10% PM Rule) المعتمدة في SMRP، ما حالة هذا الأمر في نظام CMMS؟',
       questionEn:
-        'Per the "10% Rule for PM Compliance" adopted in the CMRP exam, is this inspection considered completed on time (Compliant)?',
-      difficulty: 'متوسط',
+        'Under the SMRP 10% PM Compliance Rule, how is this work order classified in the CMMS?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'غير ملتزم (Non-Compliant)؛ لأن نافذة السماح القصوى لقاعدة 10% لمهمة الـ 30 يوماً هي ±3 أيام فقط (بين اليوم 27 واليوم 33)، وتنفيذها في اليوم 35 يخرجها من الالتزام ويعد تأخيراً مسجلاً.',
+          text: 'غير ملتزم (Non-Compliant)؛ لأن نافذة السماح لمهمة الـ 30 يوماً هي ±3 أيام فقط (من اليوم 27 إلى اليوم 33).',
           textEn:
-            'Non-Compliant; because the maximum tolerance window under the 10% Rule for a 30-day task is only ±3 days (between day 27 and day 33), and completing it on day 35 falls outside compliance and is recorded as a delay.',
+            'Non-Compliant; because the grace window for a 30-day PM is only ±3 days (Day 27 through Day 33).',
           isCorrect: true,
           explanation:
-            'قاعدة الـ 10% (The 10% Rule for PM Compliance): نافذة السماح = 10% × التردد الزمني للمهمة. لمهمة مدتها 30 يوماً، تكون نافذة السماح = 30 × 0.10 = ±3 أيام. يجب إنهاء المهمة بين اليوم 27 واليوم 33 كحد أقصى. إنجازها في اليوم 35 يسجلها الـ CMMS كـ "غير متوافقة Non-compliant".',
+            'نافذة السماح = 10% × التردد. لمهمة 30 يوماً: 30 × 0.10 = ±3 أيام، أي من اليوم 27 إلى اليوم 33. التنفيذ في اليوم 35 يخرج الأمر من نطاق الالتزام فوراً.',
           explanationEn:
-            'The 10% Rule for PM Compliance: the tolerance window = 10% × the task\'s time frequency. For a 30-day task, the tolerance window = 30 × 0.10 = ±3 days. The task must be completed between day 27 and day 33 at the latest. Completing it on day 35 causes the CMMS to record it as "Non-compliant".',
+            'Grace window = 10% × interval. For 30 days: 30 × 0.10 = ±3 days, so Day 27–33. Completing on Day 35 is outside spec and recorded as non-compliant.',
         },
         {
-          text: 'ملتزم بنسبة 100% لأن التأخير أقل من سنة كاملة.',
-          textEn: '100% compliant because the delay is less than a full year.',
+          text: 'ملتزم (Compliant) لأن التأخير لا يتجاوز أسبوعاً.',
+          textEn: 'Compliant because the delay is less than one week.',
           isCorrect: false,
           explanation:
-            'المعايير الهندسية دقيقة ولا تسمح بتأخير أسابيع وأشهر في الصيانة الوقائية.',
+            'قاعدة SMRP تعتمد 10% من التردد وليس أسبوعاً ثابتاً للجميع؛ لمهمة 30 يوماً الحد الأقصى للتأخير 3 أيام فقط.',
           explanationEn:
-            'Engineering standards are precise and do not allow delays of weeks and months in preventive maintenance.',
+            'SMRP uses 10% of the task interval rather than a flat one-week grace period; for 30 days, only ±3 days is allowed.',
         },
         {
-          text: 'ملتزم طالما أن الماكينة لم تنفجر بعد.',
-          textEn: 'Compliant as long as the machine has not exploded yet.',
-          isCorrect: false,
-          explanation:
-            'الالتزام يقاس بالنافذة الزمنية المجدولة وليس بالانتظار حتى وقوع الكارثة.',
-          explanationEn:
-            'Compliance is measured against the scheduled time window, not by waiting until a disaster occurs.',
-        },
-        {
-          text: 'قاعدة الـ 10% تطبق فقط على عمرات المحركات كل 5 سنوات.',
+          text: 'ملتزم طالما أن المعدة لم تتعطل خلال فترة التأخير.',
           textEn:
-            'The 10% Rule applies only to engine overhauls every 5 years.',
+            'Compliant as long as the asset did not fail during the delay.',
           isCorrect: false,
           explanation:
-            'القاعدة تطبق على كافة مهام الصيانة الوقائية والتنبؤية الدورية.',
+            'الالتزام الوقائي يُقاس بالزمن المحدد للخطة لا بغياب العطل اللحظي.',
           explanationEn:
-            'The rule applies to all periodic preventive and predictive maintenance tasks.',
+            'PM compliance is measured against the scheduled window, not whether a failure happened to occur.',
+        },
+        {
+          text: 'قاعدة 10% لا تُطبَّق إلا على العمرات السنوية (365 يوماً).',
+          textEn: 'The 10% rule applies only to annual 365-day overhauls.',
+          isCorrect: false,
+          explanation:
+            'القاعدة تُطبَّق على جميع الترددات الدورية (أسبوعي، شهري، ربع سنوي، سنوي).',
+          explanationEn:
+            'The rule applies across all recurring PM intervals: weekly, monthly, quarterly, and annual.',
         },
       ],
     },
     {
       scenario:
-        'في شركة أسمنت، بلغت نسبة العمل الإضافي (Overtime Percentage) لفريق الصيانة 38% من إجمالي الساعات الشهرية، ويشتكي الفنيون من الإرهاق الدائم وتتزايد الأخطاء والحوادث.',
+        'ارتفعت نسبة العمل الإضافي (Overtime) في قسم الصيانة إلى 24% من إجمالي الساعات الشهرية على مدى 4 أشهر متتالية، مع تزايد إعادة العمل (Rework) وشكاوى الإرهاق.',
       scenarioEn:
-        'In a cement company, the Overtime Percentage of the maintenance team reached 38% of total monthly hours; technicians complain of constant fatigue and errors and incidents are increasing.',
+        'Maintenance overtime rose to 24% of total monthly hours for 4 consecutive months, alongside rising rework and crew fatigue complaints.',
       question:
-        'ما هي الدلالة الإدارية لارتفاع نسبة العمل الإضافي فوق 20%، وما هو المعدل الصحي لـ SMRP؟',
+        'ما الدلالة الإدارية الصحيحة لهذا الرقم، وما النطاق الصحي الموصى به في SMRP؟',
       questionEn:
-        'What is the managerial significance of overtime exceeding 20%, and what is the healthy rate per SMRP?',
-      difficulty: 'متوسط',
+        'What is the correct managerial diagnosis of this figure, and what is the healthy SMRP range?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'يدل على سيطرة بيئة الصيانة التفاعلية الطارئة وضعف التخطيط والجدولة؛ والمعدل الصحي العالمي للعمل الإضافي في منشآت SMRP يجب أن يتراوح بين 5% و 10% فقط.',
+          text: 'مؤشر واضح على سيادة الطوارئ وضعف التخطيط والجدولة مع مخاطر سلامة وتكلفة؛ والنطاق الصحي 5%–10% (والمثالي العالمي ≤ 5%).',
           textEn:
-            'It indicates a reactive, emergency-driven maintenance environment and weak planning and scheduling; the world-class healthy overtime rate in SMRP facilities should be only 5% to 10%.',
+            'A clear symptom of reactive firefighting, weak planning, and rising safety/cost risk; the healthy limit is 5%–10% (world-class ≤ 5%).',
           isCorrect: true,
           explanation:
-            'العمل الإضافي المفرط (> 15% - 20%) هو عرض واضح لسيادة ثقافة الطوارئ وإطفاء الحرائق، ويؤدي لإرهاق العمال وزيادة إصابات العمل ومضاعفة تكاليف الأجور. في أفضل الممارسات، يحافظ المصنع على نسبة Overtime بين 5% إلى 10% لتغطية العمرات وحالات الطوارئ المحدودة فقط.',
+            'تجاوز العمل الإضافي المستمر حاجز 10%–15% يعني استنزاف الميزانية بمضاعفات الأجور (1.5× إلى 2.0×) وارتفاع احتمالات الأخطاء والحوادث بسبب الإرهاق.',
           explanationEn:
-            'Excessive overtime (> 15% - 20%) is a clear symptom of a prevailing firefighting, emergency culture; it leads to worker fatigue, increased occupational injuries, and doubled wage costs. In best practices, the plant keeps Overtime at 5% to 10% to cover only overhauls and limited emergencies.',
+            'Chronic overtime above 10%–15% drains budgets with 1.5×–2.0× wage multipliers and drives fatigue-induced errors and safety incidents.',
         },
         {
-          text: 'يدل على أن المصنع يحقق أرباحاً خيالية والفنيون سعداء بالعمل المستمر.',
+          text: 'دليل على ولاء الفريق وتفانيه، ويُنصح برفعه إلى 35%.',
+          textEn: 'Proof of team dedication; management should push it to 35%.',
+          isCorrect: false,
+          explanation:
+            'الاعتماد المزمن على الإضافي علامة خلل إداري وليس دليلاً على التفاني.',
+          explanationEn:
+            'Chronic overtime reliance signals systemic planning failure, not healthy dedication.',
+        },
+        {
+          text: 'النطاق العالمي للعمل الإضافي في SMRP هو 20%–30%.',
+          textEn: 'The SMRP world-class overtime range is 20%–30%.',
+          isCorrect: false,
+          explanation:
+            'بل 20%–30% تمثل حالة طوارئ وإرهاق حاد؛ المستهدف الصحي أقل من أو يساوي 10% (وعالمياً ≤ 5%).',
+          explanationEn:
+            '20%–30% represents severe firefighting crisis; healthy overtime is ≤ 10% (world-class ≤ 5%).',
+        },
+        {
+          text: 'المشكلة مالية بحتة ولا علاقة لها بالموثوقية أو السلامة.',
           textEn:
-            'It indicates the plant is making fantastic profits and that the technicians are happy with continuous work.',
+            'It is purely a payroll issue with zero impact on reliability or safety.',
           isCorrect: false,
           explanation:
-            'الإرهاق وتكرار الطوارئ يستنزف أرباح الشركة ويدمر معنويات الفريق.',
+            'الإرهاق الناتج عن الإضافي يرفع الأخطاء البشرية وإعادة العمل وحوادث السلامة مباشرة.',
           explanationEn:
-            'Fatigue and repeated emergencies drain company profits and destroy team morale.',
-        },
-        {
-          text: 'المعدل الصحي العالمي للعمل الإضافي هو 80% من ساعات العمل.',
-          textEn: 'The world-class healthy overtime rate is 80% of work hours.',
-          isCorrect: false,
-          explanation:
-            'نسبة 80% عمل إضافي تعني انهيار المنظومة الإدارية تماماً.',
-          explanationEn:
-            'An 80% overtime rate means a total breakdown of the management system.',
-        },
-        {
-          text: 'يجب حل المشكلة بإلغاء أيام العطلات الأسبوعية نهائياً.',
-          textEn:
-            'The problem should be solved by permanently abolishing weekly holidays.',
-          isCorrect: false,
-          explanation:
-            'هذا يفاقم الإرهاق ويخالف قوانين العمل والسلامة المهنية.',
-          explanationEn:
-            'This worsens fatigue and violates labor and occupational safety laws.',
+            'Fatigue from excessive overtime directly elevates human error, rework, and safety incidents.',
         },
       ],
     },
     {
       scenario:
-        'عند حساب مؤشر انحراف التخطيط (Planning Variance)، وجد المشرف أن المخطط قدر إجمالي أوامر الشغل بـ 500 ساعة، بينما استغرقت الأعمال فعلياً 850 ساعة عمل.',
+        'في نهاية أسبوع الجدولة، أظهر نظام CMMS أن المخطط قدّر ساعات أعمال الأسبوع بـ 500 ساعة، بينما سجّلت الساعات الفعلية بعد الإغلاق 850 ساعة (انحراف +70%).',
       scenarioEn:
-        'While calculating the Planning Variance metric, the supervisor found that the planner estimated total work orders at 500 hours, while the work actually took 850 man-hours.',
+        'At week-end, the CMMS showed the planner estimated 500 labor hours for completed work orders, while actual recorded hours reached 850 (+70% variance).',
       question:
-        'ما هو الإجراء الإيجابي الصحيح الذي يجب أن يتخذه مدير الصيانة وفقاً لأفضل ممارسات إدارة الأعمال؟',
+        'ما التصرف الهندسي الصحيح تجاه هذا الانحراف في التخطيط (Planning Variance)؟',
       questionEn:
-        'What is the correct, constructive action the maintenance manager should take per work management best practices?',
+        'What is the proper engineering response to this Planning Variance?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'عقد جلسة مراجعة فنية مع المخطط والمشرفين لتحليل أسباب الفجوة (مثل: عدم وضوح نطاق العمل، تأخر القطع، أو نقص بيانات الـ SOPs) وتحديث كتالوج الساعات القياسية في الـ CMMS لتحسين دقة الخطط المستقبلية.',
+          text: 'استخدامه كأداة تعلّم لتحليل أسباب الفجوة (نطاق عمل غير واضح، تأخر قطع، أو بيانات غير دقيقة) وتحديث خطط العمل المعيارية في CMMS.',
           textEn:
-            'Hold a technical review session with the planner and supervisors to analyze the causes of the gap (e.g., unclear scope of work, delayed parts, or missing SOP data) and update the standard-hours catalog in the CMMS to improve the accuracy of future plans.',
+            'Treat it as a continuous-learning feedback loop: analyze root causes (scope creep, parts delays, poor estimates) and update standard job-plan hours in the CMMS.',
           isCorrect: true,
           explanation:
-            'مؤشر انحراف التخطيط لا يهدف لمعاقبة المخطط، بل هو أداة تعلم مستمر (Continuous Learning). تحليل أسباب التباين بين المخطط والفعلي يساعد في تصحيح أوقات المهام المعيارية في نظام الـ CMMS لكي تصبح الجدولة القادمة أكثر دقة واقعية.',
+            'انحراف التخطيط ليس وسيلة عقاب للمخطط، بل مؤشر لتحسين جودة التقديرات والخطط القياسية عبر التغذية الراجعة الفعلية.',
           explanationEn:
-            'The Planning Variance metric is not meant to punish the planner; it is a Continuous Learning tool. Analyzing the causes of the variance between planned and actual helps correct the standard task durations in the CMMS so the next schedule becomes more accurate and realistic.',
+            'Planning variance is not a punitive tool; it feeds real field data back into CMMS standard job plans to sharpen future schedule accuracy.',
         },
         {
-          text: 'فصل المخطط من العمل فوراً وتعيين فني مبتدئ بدلاً منه.',
+          text: 'تعديل الساعات الفعلية يدوياً في النظام لتطابق 500 ساعة.',
           textEn:
-            'Fire the planner immediately and replace him with a junior technician.',
+            'Manually overwrite actual hours in the CMMS to match 500 hours.',
           isCorrect: false,
           explanation:
-            'العقاب الفوري يدمر ثقافة الثقة ويخفي البيانات الحقيقية.',
+            'تزوير البيانات يدمر مصداقية السجلات ويمنع أي تحسين مستقبلي للجدولة.',
           explanationEn:
-            'Immediate punishment destroys the culture of trust and conceals real data.',
+            'Altering actuals corrupts historical truth and hides real bottlenecks from future schedules.',
         },
         {
-          text: 'تعديل الساعات الفعلية في النظام سراً لتطابق ساعات المخطط.',
+          text: 'معاقبة المخطط فوراً وإلغاء وظيفة التخطيط.',
           textEn:
-            "Secretly modify the actual hours in the system to match the planner's hours.",
+            'Punish the planner immediately and eliminate the planning role.',
           isCorrect: false,
-          explanation: 'تزوير البيانات جريمة مهنية تضلل إدارة المصنع.',
+          explanation:
+            'العقاب يدفع الفريق لإخفاء البيانات؛ والتخطيط هو العمود الفقري لرفع زمن المفتاح.',
           explanationEn:
-            'Falsifying data is a professional crime that misleads plant management.',
+            'Punishment drives data hiding; planning is essential for maximizing wrench time.',
         },
         {
-          text: 'تجاهل انحراف الساعات لأن التقدير مجرد رقم شكلي.',
-          textEn:
-            'Ignore the hours variance because the estimate is just a formality.',
+          text: 'تجاهل الفجوة لأن التقدير رقم شكلي غير مؤثر.',
+          textEn: 'Ignore the variance because estimates are only formalities.',
           isCorrect: false,
-          explanation: 'دقة تقدير الساعات هي ركيزة الجدولة والتخطيط الناجح.',
+          explanation:
+            'التقدير الخاطئ يُسقط الالتزام بالجدول الأسبوعي (Schedule Compliance) فوراً.',
           explanationEn:
-            'Accurate hour estimation is the cornerstone of successful scheduling and planning.',
+            'Inaccurate estimates directly break weekly Schedule Compliance.',
         },
       ],
     },
     {
       scenario:
-        'في تدقيق لنظام الـ CMMS، تبين وجود أكثر من 200 أمر شغل مفتوح في قائمة التراكم (Backlog) مر على إنشائها أكثر من 180 يوماً دون أي حركة أو جدولة.',
+        'أظهر تدقيق نظام CMMS وجود 210 أوامر شغل مفتوحة في التراكم (Backlog) مضى عليها أكثر من 180 يوماً دون أي تحديث أو جدولة، ما رفع حجم التراكم الكلي ظاهرياً إلى 14 أسبوعاً.',
       scenarioEn:
-        'During an audit of the CMMS, more than 200 open work orders were found in the Backlog, more than 180 days old with no activity or scheduling.',
+        'A CMMS audit uncovered 210 open work orders sitting untouched in the Backlog for over 180 days, inflating total reported backlog to 14 weeks.',
       question:
-        'ما هو الإجراء النظامي الموصى به لإدارة "تقادم أوامر الشغل (Work Order Aging)"؟',
+        'ما الإجراء الصحيح لإدارة تقادم أوامر الشغل (Work Order Aging) وإعادة ضبط التراكم الصحي؟',
       questionEn:
-        'What is the recommended systematic action to manage "Work Order Aging"?',
+        'What is the proper action for managing Work Order Aging and restoring a healthy backlog?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'تنفيذ مراجعة وتنقية دورية للـ Backlog (Purging/Scrubbing)؛ حيث تراجع الأوامر المتجاوزة لـ 90 يوماً، ويتم إلغاء الأوامر التي لم تعد هناك حاجة لها، أو إعادة تقييم أولويتها وتخطيطها وفق مصفوفة RIME.',
+          text: 'تنقية ومراجعة التراكم دورياً (Backlog Scrubbing): فحص كل أمر تجاوز 90 يوماً، وإلغاء المنتهي/المكرر، وإعادة ترتيب الأولويات للحفاظ على تراكم جاهز بين 2 إلى 4 أسابيع.',
           textEn:
-            'Perform periodic Backlog review and purging/scrubbing; orders exceeding 90 days are reviewed, orders no longer needed are canceled, or their priority is re-evaluated and they are planned per the RIME matrix.',
+            'Run periodic Backlog Scrubbing: review every order over 90 days old, cancel obsolete/duplicate tickets, and re-prioritize to hold ready backlog at 2–4 weeks.',
           isCorrect: true,
           explanation:
-            'تراكم أوامر الشغل القديمة لشهور طويلة يشوه مؤشر الـ Backlog الحقيقي ويعطي صورة مضللة عن حجم الأعمال المطلوبة. أفضل الممارسات تقتضي تنقية وتطهير الـ Backlog (Scrubbing) بشكل فصلي لإلغاء المهام المتقادمة والتأكد من أن كل أمر موجود هو عمل حقيقي مطلوب.',
+            'تراكم الأوامر المتعفنة (>90 يوماً) يشوّه مؤشر التراكم ويخفي الأولويات الحقيقية. المصنع المنضبط يحافظ على Ready Backlog بين أسبوعين و4 أسابيع.',
           explanationEn:
-            'Old work orders piling up for months distorts the true Backlog metric and gives a misleading picture of the required workload. Best practices require quarterly Backlog scrubbing/purging to cancel obsolete tasks and ensure every remaining order is real, required work.',
+            'Stale orders (>90 days) distort backlog metrics and bury urgent work. World-class plants keep Ready Backlog strictly between 2 and 4 weeks.',
         },
         {
-          text: 'تركها في النظام إلى الأبد حتى تصل إلى 50 سنة.',
+          text: 'حذف كافة أوامر الشغل المفتوحة في النظام بغض النظر عن عمرها.',
           textEn:
-            'Leave them in the system forever until they reach 50 years old.',
+            'Bulk-delete every open work order in the system regardless of age.',
           isCorrect: false,
           explanation:
-            'تراكم الأوامر الوهمية يعطل النظام ويفقد البيانات موثوقيتها.',
+            'الحذف العشوائي يطيح بمهام سلامة وموثوقية حقيقية ويدمر السجل التاريخي.',
           explanationEn:
-            'The accumulation of obsolete orders clogs the system and makes data unreliable.',
+            'Blind deletion wipes out legitimate safety and reliability jobs along with stale tickets.',
         },
         {
-          text: 'حذف جميع أوامر الشغل الجديدة والقديمة بنقرة واحدة.',
-          textEn: 'Delete all new and old work orders with one click.',
-          isCorrect: false,
-          explanation: 'حذف عشوائي يدمر سجلات الصيانة والأصول.',
-          explanationEn:
-            'Random deletion destroys maintenance and asset records.',
-        },
-        {
-          text: 'إجبار الفنيين على تنفيذ الـ 200 أمر في يوم الجمعة القادم.',
+          text: 'ترك الأوامر كما هي لأن ارتفاع التراكم يبرر توظيف عدد أكبر.',
           textEn:
-            'Force the technicians to execute all 200 orders next Friday.',
+            'Leave them untouched because inflated backlog helps justify extra headcount.',
           isCorrect: false,
-          explanation: 'اقتراح مستحيل فيزيائياً وتشغيلياً.',
+          explanation:
+            'تضخيم التراكم بأوامر ميتة تضليل إداري يقود لقرارات موارد خاطئة.',
           explanationEn:
-            'A proposal that is physically and operationally impossible.',
+            'Inflating backlog with dead tickets misleads staffing decisions and erodes credibility.',
+        },
+        {
+          text: 'توقيف خط الإنتاج فوراً لتنفيذ كل الـ 210 أوامر في عطلة نهاية أسبوع واحدة.',
+          textEn:
+            'Shut down production immediately to execute all 210 orders in one weekend.',
+          isCorrect: false,
+          explanation:
+            'تنفيذ أوامر غير مُراجعة أو غير مخططة يبدد الموارد وقد ينفّذ مهام لم تعد مطلوبة أصلاً.',
+          explanationEn:
+            'Executing unreviewed, unplanned tickets wastes resources on jobs that may no longer be needed.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'في اجتماع المراجعة الشهرية للركن الخامس (Pillar 5)، تفاخر مدير منطقة بأن الالتزام بالصيانة الوقائية (PM Compliance) وصل إلى 98%، لكن عند التدقيق ظهرت المؤشرات الأخرى كالتالي: الالتزام بالجدول 52%، والعمل الإضافي 21%، والصيانة التفاعلية 44%.',
+      scenarioEn:
+        'In a monthly Pillar 5 review, an area manager proudly reported 98% PM Compliance — yet the audit revealed Schedule Compliance at 52%, Overtime at 21%, and Reactive Work at 44%.',
+      question:
+        'ما الاستنتاج التحليلي الأدق لخبير CMRP أمام هذه التوليفة من المؤشرات؟',
+      questionEn:
+        'What is the most accurate CMRP diagnostic conclusion from this combination of indicators?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'المنطقة تعاني من «أثر النفق» واللعب بالمؤشرات أو تنفيذ وقائيات سطحية؛ إذ لا يُحكم على صحة المصنع بمؤشر واحد بل بتناغم المؤشرات الأربعة معاً في النطاق الأخضر.',
+          textEn:
+            'The area shows tunnel-vision optimization or superficial "check-the-box" PMs; plant health requires all four Pillar 5 KPIs in the green zone simultaneously.',
+          isCorrect: true,
+          explanation:
+            'ارتفاع PM Compliance وحده مع انهيار Schedule Compliance (52%) وارتفاع التفاعلية (44%) والإضافي (21%) دليل قاطع على وجود خلل بنيوي: إما أن الـ PMs تُغلق شكلياً دون جودة، أو تُنفّذ على حساب تدمير الجدول الأسبوعي بساعات إضافية باهظة.',
+          explanationEn:
+            'High PM Compliance alongside 52% Schedule Compliance, 44% reactive work, and 21% overtime proves systemic imbalance — either PMs are pencil-whipped or executed at the cost of breaking the weekly schedule via expensive overtime.',
+        },
+        {
+          text: 'الأداء ممتاز لأن PM Compliance هو المؤشر الوحيد الذي يهم الإدارة العليا.',
+          textEn:
+            'Performance is excellent because PM Compliance is the only metric that matters.',
+          isCorrect: false,
+          explanation:
+            'الاعتماد على مؤشر منفرد يعمي الإدارة عن فوضى الطوارئ والتكلفة الباهظة.',
+          explanationEn:
+            'Relying on a single KPI blinds management to firefighting chaos and runaway costs.',
+        },
+        {
+          text: 'يجب إلغاء مؤشري Schedule Compliance و Reactive % لأنهما يسببان الإرباك.',
+          textEn:
+            'Drop Schedule Compliance and Reactive % because they create confusion.',
+          isCorrect: false,
+          explanation:
+            'إلغاء المؤشرات المتوازنة يخفي الحقيقة ولا يعالج جذور العطل الإداري.',
+          explanationEn:
+            'Removing balancing metrics hides reality instead of solving root operational defects.',
+        },
+        {
+          text: 'تُعدّ نسبة 44% صيانة تفاعلية ممتازة ما دامت الماكينات تعمل في النهاية.',
+          textEn:
+            '44% reactive work is ideal as long as machines eventually restart.',
+          isCorrect: false,
+          explanation:
+            'المستهدف العالمي للصيانة التفاعلية في SMRP أقل من أو يساوي 10%؛ نسبة 44% استنزاف حاد للميزانية.',
+          explanationEn:
+            'The SMRP world-class target for reactive work is ≤ 10%; 44% severely drains maintenance budgets.',
         },
       ],
     },

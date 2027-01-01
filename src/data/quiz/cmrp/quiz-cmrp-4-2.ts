@@ -5,264 +5,317 @@ export const quizCmrp42: QuizBank = {
   questions: [
     {
       scenario:
-        'تعطلت ماكينة تعبئة لصيدلية أدوية فجأة أثناء وردية الإنتاج الثانية، بينما يقوم أعلى المخططات بإنتاج دفعة تسليمية حرجة للغاية مطلوب تسليمها خلال 24 ساعة.',
+        'تلقى المخطط في صباح الثلاثاء طلبين في وقت واحد: اتصال غاضب من مدير إداري يطالب بإصلاح تبريد مكتبه التجميلي (ECR = 2، WCR = 3)، وبلاغ من فريق المراقبة المشروطة عن صيانة حتمية لطلمبة مياه التغذية للغلاية الرئيسية (ECR = 9، WCR = 9) التي لا يوجد لها بديل.',
       scenarioEn:
-        'A pharmaceutical packaging machine suddenly broke down during the second production shift, while the top of the schedule produces an extremely critical delivery batch required within 24 hours.',
+        'On Tuesday morning, the planner receives two requests simultaneously: an angry call from an office director demanding cosmetic cooling repairs for his office (ECR = 2, WCR = 3), and a CBM alert calling for mandatory work on the main boiler feedwater pump (ECR = 9, WCR = 9) with no installed spare.',
       question:
-        'كيف يقوم نظام تصنيف الأعمال (Classification System) في الـ CMMS بمعالجة هذا الطلب بشكل صحيح وفقاً لمعايير إدارة الأعمال في SMRP؟',
+        'وفق منظومة RIME الموضوعية، كيف يجب ترتيب الأولويتين وحماية موارد الورشة؟',
       questionEn:
-        'How does the work classification system in the CMMS correctly handle this request per SMRP work management standards?',
-      difficulty: 'متوسط',
+        'Under the objective RIME framework, how should these two requests be prioritized to protect shop resources?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'الطوارئ الفعلية الحقيقية (Emergency) في نظام الـ CMMS لأن خط الإنتاج متوقف عن الإنتاج الفعلي، وتصدر مباشرة خارج الجدولة العادية مع التزام الفني فوراً من أي موقع.',
+          text: 'طلمبة الغلاية تتصدر الأولوية بدرجة RIME = 81 (فئة P1)، بينما يُصنَّف تكييف المكتب عند RIME = 6 (فئة P4) ويُؤجل إلى نافذة فائض العمالة.',
           textEn:
-            'A real emergency in the CMMS because the production line is actually stopped, and it is issued immediately outside the normal schedule, with the technician committing immediately from any location.',
+            'The boiler pump leads at RIME = 81 (P1), while the office AC scores RIME = 6 (P4) and is deferred to slack capacity.',
           isCorrect: true,
           explanation:
-            'الإغلاق الفعلي لخط الإنتاج عن المنتجات الحرجة يُصنف كحالة طوارئ حقيقية (Emergency) تُعالج فوراً: الفني يتحرك لحظياً بغض النظر عن موقعه، وتُفتح صلاحيات الصرف الطارئ للقطع، ويُعلم الإنتاج ويُعد مسار بديل للتشغيل.',
+            'تُحسب الدرجة بضرب حرجية الأصل في فئة العمل: 9 × 9 = 81 مقابل 2 × 3 = 6. هذه الفجوة الرقمية تنهي الجدل الشخصي وتمنع متلازمة الصوت الأعلى من سرقة ساعات الفنيين من الأصول الحرجة.',
           explanationEn:
-            'The actual stoppage of a critical production line is classified as a real emergency handled immediately: the technician moves instantly regardless of his location, emergency parts-draw authorities are opened, production is notified, and an alternative operating route is prepared.',
+            'RIME multiplies asset criticality by work class: 9 × 9 = 81 versus 2 × 3 = 6. The objective gap depersonalizes the decision and prevents loudest-voice syndrome from draining craft hours away from critical assets.',
         },
         {
-          text: 'يصنف كأعمال روتينية متوقعة يتم إنجازها في الأسبوع القادم بكل راحة.',
+          text: 'إرسال الفنيين إلى المكتب الإداري أولاً لاحتواء التوتر الوظيفي ثم العودة لطلمبة الغلاية لاحقاً.',
           textEn:
-            'It is classified as routine expected work to be completed next week at ease.',
+            'Dispatch technicians to the office first to defuse political tension, then return to the boiler pump later.',
           isCorrect: false,
           explanation:
-            'التعطل الفعلي للإنتاج يعني وقتاً فعلياً للانتظار (Downtime)، فلا يجوز تجديده لأيام.',
+            'هذا السلوك يجسد متلازمة الصوت الأعلى حرفياً؛ إذ يعرّض أصلًا حرجًا للتوقف الكامل مقابل راحة إدارية منخفضة الأثر.',
           explanationEn:
-            'An actual production stoppage means real downtime that must not be postponed for days.',
+            'This is textbook loudest-voice syndrome, exposing a critical single-point asset to stoppage for a low-impact comfort item.',
         },
         {
-          text: 'تُعاد الصياغة كمشروع داخلي مبرمج على مدى 6 سنوات قادمة.',
+          text: 'تقسيم الفريق بالتساوي لإنجاز الطلبين معاً في نفس الساعة دون تقييم الدرجة.',
           textEn:
-            'It is reformulated as an internal project programmed over the next 6 years.',
+            'Split the crew evenly to tackle both jobs simultaneously without scoring them.',
           isCorrect: false,
           explanation:
-            'مشروع التحسين طويل المدى لا يعالج توقفاً إنتاجياً يحصد خسائر مالية ملايينية كل ساعة.',
+            'تشتيت الطاقم على مهمة P4 أثناء وجود خطر P1 يرفع زمن التوقف الحرج ويهدر الكفاءة التخطيطية.',
           explanationEn:
-            'A long-term improvement project does not address a production stoppage incurring millions in financial losses every hour.',
+            'Splitting a crew onto a P4 job during a P1 risk extends critical exposure and destroys schedule discipline.',
         },
         {
-          text: 'يصنف كطلب إنهاء خدمة ويتم نقل الماكينة لمزاد علني فوراً.',
+          text: 'رفع درجة WCR لمكيف المكتب إلى 10 لإدخاله في فئة الطوارئ وإرضاء جميع الأطراف.',
           textEn:
-            'It is classified as a retirement request, and the machine is auctioned immediately.',
+            'Inflate the office AC WCR to 10 so both jobs qualify as emergencies.',
           isCorrect: false,
           explanation:
-            'العطل المفاجئ ليس قراراً لتقاعد الأصل بل حالة طوارئ تشغيلية.',
+            'التلاعب برموز الأولوية يفسد بيانات CMMS ومؤشر نسبة الطوارئ ويدمر مصداقية نظام الفرز بأكمله.',
           explanationEn:
-            'A sudden failure is not a decision to retire the asset but an operational emergency.',
+            'Inflating priority codes corrupts CMMS KPIs, distorts the emergency percentage, and destroys screening credibility.',
         },
       ],
     },
     {
       scenario:
-        'أثناء تطبيق إصلاح حالة طوارئ على مضخة رئيسية، بدأ مدير الإنتاج بمناقشة الفني حول تعديل بعض المتطلبات (إضافة ساعة إنتاجية إضافية لواجب آخر) بينما الفني غارق في إصلاح المضخة لضمان الالتزام بأوقات الطوارئ المتفق عليها.',
+        'في مصنع للأدوية، وصلت 50 تذكرة طلب عمل (WR) صباح اليوم إلى صندوق الوارد في نظام CMMS، منها 14 طلباً تجميلياً غير مجدٍ، و11 بلاغاً مكرراً لنفس التسريب، و13 ملاحظة بسيطة تقل عن 30 دقيقة، و12 عطلاً حقيقياً يحتاج تخطيطاً وقطع غيار.',
       scenarioEn:
-        'While executing an emergency repair on a main pump, the production manager started discussing with the technician some modifications to the requirements (adding an extra production hour to another duty) while the technician is submerged in repairing the pump to meet the agreed emergency response times.',
+        'At a pharmaceutical plant, 50 incoming work requests (WR) land in the CMMS inbox this morning: 14 non-value cosmetic wishes, 11 duplicate alerts for the same leak, 13 quick fixes under 30 minutes, and 12 genuine defects requiring planning and spare parts.',
       question:
-        'وفقاً لمعايير تبني الطوارئ في أنظمة CMMS، ما هو الخطر الناتج على مؤشرات الأداء الرئيسية (KPIs)؟',
+        'ما الممارسة القياسية في اجتماع حراسة البوابة اليومي (15 دقيقة) للتعامل مع هذه الطلبات؟',
       questionEn:
-        'Per emergency adoption standards in CMMS systems, what is the risk posed to the key performance indicators (KPIs)?',
+        'What is the standard practice during the 15-minute daily gatekeeper meeting to handle these requests?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'توسيع تعريف "الطوارئ" ليشمل التعديلات والمشاريع غير الحرجة التي جرى إدخالها إلى النظام، مما يرفع نسبة أيام الطوارئ الممطورة في مقياس (Emergency % Classification) ويزيد تكلفة القطع والوقت المحسوب.',
+          text: 'تصفية الطلبات إلى أربعة مسارات: رفض غير المجدي مع توثيق السبب، دمج المكرر في الأمر الأصلي، تحويل البسيط للتشغيل الذاتي أو الأعمال الصغيرة، واعتماد الـ 12 فقط كأوامر شغل رسمية (WO) للتخطيط.',
           textEn:
-            'Expanding the definition of "emergency" to include non-critical modifications and projects entered into the system, inflating the emergency percentage (Emergency % Classification) measured and increasing the parts cost and calculated time.',
+            'Sort them into four trays: reject non-value items with documented reasons, merge duplicates into the parent WO, route quick fixes to operator care or minor works, and authorize only the 12 as formal WOs for planning.',
           isCorrect: true,
           explanation:
-            'الخطر المذكور شائع جداً: منعطف خطير عندما تُفرض مهام إضافية على أوامر طوارئ النظام الحالية؛ فتزول الفروقات بين الطوارئ المالية والتشغيلية. لهذا السبب يصر SMRP على منع أي تعديل للمتطلبات بعد إغلاق أمر الطوارئ، والحفاظ على تصنيف مستقل لكل نوع عمل.',
+            'حراسة البوابة الصارمة تحمي المخطط من الغرق في الضوضاء وتمنع ازدواج صرف قطع الغيار، فيركز المخطط كامل طاقته على الـ 12 أمراً حقيقياً فقط.',
           explanationEn:
-            'The mentioned risk is very common: a dangerous turn when additional tasks are imposed on existing emergency system orders; thus the differences between financial and operational emergencies vanish. That is why SMRP insists on preventing any modification of requirements after the emergency order is locked and maintaining an independent classification for each work type.',
+            'Disciplined gatekeeping shields planners from inbox noise and stops double parts issues, concentrating planning bandwidth exclusively on the 12 real work orders.',
         },
         {
-          text: 'لا توجد أية خطر على أي مؤشرات إطلاقاً.',
-          textEn: 'There is no risk to any indicators at all.',
-          isCorrect: false,
-          explanation:
-            'إذا كانت هناك تعديلات تُضاف إلى أوامر الطوارئ فإن مؤشر التصنيف الحقيقي ينكسر.',
-          explanationEn:
-            'If modifications are added to emergency orders, the real classification indicator breaks.',
-        },
-        {
-          text: 'يصبح المؤشر أفضل من قبل، لأن الطوارئ الممتدة تعني صيانة زائدة.',
+          text: 'تحويل جميع الطلبات الخمسين فوراً إلى أوامر شغل رسمية وإلزام المخطط بإعداد حزمة عمل كاملة لكل طلب.',
           textEn:
-            'The KPI becomes better than before because long emergencies mean more maintenance.',
+            'Convert all 50 requests immediately into formal WOs and require full planned job packages for every item.',
           isCorrect: false,
           explanation:
-            'امتداد الطوارئ لا يعكس صيانة جيدة بل إدارة وميزانية فوضوية.',
+            'تحويل الضوضاء إلى أوامر رسمية يخنق قسم التخطيط ويضخم التراكم الوهمي (Phantom Backlog).',
           explanationEn:
-            'Long emergencies do not reflect good maintenance but chaotic management and budgeting.',
+            'Converting raw noise into formal WOs chokes the planning office and inflates phantom backlog.',
         },
         {
-          text: 'تختفي المؤشرات من النظام نهائياً بعد عشرة أيام.',
+          text: 'حذف البلاغات المكررة والطلبات المرفوضة بصمت دون إبلاغ أصحابها لتقليل حجم الاجتماعات.',
           textEn:
-            'The indicators disappear from the system forever after ten days.',
+            'Silently delete duplicates and rejected requests without notifying requesters to shorten meetings.',
           isCorrect: false,
           explanation:
-            'المؤشرات لا تختفي تلقائياً؛ إنها تتعرض للتحريف والتشويش إن لم تُحفظ المعايير.',
+            'الإغلاق الصامت يفقد التشغيل الثقة في نظام CMMS ويدفع المشغلين إلى الاتصالات الشفهية والالتفاف على النظام.',
           explanationEn:
-            'Indicators do not disappear automatically; they become distorted and misleading if standards are not maintained.',
+            'Silent deletion erodes Operations trust in the CMMS and drives requesters back to verbal workarounds.',
+        },
+        {
+          text: 'إيقاف قبول طلبات العمل الجديدة طوال الأسبوع حتى ينتهي الفريق من الطلبات السابقة.',
+          textEn:
+            'Freeze intake of all new work requests for the week until prior tickets are cleared.',
+          isCorrect: false,
+          explanation:
+            'تجميد الإبلاغ لا يمنع حدوث الأعطال؛ بل يخفي المخاطر الحرجة عن غرفة التخطيط.',
+          explanationEn:
+            'Blocking work reporting never prevents defects; it simply blinds the planning desk to emerging risks.',
         },
       ],
     },
     {
       scenario:
-        'قام فريق الصيانة بتقليص نسبة الأعمال الطارئة بالفعل من 35% إلى 8%. لكن في بداية الشهر، صدرت مئات الطلبات الصغيرة للإدارات الأخرى (مثل إصلاح مكيف مكتبي، وتركيب رف جديد).',
+        'الجدول الأسبوعي مجمَّد (Frozen Schedule) بنسبة 100% من ساعات الفريق الصافية ليوم الأحد حتى الخميس. ظهر يوم الثلاثاء وصل بلاغان: تسريب بخار حار يهدد سلامة الممر (RIME = 95)، وترشيح زيت تجميلي بسيط على غطاء وحدة ثانوية لا يؤثر على التشغيل (RIME = 8).',
       scenarioEn:
-        'The maintenance team actually reduced the emergency work ratio from 35% to 8%. But at the beginning of the month, hundreds of small requests for other departments came out (like repairing an office air-conditioner, and installing a new shelf).',
+        'The weekly schedule is frozen at 100% of net available crew hours from Sunday through Thursday. On Tuesday afternoon two alerts arrive: a hot steam leak threatening a walkway (RIME = 95), and a cosmetic oil seep on a secondary unit guard with zero operational impact (RIME = 8).',
       question:
-        'كيف يتم دمج هذه الأعمال الصغيرة والحسابية في نظام العمل الرئيسي وفق SMRP؟',
+        'أي الإجراءين يجيزه ميثاق كسر الجدول الأسبوعي (Schedule Break-In Governance)؟',
       questionEn:
-        'How are these small, minor works integrated into the main work system per SMRP?',
+        'Which action is authorized under weekly schedule break-in governance?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'اعتماداً على تصنيف الأعمال الثانوية (Minor / Small Work Types)، وتجميعها لأوامر شغل مختارة ضمن برنامج منفصل للمتابعة، لتجنب ازدحام الفنيين بالتخطيط الكامل التكلفة لكل مكيف صغير.',
+          text: 'يُسمح لتسريب البخار (RIME = 95) بكسر الجدول فوراً بموافقة موثقة مع ترحيل مهمة مجدولة أقل أولوية، بينما يُحوَّل الترشيح التجميلي (RIME = 8) إلى تراكم الأسبوع القادم.',
           textEn:
-            'Adopting the minor/small work type classification, and grouping them into selective work orders within a separate tracking program, to avoid burdening technicians with a full cost-planning per small air-conditioner.',
+            'The steam leak (RIME = 95) breaks the frozen schedule immediately with documented sign-off while displacing a lower-priority task; the cosmetic seep (RIME = 8) routes to next week’s backlog.',
           isCorrect: true,
           explanation:
-            'الأعمال الصغيرة (Minor Works) هي خبز الصيانة اليومية. معيار SMRP يوصي بتجميع 5 إلى 10 طلبات صغيرة من نفس المنطقة في أمر شغل واحد، حيث يتم صرف قطع غيار عامة سابقة الإعداد، ليتم التعامل معها بكفاءة دون الحاجة للمرور عبر التخطيط الهندسي الكامل لكل طلب.',
+            'كسر الجدول الأسبوعي محصور في حالات الطوارئ الحقيقية (خطر سلامة/بيئة أو توقف خط إنتاج خانق) ويجب توثيقه وإعلان المهمة المُزاحة لحساب التزام الجدول بدقة.',
           explanationEn:
-            'Minor works are the daily bread of maintenance. The SMRP standard recommends grouping 5 to 10 small requests from the same area into one work order, where pre-prepared generic spare parts are issued, so they are handled efficiently without passing through a full engineering plan for each request.',
+            'Schedule break-ins are strictly reserved for genuine emergencies (safety/environmental hazards or bottleneck stoppages) and must document the displaced task to keep schedule compliance honest.',
         },
         {
-          text: 'فتح أمر شغل مستقل شامل لكل طلب إصلاح مكيف صغير بدقة هندسية كاملة.',
+          text: 'إدخال البلاغين معاً في جدول الثلاثاء لأن الفريق موجود بالفعل في المصنع.',
           textEn:
-            'Opening an independent, comprehensive work order for each small air-conditioner repair with complete engineering precision.',
+            'Insert both tickets into Tuesday’s schedule since the crew is already on site.',
           isCorrect: false,
           explanation:
-            'هذا عبء برواقعي هائل يجعل التخطيط أكثر تكلفة من العمل نفسه.',
+            'إدخال مهمة P4 بلا مبرر يمزق خطة الأسبوع ويدمر كفاءة العمل المخطط.',
           explanationEn:
-            'This is a huge bureaucratic burden making the planning more costly than the work itself.',
+            'Inserting an unjustified P4 ticket shatters the frozen plan and destroys planned-work efficiency.',
         },
         {
-          text: 'إهمال هذه الطلبات تماماً وعدم الاستجابة لها لأنه يتعين الرد على الأعطال فقط.',
+          text: 'رفض كسر الجدول حتى لتسريب البخار لأن الحفاظ على نسبة الالتزام بالجدول 100% هو الأولوية الوحيدة.',
           textEn:
-            'Completely ignoring these requests and not responding to them because only failures must be addressed.',
+            'Refuse to break the schedule even for the steam leak because achieving 100% schedule compliance is the only goal.',
           isCorrect: false,
           explanation:
-            'هذه الخدمات غير الإنتاجية قائمة بذاتها ويجب معاملة طلباتها باحترام وإدارة.',
+            'الالتزام بالجدول وسيلة لحماية الموثوقية لا غاية فوق سلامة الأرواح؛ أخطار السلامة تكسر أي جدول فوراً.',
           explanationEn:
-            'These non-production services stand on their own; their requests must be respected and managed.',
+            'Schedule compliance serves reliability, never overriding human safety; imminent hazards always break the schedule.',
         },
         {
-          text: 'أمر الطواريء على نفس المكيف وحده.',
-          textEn: 'Treating the air-conditioner alone as an emergency.',
+          text: 'ترك القرار للفني الميداني دون إبلاغ المجدول أو مشرف الإنتاج.',
+          textEn:
+            'Leave the break-in choice to the field technician without alerting the scheduler or Operations.',
           isCorrect: false,
           explanation:
-            'المكيف المكتبي لا يسبب توقفاً مباشراً للإنتاج، وبالتالي لا يستحق تصنيف طوارئ.',
+            'العمل غير الموثق يفسد التزام الجدول وحوكمة المخاطر بين الصيانة والإنتاج.',
           explanationEn:
-            'An office air-conditioner does not cause a direct production stoppage, so it does not deserve an emergency classification.',
+            'Unrecorded breaks corrupt schedule compliance tracking and dismantle Maintenance–Operations alignment.',
         },
       ],
     },
     {
       scenario:
-        'طلبت إدارة الموارد البشرية إضافة مشكلة تنظيف عادم مستخدم داخل غرفة الخادم الإلكتروني (Server Room) إلى نظام الصيانة تحت التصنيف الخاطئ "الأعمال الروتينية غير الحرجة".',
+        'في مصنع تعبئة، يبلغ إجمالي ساعات الأعمال الجاهزة والمخططة (Ready Backlog) 1,280 ساعة عمل. يضم الفريق 10 فنيين، ومتوسط الساعات الصافية المتاحة للتخطيط لكل فني أسبوعياً بعد خصم الإجازات والاجتماعات والطوارئ هو 32 ساعة.',
       scenarioEn:
-        'The HR department asked to add cleaning of an exhaust fan inside the electronic server room to the maintenance system under the wrong classification "non-critical routine work".',
+        'A bottling plant carries 1,280 hours of fully planned, ready-to-schedule backlog. The crew has 10 technicians, and net available schedulable hours per technician per week (after leave, meetings, and reactive allowance) is 32 hours.',
       question:
-        'هل هذا الطلب يُصنف عادةً ضمن الأعمال غير الحرجة بالنسبة لمبنى شامل؟',
+        'كم يبلغ حجم التراكم بالأسابيع (Crew-Weeks Backlog)، وكيف يُقيَّم مقارنة بالمعيار العالمي؟',
       questionEn:
-        'Is this request usually classified as non-critical work for an entire building?',
+        'What is the ready backlog in crew-weeks, and how does it compare to the world-class benchmark?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'لا، العادم داخل غرفة الخادم يعتبر نظاماً حرجاً (Critical System) لأن رفع الحرارة الزائدة هناك حيوي لبيئة غرفة الخوادم، وأي توقف عن التبريد يمكن أن يحطم الأجهزة والمعدات الحيوية.',
+          text: '4.0 أسابيع عمالة — ويقع داخل النطاق العالمي المثالي (2 إلى 4 أسابيع، وبحد أعلى مقبول 6 أسابيع).',
           textEn:
-            'No, the exhaust fan inside the server room is a critical system because removing excess heat there is vital to the server room environment, and any cooling stoppage can be devastating to critical devices and equipment.',
+            '4.0 crew-weeks — right inside the world-class target band (2–4 weeks, acceptable upper margin up to 6 weeks).',
           isCorrect: true,
           explanation:
-            'تصنيف الأهمية (Criticality) يعتمد على الأثر المحتمل وليس على النوع أو الحجم البدني. إن وجود نظام عادم حراري داخل غرفة الخادم يعني أنه نظام حرج A لأن أي فشل فيه يوقف خدمة الشبكة كلها ويضرب البيانات والخدمات الحيوية.',
+            'الطاقة الأسبوعية الصافية = 10 × 32 = 320 ساعة/أسبوع. التراكم بالأسابيع = 1,280 ÷ 320 = 4.0 أسابيع. هذا المستوى يمنح المجدول مرونة كاملة دون اختناق.',
           explanationEn:
-            'Criticality classification depends on the possible impact, not the type or physical size. The presence of a thermal exhaust system inside the server room means it is a critical A system because any failure will stop the entire network service and strike the vital data and services.',
+            'Net weekly capacity = 10 × 32 = 320 hrs/wk. Backlog = 1,280 ÷ 320 = 4.0 crew-weeks. That level provides scheduling flexibility without starving or drowning the crew.',
         },
         {
-          text: 'نعم، اتباع عدد من الممارسات البسيطة فهو بالضرورة غير حرج.',
+          text: '3.2 أسابيع عمالة باستخدام 40 ساعة خام لكل فني، وهو غير مقبول لأن التراكم يجب أن يكون صفراً.',
           textEn:
-            'Yes, it follows a number of simple practices and is therefore necessarily non-critical.',
+            '3.2 crew-weeks using 40 gross hours per tech, which is unacceptable because backlog should be zero.',
           isCorrect: false,
           explanation:
-            'حجم العمل الصغير لا يعني أبداً أنها أعمال غير الحرجة للغاية.',
+            'أولاً يُقاس التراكم بالصافي القابل للجدولة لا بالخام، وثانياً التراكم الصفري علامة ضعف في التخطيط أو نقص تسجيل العمل.',
           explanationEn:
-            'Small work size never means it is necessarily low criticality.',
+            'Backlog must use net schedulable hours, not gross payroll hours, and zero backlog signals planning failure or unlogged work.',
         },
         {
-          text: 'نعم، لأن التبريد مهم فقط لراحة العاملين وليس لسلامة الأجهزة.',
+          text: '12.8 أسبوعاً — مما يعني ضرورة فصل نصف الفريق فوراً.',
           textEn:
-            'Yes, because cooling matters only for worker comfort, not for equipment safety.',
+            '12.8 crew-weeks — proving half the crew must be laid off immediately.',
           isCorrect: false,
           explanation:
-            'عمليات غرف الخوادم تحتاج تبريداً قسرياً دائماً لحماية أجهزة الخادم ذاتها.',
+            'هذه النتيجة ناتجة عن قسمة الساعات على عدد الفنيين فقط (1,280 ÷ 10) وإهمال الساعات الصافية لكل فني أسبوعياً.',
           explanationEn:
-            'Server room operations always require forced cooling to protect the server devices themselves.',
+            'This arithmetic error divides ready hours only by headcount (1,280 ÷ 10) and ignores net hours per technician per week.',
         },
         {
-          text: 'نعم، لأنه عادم ولا يستحق أكثر من فرشاة وأعمدة (تنظيف) روتينية.',
+          text: '1.0 أسبوع فقط — ويستدعي البحث عن عمل إضافي لتعويض الفراغ.',
           textEn:
-            'Yes, because it is just an exhaust fan and does not deserve more than a routine broom and pole cleaning.',
+            'Only 1.0 crew-week — requiring immediate overtime search to fill empty bays.',
           isCorrect: false,
-          explanation:
-            'التقليل من قيمة نظام حرج (غرفة الخادم) يؤدي إلى فقر تحليلي قد يتسبب بهبوط خدمة كاملة.',
-          explanationEn:
-            'Underestimating a critical system (the server room) leads to analytic poverty that can cause a full service failure.',
+          explanation: 'الحساب الصحيح يعطي 4.0 أسابيع وليس أسبوعاً واحداً.',
+          explanationEn: 'The correct ratio is 4.0 crew-weeks, not 1.0 week.',
         },
       ],
     },
     {
       scenario:
-        'منعطف مثالي: في منتصف ليلة، وقع عطل حقيقي على المسمار الرئيسي في مصنع كيميائي تسبب في توقف 500 مليون من خط الإنتاج المرتبط به.',
+        'تفاخر أحد مديري الصيانة في الاجتماع الشهري بأن حجم التراكم (Ready Backlog) في مصنعه انخفض إلى 0.4 أسبوع فقط، وأعلن أن ذلك دليل على أن الورشة «خالية من المتأخرات وتعمل بكفاءة 100%».',
       scenarioEn:
-        'Perfect turn: in the middle of the night, a real failure occurred on the main screw in a chemical plant, causing a stop on the 500 million production line connected to it.',
+        'During a monthly review, a maintenance manager boasts that ready backlog dropped to just 0.4 crew-weeks, claiming it proves the shop is “backlog-free and operating at 100% efficiency.”',
       question:
-        'ما هي أفضل ممارسة وفقاً لمنهجية SMRP لإعداد الأيام المخططة وتقليص الطوارئ المستقبلية؟',
+        'ما التشخيص الهندسي الدقيق وفق معايير SMRP وNyman & Levitt لهذا الرقم؟',
       questionEn:
-        'What is the best practice per SMRP methodology for preparing planned days and reducing future emergencies?',
-      difficulty: 'متوسط',
+        'What is the accurate diagnostic per SMRP and Nyman & Levitt benchmarks?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'بناء فريقين متخصصين: فريق استجابة الطوارئ الفورية، وفريق آخر لتحليل الأسباب الجذرية (RCA) والمشاريع التحسينية الموجهة (Proactive Improvement Projects).',
+          text: 'إنذار خطر حقيقي: التراكم دون أسبوعين يعني فائض عمالة (عاطلة أو تعمل بكفاءة منخفضة)، أو غياب فحص وتخطيط مسبق، أو تنفيذ أعمال كثيرة خارج نظام CMMS.',
           textEn:
-            'Building two specialized teams: an immediate emergency-response team, and another team for root-cause analysis (RCA) and proactive improvement projects.',
+            'A serious warning flag: backlog below 2 crew-weeks signals overstaffing/idle capacity, weak planning pipeline, or widespread unlogged work executed outside CMMS.',
           isCorrect: true,
           explanation:
-            'حين تُسيطر الطوارئ على بيئة الصيانة، لا يُعاد إنتاج الفوضى فحسب؛ بل يُستنزف الوقت والمال على نار كل ليلة. الحل الذي تشدد عليه معايير SMRP هو الفصل: فريق عمليات تكتيكي يطفئ الحرائق الطارئة بشكل منظم، وفريق موثوقية وسطي التخطيط (Reliability & Planning) يقوم بدراسات الأحداث الجذرية (FMEA / RCA) ويصمم اكتراثاً لمثل تلك الأحداث من مستقبل.',
+            'الصيانة المخططة تحتاج مخزوناً جاهزاً (Buffer) بين 2 و4 أسابيع (حتى 6 أسابيع). عند هبوطه إلى 0.4 أسبوع يعمل المجدول يداً بيد بلا رؤية مستقبلية وقد يتضاعف الوقت الضائع للفنيين.',
           explanationEn:
-            'When emergencies dominate the maintenance environment, chaos is not just reproduced but time and money are drained on the nightly fire. The solution emphasized by SMRP standards is separation: a tactical operations team that extinguishes emergencies in an organized manner, and a reliability and mid-range planning team that conducts root-cause studies (FMEA / RCA) and designs care to prevent such events in the future.',
+            'Planned maintenance requires a ready buffer of 2–4 crew-weeks (up to 6). At 0.4 weeks the scheduler has no look-ahead buffer, exposing the crew to idle gaps and invisible off-system work.',
         },
         {
-          text: 'إيقاف الإنتاج كل ليلة للتحضير لإصلاح نفس المسمار.',
+          text: 'الرقم مثالي ويجب تعميم التجربة على جميع مصانع الشركة.',
           textEn:
-            'Stopping production every night to prepare for repairing the same screw.',
+            'The figure is ideal and should be replicated across all company plants.',
           isCorrect: false,
           explanation:
-            'التوقف الليلي نفسه يوقف أعمال الصيانة والعمليات ولا يقدم حلاً استباقياً.',
+            'هذا أشهر فخ مفاهيمي في امتحان CMRP؛ الخلط بين «التراكم المتأخر الخطير» و«التراكم المخطط الجاهز الصحي».',
           explanationEn:
-            'The nightly stop itself idle the maintenance and operations work and does not provide a proactive solution.',
+            'This is a classic CMRP exam trap: confusing overdue delinquent jobs with healthy ready-to-schedule backlog.',
         },
         {
-          text: 'تعيين المسمار نفسه في قسم إعادة التدوير غداً.',
+          text: 'الرقم يشير إلى حاجة المصنع لتعيين 30% فنيين إضافيين فوراً.',
           textEn:
-            'Assigning the screw itself to the recycling department tomorrow.',
+            'The figure proves the plant immediately needs 30% more technicians.',
           isCorrect: false,
           explanation:
-            'هذا حل مضلل لا علاقة له بإدارة الطوارئ وتحسين الموثوقية.',
+            'العكس هو الصحيح: انخفاض التراكم دون أسبوعين يشير إلى فائض عمالة أو ضعف رصد الأعطال، لا نقص عمالة.',
           explanationEn:
-            'This is a misleading solution unrelated to emergency management and reliability improvement.',
+            'The opposite is true: sub-2-week backlog points to excess labor capacity or unlogged defects, not a staffing shortage.',
         },
         {
-          text: 'إلغاء جميع أوامر الطوارئ وعدم تسجيلها للتوفير المالي.',
+          text: 'يكفي رفع ساعات العمل الإضافي في عطلة نهاية الأسبوع لإرجاع التراكم إلى الصفر.',
           textEn:
-            'Canceling all emergency orders and not recording them for financial saving.',
+            'Simply add weekend overtime to drive the backlog all the way to zero.',
           isCorrect: false,
           explanation:
-            'التفكير بهذه الطريقة يدفع المؤشرات الحقيقية للاختفاء ويتناقض مع الشفافية المطلوبة في CMMS.',
+            'صفر تراكم غير مرغوب فيه أصلاً؛ والعمل الإضافي هنا يهدر الميزانية بلا عائد.',
           explanationEn:
-            'Thinking this way makes the real indicators vanish and contradicts the transparency required in the CMMS.',
+            'Zero backlog is undesirable in the first place, and adding overtime destroys budget without benefit.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'استخدم أحد المصانع لائحة قديمة تمنح مروحة سحب الحرارة داخل غرفة الخوادم الرئيسية (Server Room) درجة حرجية ECR = 2 بحجة أن سعرها منخفض ولا تتصل مباشرة بخط التعبئة. حدث عطل بالمروحة فارتفعت الحرارة وتوقفت شبكة الإنتاج وأنظمة الفوترة 6 ساعات كاملة.',
+      scenarioEn:
+        'A plant used an outdated sheet assigning the main Server Room exhaust fan an ECR of 2 because its purchase price is low and it is not physically bolted to the bottling line. The fan failed, heat spiked, and the plant network plus billing systems crashed for 6 full hours.',
+      question:
+        'ما الخطأ المنهجي في تقييم حرجية الأصل (ECR) وما التصحيح الواجب في مصفوفة RIME؟',
+      questionEn:
+        'What methodological flaw occurred in scoring ECR, and how must the RIME matrix be corrected?',
+      difficulty: 'صعب',
+      options: [
+        {
+          text: 'الخطأ هو ربط الحرجية بسعر المعدة أو حجمها بدل أثر عطلها؛ يجب رفع ECR لمروحة غرفة الخوادم لتعكس توقف الشبكة والعمليات الحيوية بالكامل (ECR 8–9).',
+          textEn:
+            'The flaw was scoring criticality by asset price or size instead of consequence of failure; the server-room fan ECR must be raised (8–9) to reflect full network and operations impact.',
+          isCorrect: true,
+          explanation:
+            'قواعد الحرجية المعتمدة في SMRP وRIME تقيس عواقب التوقف (السلامة، البيئة، الإنتاج، والعمليات الحرجة)، لا قيمة شراء المكون ولا موقعه الفيزيائي.',
+          explanationEn:
+            'SMRP and RIME criticality rules measure consequence of failure (safety, environment, throughput, and critical operations), never purchase price or physical size.',
+        },
+        {
+          text: 'التصحيح هو إبقاء ECR = 2 ورفع WCR دائماً إلى 10 لجميع مراوح المصنع.',
+          textEn:
+            'Keep ECR = 2 and permanently force WCR = 10 for every fan in the facility.',
+          isCorrect: false,
+          explanation:
+            'تضخيم WCR لكل المراوح يشوه الأولويات ويساوي بين مروحة حمام إداري ومروحة غرفة خوادم.',
+          explanationEn:
+            'Inflating WCR for every fan distorts priorities by equating a restroom exhaust fan with a critical server-room unit.',
+        },
+        {
+          text: 'إخراج غرفة الخوادم من نظام CMMS نهائياً لأنها تتبع قسم تقنية المعلومات.',
+          textEn:
+            'Remove the server room from CMMS completely because IT owns the servers.',
+          isCorrect: false,
+          explanation:
+            'أنظمة التكييف والتهوية والطاقة المساندة تقع ضمن مسؤولية الصيانة والمرافق ويجب ربطها بوضوح في سجل الأصول.',
+          explanationEn:
+            'Cooling, exhaust, and backup power systems belong inside the maintenance asset register with clear criticality ratings.',
+        },
+        {
+          text: 'لا يوجد أي خطأ في التقييم؛ فتوقف الأنظمة الإلكترونية خارج نطاق حرجية الأصول.',
+          textEn:
+            'No scoring error occurred because IT downtime sits outside asset criticality scope.',
+          isCorrect: false,
+          explanation:
+            'في المصانع الحديثة، توقف أنظمة التحكم والفوترة وMES يوقف الإنتاج والمبيعات مثل توقف خط ميكانيكي تماماً.',
+          explanationEn:
+            'In modern plants, ERP/MES and network outages halt production and shipments just as directly as mechanical breakdowns.',
         },
       ],
     },

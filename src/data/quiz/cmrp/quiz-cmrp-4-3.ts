@@ -5,260 +5,317 @@ export const quizCmrp43: QuizBank = {
   questions: [
     {
       scenario:
-        'في نظام المعلومات، ظهرت مضخة معينة ضمن قائمة الخمسين معدة الأكثر تكراراً للفشل لمدة ربع سنة على التوالي رغم تنفيذ جميع الصيانة الوقائية المقررة.',
+        'في مصنع تعبئة يعمل بفريق صيانة مكون من 20 فنياً بدون تخطيط منظم، أظهرت دراسة عينات العمل (Work Sampling) أن متوسط زمن الأداة الفعلي (Wrench Time) يبلغ 28% فقط، بينما يضيع الباقي في انتظار قطع الغيار والبحث عن الأدوات وتصاريح العمل واستيضاح نطاق المهمة.',
       scenarioEn:
-        'In the information system, a specific pump appeared among the top fifty most frequently failing assets for a consecutive quarter despite all scheduled preventive maintenance being executed.',
+        'In a bottling plant with a 20-technician maintenance crew and no structured planning, a work sampling study measured Wrench Time at only 28%, with the remainder lost to waiting on parts, hunting tools, permits, and clarifying scope.',
       question:
-        'ما هي الخطوة الأكثر مهنية لتحليل حالات الفشل المتكرر هذه وفق منهجية SMRP؟',
+        'إذا نجح قسم التخطيط الجديد في رفع زمن الأداة الفعلي إلى 55%، فما الأثر العملي على الطاقة الإنتاجية للفريق نفسه؟',
       questionEn:
-        'What is the most professional step to analyze these recurring failure cases per SMRP methodology?',
-      difficulty: 'متوسط',
+        'If a new planning function raises Wrench Time from 28% to 55%, what is the practical impact on the same crew’s productive output?',
+      difficulty: 'سهل',
       options: [
         {
-          text: 'تحليل تخصصي للأسباب الجذرية (RCA) لاستكشاف أنماط وخصائص الفشل وتحديد تحسينات التصميم أو تجهيزات المراقبة التي ستؤدي إلى واقع أفضل.',
+          text: 'مضاعفة الإنتاجية الفعلية تقريباً (1.96 ضعف)، وهو ما يعادل إضافة نحو 19.3 فنياً افتراضياً دون تعيين شخص واحد جديد.',
           textEn:
-            'A specialized root-cause analysis (RCA) to explore the failure patterns and characteristics and identify the design improvements or monitoring provisions that will lead to a better reality.',
+            'Nearly doubling effective output (1.96x), equivalent to adding about 19.3 virtual technicians without hiring a single extra person.',
           isCorrect: true,
           explanation:
-            'الصيانة الوقائية تعالج الأعطال المدرجة، بينما الفشل المتكرر يعطي مؤشراً أن التفكير بالتحسين الاستباقي هو السبيل، عبر RCA ودراسة نمط العطل لاستبدال المكونات الأضعف أو تزويدها بأنظمة مراقبة حالة (Condition Monitoring).',
+            'وفق قاعدة Doc Palmer، رفع Wrench Time من 28% (2.2 ساعة/يوم) إلى 55% (4.4 ساعة/يوم) يضاعف ساعات العمل المباشر لكل فني من 20 إلى ما يعادل 39.3 فنياً تقريباً.',
           explanationEn:
-            'Preventive maintenance addresses listed failures, while recurring failure signals that proactive improvement thinking is the way, through RCA and failure-pattern study to replace the weakest components or equip them with condition-monitoring systems.',
+            'Per Doc Palmer, raising Wrench Time from 28% (2.2 hrs/day) to 55% (4.4 hrs/day) multiplies direct hands-on output for 20 technicians to roughly 39.3 equivalent technicians.',
         },
         {
-          text: 'تطويل المدة الزمنية للصيانة الوقائية إلى 20 ضعفاً على أمل من الدورة التالية أن المشكلة اختفت.',
+          text: 'ارتفاع الطاقة الإنتاجية بنسبة 27% فقط لأن الفرق الحسابي بين 55% و28% هو 27 نقطة مئوية.',
           textEn:
-            'Lengthening the preventive maintenance frequency twenty times, hoping the problem disappears by the next cycle.',
+            'Output increases by only 27%, because 55% minus 28% equals 27 percentage points.',
           isCorrect: false,
           explanation:
-            'زيادة تكرار نفس المهمة دون تحليل حقيقي لن يزيل سبب الفشل الجذري أبداً.',
+            'الفرق بالنقاط المئوية هو 27 نقطة، لكن النسبة النسبية للزيادة هي (55 ÷ 28 = 1.96)، أي زيادة بنحو 96% وليست 27%.',
           explanationEn:
-            'Increasing the frequency of the same task without real analysis will never eliminate the root failure cause.',
+            '27 is the percentage-point difference, whereas relative productivity gain is 55 ÷ 28 = 1.96 — nearly a 96% jump, not 27%.',
         },
         {
-          text: 'تغيير اسم المضخة في النظام واستبدالها بمضخة أخرى افتراضياً.',
+          text: 'ثبات الإنتاجية مع تحول الساعات الموفَّرة إلى وقت فراغ غير مستغل.',
           textEn:
-            "Changing the pump's name in the system and virtually replacing it with another pump.",
+            'Output remains unchanged while saved hours turn into unused idle time.',
           isCorrect: false,
           explanation:
-            'التلاعب بالبيانات لا يزيل الفشل الجذري بل يلغي فقط شفافية الأثر المالي.',
+            'إزالة العوائق تفتح المجال لإنجاز الأعمال المتراكمة (Backlog) والصيانة الوقائية والمراقبة المشروطة.',
           explanationEn:
-            'Manipulating data does not eliminate the root failure; it only removes the transparency of financial impact.',
+            'Removing delays frees capacity directly for backlog reduction, PM compliance, and condition-monitoring work.',
         },
         {
-          text: 'تجاهل الأمر لأنه وظيفة تشغيلية مؤجلة.',
-          textEn: 'Ignoring the matter as a deferred operational function.',
+          text: 'انخفاض جودة التنفيذ بسبب إجبار الفنيين على العمل بسرعة مضاعفة.',
+          textEn:
+            'Repair quality drops because technicians are forced to work twice as fast.',
           isCorrect: false,
           explanation:
-            'التجاهل سيضاعف الفشل والإخفاق في تركيب نظام مراقبة وتكاليف أعلى.',
+            'التخطيط لا يسرّع حركة يد الفني إطلاقاً؛ بل يحذف وقت الانتظار والبحث ويمنحه خطوات قياسية (SOP) ترفع الجودة.',
           explanationEn:
-            'Ignoring it will double the failures and the failure to install a monitoring system, raising costs.',
+            'Planning never rushes hands-on craft work; it removes waiting and hunting while providing clear SOPs that improve quality.',
         },
       ],
     },
     {
       scenario:
-        'أنت الآن تدرك من تحليل الأعطال أن سبب تعطل مضخة المياه الرئيسية هو الدخول المتكرر للشوائب من جهة السحب، مع وجود حماية مفرطة محتملة للمضخة من ارتفاع درجة الحرارة.',
+        'استلم المجدول حزمة عمل لاستبدال محامل مروحة رئيسية (WO-4510) مكتملة من حيث خطوات العمل وتصريح العزل (LOTO) والرسومات وتقدير الساعات، لكن المحامل المطلوبة ما زالت في طريقها من المورد وستصل يوم الأربعاء ظهراً.',
       scenarioEn:
-        'You now realize from failure analysis that the cause of the main water pump failure is the repeated entry of debris from the suction side, with possible excessive protection of the pump from overheating.',
+        'The scheduler receives a job package to replace bearings on a main fan (WO-4510). Job steps, LOTO plan, drawings, and hour estimates are all complete, but the bearings are still in transit and arrive Wednesday noon.',
       question:
-        'ما الإجراءات الاستباقية للموثوقية التي يجب اعتمادها سوياً عند التخطيط للصيانة؟',
+        'أصر أحد المشرفين على إدراج الأمر في جدول يوم الاثنين لبدء فك الغلاف مبكراً وكسب الوقت. ما القرار الصحيح وفق قاعدة الجاهزية (RTS)؟',
       questionEn:
-        'What proactive reliability actions must be adopted together when planning maintenance?',
+        'A supervisor insists on placing the job on Monday’s schedule to dismantle the housing early and save time. What is the right decision under RTS discipline?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'تثبيت شاشة فصل الشوائب على جهة السحب وتفعيل خطة تنظيف دورية لذلك الموضع، مع استبدال مستشعرات الحرارة بمواصفات مستقلة لضمان مراقبة دقيقة.',
+          text: 'رفض الجدولة وإبقاء الأمر في حالة انتظار قطع الغيار (HOLD — Awaiting Parts) حتى تصل المحامل فعلياً وتُجمع في صندوق التجهيز (Kitting Bin).',
           textEn:
-            'Installing a debris screen on the suction side with an active periodic cleaning plan for that location, and replacing the temperature sensors with independent specifications to ensure accurate monitoring.',
+            'Hold the job off the schedule in HOLD — Awaiting Parts status until bearings physically arrive and are staged in the kitting bin.',
           isCorrect: true,
           explanation:
-            'الحماية المفرطة لا تقيس الحالة الحقيقية، وفلتر السحب يمنع السبب الجذري نفسه قبل دخوله المضخة. هذه حلول تصميمية استباقية معاً توفر تكاليف تشغيلية.',
+            'قاعدة RTS صارمة: لا يدخل أي أمر شغل جدول الأسبوع قبل اكتمال 100% من الحزمة والقطع محرزة فعلياً. الفك المبكر يترك المعدة مكشوفة للتلوث ويضاعف زمن التوقف.',
           explanationEn:
-            'Excessive protection does not measure the real condition, and the suction filter prevents the root cause itself before entering the pump. These together are proactive design solutions that save operational costs.',
+            'RTS discipline is strict: zero work enters the weekly schedule until 100% of package items and kitted parts are physically ready. Early teardown exposes components to dust and doubles downtime.',
         },
         {
-          text: 'إعادة طلاء المضخة بلون أزرق لتشجيع المشغلين.',
-          textEn: 'Repainting the pump blue to encourage the operators.',
-          isCorrect: false,
-          explanation:
-            'طلاء اللون لا يمنع دخول الشوائب ولا يعالج أي جذر للفشل.',
-          explanationEn:
-            'Painting the color does not prevent debris entry and treats no failure root.',
-        },
-        {
-          text: 'إيقاف التشغيل الليلي وتشغيله نهاراً فقط.',
+          text: 'إدراج الأمر يوم الاثنين وفك المروحة فقط، ثم نقل الفنيين إلى عمل آخر حتى يوم الأربعاء.',
           textEn:
-            'Stopping the night operation and running it only during the day.',
+            'Schedule it Monday to tear the fan down, then reassign the crew elsewhere until Wednesday.',
           isCorrect: false,
           explanation:
-            'المواصفة التشغيلية لا علاقة لها بالشوائب المستمرة لنفس الجهاز.',
+            'ذلك يضاعف زمن التنقل ويعرّض أسطح المحامل للصدأ والأتربة (وفيات الرضع) ويصنع توقفاً إنتاجياً بلا فائدة.',
           explanationEn:
-            'The operating specification is unrelated to the continuous debris of the same asset.',
+            'That doubles mobilization time, exposes bearing seats to dust and corrosion (infant mortality), and creates pointless downtime.',
         },
         {
-          text: 'تحميل مضخة أكبر حجماً وتركيبها بالأمس فقط.',
-          textEn: 'Installing a larger pump and only mounting it yesterday.',
+          text: 'جدولته بشرط وجود تأكيد شحن بالبريد الإلكتروني من المورد فقط.',
+          textEn:
+            'Schedule it as long as the vendor sends an email shipping confirmation.',
           isCorrect: false,
-          explanation: 'حجم المضخة أكبر لا يمنع نفس المشكلة الجذرية للشوائب.',
+          explanation:
+            'تأكيد الشحن لا يمنع تأخيرات الجمارك أو خطأ رقم القطعة عند الاستلام؛ الفحص الفعلي داخل المستودع هو شرط RTS الوحيد.',
           explanationEn:
-            'A larger pump size does not prevent the same debris root problem.',
+            'A shipping email does not eliminate customs delays or wrong-part errors; physical receipt and kitting are the only valid RTS proof.',
+        },
+        {
+          text: 'إلغاء أمر الشغل نهائياً وإعادة فتحه كعطل طارئ يوم الأربعاء.',
+          textEn:
+            'Cancel the work order completely and reopen it as an emergency breakdown on Wednesday.',
+          isCorrect: false,
+          explanation:
+            'تحويل عمل مخطط إلى طارئ يدمّر مؤشرات الجدولة ويزيد التشتت بدلاً من الاحتفاظ به في قائمة الانتظار المنضبطة.',
+          explanationEn:
+            'Turning planned work into an emergency destroys schedule discipline instead of keeping it cleanly in the awaiting-parts backlog.',
         },
       ],
     },
     {
       scenario:
-        'كنت تصنف أهم 100 معدة في مصنع الأدوية من حيث الأهمية؛ بعض المعادن الخمسين الهامة لديها أوضاع فشل خطيرة على امتداد سنوات، وبعضها الآخر لا يعاني أي مخاطرة إطلاقاً.',
+        'يُعدّ المخطط حزمة عمل لاستبدال مانع تسرب ميكانيكي على مضخة طاردة مركزية حرجة (Class A). وقد كتب: «استبدل المانع الميكانيكي وسلّم المضخة للتشغيل»، وحجز القطع على شاشة نظام CMMS دون تجميعها في صندوق مادي بالمخزن.',
       scenarioEn:
-        'You were classifying the most important 100 assets in the pharmaceutical plant by criticality; some of the 50 important items have had serious failure modes over the years, while others face no risk at all.',
+        'A planner prepares a job package to replace a mechanical seal on a critical Class A centrifugal pump. The written scope states only: “Replace mechanical seal and return pump to Operations,” and parts are reserved only digitally in the CMMS without physical staging.',
       question:
-        'كيف تحدد أولويات الموثوقية والاهتمام وفقاً لمعايير تقييم الأثر في SMRP؟',
+        'ما الخللان الأساسيان اللذان يمنعان اعتبار هذه الحزمة جاهزة للجدولة (RTS)؟',
       questionEn:
-        'How do you determine reliability and attention priorities per the impact-assessment criteria in SMRP?',
+        'Which two core defects prevent this package from qualifying as Ready to Schedule (RTS)?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'ترتيب الجهّة الحرجة وفق تأثيرها المحتمل (السلامة، البيئة، الإنتاج، جودة المنتج) وتوجيه كل الاهتمام الوثيق للأصول الأقصر مدة والأعلى أثراً، دون تكافؤ مع الأصول الأقل خطورة.',
+          text: 'ضعف نطاق العمل وغياب خطوات القياس ومعايير القبول (SOP)، والاعتماد على الحجز الرقمي للقطع دون تجميعها وتأمينها فعلياً (Physical Kitting).',
           textEn:
-            'Ranking the critical side per its potential impact (safety, environment, production, product quality) and directing all close attention to the shortest-lived, highest-impact assets, without equalizing with less risky assets.',
+            'Vague scope lacking step-by-step SOP acceptance criteria, and relying on digital reservation without physical parts kitting and staging.',
           isCorrect: true,
           explanation:
-            'الأهمية (Criticality) ليست سؤالاً عن كمية السنوات، بل عن أثر الفشل المحتمل. المعدات قليلة المخاطر تتم إدارتها بجدول وقائي عادي، بينما تنفق العناية المكثفة على الأصول ذات الأثر المالي والسلامة المرتفعة.',
+            'الحجز الرقمي وحده لا يمنع صرف القطعة لفني آخر في وردية ليلية، كما أن النطاق الغامض يترك الفني بلا خلوصات أو عزوم ربط أو معايير قبول هندسية.',
           explanationEn:
-            'Criticality is not a question of the number of years but of the potential failure impact. Low-risk equipment is managed on an ordinary preventive schedule, while intensive care is spent on assets with high financial and safety impact.',
+            'A screen reservation cannot stop another shift from taking the part, and a vague one-line scope strips technicians of clearances, torque specs, and acceptance criteria.',
         },
         {
-          text: 'إهمال كل الأصول الأيول للخطر وعكس التركيز للمكاتب فقط.',
+          text: 'عدم إرفاق قائمة بأسماء جميع موردي المضخة وتاريخ شرائها في عام 2012.',
           textEn:
-            'Ignoring all at-risk assets and moving the focus to the offices only.',
+            'Omitting the list of every historical pump supplier and its 2012 purchase date.',
           isCorrect: false,
           explanation:
-            'هذه ردة فعل عديمة القيمة تجرد الموثوقية من أصول خطرة حقيقية.',
+            'هذه البيانات أرشيفية مالية ولا تُعد من عوائق التنفيذ الميداني الستة داخل حزمة العمل.',
           explanationEn:
-            'This is a useless reaction stripping reliability of real dangerous assets.',
+            'Historical supplier and procurement records are financial archive data, not field execution items in a job package.',
         },
         {
-          text: 'فرض نفس مستوى العناية بالتساوي على جميع الأصول 100 دون استثناء.',
+          text: 'عدم وجود توقيع المدير العام للمصنع على طلب العمل قبل صرف القطعة.',
           textEn:
-            'Imposing the same level of care equally on all 100 assets without exception.',
+            'Missing the Plant General Manager’s signature before pulling the seal from inventory.',
           isCorrect: false,
           explanation:
-            'الموارد محدودة؛ التساوي اللامتناهي لا يعالج الأهمية التفاضلية الاقتصادية.',
+            'المخطط والمشرف والمستودع يطبقون ضوابط الصرف القياسية؛ اشتراط توقيع المدير العام يخنق سرعة التخطيط.',
           explanationEn:
-            'Resources are limited; infinite equality does not address the differential economic criticality.',
+            'Standard storeroom and planning controls govern kitting; requiring GM sign-off only bottlenecks throughput.',
         },
         {
-          text: 'إلغاء المؤشرات وتحويل التبني الهادف إلى عشوائية.',
+          text: 'المبالغة في تفاصيل العزل وساعات العمل في نظام CMMS.',
           textEn:
-            'Canceling the indicators and turning purposeful adoption into randomness.',
+            'Over-detailing safety isolation and labor hours inside the CMMS.',
           isCorrect: false,
           explanation:
-            'العشوائية تناقض المحرك التحليلي لـ SMRP في تخصيص الاهتمام والموارد.',
+            'تفاصيل LOTO وتقدير الساعات من المكونات الإلزامية الأساسية وليست مبالغة.',
           explanationEn:
-            'Randomness contradicts the SMRP analytical engine for allocating attention and resources.',
+            'LOTO isolation details and craft-hour estimates are mandatory core elements, not excessive detail.',
         },
       ],
     },
     {
       scenario:
-        'لاحظ رئيس مهندسي الصيانة أن مجموع تكاليف الصيانة والأعطال يتصدر بشكل منفرد إلى العميل الداخلي عن مضخات الفراغ، بينما باقي المعدات الغازية مكلفة أيضاً لكن عند تجميعها فقط.',
+        'في مصنع كيميائي يضم 25 فنياً ومخططاً واحداً فقط، بدأ مدير الصيانة بتكليف المخطط بمتابعة تنفيذ الأعطال اليومية والبحث عن قطع الغيار في اللحظة الأخيرة، فأصبح المخطط يقضي 40% من أسبوعه في طوارئ اليوم بدلاً من التخطيط للأسبوع القادم.',
       scenarioEn:
-        'The chief maintenance engineer noticed that the total maintenance and failure costs are single-handedly topped for the internal customer by the vacuum pumps, while the rest of the gas equipment is also costly but only when bundled together.',
-      question:
-        'ما الرسم البياني الأنسب لتحليل وتوجيه وتوزيع هذه التكاليف لاتخاذ قرارات التحسين الأكثر تأثيراً؟',
+        'In a chemical plant with 25 technicians and one planner, the maintenance manager starts pulling the planner into daily breakdown chasing and last-minute parts expediting. Soon, 40% of the planner’s week goes to today’s emergencies instead of next week’s work.',
+      question: 'ما النتيجة المتوقعة وفق مبادئ Doc Palmer للتخطيط والجدولة؟',
       questionEn:
-        'What is the most suitable chart for analyzing, guiding, and distributing these costs to make the most impactful improvement decisions?',
-      difficulty: 'متوسط',
+        'What is the predictable consequence according to Doc Palmer’s planning principles?',
+      difficulty: 'صعب',
       options: [
         {
-          text: 'مخطط باريتو (Pareto Chart) لترتيب أصناف المعدات تنازلياً حسب التكلفة، وتحديد الفئة التي تلتهم النسبة الأكبر من الميزانية (قاعدة 80/20) لتوجيه تحليل RCA وفرق التحسين إليها.',
+          text: 'ينهار خط أنابيب الحزم الجاهزة (RTS Pipeline) وتنخفض إنتاجية الفريق بأكمله (25 فنياً)، مما يسبّب خسارة ساعات عمل تفوق بكثير راتب المخطط نفسه.',
           textEn:
-            'A Pareto chart to rank the asset categories descending by cost and identify the class devouring the largest budget share (the 80/20 rule) to direct RCA and improvement teams to it.',
+            'The RTS job-package pipeline starves and Wrench Time falls across all 25 technicians, destroying far more equivalent FTE capacity than the planner’s own role.',
           isCorrect: true,
           explanation:
-            'باريتو يعرض الترتيب التراكمي للمخاطر والتكاليف ويبرز بوضوح أن 20% من الأصول تستهلك 80% من التكلفة، ليوجه مثيلات التحسين إلى مضخات الفراغ التي تتصدر وحدها.',
+            'وفق نسبة 1 مخطط : 20–30 فنياً، أي هبوط بسيط في زمن الأداة الفعلي على 25 فنياً (مثلاً من 55% إلى 36%) يُضيع ما يعادل عدة فنيين بدوام كامل. المشرف يدير اليوم والمخطط يؤسس المستقبل.',
           explanationEn:
-            'Pareto displays the cumulative sorting of risks and costs, clearly showing that 20% of assets consume 80% of the cost, directing improvement efforts to the vacuum pumps that top the chart alone.',
+            'At a 1:20–30 leverage ratio, even a moderate Wrench Time drop across 25 technicians wipes out multiple full-time equivalents. Supervisors own today; planners own the future.',
         },
         {
-          text: 'مخطط دائري مسطح لتبدو جميع النسب متساوية.',
-          textEn: 'A flat pie chart to make all ratios look equal.',
-          isCorrect: false,
-          explanation:
-            'المخطط الدائري يخفي الترتيب ولا يكشف أولوية مضخات الفراغ المتركزة.',
-          explanationEn:
-            'A pie chart hides the ranking and does not reveal the focused vacuum-pump priority.',
-        },
-        {
-          text: 'مخطط خطي لإظهار الفرق بين أعوام زمنية فقط.',
-          textEn: 'A line chart to show differences between time years only.',
-          isCorrect: false,
-          explanation:
-            'المخطط الخطي يصور التطور الزمني ولا يوزع التكلفة على أصناف المعدات.',
-          explanationEn:
-            'A line chart depicts time evolution and does not distribute cost across asset categories.',
-        },
-        {
-          text: 'إلغاء أي تحليل وإرسال كل شيء للمحاسبية.',
+          text: 'يتحسن أداء المصنع لأن المخطط يمتلك خبرة أكبر في تسريع إصلاح أعطال اليوم.',
           textEn:
-            'Canceling any analysis and sending everything to the accountants.',
+            'Plant performance improves because the planner accelerates today’s emergency fixes.',
           isCorrect: false,
           explanation:
-            'المحاسبية تلتقط الفاتورة ويبقى التحليل الهندسي المصدر الفعلي لأثر التحسين.',
+            'مكسب ساعة واحدة اليوم يُدفع ثمنه عشرات الساعات الضائعة الأسبوع القادم عندما ينزل 25 فنياً بدون حزم عمل جاهزة.',
           explanationEn:
-            'Accounting captures the invoice, while the engineering analysis remains the real source of improvement impact.',
+            'Saving one hour today costs dozens of lost hours next week when 25 technicians hit the floor with unplanned work.',
+        },
+        {
+          text: 'يبقى زمن الأداة الفعلي ثابتاً طالما أن الفنيين يداومون ساعاتهم الثماني كاملة.',
+          textEn:
+            'Wrench Time stays flat as long as technicians work their full 8-hour shift.',
+          isCorrect: false,
+          explanation:
+            'الحضور في المصنع لا يساوي العمل المباشر بالأداة؛ غياب الحزم الجاهزة يرفع زمن الانتظار مباشرة.',
+          explanationEn:
+            'Shift attendance does not equal hands-on tool time; missing packages directly inflate wait times.',
+        },
+        {
+          text: 'يُحلّ الخلل تلقائياً بإلغاء اجتماعات الجدولة الأسبوعية لتوفير وقت المخطط.',
+          textEn:
+            'The issue resolves automatically by canceling the weekly scheduling meeting to free up planner time.',
+          isCorrect: false,
+          explanation:
+            'إلغاء التنسيق الأسبوعي مع الإنتاج يفاقم الفوضى ويلغي التوافق على نوافذ الصيانة.',
+          explanationEn:
+            'Canceling the weekly handshake with Operations worsens chaos and breaks outage-window alignment.',
         },
       ],
     },
     {
       scenario:
-        'تنوي إدارة الصيانة استبدال نظام CMMS القديم بنظام جديد مكلف، مستشهدة بتكرار الشكاوى من المستخدمين حول بطء إدخال البيانات وقلة تقارير الأعطال.',
+        'يضع مهندس الصيانة الجدد قسماً إلزامياً في كل حزمة عمل يكتب فيه طريقة مسك المفتاح وترتيب فك كل برغي بسيط خطوة بخطوة، مما أدى لتضخم ملفات العمل إلى 15 صفحة وشعور الفنيين المحترفين بالإحباط والملل.',
       scenarioEn:
-        'The maintenance department intends to replace the old CMMS with an expensive new system, citing repeated user complaints about slow data entry and few failure reports.',
+        'A new planner adds lengthy instructions to every job package explaining how to hold a wrench and loosen every standard bolt, bloating dossiers to 15 pages and frustrating experienced craftspeople.',
       question:
-        'أي من هذه هي الخطوة التدقيقية الأساسية قبل استبدال النظام البرمجي المعلوماتي؟',
+        'أي مبدأ من مبادئ Doc Palmer الستة ينتهكه هذا الأسلوب، وما البديل الصحيح؟',
       questionEn:
-        'Which of these is the fundamental diligence step before replacing the information software system?',
+        'Which of Doc Palmer’s Six Principles does this violate, and what is the proper alternative?',
+      difficulty: 'سهل',
+      options: [
+        {
+          text: 'ينتهك مبدأ «احترام مهارة الفنيين»؛ يجب تحديد النطاق ومعايير القبول والعزوم الحرجة والقطع والأدوات والتصاريح دون إملاء المهارات الأساسية البديهية.',
+          textEn:
+            'It violates “Recognize the Skill of the Crafts”; plans should state scope, critical tolerances, torque specs, parts, tools, and permits without micromanaging basic craft skills.',
+          isCorrect: true,
+          explanation:
+            'المخطط يحدد «ماذا» و«المواصفات الحرجة» والمخاطر، ويترك المهارات المهنية اليومية للفني المؤهل، مما يُبقي الحزمة مختصرة ومقروءة وفعّالة.',
+          explanationEn:
+            'Planners specify what must be done, critical clearances, and safety controls, trusting skilled trades on routine mechanics so packages stay lean and usable.',
+        },
+        {
+          text: 'ينتهك مبدأ «إلغاء جميع الإجراءات القياسية (SOPs)» والاكتفاء بالتعليمات الشفهية فقط.',
+          textEn:
+            'It violates “Eliminate All SOPs” in favor of purely verbal briefings.',
+          isCorrect: false,
+          explanation:
+            'لا يلغي Palmer الإجراءات المكتوبة أبداً، بل يضبط مستواها لتكون واضحة ومركّزة على المعايير الحرجة لا الحشو.',
+          explanationEn:
+            'Palmer never bans written procedures; he keeps them crisp and focused on critical standards rather than filler.',
+        },
+        {
+          text: 'ينتهك مبدأ «إخفاء خطط العزل (LOTO)» لتقليل حجم الورق.',
+          textEn: 'It violates “Hide LOTO Plans” to keep paper counts low.',
+          isCorrect: false,
+          explanation:
+            'نقاط عزل الطاقة وتصاريح السلامة لا تُحذف أو تُختصر أبداً تحت أي ظرف.',
+          explanationEn:
+            'Energy isolation and safety permits are never omitted or shortened under any circumstances.',
+        },
+        {
+          text: 'لا ينتهك أي مبدأ؛ فكلما زاد عدد صفحات الحزمة زاد زمن الأداة الفعلي تلقائياً.',
+          textEn:
+            'It violates no principle; longer job packages automatically increase Wrench Time.',
+          isCorrect: false,
+          explanation:
+            'الحشو الورقي يُربك الفني ويجعله يتجاهل القراءة، فتضيع التعليمات الحرجة داخل الصفحات.',
+          explanationEn:
+            'Bloated packets cause technicians to skip reading them, burying truly critical specs in noise.',
+        },
+      ],
+    },
+    {
+      scenario:
+        'بعد انتهاء فريق الصيانة من استبدال صندوق تروس، دوّن الفني في ورقة التغذية الراجعة أن الأمر احتاج 10 ساعات فعلية بدلاً من 6 ساعات مقدّرة، لأن مفتاح العزم الكبير لم يكن موجوداً وأن برغياً في القاعدة يحتاج استبدالاً في المرة القادمة.',
+      scenarioEn:
+        'After completing a gearbox swap, the lead technician notes on the feedback sheet that actual duration was 10 hours instead of the estimated 6 hours because a large torque wrench was missing and one baseplate bolt needed replacement next time.',
+      question:
+        'ما الإجراء الصحيح الذي يضمن تحسين التخطيط في أوامر الشغل المستقبلية وفق مبدأ ملفات الأصول (Minifiles)؟',
+      questionEn:
+        'What is the right action to ensure future job plans improve under the Component-Level File (Minifile) principle?',
       difficulty: 'متوسط',
       options: [
         {
-          text: 'التحقق من جودة البيانات نفسها: سلامة تسمية الأصول، دقة الأسباب والفشل، ومدى اكتمال تسجيل الأعطال؛ فأنظمة المعلومات لا تعالج مشاكل المدخلات الفاسدة ببساطة.',
+          text: 'تحديث حزمة العمل القياسية وملف الأصل الفردي فوراً بالساعات الفعلية، وإضافة مفتاح العزم المطلوب ورقم البرغي كقطع مسجَّلة لتفادي تكرار التأخير مستقبلاً.',
           textEn:
-            'Verifying the quality of the data itself: the integrity of asset naming, the accuracy of causes and failures, and how complete the failure recording is; information systems do not simply fix dirty-input problems.',
+            'Update the component-level asset file and standard job plan immediately with actual hours, add the torque wrench to the tool list, and record the bolt part number to prevent repeat delays.',
           isCorrect: true,
           explanation:
-            'المنهجية الصحيحة: جودة البيانات أولاً ثم النظام. إذا كانت الأسماء والأسباب مدخلة بشكل فاسد في النظام القديم، فسيولد النظام الجديد المكلف نفس البيانات الملوثة. لذا يعالج مصدر البيانات النوعية (Data Governance) قبل تحويل الاستثمار البرمجي.',
+            'التغذية الراجعة الميدانية هي ما يبني الذاكرة الفنية للمصنع داخل ملف كل أصل فردي. كل دورة صيانة تُثقل الخطة وتقرّب تقدير الساعات من الواقع.',
           explanationEn:
-            'The right methodology: data quality first, then the system. If the names and causes were entered dirtily into the old system, the expensive new system will regenerate the same polluted data. Thus the qualitative data source (data governance) is treated before converting the software investment.',
+            'Field feedback builds institutional memory inside each asset’s minifile. Every closed job sharpens future estimates, tooling lists, and parts accuracy.',
         },
         {
-          text: 'استبدال النظام فوراً لأنه برمي أول مشكلة صغيرة في الواجهات.',
+          text: 'إغلاق أمر الشغل بسرعة وحذف الملاحظة حتى لا يتأثر مؤشر دقة التخطيط لهذا الشهر.',
           textEn:
-            'Replacing the system immediately at the first minor interface issue.',
+            'Close the work order quickly and delete the note so this month’s planning-accuracy KPI looks better.',
           isCorrect: false,
           explanation:
-            'التنقل المبني على شائعات سريرية لا يعالج جذر بيانات الطرف الآخر.',
+            'إخفاء الانحرافات يقتل التحسين المستمر ويجعل نفس الخطأ يتكرر في كل مرة تُصان فيها المعدة.',
           explanationEn:
-            'A migration based on shallow complaints does not treat the data root on the other side.',
+            'Hiding variance destroys continuous improvement and guarantees the exact same delay recurs next time.',
         },
         {
-          text: 'تدريب المستخدمين على النظام القديم فقط دون لمس البيانات.',
+          text: 'معاقبة الفني لتجاوزه تقدير الساعات الذي كتبه المخطط.',
           textEn:
-            'Training users on the old system only without touching the data.',
+            'Penalize the technician for exceeding the planner’s original hour estimate.',
           isCorrect: false,
           explanation:
-            'التدريب الجيد لا يصلح البيانات المدخلة خطأ مع الأسماء المكررة.',
+            'التقدير كان ناقصاً بسبب غياب أداة خاصة وملاحظة ميدانية صحيحة؛ معاقبة الفني تدفعه لإخفاء التغذية الراجعة مستقبلاً.',
           explanationEn:
-            'Good training does not fix wrongly entered data with duplicate names.',
+            'The overrun came from a missing tool and real field conditions; punishing feedback silences honest reporting.',
         },
         {
-          text: 'حذف التقارير القديمة من النظام نهائياً لاستلام نظام نظيف.',
+          text: 'حفظ الملاحظة في درج الورشة دون نقلها إلى نظام CMMS أو ملف المعدة.',
           textEn:
-            'Deleting the old reports from the system entirely to receive a clean system.',
+            'Keep the paper note in a shop drawer without entering it into the CMMS or asset file.',
           isCorrect: false,
           explanation:
-            'حذف السجل التاريخي كاملاً يفقد الذاكرة الفنية المرتكزة على التحليل المستقبلي.',
+            'المعلومة الحبيسة في الدرج لا يستفيد منها المخطط في المرة القادمة وتضيع مع تغيّر الورديات.',
           explanationEn:
-            'Deleting the entire historical record loses the technical memory on which future analysis is based.',
+            'Paper notes trapped in a drawer disappear across shifts and never reach the planner on repeat jobs.',
         },
       ],
     },

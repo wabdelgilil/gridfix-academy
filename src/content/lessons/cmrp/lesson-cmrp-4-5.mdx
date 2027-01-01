@@ -3,20 +3,20 @@ id: lesson-cmrp-4-5
 course: cmrp
 station: station-cmrp-4
 number: "4.5"
-title: "مؤشرات إدارة الأعمال (Backlog, Compliance, Wrench Time)"
+title: "مؤشرات إدارة الأعمال والإنتاجية (Wrench Time, Compliance, Backlog, Overtime)"
 titleEn: "Work Management KPIs & Productivity"
-minutes: 35
+minutes: 40
 order: 5
 objectives:
-  - "أن يفسر المتعلم مؤشر زمن المفتاح والفرق بين المستوى المعتاد والعالمي."
-  - "أن يطبق قاعدة 10% للالتزام بالصيانة الوقائية على أي تردد."
-  - "أن يقيم نسب العمل الإضافي وانحراف التخطيط وتقادم أوامر الشغل."
-  - "أن يحفظ الحدود العالمية لمؤشرات الركن الخامس الأربعة."
+  - "أن يفسر المتعلم مؤشر زمن المفتاح ويقارن المستوى المعتاد بالمستوى العالمي وفق دوك بالمر وSMRP."
+  - "أن يطبق قاعدة 10% للالتزام بالصيانة الوقائية على جميع الترددات الزمنية بدقة حسابية."
+  - "أن يحلل أعمار التراكم (Backlog Aging) ويعالج أوامر الشغل المتقادمة بعد 90 يوماً."
+  - "أن يقيم نسبة العمل الإضافي وانحراف التخطيط وتناغم عدادات الركن الخامس الأربعة."
 objectivesEn:
-  - "Interpret wrench time and contrast typical versus world-class levels."
-  - "Apply the 10% PM compliance rule to any task frequency."
-  - "Evaluate overtime rates, planning variance, and work order aging."
-  - "Recall the world-class limits of the four Pillar 5 indicators."
+  - "Interpret wrench time and contrast typical reactive levels against world-class benchmarks per Doc Palmer and SMRP."
+  - "Apply the SMRP 10% PM compliance rule accurately across weekly, monthly, quarterly, and annual intervals."
+  - "Diagnose work order backlog aging and scrub stale tickets beyond 90 days to hold a healthy ready backlog."
+  - "Evaluate overtime ratios, planning variance, and the balanced four-dial Pillar 5 KPI instrument cluster."
 hasTool: true
 toolName: "حاسبة زمن المفتاح"
 toolNameEn: "Wrench Time Calculator"
@@ -36,6 +36,10 @@ import ScenarioQuiz from '../../../components/islands/quiz/ScenarioQuiz.tsx';
 import TermDecoder from '../../../components/islands/learn/TermDecoder.tsx';
 import QuickCheck from '../../../components/islands/learn/QuickCheck.tsx';
 import WrenchTimeCalculator from '../../../components/islands/tools/cmrp/WrenchTimeCalculator.tsx';
+import WrenchTimeSpotlightVisual from '../../../components/islands/visuals/cmrp/WrenchTimeSpotlightVisual.tsx';
+import PmComplianceTenPctVisual from '../../../components/islands/visuals/cmrp/PmComplianceTenPctVisual.tsx';
+import BacklogAgeShelfVisual from '../../../components/islands/visuals/cmrp/BacklogAgeShelfVisual.tsx';
+import OvertimeFatigueBalanceVisual from '../../../components/islands/visuals/cmrp/OvertimeFatigueBalanceVisual.tsx';
 import Pillar5KpiDashboardVisual from '../../../components/islands/visuals/cmrp/Pillar5KpiDashboardVisual.tsx';
 import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
 
@@ -45,75 +49,242 @@ import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
   variant="start"
   lang="ar"
   stepLabel="STEP 14 / 21 • CMRP"
-  eyebrow="فين إحنا من القصة؟ — ختام المحطة الرابعة"
-  headline="الأرقام مش بتكدب: 4 مؤشرات تكشف لك فوراً هل مصنعك منضبط ولا بيطفي حرائق!"
-  body="قفلنا دورة حياة أمر الشغل والجدولة. دلوقتي جه وقت التقييم بالأرقام: لو مدير قالك «الفنيين بيتعبوا جداً طول اليوم!»، هل ده معناه إنهم بينتجوا؟ تعال نشوف لغز زمن المفتاح وقاعدة 10%."
-  question="لو مهمة صيانة وقائية شهرية (كل 30 يوم) واتعملت يوم 35... النظام بيحسبها «تمت بنجاح» ولا «متأخرة غير ملتزمة»؟"
+  eyebrow="ختام المحطة الرابعة: من الجدولة إلى القياس الحقيقي"
+  headline="الأرقام لا تجامل: 4 عدادات تفصل بين مصنع منضبط ومصنع غارق في إطفاء الحرائق"
+  body="أغلقنا في الدرس السابق (4.4) حلقة الجدولة الأسبوعية مع الإنتاج وقاعدة تحميل 100% من صافي الطاقة. السؤال الحاسم الآن: كيف تثبت للإدارة بالأرقام أن هذا الانضباط يرفع الإنتاجية فعلاً ولا يُجهد الفريق؟ هذا ما تجيب عنه مؤشرات الركن الخامس (Pillar 5) في معايير SMRP."
+  question="إذا أُنجزت مهمة صيانة وقائية شهرية كل 30 يوماً في اليوم 35، فهل تُحسب ملتزمة أم متأخرة في نظام CMMS؟"
 />
 
-## 1. قبل المصنع: ميكانيكي بيدوّر على مفتاح 14!
+## 1. لغز الورشة المزدحمة: لماذا لا يكفي «الاجتهاد» وحده؟
 
-تخيل ميكانيكي قاعد في الورشة 8 ساعات، بس 5 ساعات منهم بيدوّر على مفك، وبيسأل على قطعة غيار، وبيستنى العميل — و**ساعتين ونص بس إيده فعلاً جوه الموتور!**
+تخيّل ميكانيكياً محترفاً يصل إلى المصنع في تمام السابعة صباحاً، ولا يتوقف عن الحركة طوال وردية مدتها 8 ساعات كاملة (480 دقيقة). تراه يمشي مسرعاً بين المستودع ومكتب التصاريح وخط الإنتاج، ويتبادل عشرات الاتصالات بحثاً عن حلقة مانع تسرب مناسبة أو مفتاح عزم مفقود. في نهاية اليوم يعود إلى بيته منهكاً تماماً، لكنه حين يراجع إنجازه الفعلي يكتشف حقيقة صادمة: الوقت الذي كانت يده فيه فعلاً على العدة والمعدة لم يتجاوز ساعتين ونصف فقط!
 
-هو ده بالظبط معنى <TermDecoder client:load lang="ar" term="Wrench Time" fullName="Wrench Time (Hands-on Tool Time)" plain="نسبة وقت الفني اللي إيده فعلاً على العدة والمعدة، بعد ما نشيل المشي وانتظار القطع والتصاريح والاجتماعات." analogy="وقت الجراح وهو بيعمل العملية فعلاً، مش وقت تجهيز الأوضة." />! في المصنع العادي النسبة **25%–35%** بس، بينما في مصانع النخبة بتطلع **55%–65%** — يعني **ضعف الإنتاجية بدون ما الفني يتعب أكتر**!
+هذه المفارقة اليومية هي جوهر <TermDecoder client:load lang="ar" term="Wrench Time" fullName="Wrench Time (Hands-on-Tool Time)" plain="نسبة الوقت الفعلي من وردية الفني الذي يقضيه ويده ممسكة بالعدة ويعمل مباشرة على الأصل، بعد استبعاد التنقل وانتظار القطع والتصاريح والاجتماعات." analogy="مثل وقت الجرّاح داخل غرفة العمليات وهو يجري الجراحة فعلاً، لا وقت تعقيم الأدوات أو انتظار المريض." />. يؤكد **دوك بالمر (Doc Palmer)** في مرجعه الكلاسيكي لتخطيط وجدولة الصيانة أن هذا المؤشر لا يقيس «كسل الفني» إطلاقاً، بل يقيس **كفاءة المنظومة الإدارية** التي تخدم الفني. عندما يتشتت الفريق في البحث عن قطع الغيار أو انتظار توقيعات التصاريح، فإن الخلل يقع في التخطيط والتجهيز المسبق لا في عضلات العاملين.
+
+في المصانع غير المخططة التي تعيش على رد الفعل والطوارئ، يتراوح زمن المفتاح المعتاد بين **25% و35%** فقط. أما في المصانع العالمية التي تطبق التخطيط الاحترافي وحزم العمل المجهزة مسبقاً (Kitting) والجدولة الأسبوعية الملتزمة مع الإنتاج، فيرتفع المؤشر إلى نطاق **55% إلى 65%**. لاحظ الأثر الحسابي المدهش لهذه القفزة: رفع زمن المفتاح من 30% إلى 60% يضاعف صافي العمل المنتج للفريق، وكأن إدارة المصنع قد عيّنت ضعف عدد الفنيين دون إضافة راتب واحد أو إرهاق بدني إضافي!
+
+<WrenchTimeSpotlightVisual client:visible lang="ar" />
+
+تتوزع الدقائق الضائعة في المصنع المعتاد على أربع سلال واضحة: انتظار قطع الغيار والأدوات الخاصة، ثم انتظار تصاريح العمل وإجراءات العزل (LOTO)، ثم المشي والتنقل ذهاباً وإياباً بين الورشة وخطوط الإنتاج، وأخيراً الاجتماعات الطويلة والاستراحات والتوجيهات غير الواضحة. هذا التوزيع يفسر لماذا تمنحنا <TermDecoder client:load lang="ar" term="Work Sampling" fullName="Work Sampling Study (دِراسة عينات العمل)" plain="طريقة إحصائية لقياس زمن المفتاح عبر أخذ ملاحظات عشوائية متكررة لأنشطة الفنيين دون مراقبة فردية بوليسية." analogy="أخذ لقطات فوتوغرافية سريعة لملعب كرة قدم لتحديد متوسط الوقت الفعلي للعب مقارنة بالوقت الضائع." /> صورة موضوعية وموثوقة جداً قبل وبعد إطلاق برامج التخطيط.
+
+<Callout type="myth" title="خرافة شائعة: المستهدف العالمي لزمن المفتاح هو 100%">
+تحقيق زمن مفتاح بنسبة 100% أمر مستحيل تشغيلياً وخطير على السلامة المهنية. سيظل الفني بحاجة دائماً إلى وقت مشروع للتنقل، ومراجعة إجراءات السلامة والعزل (LOTO)، والاستراحات النظامية. لذلك تعتمد معايير **SMRP** و**Doc Palmer** نطاق **55% إلى 65%** كحد عالمي (World-Class)، وليس 100% أبداً.
+</Callout>
+
+دعنا نترجم هذا بالأرقام الواقعية على وردية كاملة مدتها 480 دقيقة لطاقم صيانة يضم 10 فنيين. في مصنع تفاعلي يحقق **30%** زمن مفتاح فقط، ينتج كل فني `480 × 0.30 = 144` دقيقة (2.4 ساعة) من العمل المباشر يومياً، أي ما يعادل **24 ساعة عمل مباشر** فقط للطاقم كله يومياً. إذا نجح المخطط في توفير حزم عمل مجهزة مسبقاً وتنسيق تصاريح العزل قبل وصول الفنيين، فارتفع زمن المفتاح إلى **55%**، يصبح إنتاج كل فني `480 × 0.55 = 264` دقيقة (4.4 ساعات)، أي **44 ساعة عمل مباشر يومياً** للطاقم نفسه! الفارق اليومي هو **20 ساعة إنتاجية إضافية صافية** — أو 100 ساعة أسبوعياً — مجاناً تماماً ودون تعيين فني واحد جديد.
+
+<WrenchTimeCalculator client:load lang="ar" />
+
+### كيف تُجري دراسة عينات العمل (Work Sampling) بدقة ودون إزعاج الفريق؟
+
+لا تحتاج لقياس زمن المفتاح إلى مراقبة فني واحد بساعة إيقاف طوال اليوم؛ فذلك الأسلوب يولّد ما يسمّى **أثر هوثورن (Hawthorne Effect)** حيث يغيّر العامل سلوكه لمجرد أنه يشعر بالمراقبة. بدلاً من ذلك، تعتمد الممارسة الاحترافية على جولات ملاحظة عشوائية قصيرة تشمل الفريق كله على مدار أسبوعين أو ثلاثة أسابيع. في كل جولة، يسجل الملاحِظ النشاط الفعلي الذي يراه في اللحظة نفسها ضمن فئات واضحة: عمل مباشر على المعدة (Wrench Time)، أو تنقل بين المواقع، أو بحث عن قطع الغيار والأدوات، أو انتظار تصاريح العمل والعزل، أو اجتماعات وتوجيهات.
+
+تشرح مراجع **Doc Palmer** أن العبرة ليست في بلوغ دقة عشرية مبالغ فيها من أول مرة، بل في **إبراز أكبر عنق زجاجة يأكل وقت الفريق**. فإذا كشفت الدراسة أن **22%** من الوردية يضيع في انتظار قطع الغيار وحدها، فلا داعي لتبديد الطاقة في نقاش هامشي حول تقصير اجتماع الصباح بخمس دقائق؛ بل يُوجَّه الجهد فوراً إلى بناء غرفة تجهيز حزم العمل (Kitting Room) وحجز القطع مسبقاً قبل إصدار الجدول الأسبوعي.
+
+وعند ترجمة هذه القفزة إلى لغة المال أمام الإدارة العليا، تتضح قوتها الاستثنائية. افترض مثالاً توضيحياً لورشة تضم 10 فنيين بأجر محمّل قدره `35 دولاراً/ساعة` (بمعدل `2,000` ساعة سنوياً للفني، أي ميزانية عمالة سنوية قدرها `700,000 دولار`). رفع زمن المفتاح من `30%` إلى `55%` يعادل تحرير نحو `20` ساعة عمل مباشر يومياً، أي استثمار قدرات طاقم إضافي كامل تقريباً دون إنفاق دولار واحد على التوظيف الجديد.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="أظهرت دراسة عينات العمل (Work Sampling) أن زمن المفتاح في مصنعك 32%. ما القرار الإداري الصحيح الأول لرفع هذا الرقم نحو 55%؟"
+  hint="تذكر مبدأ دوك بالمر: زمن المفتاح يقيس دعم المنظومة للفني لا سرعة مشيه."
+  options={[
+    {
+      label: 'تشديد الرقابة على حضور الفنيين وتقليل وقت الاستراحة اليومية.',
+      isCorrect: false,
+      feedback: 'خفض الاستراحة وتضييق الرقابة لا يحل مشكلة انتظار القطع والتصاريح، بل يضر بالسلامة ومعنويات الفريق.',
+    },
+    {
+      label: 'تجهيز حزم العمل وقطع الغيار مسبقاً (Kitting) والتنسيق على التصاريح قبل بدء الوردية.',
+      isCorrect: true,
+      feedback: 'صحيح تماماً! إزالة معوقات الانتظار والتنقل تضاعف زمن المفتاح دون إرهاق إضافي على الفني.',
+    },
+    {
+      label: 'تعيين عدد إضافي من الفنيين لتغطية حجم العمل المتراكم.',
+      isCorrect: false,
+      feedback: 'زيادة العدد في بيئة ذات زمن مفتاح 32% تعني أنك تدفع رواتب جديدة لتضيع أيضاً بنسبة 68% في الانتظار.',
+    },
+  ]}
+/>
+
+## 2. قاعدة 10% للالتزام بالصيانة الوقائية: مدرج الهبوط الآمن
+
+بعد أن نقيس كفاءة وقت الفني عبر زمن المفتاح، يطرح امتحان **CMRP** سؤالاً حاسماً عن انضباط الخطة الوقائية نفسها: متى يُحسب أمر الصيانة الوقائية منجزاً في موعده داخل نظام **CMMS**؟ الجواب الرسمي وفق مؤشرات **SMRP** هو <TermDecoder client:load lang="ar" term="PM Compliance" fullName="Preventive Maintenance Compliance (الالتزام الوقائي)" plain="نسبة أوامر الصيانة الوقائية والتنبؤية المنجزة ضمن نافذة السماح المحددة (±10% من تردد المهمة) إلى إجمالي الأوامر المستحقة." analogy="مثل تناول دواء حيوي ضمن النافذة الزمنية الموصوفة؛ التأخير الطويل يفقده أثره الوقائي." /> باستخدام **قاعدة 10% (The 10% Rule)**.
+
+تُحسب نافذة السماح بالمعادلة المباشرة التالية: `Window = T ± (0.10 × T)` حيث `T` هو التردد الزمني للمهمة بالأيام. لا توجد استثناءات «تقريبية» أو «لأن المعدة لم تتعطل بعد»؛ النظام الآلي يفتح بوابة الهبوط الآمن في تاريخ `0.90 × T` ويغلقها تماماً عند تاريخ `1.10 × T`. أي تنفيذ يقع قبل البداية يُعد استباقاً غير مبرر يستهلك عمر القطع، وأي تنفيذ يقع بعد النهاية يُسجَّل فوراً كأمر **غير ملتزم (Non-Compliant)**.
+
+<PmComplianceTenPctVisual client:visible lang="ar" />
+
+راجع الأرقام الأربعة الأكثر تكراراً في أسئلة امتحان **CMRP**:
+- مهمة **أسبوعية (7 أيام):** هامش السماح `7 × 0.10 = ±0.7` يوم (عملياً نافذة ضيقة جداً حول الموعد المستحق).
+- مهمة **شهرية (30 يوماً):** هامش السماح `30 × 0.10 = ±3` أيام، أي من **اليوم 27 إلى اليوم 33**. إنجازها في اليوم 35 مخالفة صريحة!
+- مهمة **ربع سنوية (90 يوماً):** هامش السماح `90 × 0.10 = ±9` أيام، أي من **اليوم 81 إلى اليوم 99**.
+- مهمة **سنوية (365 يوماً):** هامش السماح `365 × 0.10 = ±36.5` يوماً، أي من **اليوم 328.5 إلى اليوم 401.5**.
+
+المستهدف العالمي لمؤشر الالتزام بالصيانة الوقائية في **SMRP** هو **90% فأعلى**، بينما تحافظ مصانع النخبة (World-Class) على مستوى **95% إلى 99%**. وإذا تساءلت لماذا لا نكتفي بـ 80% في المهام الوقائية، فالجواب يكمن في طبيعة الفشل الميكانيكي: إهمال 20% من الفحوص الوقائية الحرجة يعني فتح ثغرة منتظمة لتطور الأعطال الكارثية دون رصد مبكر، وهو ما يعيد المصنع سريعاً إلى دوامة الأعطال المفاجئة.
+
+<Callout type="example" title="مثال حسابي محلول: فخ الإغلاق الشكلي (Pencil-Whipping)">
+لدى قسم الميكانيكا 120 أمر صيانة وقائية مستحقة خلال شهر يناير. أُنجز 102 أمر منها داخل نافذة `±10%`، و12 أمراً بعد انتهاء النافذة بـ 4 أيام، وبقي 6 أوامر مفتوحة. عند حساب النسبة الصادقة: `PM Compliance = 102 ÷ 120 = 85%`. الخطأ الخطير الذي تقع فيه بعض المصانع هو احتساب الأوامر الـ 12 المتأخرة ضمن المنجز لرفع النسبة ظاهرياً إلى 95%؛ هذا التلاعب يقتل مصداقية المؤشر ويخفي عجز الجدولة الحقيقي.
+</Callout>
+
+### الفرق الجوهري بين المهام الثابتة والمهام المتأخرة (Floating vs. Fixed Schedule)
+
+من أدق التفاصيل التي تفصل المهندس المتمرس عن المبتدئ داخل نظام **CMMS** طريقة إعادة جدولة المهمة الوقائية بعد تنفيذها خارج الموعد:
+- **الجدولة الثابتة (`Fixed / Calendar Schedule`):** يبقى الموعد القادم مربوطاً بالتاريخ الأصلي للخطة (مثلاً اليوم الأول من كل شهر)، وهي الأنسب للمهام التنظيمية والقانونية أو فحوصات السلامة المرتبطة بتواريخ اعتماد ملزمة.
+- **الجدولة المتغيرة (`Floating Schedule`):** يُحسب الموعد القادم انطلاقاً من تاريخ الإغلاق الفعلي للمهمة الأخيرة، وهي مناسبة غالباً لأعمال التشحيم أو التنظيف التي تعتمد على عمر الاستهلاك الفعلي منذ آخر خدمة.
+
+في الحالتين، تظل **قاعدة 10%** الحاكمة الأولى لحساب درجة الالتزام عند الإغلاق. كما يُفضّل فصل **معدل الالتزام للمهام الحرجة (Critical PM Compliance)** عن بقية المعدات في التقارير الشهرية، لأن تأخير فحص ضاغط رئيسي أو نظام حماية ضد الحريق لا يوازي إطلاقاً تأخير فحص مروحة تهوية ثانوية داخل مستودع فرعي.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="مهمة صيانة وقائية ربع سنوية (ترددها 90 يوماً) أُنجزت في اليوم 102 بعد الموعد السابق. كيف تُصنّف وفق قاعدة 10% في SMRP؟"
+  hint="احسب 10% من 90 يوماً لتحديد الحد الأقصى لنافذة السماح."
+  options={[
+    {
+      label: 'ملتزمة (Compliant) لأن التأخير أقل من أسبوعين.',
+      isCorrect: false,
+      feedback: 'نافذة السماح هي 90 ± 9 أيام، أي من اليوم 81 إلى اليوم 99 فقط؛ اليوم 102 خارج النطاق.',
+    },
+    {
+      label: 'غير ملتزمة (Non-Compliant) لأنها تجاوزت اليوم 99.',
+      isCorrect: true,
+      feedback: 'ممتاز! الحد الأقصى المسموح هو 99 يوماً، والتنفيذ في اليوم 102 يُسجَّل تأخيراً رسمياً.',
+    },
+    {
+      label: 'تُرحَّل تلقائياً إلى الربع القادم دون احتسابها في المقام.',
+      isCorrect: false,
+      feedback: 'إزالة الأمر من المقام تلاعب إحصائي يشوّه نسبة الالتزام الحقيقية في CMMS.',
+    },
+  ]}
+/>
+
+## 3. رف أعمار المتأخرات: صحة التراكم (Backlog Aging)
+
+تراكم أوامر الشغل (Backlog) ليس مرضاً في حد ذاته، بل هو علامة صحية ضرورية لمنع توقف طواقم الصيانة عن العمل. الفارق بين المصنع المنضبط والمصنع المتعثر يظهر في **حجم التراكم الجاهز** وفي **توزيع أعمار أوامر الشغل** داخله. تخيل رف الورشة الذي يضم ثلاثة برطمانات زجاجية شفافة: برطمان طازج للأوامر الحديثة (`0–30` يوماً)، وبرطمان متقادم للأوامر العالقة (`31–60` يوماً)، وبرطمان ثالث للأوامر الراكدة التي تجاوزت **90 يوماً** بلا حركة.
+
+تُعرّف **SMRP** <TermDecoder client:load lang="ar" term="Backlog Aging" fullName="Work Order Aging (تقادم أوامر الشغل)" plain="تتبع المدة الزمنية التي يقضيها أمر الشغل داخل قائمة الانتظار، لضمان عدم بقائه منسياً أكثر من 90 يوماً دون مراجعة أو إلغاء." analogy="مثل إدارة تاريخ الصلاحية في مخزن غذائي: الصنف المتروك طويلاً يفسد ويشغل مساحة الرف دون فائدة." /> باعتباره جهاز إنذار مبكر يكشف صدق بيانات نظام **CMMS**. عندما يتضخم البرطمان الأحمر بأوامر مكررة أو مشاكل عولجت بالفعل شفهياً ولم تُغلق على النظام، يصبح مؤشر التراكم الكلي مضللاً تماماً. النتيجة المباشرة؟ يطالب المدير بتوظيف فنيين جدد بناءً على «جبل أوهام» رقمي، بينما تغرق المهام الحقيقية المهمة تحت ركام من البطاقات الميتة.
+
+<BacklogAgeShelfVisual client:visible lang="ar" />
+
+المعيار الذهبي الذي يتفق عليه دوك بالمر و**SMRP** هو الاحتفاظ بحجم <TermDecoder client:load lang="ar" term="Ready Backlog" fullName="Ready Backlog (التراكم الجاهز للتنفيذ)" plain="حجم أوامر الشغل المخططة بالكامل والمتوفرة قطعها وموافقتها، والمستعدة للدخول فوراً في الجدول الأسبوعي." analogy="كمية المواد الجاهزة على طاولة التحضير في مطبخ محترف تكفي لعدة نوبات تشغيل بسلاسة." /> في نطاق **أسبوعين إلى 4 أسابيع (2–4 Weeks)**. فإذا هبط التراكم الجاهز عن أسبوعين، خاطر المصنع بوجود فنيين بلا عمل جاهز عند تأخر نوافذ التشغيل. وإذا تضخم فوق 4–6 أسابيع بأوامر راكدة تتجاوز 90 يوماً، تراجعت قدرة الفريق على الاستجابة للمشكلات الناشئة.
+
+لذلك يجب تنفيذ جلسة **تنقية التراكم (Backlog Scrubbing)** بصفة دورية (شهرية أو ربع سنوية): يُفحص كل أمر شغل تجاوز عمره 90 يوماً مع الإنتاج والمخطط للتحقق من ثلاثة خيارات لا رابع لها: إما **إلغاؤه وتوثيق السبب** إن لم يعد مطلوباً أو كان مكرراً، أو **تحديث أولويته وتخطيطه** عبر مصفوفة الحرجية (RIME/Criticality) ليدخل الجدول القادم، أو **ترحيله رسمياً لعمرة مبرمجة (Outage)** إن كان يتطلب إيقافاً كاملاً للخط.
+
+<Callout type="tip" title="ممارسة ميدانية: لا تحذف الأوامر القديمة عشوائياً">
+تنقية التراكم تعني المراجعة الواعية بالتنسيق بين الصيانة والإنتاج، لا المسح الجماعي الأعمى من نظام CMMS. الحذف العشوائي قد يُسقط أوامر سلامة أو توصيات هندسية حرجة؛ التوثيق المهني يحمي سجل الأصل عند أي تدقيق خارجي أو مراجعة حوادث.
+</Callout>
+
+### معادلة أسابيع التراكم الجاهز (Ready Backlog Weeks)
+
+لتحويل عدد أوامر الشغل الصامت في النظام إلى رقم تشغيلي مفهوم للقيادة، يُقاس التراكم بـ **الأسابيع** لا بعدد التذاكر! فخمسين أمراً بسيطاً تستغرق 25 ساعة تختلف تماماً عن خمسين أمر عمرة تستغرق 600 ساعة. المعادلة المعتمدة في **SMRP** هي:
+
+`Ready Backlog Weeks = Total Ready Planned Hours ÷ Weekly Net Available Labor Hours`
+
+*مثال عملي محلول:* لنفترض أن إجمالي ساعات الأوامر الجاهزة والمخططة والمتوفرة قطعها في مصنعك هو **1,100 ساعة**، بينما يبلغ صافي الطاقة الأسبوعية المتاحة لطاقم الميكانيكا (بعد خصم الإجازات والتدريب والاجتماعات) **330 ساعة أسبوعياً**. عند القسمة: `1,100 ÷ 330 = 3.33 أسابيع`. هذا الرقم يقع في قلب النطاق الذهبي (**2 إلى 4 أسابيع**)، ما يؤكد للمخطط وجود مخزون عمل صحي يكفي لملء جداول الأسابيع الثلاثة القادمة بثقة دون ضغط خانق أو فراغ مُكلّف.
+
+أما إذا ارتفع **إجمالي التراكم (Total Backlog)** إلى 10 أسابيع بينما بقي **التراكم الجاهز (Ready Backlog)** أسبوعاً واحداً فقط، فهذه إشارة واضحة لاختناق داخل قسم التخطيط أو سلسلة إمداد قطع الغيار — أي أن المشكلة ليست نقص فنيين بل تأخر تجهيز الأعمال.
+
+## 4. بطارية الفريق ومضاعف التكلفة: فخ العمل الإضافي وانحراف التخطيط
+
+عندما تتكرر الأعطال المفاجئة وتنهار الجدولة، تلجأ كثير من الإدارات إلى الحل الأسهل ظاهرياً: طلب ساعات عمل إضافية في الليل وعطلات نهاية الأسبوع. هذا السلوك يقود مباشرة إلى ما نراه في مؤشر <TermDecoder client:load lang="ar" term="Overtime %" fullName="Maintenance Overtime Percentage (نسبة العمل الإضافي)" plain="نسبة ساعات العمل الإضافية إلى إجمالي ساعات العمل العادية للفريق؛ تكشف اعتماد المصنع على الطوارئ ومستوى إرهاق الكادر." analogy="شحن سيارة بالوقود الاحتياطي المستمر؛ ينقذك لساعة واحدة، لكن الاعتماد عليه يومياً يعني خللاً في الخزان." />.
+
+في عالم الصيانة الاحترافية، **العمل الإضافي المستمر ليس دليلاً على الإخلاص أو البطولة**؛ بل هو عَرَض مباشر لسيطرة ثقافة إطفاء الحرائق وغياب التخطيط والجدولة. تضع معايير **SMRP** النطاق المثالي العالمي عند **أقل من أو يساوي 5%**، والنطاق الصحي المقبول عند **5% إلى 10%** لتغطية العمرات المخططة والطوارئ النادرة فقط. أما تجاوز حاجز 10% بصورة مزمنة — خصوصاً الاقتراب من 15% أو 25% — فيطلق خطرين متزامنين: الأول مالي حيث تقفز تكلفة الساعة إلى **1.5× ثم 2.0×** من الأجر الأساسي، والثاني تشغيلي وبشري حيث تهبط بطارية التركيز الذهني للفنيين فترتفع احتمالات الأخطاء البشرية وإعادة العمل (Rework) وحوادث السلامة.
+
+<OvertimeFatigueBalanceVisual client:visible lang="ar" />
+
+وبجانب العمل الإضافي، يوجد مؤشر حارس ذكي لا يُستخدم للعقاب أبداً، وهو <TermDecoder client:load lang="ar" term="Planning Variance" fullName="Planning Variance (انحراف التخطيط)" plain="الفرق النسبي بين الساعات المقدّرة من المخطط والساعات الفعلية المسجّلة بعد إغلاق أمر الشغل، ويُستخدم كحلقة تعلّم لتحسين دقة الخطط المستقبلية." analogy="مقارنة الوقت المتوقع في وصفة طهي بالوقت الفعلي لتعديل التعليمات بدقة في المرة القادمة." />. تخيل أن المخطط قدّر تنفيذ صيانة مجموعة مضخات بـ **500 ساعة** خلال الأسبوع، لكن السجلات الفعلية بعد الإغلاق أظهرت **650 ساعة** (`+30%` انحراف). هل نعاقب المخطط؟ قطعاً لا! العقاب يخلق ثقافة خوف تدفع الفريق لتضخيم التقديرات عمداً أو تزوير الساعات الفعلية. التصرف الاحترافي هو تحليل الفجوة: هل كان نطاق العمل غير واضح؟ هل تأخر تصريح العزل؟ أم أن الساعات القياسية المخزّنة في نظام CMMS لم تعد تعكس عمر المعدة وحالتها الحقيقية؟
+
+<Callout type="warn" title="تحذير امتحان CMRP: انحراف التخطيط أداة تعلّم لا عصا عقاب">
+في أسئلة السيناريو بامتحان CMRP، أي خيار يقترح معاقبة المخطط أو تعديل الساعات الفعلية يدوياً في CMMS لتطابق التقدير هو خيار خاطئ تماماً. الإجابة الصحيحة دائماً هي **تحليل الأسباب الجذرية للفجوة وتحديث خطط العمل المعيارية (Job Plans)** لتحسين دقة الجدولة القادمة.
+</Callout>
+
+### معادلة انحراف التخطيط (Planning Variance) وقياس مكسرات الجدول (Schedule Breakers)
+
+تُحسب نسبة انحراف التخطيط بعد إغلاق أوامر الشغل بالصيغة البسيطة:
+
+`Planning Variance (%) = ((Actual Hours − Planned Hours) ÷ Planned Hours) × 100`
+
+في مثالنا السابق (`500` ساعة مخططة و`650` ساعة فعلية)، يصبح الانحراف `+30%`. في المصانع الناضجة، يُعدّ الحفاظ على انحراف متوسط في حدود **`±10%` إلى `±15%`** علامة ممتازة على واقعية خطط العمل. وعندما يتجاوز الانحراف حاجز `25%` على عائلة معدات بعينها، يفتح المخطط مراجعة سريعة مع قائد الطاقم لتصحيح الساعات القياسية، كما يراقب **مؤشر مكسرات الجدول (Schedule Breakers)**: أي أمر شغل طارئ دخل في منتصف الأسبوع وأخرج أمراً مجدولاً من مساره. تصنيف أسباب كسر الجدول (عطل مفاجئ، تأخر تصريح من الإنتاج، قطعة غير متوفرة) هو أسرع طريق لرفع الالتزام الأسبوعي من 60% إلى النطاق العالمي 80%–90%.
+
+<QuickCheck
+  client:load
+  lang="ar"
+  question="بلغ متوسط العمل الإضافي لقسم الصيانة 22% لمدة ستة أشهر متتالية، مع ارتفاع طفيف في إصابات العمل وإعادة تنفيذ الإصلاحات. ما التشخيص الأدق؟"
+  hint="قارن 22% بعتبة SMRP الصحية (5% إلى 10%) وبحد النخبة (5% أو أقل)."
+  options={[
+    {
+      label: 'أداء تشغيلي قوي يعكس قدرة الفريق على استيعاب جميع الأعطال.',
+      isCorrect: false,
+      feedback: 'استيعاب الأعطال بالعمل الإضافي المزمن يستنزف الميزانية بمضاعفات الأجور ويعرّض الفريق لحوادث السلامة.',
+    },
+    {
+      label: 'فشل مزمن في التخطيط والجدولة وهيمنة الصيانة التفاعلية التي تستنزف الطاقة والميزانية.',
+      isCorrect: true,
+      feedback: 'تشخيص سليم! علاج العمل الإضافي المزمن يبدأ برفع الالتزام الوقائي والتخطيط والجدولة الأسبوعية.',
+    },
+    {
+      label: 'خلل في قسم الموارد البشرية فقط ولا يحتاج تدخل مدير الصيانة.',
+      isCorrect: false,
+      feedback: 'العمل الإضافي في الصيانة ناتج مباشر عن ضعف الموثوقية والتخطيط، وهو مسؤولية هندسية وإدارية في المقام الأول.',
+    },
+  ]}
+/>
+
+## 5. لوحة العدادات الأربعة: لماذا لا يكفي مؤشر واحد أبداً؟
+
+الدرس الأهم الذي يختم المحطة الرابعة في معايير **SMRP** هو مبدأ **المؤشرات المتوازنة**. في كثير من المصانع، يركز مدير الصيانة على مؤشر واحد يرفع به تقريره للإدارة العليا — مثل نسبة الالتزام بالصيانة الوقائية — فيظهر الرقم **97%** برّاقاً، بينما الواقع على الأرض كارثي: التزام بالجدول الأسبوعي منهار عند **48%**، وعمل إضافي يتجاوز **22%**، وصيانة تفاعلية طارئة تلتهم **45%** من جهد الفريق!
+
+هذه الظاهرة تُعرف إدارياً بـ **أثر النفق (Tunnel Vision)**: تحسين عداد واحد على حساب تحطيم باقي العدادات. المصنع العالمي (World-Class) هو الذي يدخل **العدادات الأربعة للركن الخامس** معاً في المنطقة الخضراء في وقت واحد:
 
 <Pillar5KpiDashboardVisual client:visible lang="ar" />
 
-## 2. قاعدة 10% للالتزام بالصيانة الوقائية (<TermDecoder client:load lang="ar" term="PM Compliance" fullName="Preventive Maintenance Compliance" plain="نسبة مهام الصيانة الوقائية اللي اتنفذت جوه نافذة السماح المحددة (التردد ± 10%)." analogy="زي معاد الدواء — لو اتأخرت يومين عن الحد المسموح، مفعوله بيضعف." />)
-
-**نافذة السماح = تردد المهمة ± (10% × التردد)**
-
-*مثال سريع:* مهمة شهرية (30 يوم) → 10% = 3 أيام ← مسموح تتعمل من **اليوم 27 إلى اليوم 33**!
-
-<QuickCheck
-  client:load
-  lang="ar"
-  question="مهمة صيانة وقائية بتتكرر كل 30 يوم. الفني عملها في اليوم 35. النظام بيسجلها إيه؟"
-  hint="النافذة: 30 ± 3 = من يوم 27 ليوم 33 فقط!"
-  options={[
-    {
-      label: 'ملتزمة (Compliant) لأنها اتعملت قريب من الميعاد.',
-      isCorrect: false,
-      feedback: 'لأ! برّه نافذة ±10% (يوم 33) بتتحسب غير ملتزمة فوراً.',
-    },
-    {
-      label: 'غير ملتزمة (Non-compliant) لأنها عدّت اليوم 33.',
-      isCorrect: true,
-      feedback: 'ممتاز! قاعدة 10% سؤال مضمون جداً في امتحان CMRP.',
-    },
-  ]}
-/>
-
-## 3. حدود النخبة الـ 4 (احفظهم زي اسمك!)
-
 <StatGrid
-  title="حدود النخبة الأربعة لمؤشرات إدارة الأعمال"
+  title="مرجع الحدود العالمية لمؤشرات الركن الخامس (SMRP)"
   stats={[
-    { value: '55% – 65%', label: 'زمن المفتاح', note: 'مستوى مصنع النخبة — المعتاد 25% إلى 35% فقط.', color: 'brand' },
-    { value: '95% – 99%', label: 'الالتزام الوقائي', note: 'المستهدف العالمي (قاعدة ±10%).', color: 'teal' },
-    { value: '80% – 85%', label: 'الالتزام بالجدول', note: 'المنجز من المجدول ÷ المجدول.', color: 'amber' },
-    { value: '5% – 10%', label: 'العمل الإضافي', note: 'الحد الصحي — فوق 20% عرض طوارئ.', color: 'rose' },
+    { value: '55% – 65%', label: 'زمن المفتاح', note: 'المعتاد 25%–35% فقط (Palmer / SMRP).', color: 'brand' },
+    { value: '≥ 90%', label: 'الالتزام الوقائي', note: 'قاعدة ±10% (مصانع النخبة 95%–99%).', color: 'teal' },
+    { value: '80% – 90%', label: 'الالتزام بالجدول', note: 'المنجز من المجدول ÷ إجمالي المجدول.', color: 'amber' },
+    { value: '≤ 5% – 10%', label: 'العمل الإضافي', note: 'عالمياً ≤ 5%؛ حد صحي حتى 10%.', color: 'rose' },
   ]}
-  caption="احفظ هذه الأرقام — الامتحان يسأل عنها مباشرة."
+  caption="أضف إليها: الصيانة التفاعلية ≤ 10% والتراكم الجاهز بين أسبوعين إلى 4 أسابيع."
 />
 
-ومعاهم مؤشرين حراس: <TermDecoder client:load lang="ar" term="Planning Variance" fullName="Planning Variance" plain="الفرق بين الساعات اللي المخطط قدّرها والساعات الفعلية — أداة تعلّم لتحسين الخطط، مش للعقاب!" analogy="مقارنة الوقت المتوقع للطبخة بالوقت الحقيقي عشان تضبط الوصفة." />، و**تقادم أوامر الشغل (Aging)** أي أمر عدّى **90 يوم** يتراجع ويتصفى.
+تأمل كيف تحرس هذه العدادات بعضها البعض كمنظومة طيران متكاملة:
+- إذا ارتفع **PM Compliance** على حساب **Schedule Compliance**، فهذا يعني أن الفريق يسحق الجدول الأسبوعي أو يعتمد على إضافي باهظ ليغلق المهام الوقائية في موعدها.
+- إذا بدا **Schedule Compliance** ممتازاً بينما **Reactive %** مرتفع، فهذا يعني أن الإدارة تُدرج عدداً قليلاً جداً من الأوامر في الجدول الأسبوعي (تحت-تحميل)، مخالفة قاعدة 100% من الدرس السابق.
+- وإذا انخفض **Overtime %** فجأة لكن **Backlog >90d** يتضخم بالبرطمان الأحمر، فهذا يعني أن المشاكل لم تُحل بل دُفنت مؤقتاً داخل قائمة الانتظار!
+
+<Callout type="tip" title="حيلة سريعة لاجتياز أسئلة المؤشرات في امتحان CMRP">
+عندما يضع لك سؤال الامتحان أربعة مؤشرات متعارضة، اسأل نفسك فوراً: *أي مؤشر يثبت أن العمل نُفّذ بخطة متوازنة لا بحرق طوارئ؟* المصنع الصحي يحقق في وقت واحد: التزام وقائي مرتفع (`≥90%`)، والتزام بالجدول (`80%–90%`)، وعمل إضافي منخفض (`≤5%–10%`)، وتفاعلية محدودة (`≤10%`).
+</Callout>
+
+### دليل التشخيص السريع للأنماط الشائعة في لوحة المؤشرات
+
+- **النمط الأول (PM مرتفع + جدول منهار):** يشير إلى إغلاق شكلي للمهام الوقائية أو تضحية بالجدول الأسبوعي لأجل مهام متأخرة. *العلاج:* تدقيق جودة تقارير الـ PM وإعادة ضبط تحميل الطاقة الأسبوعية.
+- **النمط الثاني (جدول مرتفع + تفاعلية مرتفعة):** يشير إلى «تحت-تحميل» الجدول الأسبوعي بترك فراغ كبير للطوارئ (خرق قانون باركنسون). *العلاج:* الالتزام الصارم بجدولة 100% من صافي الطاقة المتاحة.
+- **النمط الثالث (إضافي منخفض + تراكم متأخر بعد 90 يوماً متضخم):** يشير إلى تجميد الأوامر أو دفن الأعطال الثانوية في قائمة الانتظار دون حل. *العلاج:* تنفيذ جلسة تنقية (Scrubbing) مع الإنتاج وإعادة ترتيب الأولويات.
 
 <QuickCheck
   client:load
   lang="ar"
-  question="نسبة العمل الإضافي (Overtime) في مصنعك وصلت 28%! ده معناه إيه؟"
-  hint="الحد الصحي 5% إلى 10% فقط!"
+  question="في اجتماع مراجعة الأداء الشهري، أعلن المشرف أن الالتزام الوقائي وصل إلى 98%، لكن الالتزام بالجدول هبط إلى 50% والعمل الإضافي قفز إلى 23%. ماذا يعني ذلك؟"
+  hint="فكر في مبدأ توازن عدادات الركن الخامس الأربعة معاً."
   options={[
     {
-      label: 'الفريق مخلص وبيشتغل بجدية عالية.',
+      label: 'إنجاز استثنائي لأن الالتزام الوقائي قريب من 100%.',
       isCorrect: false,
-      feedback: 'تجاوز 20% معناه غرق في الطوارئ وإرهاق الفنيين وزيادة خطر الحوادث!',
+      feedback: 'تحقيق مؤشر واحد عبر تدمير الجدول وحرق ساعات إضافية لا يُعدّ نجاحاً مستداماً.',
     },
     {
-      label: 'عرض صريح لسيادة الطوارئ وغياب التخطيط وإرهاق الكادر.',
+      label: 'اختلال واضح وتوجيه غير متوازن؛ قد تُنفّذ الـ PMs بإغلاق شكلي أو على حساب إهمال الجدول الأسبوعي.',
       isCorrect: true,
-      feedback: 'صح! الإضافي المستمر مؤشر خطر إداري وسلامة، مش بطولة.',
+      feedback: 'دقيق جداً! صحة المنظومة تُقاس بتناغم المؤشرات الأربعة معاً لا برقم منفرد.',
+    },
+    {
+      label: 'ينصح بإيقاف قياس الالتزام بالجدول والاكتفاء بمؤشر PM Compliance.',
+      isCorrect: false,
+      feedback: 'إخفاء المؤشر المزعج يُعمي الإدارة عن الفوضى الحقيقية ولا يعالج سببها.',
     },
   ]}
 />
@@ -126,88 +297,247 @@ import { quizCmrp45 } from '../../../data/quiz/cmrp/quiz-cmrp-4-5';
   variant="start"
   lang="en"
   stepLabel="STEP 14 / 21 • CMRP"
-  eyebrow="Where We Are in the Story — End of Station 4"
-  headline="Numbers do not lie: 4 KPIs instantly separate planned plants from firefighting shops!"
-  body="Hard-working techs can still waste 70% of their day if planning fails. Wrench time and the 10% PM rule expose reality fast."
-  question="If a monthly 30-day PM is done on day 35, is it compliant?"
+  eyebrow="End of Station 4: From Scheduling to Hard Evidence"
+  headline="Numbers never flatter: 4 dials separate disciplined plants from firefighting shops"
+  body="In Lesson 4.4 we closed the weekly scheduling loop with Operations and the 100% net-capacity rule. Now comes the proof: how do you demonstrate with real numbers that planning boosts output without burning out your crew? That is the exact mission of SMRP Pillar 5 KPIs."
+  question="If a monthly 30-day preventive maintenance task is completed on day 35, is it counted as compliant or non-compliant in the CMMS?"
 />
 
-## 1. <TermDecoder client:load lang="en" term="Wrench Time" fullName="Wrench Time (Hands-on Tool Time)" plain="Share of shift time spent actively turning wrenches (typical 25–35%; world-class 55–65%)." analogy="Actual surgery time vs setting up the room." />
+## 1. The Busy-Shop Paradox: Why Effort Alone Fails
+
+Picture a skilled mechanic who clocks in at seven in the morning and never stops moving across a full 8-hour shift (480 minutes). He walks briskly between the storeroom, the permit desk, and the production floor, making phone calls to locate a missing seal or a borrowed torque wrench. He goes home completely exhausted, yet a sober look at the day reveals a startling truth: his hands were actively turning wrenches on equipment for only two and a half hours.
+
+That everyday paradox is the heart of <TermDecoder client:load lang="en" term="Wrench Time" fullName="Wrench Time (Hands-on-Tool Time)" plain="The share of a technician's shift spent actively turning tools directly on equipment, excluding travel, parts hunting, permits, and meetings." analogy="Like a surgeon's actual operating time versus prepping the room and waiting for transport." />. As **Doc Palmer** emphasizes in his classic planning and scheduling handbook, wrench time never measures technician laziness — it measures **how well management supports the crew**. When technicians spend hours chasing missing parts or waiting on signatures, the bottleneck sits in planning and staging, not in worker effort.
+
+In typical unplanned plants dominated by reactive work, wrench time averages only **25% to 35%**. In world-class facilities backed by disciplined planning, pre-kitted job packages, and coordinated weekly schedules, it climbs to **55% to 65%**. Notice the compounding arithmetic: doubling wrench time from 30% to 60% doubles productive output — functionally equivalent to doubling your craft headcount without hiring a single extra person or adding physical strain.
+
+<WrenchTimeSpotlightVisual client:visible lang="en" />
+
+In typical plants, lost shift minutes cluster inside four predictable buckets: waiting for spare parts and specialty tools, waiting for work permits and lockout-tagout (LOTO) isolation, walking and travel between shops and lines, and extended briefings or administrative breaks. That is why <TermDecoder client:load lang="en" term="Work Sampling" fullName="Work Sampling Study" plain="A statistical observation technique that captures random snapshots of crew activities to quantify hands-on time versus delays without individual surveillance." analogy="Taking periodic snapshots of a football pitch to measure live play versus stoppages." /> provides an objective, defensible baseline before and after launching a formal planning program.
+
+<Callout type="myth" title="Common Myth: World-Class Wrench Time Is 100%">
+Achieving 100% wrench time is operationally impossible and unsafe. Technicians always need legitimate time for walking between assets, executing LOTO safety checks, briefings, and scheduled breaks. **SMRP** and **Doc Palmer** establish **55% to 65%** as the realistic world-class benchmark — never 100%.
+</Callout>
+
+Put concrete shift math on a 10-technician crew working 480-minute shifts. At **30%** wrench time, each technician delivers `480 × 0.30 = 144` minutes (2.4 hours) of direct work per day — just **24 total crew wrench hours daily**. When pre-staged kits and ready permits lift wrench time to **55%**, each technician delivers `480 × 0.55 = 264` minutes (4.4 hours), unlocking **44 daily crew wrench hours** from the exact same payroll. That is **20 pure extra productive hours every single day** — 100 hours a week — gained purely by clearing friction.
+
+<WrenchTimeCalculator client:load lang="en" />
+
+### Running a Work Sampling Study Without Distorting Behavior
+
+Measuring wrench time never requires shadowing an individual technician with a stopwatch all day; doing so triggers the **Hawthorne Effect**, where people alter their pace purely because they feel watched. Instead, world-class reliability teams perform short, randomized observation rounds across the entire crew over two to three weeks. On each pass, the observer records the instantaneous activity inside clean buckets: direct hands-on work (Wrench Time), walking/travel, hunting for parts or tools, waiting on permits and LOTO, or briefings and administration.
+
+As **Doc Palmer** notes, the point is never chasing false decimal precision on the first study — it is **exposing the single biggest bottleneck stealing crew hours**. If observations show **22%** of shift time disappears waiting at the storeroom counter, debating how to trim five minutes from the morning huddle misses the mark. You immediately focus resources on pre-staging kits and reserving critical spares before freezing the weekly schedule.
+
+Translate that shift jump into executive finance language. Take an illustrative 10-technician shop at a fully burdened rate of `$35/hour` (`2,000` hours/year each, or `$700,000` annual labor budget). Lifting wrench time from `30%` to `55%` unlocks roughly `20` extra direct work hours every single day — effectively capturing nearly a full second crew of output without adding a single payroll slot.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A Work Sampling study finds your plant's wrench time is 32%. What is the smartest first management lever to push it toward 55%?"
+  hint="Remember Doc Palmer's principle: wrench time reflects organizational support, not walking speed."
+  options={[
+    {
+      label: 'Tighten shift attendance policing and shorten technician breaks.',
+      isCorrect: false,
+      feedback: 'Policing breaks never fixes missing parts or permit queues, and it damages safety and morale.',
+    },
+    {
+      label: 'Stage pre-kitted parts packages and clear permits/LOTO ahead of the shift.',
+      isCorrect: true,
+      feedback: 'Correct! Removing waiting and travel delays multiplies output with zero added fatigue.',
+    },
+    {
+      label: 'Hire more technicians to absorb the growing work backlog.',
+      isCorrect: false,
+      feedback: 'Adding headcount at 32% wrench time simply buys more hours that are 68% lost to delays.',
+    },
+  ]}
+/>
+
+## 2. The 10% PM Compliance Rule: The Safe Landing Runway
+
+Once wrench time gauges crew productivity, the **CMRP** exam tests preventive discipline with a crystal-clear rule: when is a PM task counted as completed on time inside the **CMMS**? Under **SMRP** standards, <TermDecoder client:load lang="en" term="PM Compliance" fullName="Preventive Maintenance Compliance" plain="The ratio of PM/PdM tasks completed within ±10% of their scheduled interval divided by total due PMs." analogy="Taking prescribed medication inside the safe dosing window; late doses lose their protective effect." /> is governed strictly by the **10% Rule**.
+
+The grace window obeys a single formula: `Window = T ± (0.10 × T)`, where `T` is the task interval in days. There are no informal excuses such as "the asset has not failed yet." The CMMS opens the safe landing window at `0.90 × T` and closes it firmly at `1.10 × T`. Finishing too early wastes remaining component life; finishing past the deadline logs immediately as **Non-Compliant**.
+
+<PmComplianceTenPctVisual client:visible lang="en" />
+
+Memorize the four classic **CMRP** exam intervals:
+- **Weekly (`7 days`):** tolerance is `7 × 0.10 = ±0.7` days — a razor-tight window around the due date.
+- **Monthly (`30 days`):** tolerance is `30 × 0.10 = ±3` days — **Day 27 through Day 33**. Completing on Day 35 is a strict compliance failure.
+- **Quarterly (`90 days`):** tolerance is `90 × 0.10 = ±9` days — **Day 81 through Day 99**.
+- **Annual (`365 days`):** tolerance is `365 × 0.10 = ±36.5` days — **Day 328.5 through Day 401.5**.
+
+The world-class **SMRP** benchmark for PM Compliance is **90% and above**, with top-decile elite plants routinely sustaining **95% to 99%**. Why is 80% never good enough for preventive work? Because skipping or delaying 20% of critical inspections leaves a recurring blind spot where hidden defects grow into unplanned breakdowns, pulling the whole plant back into reactive firefighting.
+
+<Callout type="example" title="Worked Example: Catching Compliance Inflation">
+A mechanical team has 120 PM work orders due in January. Exactly 102 close inside the `±10%` window, 12 close four days late, and 6 remain open. The honest calculation is `PM Compliance = 102 ÷ 120 = 85%`. Counting those 12 late orders as "done" would artificially inflate the score to 95%, masking real scheduling gaps until an unexpected asset failure exposes them.
+</Callout>
+
+### Fixed Calendar vs. Floating Schedule Triggering
+
+One subtle CMMS setting separates experienced reliability leaders from beginners: how the next due date regenerates once a PM closes late:
+- **Fixed / Calendar Schedule:** the next due date stays anchored to the original plan (for instance, the first of every month). This fits regulatory inspections, safety interlocks, and statutory compliance deadlines.
+- **Floating Schedule:** the next due date resets relative to the actual completion date of the last service. This works best for lubrication or consumption-based tasks where wear resets after servicing.
+
+Under either setting, the **10% Rule** governs whether the closed ticket counts as compliant. Top plants also break out **Critical Asset PM Compliance** separately from general balance-of-plant tasks, because missing a compressor safety check carries far higher consequence than delaying a non-critical warehouse exhaust fan.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="A quarterly 90-day preventive maintenance inspection is completed on Day 102. How does SMRP classify this task?"
+  hint="Calculate 10% of 90 days to find the upper edge of the safe window."
+  options={[
+    {
+      label: 'Compliant because the delay is under two weeks.',
+      isCorrect: false,
+      feedback: 'The allowed window is 90 ± 9 days (Day 81–99); Day 102 misses spec.',
+    },
+    {
+      label: 'Non-Compliant because it exceeded Day 99.',
+      isCorrect: true,
+      feedback: 'Exact! Day 99 is the hard cutoff; Day 102 records as non-compliant.',
+    },
+    {
+      label: 'Removed from the denominator and rolled into next quarter.',
+      isCorrect: false,
+      feedback: 'Dropping missed tasks from the denominator distorts CMMS reporting integrity.',
+    },
+  ]}
+/>
+
+## 3. Workshop Aging Shelf: Backlog Health & the 90-Day Scrub
+
+A maintenance backlog is not a sign of failure — it is the buffer that keeps crews productively loaded. What separates disciplined plants from neglected ones is the **size of the ready backlog** and the **age distribution of open tickets**. Picture a wooden workshop shelf holding three translucent glass jars: a crisp emerald jar for fresh tickets (`0–30` days), a tilted amber jar for aging work (`31–60` days), and a dusty crimson jar for stale orders sitting past **90 days** without action.
+
+**SMRP** tracks <TermDecoder client:load lang="en" term="Backlog Aging" fullName="Work Order Aging" plain="Monitoring how long open work orders sit in each status so stale backlog tickets never rot beyond 90 days without review or scrubbing." analogy="Like rotating shelf stock in a kitchen: forgotten items expire and hide the fresh ingredients you actually need." /> to protect the honesty of **CMMS** data. When duplicate tickets or already-fixed verbal requests pile up in the stale jar, total reported backlog balloons into a fictional mountain. Managers end up requesting extra headcount to fight phantom work while urgent reliability defects remain buried underneath.
+
+<BacklogAgeShelfVisual client:visible lang="en" />
+
+The consensus benchmark across Doc Palmer and **SMRP** is to maintain <TermDecoder client:load lang="en" term="Ready Backlog" fullName="Ready Backlog" plain="Fully planned, parts-available, approved work orders ready to drop straight onto next week's schedule." analogy="Prepped mise-en-place ingredients staged on the counter ready to cook immediately." /> between **2 and 4 weeks** of crew capacity. Below 2 weeks, crews risk running out of executable work whenever production windows shift. Above 4–6 weeks bloated with tickets older than 90 days, responsiveness drops and critical jobs get lost in noise.
+
+Healthy plants schedule periodic **Backlog Scrubbing** sessions (monthly or quarterly). Every order older than 90 days receives a deliberate three-way decision with Operations: **cancel with documented reason** if obsolete or duplicated, **re-prioritize and plan** through the criticality matrix for upcoming weeks, or **assign formally to a scheduled outage** if it requires a full line shutdown.
+
+<Callout type="tip" title="Field Discipline: Scrub Deliberately, Never Bulk-Delete">
+Backlog scrubbing is a joint technical review between Maintenance and Operations — never a blind mass deletion inside the CMMS. Thoughtless purging wipes out genuine safety or engineering recommendations and weakens auditability during regulatory or incident reviews.
+</Callout>
+
+### Calculating Ready Backlog in Weeks
+
+To turn raw CMMS ticket counts into an executive planning signal, express backlog in **weeks of work**, not ticket counts. Fifty quick inspections totaling 25 hours bear zero resemblance to fifty overhaul jobs totaling 600 hours. The standard **SMRP** formula is:
+
+`Ready Backlog Weeks = Total Ready Planned Hours ÷ Weekly Net Available Labor Hours`
+
+*Worked example:* Suppose fully planned, parts-available work orders total **1,100 hours**, while your mechanical crew's weekly net available capacity (after deducting leave, training, and meetings) is **330 hours/week**. Dividing gives `1,100 ÷ 330 = 3.33 weeks`. That lands squarely inside the **2–4 week** golden zone, confirming a steady runway of executable work without starving or overwhelming the crew.
+
+If **Total Backlog** balloons to 10 weeks while **Ready Backlog** shrinks to just 1 week, the bottleneck is planning throughput or spare-parts staging — not technician headcount.
+
+## 4. Crew Battery & Cost Flame: Overtime Fatigue and Planning Variance
+
+When breakdowns spike and schedules slip, many plants reach for the fastest bandage: mandatory night and weekend overtime. That reflex shows up immediately inside <TermDecoder client:load lang="en" term="Overtime %" fullName="Maintenance Overtime Percentage" plain="The ratio of overtime hours to total regular maintenance hours; measures firefighting pressure and crew fatigue risk." analogy="Running constantly on reserve fuel gets you home once, but doing it every day proves the tank system is broken." />.
+
+In world-class maintenance management, **chronic overtime is never a badge of dedication** — it is a bright warning flare of reactive firefighting and weak planning. **SMRP** sets the world-class target at **5% or below**, with **5% to 10%** considered the healthy upper ceiling to cover planned turnarounds and rare emergencies. Pushing past 10% chronically — especially into the 15%–25% band — triggers two compounding penalties: wage costs escalate rapidly (`1.5×` to `2.0×` base rate), and drained technician focus drives up human errors, rework, and safety incidents.
+
+<OvertimeFatigueBalanceVisual client:visible lang="en" />
+
+Working alongside overtime is a vital learning gauge that must never be weaponized: <TermDecoder client:load lang="en" term="Planning Variance" fullName="Planning Variance" plain="The relative gap between planner-estimated labor hours and actual recorded hours after job closure, used to sharpen future job plans." analogy="Comparing a recipe's estimated prep time against reality so the instructions get tighter next time." />. Suppose the planner estimates **500 labor hours** for a group of weekly pump jobs, but actual closed hours total **650** (`+30%` variance). Do you penalize the planner? Absolutely not! Punishment breeds fear, encouraging planners to pad estimates artificially or hide actual hours. Strong leaders investigate root causes: unclear scope, late permit handoffs, missing specialty tooling, or outdated CMMS standard job-plan durations.
+
+<Callout type="warn" title="CMRP Exam Trap: Planning Variance Is Learning, Never Punishment">
+In CMRP scenario questions, any option recommending disciplinary action against the planner or manually altering actual CMMS hours to match the estimate is always wrong. The correct response is to **diagnose root causes and update standard job plans** so future schedules grow more accurate.
+</Callout>
+
+### The Planning Variance Formula & Tracking Schedule Breakers
+
+Compute planning variance after job closure using the straightforward percentage equation:
+
+`Planning Variance (%) = ((Actual Hours − Planned Hours) ÷ Planned Hours) × 100`
+
+In our pump-group example (`500` planned hours versus `650` actual hours), variance equals `+30%`. Mature organizations aim to hold average variance inside **`±10%` to `±15%`**. Whenever variance exceeds `25%` on an asset family, the planner reviews actual field notes with the crew lead to refine standard job-plan durations. Pair this with **Schedule Breaker tracking**: log every urgent job that knocks a scheduled task off the weekly board (sudden breakdown, Operations permit delay, missing part). Eliminating the top two breaker codes is the fastest lever to push weekly Schedule Compliance from 60% into the 80%–90% world-class range.
+
+<QuickCheck
+  client:load
+  lang="en"
+  question="Maintenance overtime has averaged 22% for six straight months alongside rising rework and minor safety incidents. What is the best diagnosis?"
+  hint="Compare 22% against the SMRP healthy band (5%–10%) and elite target (≤5%)."
+  options={[
+    {
+      label: 'Strong operational commitment showing the crew handles every breakdown.',
+      isCorrect: false,
+      feedback: 'Absorbing breakdowns through chronic overtime burns budgets with wage multipliers and elevates injury risk.',
+    },
+    {
+      label: 'Chronic planning failure and reactive dominance draining budget and crew safety.',
+      isCorrect: true,
+      feedback: 'Spot on! Sustainable overtime drops only after strengthening PM compliance, planning, and weekly scheduling.',
+    },
+    {
+      label: 'A payroll-only issue unrelated to maintenance engineering.',
+      isCorrect: false,
+      feedback: 'Overtime reflects equipment reliability and work management maturity first and foremost.',
+    },
+  ]}
+/>
+
+## 5. The Four-Dial Instrument Cluster: Why One Metric Never Tells the Truth
+
+The crowning lesson of **SMRP Pillar 5** is **metric balance**. Too often, a manager brings one glowing number to the executive meeting — say, **97% PM Compliance** — while reality on the shop floor is burning: **Schedule Compliance** collapsed to **48%**, **Overtime** spiked to **22%**, and **Reactive Work** eats **45%** of total hours!
+
+Management science calls this **Tunnel Vision**: gaming or over-optimizing a single dial while wrecking the rest of the console. A true world-class plant drives **all four Pillar 5 dials** into the green zone simultaneously:
 
 <Pillar5KpiDashboardVisual client:visible lang="en" />
 
-## 2. The 10% <TermDecoder client:load lang="en" term="PM Compliance" fullName="PM Compliance" plain="Done within ±10% of frequency (e.g., 30-day PM = days 27 to 33)." analogy="Taking medicine inside the safe dosing window." /> rule
-
-<QuickCheck
-  client:load
-  lang="en"
-  question="A 30-day PM is completed on day 35. Compliant?"
-  hint="30 ± 3 days = days 27–33."
-  options={[
-    {
-      label: 'Yes, close enough.',
-      isCorrect: false,
-      feedback: 'Outside ±10% counts as non-compliant!',
-    },
-    {
-      label: 'No — non-compliant past day 33.',
-      isCorrect: true,
-      feedback: 'Spot on!',
-    },
-  ]}
-/>
-
-## 3. Four world-class limits
-
 <StatGrid
-  title="The four elite limits of work management indicators"
+  title="SMRP Pillar 5 World-Class Benchmark Reference"
   stats={[
-    { value: '55% – 65%', label: 'Wrench time', note: 'Typical is only 25–35%.', color: 'brand' },
-    { value: '95% – 99%', label: 'PM compliance', note: 'World-class target.', color: 'teal' },
-    { value: '80% – 85%', label: 'Schedule compliance', note: 'Completed ÷ scheduled.', color: 'amber' },
-    { value: '5% – 10%', label: 'Overtime', note: '>20% = reactive crisis.', color: 'rose' },
+    { value: '55% – 65%', label: 'Wrench Time', note: 'Typical reactive plants sit at 25%–35%.', color: 'brand' },
+    { value: '≥ 90%', label: 'PM Compliance', note: '±10% rule (elite tier 95%–99%).', color: 'teal' },
+    { value: '80% – 90%', label: 'Schedule Comp.', note: 'Completed scheduled ÷ total scheduled.', color: 'amber' },
+    { value: '≤ 5% – 10%', label: 'Overtime %', note: 'World-class ≤ 5%; healthy ceiling 10%.', color: 'rose' },
   ]}
-  caption="Memorize these benchmarks — direct exam territory."
+  caption="Pair these with Reactive Work ≤ 10% and Ready Backlog at 2–4 weeks."
 />
+
+Watch how these four dials cross-check each other like cockpit instruments:
+- If **PM Compliance** climbs while **Schedule Compliance** collapses, crews are breaking the weekly schedule or burning expensive overtime to close PMs on paper.
+- If **Schedule Compliance** looks high while **Reactive %** remains elevated, planners are under-loading the weekly schedule — violating the 100% net-capacity rule from Lesson 4.4.
+- And if **Overtime %** drops suddenly while the **>90-day backlog jar** overflows, urgent work was merely deferred instead of genuinely solved.
+
+<Callout type="tip" title="Fast Heuristic for CMRP KPI Exam Scenarios">
+Whenever an exam item shows conflicting KPIs, ask: *does this set prove balanced execution or firefighting disguise?* Healthy plants hold all dials aligned together: high PM compliance (`≥90%`), disciplined schedule compliance (`80%–90%`), low overtime (`≤5%–10%`), and limited reactive work (`≤10%`).
+</Callout>
+
+### Quick Diagnostic Playbook for Conflicting Dashboard Patterns
+
+- **Pattern 1 (High PM + Low Schedule Compliance):** Signals superficial PM closures or breaking the weekly schedule to chase overdue inspections. *Fix:* audit PM quality and reset realistic capacity loading.
+- **Pattern 2 (High Schedule Compliance + High Reactive %):** Signals an under-loaded weekly schedule leaving deliberate slack (violating Parkinson's Law). *Fix:* enforce strict 100% net-capacity scheduling.
+- **Pattern 3 (Low Overtime + Bloated overdue backlog beyond 90d):** Signals problems are being deferred into the backlog rather than solved. *Fix:* run a joint Operations–Maintenance scrub and re-prioritize.
 
 <QuickCheck
   client:load
   lang="en"
-  question="Overtime hit 28%. What does that signal?"
-  hint="Healthy limit is 5–10%."
+  question="In a monthly review, a supervisor celebrates 98% PM Compliance even though Schedule Compliance dropped to 50% and Overtime jumped to 23%. What is the right takeaway?"
+  hint="Check whether the four Pillar 5 dials are moving together inside the green zone."
   options={[
     {
-      label: 'Super dedicated team.',
+      label: 'Outstanding performance since PM Compliance is near 100%.',
       isCorrect: false,
-      feedback: 'Chronic >20% overtime means burnout, emergencies, and safety risk!',
+      feedback: 'One strong dial achieved by wrecking schedule discipline and burning overtime is unsustainable.',
     },
     {
-      label: 'Reactive crisis and exhausted crew.',
+      label: 'Systemic imbalance — PMs may be pencil-whipped or closed at the expense of weekly scheduling.',
       isCorrect: true,
-      feedback: 'Correct!',
+      feedback: 'Exactly right! True operational health demands balanced alignment across all four indicators.',
+    },
+    {
+      label: 'Stop reporting Schedule Compliance and focus exclusively on PM Compliance.',
+      isCorrect: false,
+      feedback: 'Hiding an uncomfortable metric blinds management instead of fixing the underlying defect.',
     },
   ]}
 />
 
 </LangSection>
-
-<LangSection lang="ar">
-
-## أداة اليوم: حاسبة زمن المفتاح
-
-وزّع دقائق الوردية على العمل المباشر والتنقل والانتظار والاجتماعات، وشاهد النسبة والحكم عليها فوراً.
-
-</LangSection>
-
-<LangSection lang="en">
-
-## Today's tool: Wrench Time Calculator
-
-Distribute the shift minutes across direct work, travel, waiting, and meetings, and watch the ratio and its judgment instantly.
-
-</LangSection>
-
-<WrenchTimeCalculator client:load />
 
 <LangSection lang="ar">
 
@@ -227,7 +557,7 @@ Distribute the shift minutes across direct work, travel, waiting, and meetings, 
 
 ## راجع ما تعلمته
 
-أسئلة سيناريو على حساب زمن المفتاح وقاعدة 10% والعمل الإضافي وانحراف التخطيط وتنقية التراكم.
+ستة سيناريوهات عملية على نمط امتحان **CMRP** تختبر فهمك لزمن المفتاح، وقاعدة 10%، والعمل الإضافي، وانحراف التخطيط، وتنقية التراكم، وتناغم عدادات الركن الخامس الأربعة.
 
 </LangSection>
 
@@ -235,7 +565,7 @@ Distribute the shift minutes across direct work, travel, waiting, and meetings, 
 
 ## Review what you learned
 
-Scenario questions on wrench-time calculation, the 10% rule, overtime, planning variance, and backlog scrubbing.
+Six practical **CMRP**-style scenarios testing wrench time, the 10% PM compliance rule, overtime limits, planning variance, backlog scrubbing, and balanced Pillar 5 scorecards.
 
 </LangSection>
 
@@ -243,20 +573,21 @@ Scenario questions on wrench-time calculation, the 10% rule, overtime, planning 
 
 <LangSection lang="ar">
 
-## خلاصة
+## خلاصة الدرس
 
-- **زمن المفتاح المعتاد 25% إلى 35% والعالمي 55% إلى 65%** — والفرق عوائق مزالة لا جهد مضاعف.
-- **قاعدة 10%:** المهمة الشهرية (30 يوماً) تقبل من اليوم 27 إلى 33، وما بعدها غير ملتزم.
-- **الحدود العالمية:** التزام وقائي 95% إلى 99%، والتزام بالجدول 80% إلى 85%، وعمل إضافي 5% إلى 10%.
-- **انحراف التخطيط أداة تعلم** وتنقية الأوامر المتجاوزة 90 يوماً تحمي صدق التراكم.
+- **زمن المفتاح (`Wrench Time`):** المعتاد **25%–35%** والعالمي **55%–65%** — رفعه يضاعف الإنتاجية بإزالة المعوقات لا بإرهاق الفنيين.
+- **قاعدة 10% للالتزام الوقائي (`SMRP`):** نافذة السماح `T ± 10%` (لمهمة شهرية 30 يوماً: اليوم 27 إلى 33)، والمستهدف العالمي **90% فأعلى** (النخبة 95%–99%).
+- **صحة التراكم (`Backlog Aging`):** المخزون الجاهز المثالي **2 إلى 4 أسابيع**، مع مراجعة وتنقية إلزامية للأوامر المتجاوزة **90 يوماً**.
+- **العمل الإضافي وانحراف التخطيط:** الإضافي العالمي **≤ 5%** (الحد الصحي 10%)، وتجاوزه يرفع التكلفة ومخاطر السلامة؛ وانحراف التخطيط أداة تعلّم لتحسين الخطط القياسية.
+- **تناغم العدادات الأربعة:** لا يُحكم على المصنع بمؤشر واحد منفرد، بل بدخول الالتزام الوقائي، والالتزام بالجدول، والإضافي، والصيانة التفاعلية معاً في المنطقة الخضراء.
 
 <StoryBridge
   variant="next"
   lang="ar"
   stepLabel="NEXT: LESSON 5.1"
-  eyebrow="الخطوة الجاية في القصة — بداية المحطة الخامسة (البشر والقيادة)"
-  headline="الأنظمة والأرقام تمام... بس مين اللي هيشغّل كل ده من غير خناقات بين الإدارات؟"
-  body="أفضل CMMS في العالم بيفشل لو محدش عارف دوره بالظبط! في المحطة الخامسة هنتكلم عن الناس: في الدرس الجاي (5.1) هنبني مصفوفة RACI ونعرف ليه قاعدة «مساءل واحد فقط» بتمنع ضياع المسؤولية!"
+  eyebrow="بداية المحطة الخامسة: القيادة والتنظيم وإدارة التغيير"
+  headline="العدادات والأرقام جاهزة... الآن من الذي يقود الفريق لتطبيقها بلا صراع بين الإدارات؟"
+  body="أفضل نظام CMMS ومؤشرات KPI تفشل إذا لم يعرف كل شخص دوره بدقة. في الدرس القادم (5.1) ننتقل إلى البشر والقيادة: مصفوفة RACI وقاعدة المساءل الواحد (Single Accountable) وبناء الشراكة بين الصيانة والإنتاج."
 />
 
 </LangSection>
@@ -265,18 +596,19 @@ Scenario questions on wrench-time calculation, the 10% rule, overtime, planning 
 
 ## Summary
 
-- **Wrench time:** typical 25–35%, world-class 55–65%.
-- **10% PM rule:** 30-day PM window is days 27–33.
-- **World-class benchmarks:** PM 95–99%, Schedule 80–85%, OT 5–10%.
-- **Scrub aging backlog (>90 days).**
+- **Wrench Time:** typical **25%–35%**, world-class **55%–65%** — removing obstacles doubles output without added strain.
+- **SMRP 10% PM Rule:** grace window is `T ± 10%` (monthly 30d = Days 27–33); target **≥ 90%** (elite 95%–99%).
+- **Backlog Aging:** hold ready backlog at **2–4 weeks** and scrub stale tickets older than **90 days**.
+- **Overtime & Planning Variance:** world-class OT **≤ 5%** (healthy ceiling 10%); planning variance is a learning loop, never a punishment.
+- **Balanced Four Dials:** real plant discipline puts PM Compliance, Schedule Compliance, Overtime, and Reactive % in the green simultaneously.
 
 <StoryBridge
   variant="next"
   lang="en"
   stepLabel="NEXT: LESSON 5.1"
-  eyebrow="Next Step in the Story — Start of Station 5 (People & Leadership)"
-  headline="Systems and KPIs are ready — now who runs them without turf wars?"
-  body="Lesson 5.1 builds organizational clarity with RACI and the Single Accountable rule!"
+  eyebrow="Start of Station 5: Organization, Leadership & Change"
+  headline="Your KPI console is wired — now who drives the behavior without turf wars?"
+  body="Even the sharpest CMMS and KPI dashboards stall without clear accountability. Lesson 5.1 launches Station 5 with the RACI matrix, the Single Accountable rule, and building an Operations–Maintenance partnership."
 />
 
 </LangSection>
