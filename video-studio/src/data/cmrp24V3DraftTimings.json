@@ -1,0 +1,97 @@
+{
+  "lessonId": "lesson-cmrp-2-4",
+  "version": "v3",
+  "status": "draft",
+  "fps": 30,
+  "totalFrames": 22140,
+  "chapters": [
+    {
+      "id": "ch01_hook",
+      "mode": "editorial",
+      "startFrame": 0,
+      "durationFrames": 2880,
+      "subBeats": {
+        "cartoon": 180,
+        "question": 690,
+        "tenPumps": 1296,
+        "beta06": 1785,
+        "beta35": 2304
+      }
+    },
+    {
+      "id": "ch02_beta_zones",
+      "mode": "editorial",
+      "startFrame": 2880,
+      "durationFrames": 4320,
+      "subBeats": {
+        "plotSteps": 605,
+        "infant": 1555,
+        "random": 2419,
+        "wearout": 3197,
+        "doglegRule": 3845
+      }
+    },
+    {
+      "id": "ch03_eta_survival",
+      "mode": "editorial",
+      "startFrame": 7200,
+      "durationFrames": 3540,
+      "subBeats": {
+        "formula": 496,
+        "pin632": 1204,
+        "curves": 1841,
+        "b10Calc": 2549,
+        "mythStamp": 3115
+      }
+    },
+    {
+      "id": "ch04_availability_levers",
+      "mode": "editorial",
+      "startFrame": 10740,
+      "durationFrames": 4380,
+      "subBeats": {
+        "metrics": 701,
+        "turbineAi": 1664,
+        "turbineAo": 2453,
+        "leverDuel": 3241,
+        "optionC": 3942
+      }
+    },
+    {
+      "id": "ch05_maintenance_mix",
+      "mode": "scada",
+      "startFrame": 15120,
+      "durationFrames": 2880,
+      "subBeats": {
+        "reactive": 403,
+        "morphMix": 1037,
+        "cbmPm": 1613,
+        "proactiveRtf": 2189,
+        "kpiStamp": 2592
+      }
+    },
+    {
+      "id": "ch06_exam_challenge",
+      "mode": "scada",
+      "startFrame": 18000,
+      "durationFrames": 2340,
+      "subBeats": {
+        "question": 374,
+        "countdown": 1030,
+        "reveal": 1310,
+        "traps": 1825
+      }
+    },
+    {
+      "id": "ch07_outro",
+      "mode": "editorial",
+      "startFrame": 20340,
+      "durationFrames": 1800,
+      "subBeats": {
+        "pillars": 216,
+        "bridgeNext": 1008,
+        "ctaPlatform": 1368
+      }
+    }
+  ]
+}
